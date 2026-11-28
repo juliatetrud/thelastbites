@@ -1,0 +1,2817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Last Bites — Proof Slice (Sprint 52)</title>
+<!--
+  THE LAST BITES — PROOF SLICE (Sprint 52, issue #142)
+  A standalone demo. It is not the game, and it does not change the game.
+  What was copied from game/index.html, and from which lines, is listed in
+  demos/proof-slice-NOTES.md and tagged block by block in the script below.
+
+  No external requests: the game's Google Fonts import is deliberately not copied,
+  so text falls back to the browser's serif unless those fonts are installed.
+-->
+<!-- Audio paths are copied verbatim from the game ('assets/audio/…'), so they resolve from game/. -->
+<base href="../game/">
+<style>
+  /* ============================================================
+     COPIED FROM game/index.html — verbatim CSS, source lines tagged
+     ============================================================ */
+  /* ── game/index.html:25-57 ── */
+  /* ============================================================
+     LOCKED COLOR TOKENS — from 03b-ui-spec.md §Color Tokens
+     Universal tokens: never change per chapter.
+     Regional tokens: swap per chapter (Estonia defaults here).
+     ============================================================ */
+  :root {
+    /* Universal text */
+    --text-narration:    #fff4d8;
+    --text-speaker:      #f0c898;
+    --text-prompt:       #c8a878;
+    --text-faint:        #8a7858;
+
+    /* Universal panels */
+    --panel-bg:          rgba(8, 6, 12, 0.92);
+    --panel-bg-deeper:   rgba(20, 16, 32, 0.92);
+    --panel-border:      #3a4068;
+    --panel-border-soft: rgba(140, 160, 200, 0.22);
+
+    /* Warm pools (home, food, safety) */
+    --warm-pool-amber:   #ffc868;
+    --warm-pool-deep:    #c87830;
+    --warm-pool-glow:    #ffe088;
+
+    /* Spirits */
+    --spirit-pip:        #f0f8ff;
+
+    /* Regional — deep moonlit blue (Chapter 1 / ship interior)
+       See 03-art-and-aesthetic.md for full regional palette */
+    --region-base:       #1c2858;
+    --region-deep:       #0e1a3a;
+    --region-shadow:     #5a4878;
+    --region-floor:      #1a2848;
+  }
+  /* ── game/index.html:95-103 ── */
+  /* The canvas: internal resolution set via width/height attrs (480×270).
+     CSS stretches it to fill #game. image-rendering keeps pixels crisp. */
+  #canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges; /* Firefox */
+  }
+  /* ── game/index.html:105-137 ── */
+  /* ============================================================
+     VIGNETTE + FILM GRAIN
+     Both are CSS-only overlays on top of the canvas.
+     Pattern from 03-art-and-aesthetic.md §Aesthetic Rules and
+     matching the three-doors-demo.html implementation.
+     ============================================================ */
+  #grain {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    /* Vignette: viewport-sized ellipse centered at the viewport center.
+       Using 100vw / 100vh as explicit ellipse radii means the 100% stop falls
+       at the viewport edges, so the gradient ramps identically at both the
+       game/padding boundary and at the outer viewport edges — no seam.
+       (#grain is centered in #game which is centered in the viewport, so
+       "50% 50%" of #grain == viewport center.) */
+    background-image: radial-gradient(ellipse 100vw 100vh at 50% 50%, transparent 15%, rgba(0, 0, 0, 1.0) 100%);
+    z-index: 50;
+  }
+  #grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    /* SVG fractal noise grain */
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/><feColorMatrix values='0 0 0 0 0.85 0 0 0 0 0.78 0 0 0 0 0.6 0 0 0 0.18 0'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");
+    opacity: 0.45;
+    mix-blend-mode: overlay;
+    animation: grain-shift 0.4s steps(2) infinite;
+  }
+  @keyframes grain-shift {
+    0%, 100% { transform: translate(0, 0); }
+    50%       { transform: translate(-3px, 2px); }
+  }
+  /* ── game/index.html:204-302 ── */
+  /* ============================================================
+     DIALOGUE BOX
+     Primary interaction surface. HTML overlay, not canvas-drawn,
+     matching the display pipeline in 05-tech-architecture.md.
+     See 03b-ui-spec.md §2 for full spec.
+     ============================================================ */
+  #dialogue-box {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 10%;
+    width: 76%;
+    max-width: 700px;
+    padding: 16px 24px;
+    border-radius: 0;
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    backdrop-filter: blur(2px);
+    box-sizing: border-box;
+    z-index: 70;
+    /* Hidden by default; revealed via .active class */
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+  #dialogue-box.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  /* Inner border — the game's signature double-border chrome */
+  #dialogue-box::before {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border: 1px solid var(--panel-border-soft);
+    pointer-events: none;
+  }
+
+  #dialogue-speaker {
+    font-family: 'Special Elite', serif;
+    font-size: clamp(10px, 1.3vw, 13px);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-speaker);
+    margin-bottom: 8px;
+    display: none;
+  }
+
+  #dialogue-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(13px, 1.95vw, 19px);
+    color: var(--text-narration);
+    line-height: 1.5;
+    min-height: 1.5em; /* prevents box from collapsing when text is empty */
+  }
+  #dialogue-text.italic { font-style: italic; }
+
+  #dialogue-choices {
+    margin-top: 14px;
+    opacity: 0;
+    display: none;
+    transition: opacity 0.4s ease;
+  }
+  #dialogue-choices.visible { opacity: 1; }
+
+  .choice-row {
+    display: flex;
+    align-items: baseline;
+    margin-bottom: 6px;
+    cursor: pointer;
+    padding-left: 0;
+    transition: padding-left 0.15s ease;
+  }
+  .choice-row.selected { padding-left: 2px; }
+
+  .choice-num {
+    font-family: 'Special Elite', serif;
+    font-size: clamp(10px, 1.3vw, 13px);
+    color: var(--text-prompt);
+    transition: color 0.15s ease;
+    min-width: 1.6em;
+    flex-shrink: 0;
+  }
+  .choice-arrow {
+    font-family: 'Special Elite', serif;
+    color: var(--text-prompt);
+    transition: color 0.15s ease;
+    margin: 0 8px;
+    flex-shrink: 0;
+  }
+  .choice-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(13px, 1.85vw, 18px);
+    color: var(--text-narration);
+    transition: color 0.15s ease;
+  }
+  .choice-row.selected .choice-num,
+  .choice-row.selected .choice-arrow { color: var(--warm-pool-amber); }
+  .choice-row.selected .choice-text  { color: var(--warm-pool-glow); }
+  /* ── game/index.html:382-390 ── */
+  #room-transition {
+    position: absolute;
+    inset: 0;
+    background: #000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    z-index: 45;
+  }
+  /* ── game/index.html:392-461 ── */
+  /* ============================================================
+     SPRINT 13: STOMACH INDICATOR
+     Top-left corner HUD. The chewing-boy stomach meter.
+     See 03b-ui-spec.md §3 for full spec.
+     ============================================================ */
+  #stomach-indicator {
+    position: absolute;
+    top: 4%;
+    left: 5%;
+    width: 44px;
+    height: 56px;
+    pointer-events: none;
+    z-index: 60;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  #stomach-indicator.visible { opacity: 1; }
+  #stomach-canvas {
+    width: 44px;
+    height: 56px;
+    display: block;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+
+  /* ============================================================
+     SPRINT 13: NOTEBOOK ICON
+     Top-right corner HUD. Destination for pickup tweens.
+     ============================================================ */
+  #notebook-icon {
+    position: absolute;
+    top: 4%;
+    right: 5%;
+    width: 28px;
+    height: 36px;
+    cursor: pointer;
+    z-index: 60;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  #notebook-icon.visible { opacity: 1; }
+  #notebook-icon-canvas {
+    width: 28px;
+    height: 36px;
+    display: block;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+
+  /* Warm-pulse animation on pickup arrival */
+  @keyframes notebook-pulse {
+    0%   { filter: brightness(1) drop-shadow(0 0 0px rgba(255,200,104,0)); }
+    40%  { filter: brightness(1.6) drop-shadow(0 0 8px rgba(255,200,104,0.9)); }
+    100% { filter: brightness(1) drop-shadow(0 0 0px rgba(255,200,104,0)); }
+  }
+  #notebook-icon.pulse {
+    animation: notebook-pulse 0.5s ease-out forwards;
+  }
+
+  /* ============================================================
+     SPRINT 13: PICKUP TWEEN LAYER
+     Absolutely-positioned canvas that overlays the game for
+     item-tween animations (treat flying to notebook icon).
+     ============================================================ */
+  #tween-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 65;
+  }
+  /* ── game/index.html:636-688 ── */
+  /* R16: chapter card (03b §9) — brief setting card at the start of Ch2–Ch8. */
+  #chapter-card {
+    display: none;
+    position: absolute;
+    inset: 0;
+    z-index: 60;
+    background: #000;
+    opacity: 0;
+    transition: opacity 1.5s ease;
+  }
+  #chapter-card.visible { opacity: 1; }
+  #chapter-card .cc-inner {
+    position: absolute;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    width: 90%;
+  }
+  #cc-num {
+    font-family: 'Special Elite', monospace;
+    font-size: clamp(14px, 1.8vw, 18px);
+    letter-spacing: 0.3em;
+    color: rgba(180, 165, 135, 0.7);
+    margin-bottom: 0.6em;
+  }
+  #cc-place {
+    font-family: 'Special Elite', monospace;
+    font-size: clamp(28px, 4.2vw, 44px);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(235, 222, 192, 0.95);
+  }
+  #cc-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(14px, 2vw, 20px);
+    color: rgba(210, 190, 150, 0.85);
+    margin-top: 0.7em;
+  }
+  .cc-spark {
+    position: absolute;
+    width: 3px; height: 3px;
+    border-radius: 50%;
+    background: rgba(255, 225, 150, 0.7);
+    opacity: 0;
+  }
+  .cc-spark-a { left: 30%; top: 38%; animation: ccDrift 5.5s ease-in-out infinite; }
+  .cc-spark-b { left: 66%; top: 60%; animation: ccDrift 6.8s ease-in-out infinite 1.2s; }
+  .cc-spark-c { left: 52%; top: 30%; animation: ccDrift 6.0s ease-in-out infinite 2.4s; }
+  @keyframes ccDrift {
+    0%, 100% { opacity: 0;   transform: translateY(6px); }
+    50%      { opacity: 0.8; transform: translateY(-6px); }
+  }
+
+  /* ============================================================
+     SLICE PAGE — new CSS for the demo page itself (not from the game)
+     ============================================================ */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%;
+    background: #000; color: #c8a878;
+    overflow: hidden;
+    font-family: 'Cormorant Garamond', serif;     /* game :69 */
+    user-select: none; -webkit-user-select: none;
+    touch-action: manipulation;
+  }
+  body { display: flex; flex-direction: column; height: 100dvh; }
+
+  #slice-bar {
+    flex: 0 0 auto;
+    display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; justify-content: center;
+    padding: 6px 8px;
+    background: #0b0c14; border-bottom: 1px solid #3a4068;
+    font: 12px/1.2 ui-monospace, Menlo, Consolas, monospace;
+  }
+  .slice-group { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+  .slice-label { color: #8a7858; margin-right: 2px; }
+  #slice-bar button, .slice-card button, #rec-panel button {
+    font: 12px/1.2 ui-monospace, Menlo, Consolas, monospace;
+    color: #fff4d8; background: #1c2858; border: 1px solid #3a4068; border-radius: 3px;
+    padding: 6px 9px; min-height: 32px; cursor: pointer;
+  }
+  #slice-bar button.on { background: #c87830; border-color: #ffc868; color: #080604; }
+  #slice-bar button:focus-visible, .slice-card button:focus-visible, #rec-panel button:focus-visible,
+  #rec-panel input:focus-visible { outline: 2px solid #ffc868; outline-offset: 1px; }
+  #slice-fps { color: #8cc8ff; min-width: 9ch; }
+  #slice-audio-note { color: #ff9888; }
+  #slice-error {
+    flex: 0 0 auto; padding: 6px 10px;
+    background: #5a1414; color: #fff4d8;
+    font: 12px/1.3 ui-monospace, Menlo, Consolas, monospace;
+    user-select: text; -webkit-user-select: text;
+  }
+  #slice-hint {
+    flex: 0 0 auto; padding: 4px 8px; text-align: center;
+    font: 11px/1.3 ui-monospace, Menlo, Consolas, monospace; color: #8a7858; background: #0b0c14;
+  }
+  body.touch #slice-hint { display: none; }
+  [hidden] { display: none !important; }
+
+  /* The stage. #game is sized in script (sliceResize) so mode 1 and modes 2/3 can differ. */
+  #game-wrap {
+    flex: 1 1 auto; min-height: 0; position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+  #game { position: relative; overflow: hidden; flex: 0 0 auto; }
+
+  /* SLICE FIX — in the game #tween-layer has no width or height, so the canvas stays at
+     480×270 CSS px in the top-left corner whenever the game is scaled, and the flying treat
+     misses the notebook icon. Stretched here so recommendation 7 can be judged. See NOTES. */
+  #tween-layer { width: 100%; height: 100%; image-rendering: pixelated; image-rendering: crisp-edges; }
+
+  /* Notebook count on the chapter card (recommendation 2) — sits under the game's #cc-sub. */
+  #cc-count {
+    font-family: 'Special Elite', monospace;
+    font-size: clamp(10px, 1.3vw, 13px);
+    letter-spacing: 0.25em; text-transform: uppercase;
+    color: rgba(255, 200, 104, 0.85);
+    margin-top: 1.6em;
+  }
+
+  /* Gate and end cards — inside the game frame, above everything. */
+  .slice-card {
+    position: absolute; inset: 0; z-index: 80;
+    display: none; flex-direction: column; align-items: center; justify-content: center; gap: 0.9em;
+    padding: 6%; text-align: center;
+    background: rgba(0, 0, 0, 0.82);
+  }
+  .slice-card.visible { display: flex; }
+  .slice-card-title { font-family: 'Special Elite', monospace; font-size: clamp(14px, 2.4vw, 24px); letter-spacing: 0.12em; color: rgba(235, 222, 192, 0.95); }
+  .slice-card-body  { font-style: italic; font-size: clamp(13px, 1.9vw, 19px); color: rgba(210, 190, 150, 0.9); }
+  .slice-card-buttons { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+
+  /* Touch controls — shown only on touch devices. */
+  #touch-controls {
+    flex: 0 0 auto; display: none; justify-content: space-between; gap: 8px;
+    padding: 8px 14px calc(8px + env(safe-area-inset-bottom));
+    background: #0b0c14; border-top: 1px solid #3a4068;
+  }
+  body.touch #touch-controls { display: flex; }
+  .touch-pair { display: flex; gap: 8px; }
+  .touch-btn {
+    min-width: 64px; height: 52px; padding: 0 10px;
+    font: 15px/1 ui-monospace, Menlo, Consolas, monospace;
+    color: #fff4d8; background: #1c2858; border: 1px solid #3a4068; border-radius: 6px;
+    touch-action: none; -webkit-touch-callout: none;
+  }
+  .touch-btn:active { background: #c87830; color: #080604; }
+
+  /* Recommendations panel. */
+  #rec-panel {
+    position: fixed; inset: 0; z-index: 200; overflow: auto;
+    display: flex; flex-direction: column; gap: 10px;
+    padding: 14px max(14px, env(safe-area-inset-left)) 20px;
+    background: rgba(8, 6, 12, 0.97); color: #fff4d8;
+    font: 13px/1.4 ui-monospace, Menlo, Consolas, monospace;
+    user-select: text; -webkit-user-select: text;
+  }
+  #rec-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+  #rec-head h1 { font: inherit; font-size: 15px; color: #ffc868; }
+  #rec-intro { color: #c8a878; max-width: 90ch; }
+  .rec-row { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; padding: 6px 0; border-top: 1px solid #23284a; }
+  .rec-name { flex: 1 1 26ch; min-width: 0; }
+  #rec-panel .rec-mark { flex: 0 0 9ch; }
+  .rec-mark[data-mark="1"] { background: #3e5a3a; border-color: #4e7a48; }
+  .rec-mark[data-mark="2"] { background: #8a6428; border-color: #c89858; }
+  .rec-mark[data-mark="3"] { background: #8a2a2a; border-color: #a8384c; }
+  .rec-note {
+    flex: 2 1 24ch; min-width: 0; min-height: 32px; padding: 5px 8px;
+    font: inherit; color: #fff4d8; background: #10121e; border: 1px solid #3a4068; border-radius: 3px;
+  }
+  #rec-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  #rec-status { color: #8cc8ff; }
+  #rec-text {
+    width: 100%; min-height: 16em; padding: 8px;
+    font: inherit; color: #fff4d8; background: #10121e; border: 1px solid #3a4068; border-radius: 3px;
+  }
+</style>
+</head>
+<body>
+
+<!-- game/index.html:1123-1124 — the two crossfade audio elements, verbatim -->
+<audio id="bg-music-a" loop preload="auto"></audio>
+<audio id="bg-music-b" loop preload="auto"></audio>
+
+<div id="slice-bar">
+</div>
+<div id="slice-error" role="alert" hidden></div>
+
+<div id="game-wrap">
+  <div id="game">
+    <!-- game/index.html:1134 -->
+    <canvas id="canvas" width="480" height="270"></canvas>
+    <!-- game/index.html:1162 -->
+    <div id="grain"></div>
+    <!-- game/index.html:1166 -->
+    <div id="room-transition"></div>
+    <!-- game/index.html:1177-1181 -->
+    <div id="dialogue-box">
+      <div id="dialogue-speaker"></div>
+      <div id="dialogue-text"></div>
+      <div id="dialogue-choices"></div>
+    </div>
+    <!-- game/index.html:1185-1187 -->
+    <div id="stomach-indicator">
+      <canvas id="stomach-canvas" width="44" height="56"></canvas>
+    </div>
+    <!-- game/index.html:1191-1193 -->
+    <div id="notebook-icon" title="Notebook (TAB)">
+      <canvas id="notebook-icon-canvas" width="28" height="36"></canvas>
+    </div>
+    <!-- game/index.html:1196 -->
+    <canvas id="tween-layer" width="480" height="270"></canvas>
+    <!-- SLICE: gate card and end cards -->
+    <div id="slice-card" class="slice-card"></div>
+  </div>
+</div>
+
+
+
+
+<script>
+/* =====================================================================
+   THE LAST BITES — PROOF SLICE (Sprint 52, issue #142)
+
+   Layout of this script:
+     1. DRAFT_TEXT     every new line of in-game text. All of it is DRAFT.
+     2. SLICE STUBS    tiny stand-ins for game systems outside the slice.
+     3. COPIED CODE    verbatim from game/index.html, each block tagged with its lines.
+     4. SLICE HARNESS  new code: scenes, input, render modes, panel.
+
+   The script is not strict-mode, because the game's script is not.
+   ===================================================================== */
+
+/* =====================================================================
+   1. DRAFT_TEXT
+   Every line of in-game text that is NEW in this slice lives here and nowhere else.
+   All of it is DRAFT: placeholder wording for Julia to keep, change or drop.
+   None of it is canon. Text copied from the game is not in this table.
+   ===================================================================== */
+const DRAFT_TEXT = {
+  /* DRAFT */ gate:            'Proof slice. Press any key, click or tap to begin.',
+  /* DRAFT */ henrikHandoff:   '"One page filled. Seven still empty. In Käsmu there is a cook called Leida. Go hungry, and listen to what you taste."',
+  /* DRAFT */ notebookCount:   'Notebook · 1 of 8',
+  /* DRAFT */ photograph:      ['Four strangers on a pier, squinting. One holds up a fish that looks unconvinced.',
+  /* DRAFT */                   'On the back, in pencil: "Ask for the window table."'],
+  /* DRAFT */ mitten:          ['The left one. Somewhere, a right one is being blamed for everything.',
+  /* DRAFT */                   '(The ship has been minding it. The ship minds a great many small things.)'],
+  /* DRAFT */ button:          ['A coat button. Four holes, and nothing left to hold on to.',
+  /* DRAFT */                   'Pip knows the feeling.'],
+  /* DRAFT */ treatName:       'DRAFT_TREAT',
+  /* DRAFT */ treatAnnotation: 'Placeholder. The Estonian sweet for Chapter 2 has not been chosen.',
+  /* DRAFT */ sliceEndTitle:   'The slice ends here.',
+  /* DRAFT */ sliceEndBody:    'In the game, the pan and its memory come next.',
+  /* DRAFT */ mirrorEndTitle:  'The mirror cinematic ends here.',
+  /* DRAFT */ mirrorEndBody:   'Pick render mode 1, 2 or 3 and replay to compare.',
+};
+
+/* =====================================================================
+   2. SLICE STUBS
+   Stand-ins for game systems that are outside this slice. Each keeps the game's
+   own name so the copied code below runs unedited. Listed in proof-slice-NOTES.md.
+   ===================================================================== */
+const rooms = {};                               // game :2764 holds the Ch1 rooms; the slice needs only ch2LowerDeck (copied below)
+let   currentRoom = 'ch2LowerDeck';             // game :2850
+function autoSave() {}                          // no saves in the slice
+function setControlsStrip() {}                  // the game's bottom hint strip; the slice shows one fixed hint under the frame
+function setRoomStrip() {}
+function startTransition() {}                   // no room changes in the slice
+const heldButtonPuzzle = { active: false };     // Ch1 puzzle state, read by tryInspect()
+const cabinState       = { beatStage: '' };     // Ch1 cabin state, read by tryInspect()
+const blinkBack        = { active: false };     // blink-back state, read by updateAndDrawTweens()
+
+/* The game's CINEMATIC_SCRIPTS (:8019-8206) holds every cinematic in all eight chapters.
+   The slice plays one, so only that entry is copied. */
+const CINEMATIC_SCRIPTS = {
+  /* ── game/index.html:8031-8034 ── */
+  'mirror-realization': [
+    { speaker: null,  text: 'Pip sees himself in the mirror, then his ghost.', italic: false },
+    { speaker: null,  text: 'Why did my reflection change? What is going on?', italic: true },
+  ],
+};
+
+/* =====================================================================
+   3. COPIED CODE — verbatim from game/index.html
+   Do not edit these blocks here. If one is wrong, it is wrong in the game.
+   ===================================================================== */
+/* ── game/index.html:1274 ── */
+const W = 480;           // internal canvas width  (pixels)
+
+/* ── game/index.html:1275 ── */
+const H = 270;           // internal canvas height (pixels)
+
+/* ── game/index.html:1276 ── */
+const ROOM_W = 960;      // room width in game-world coordinates (2× canvas)
+
+/* ── game/index.html:1277 ── */
+const FLOOR_Y = 180;     // y of the floor surface (feet land here).
+
+/* ── game/index.html:1282 ── */
+const PIP_HALF_W = 12;   // half of Pip's sprite width (24px total)
+
+/* ── game/index.html:1283 ── */
+const PIP_H = 40;        // Pip's sprite height
+
+/* ── game/index.html:1284 ── */
+const PIP_SPEED = 90;    // movement speed, pixels per second (game coords)
+
+/* ── game/index.html:1304 ── */
+const canvas = document.getElementById('canvas');
+
+/* ── game/index.html:1305 ── */
+const ctx    = canvas.getContext('2d');
+
+/* ── game/index.html:1308 ── */
+const tweenLayer = document.getElementById('tween-layer');
+
+/* ── game/index.html:1309 ── */
+const tweenCtx   = tweenLayer.getContext('2d');
+
+/* ── game/index.html:1312 ── */
+const stomachCanvas = document.getElementById('stomach-canvas');
+
+/* ── game/index.html:1313 ── */
+const stomachCtx    = stomachCanvas.getContext('2d');
+
+/* ── game/index.html:1316 ── */
+const notebookIconCanvas = document.getElementById('notebook-icon-canvas');
+
+/* ── game/index.html:1317 ── */
+const notebookIconCtx    = notebookIconCanvas.getContext('2d');
+
+/* ── game/index.html:1323-1395 ── */
+const pip = {
+  x: ROOM_W / 2,   // game-world x; starts at room center
+  y: FLOOR_Y,      // game-world y (feet position)
+
+  body: {
+    facing:    'right', // 'left' | 'right'
+    animState: 'idle',  // reserved: 'idle' | 'walk' (walk cycles come later)
+  },
+
+  /* Eye-state. Each property is a scalar the render layer reads each frame.
+     Future code overrides these for story beats (widen, side-glance, etc.)
+     without re-architecting the rig. */
+  eyes: {
+    openness:   1.0,      // 0 = fully closed, 1 = fully open
+    scaleX:     1.0,      // reserved: widen / squint
+    scaleY:     1.0,      // reserved: widen / squint
+    offsetX:    0,        // reserved: side-glance nudge
+    offsetY:    0,        // reserved: brow-raise nudge
+    blinkTimer: 3.2,      // seconds until next blink fires
+    blinkPhase: 'open',   // 'open' | 'closing' | 'closed' | 'opening'
+    blinkT:     0,        // elapsed seconds within current blink phase
+  },
+
+  /* Mouth-state. Ships as neutral; future beats swap 'shape'. */
+  mouth: {
+    shape:    'neutral', // reserved: 'smile', 'gasp', etc.
+    openness: 0.4,       // reserved: open amount
+    offsetX:  0,         // reserved: horizontal nudge
+    offsetY:  0,         // reserved: vertical nudge
+  },
+
+  /* Float state.
+     unlocked: false in production; set true at Chapter 1 Beat 8 (story sprint)
+               or by ?dev=1 URL flag (playtesting).
+     altitude: pixels above FLOOR_Y (0 = standing on floor).
+     vy:       vertical velocity in px/s (positive = rising, negative = falling).
+     When unlocked===false, altitude stays 0 and vy stays 0 at all times. */
+  float: {
+    unlocked: false,
+    altitude: 0,
+    vy:       0,
+  },
+
+  /* Sprint 13: stomach state (the hunger meter, 03b-ui-spec.md §3).
+     Drained by world hazards only — never by puzzle failure.
+     Refilled by collecting treats (↓) and eating chef meals.
+     At 0: triggers blink-back (see triggerBlinkBack). */
+  stomach: {
+    value:    100,   // current level, 0–100
+    max:      100,   // max level
+    baseline: 60,    // restored-to value after blink-back
+  },
+
+  /* Sprint 13: squat animation when ↓ pressed with no collectible nearby */
+  squatTimer: 0,   // counts down from SQUAT_DURATION; >0 means squatting
+
+  /* Sprint 20: ability flags earned through story puzzles.
+     Gating: used for narrative consistency and future chapters.
+     electricity: earned at Beat 8 broken-sconce puzzle.
+     talkThroughSpeakers: earned at Beat 7 radio discovery. */
+  abilities: {
+    electricity:          false,
+    talkThroughSpeakers:  false,
+    objectMemory:         false,  // Ch2: touch meaningful objects to see their history
+  },
+
+  /* Sprint 50: spider boop — horizontal knockback toward entry point on contact.
+     vx: px/s (negative = leftward); decays at decayRate per second. */
+  boop: {
+    vx:        0,
+    decayRate: 0,
+  },
+};
+
+/* ── game/index.html:1531-1552 ── */
+const ch2State = {
+  chapter2Active:       false,
+  haldjasIntroSeen:     false,  // Haldjas wariness challenge dialogue done
+  panFound:             false,  // pan discovered behind the pipe
+  objectMemoryEarned:   false,  // ability unlocked at the pan
+  panPickedUp:          false,  // pan physically taken (after vision)
+  arrivedKasmu:         false,  // reached Käsmu village exterior
+  arrivedCottage:       false,  // reached Leida's cottage
+  leidaMet:             false,  // Leida introduction complete
+  cookingStep:          0,      // 0=not started, 1–3 = cooking steps, 4=done
+  cookingDone:          false,
+  mealEaten:            false,  // first kotletid bitten
+  tasteMemorySeen:      false,  // lunchbox cinematic complete
+  promiseMade:          false,  // Pip's promise to Pätu spoken
+  sincerityDoor1Tried:  false,
+  sincerityDoor3Tried:  false,
+  sincerityDone:        false,
+  altarSeen:            false,
+  patuJoined:           false,  // Pätu walks to ship with Pip
+  returnedToShip:       false,
+  chapter2Complete:     false,
+};
+
+/* ── game/index.html:1555-1559 ── */
+const patuState = {
+  aboard:  false,   // true after Ch2 chapter2Complete
+  x:       0,       // world-x (set when she appears in a room)
+  facing:  'right',
+};
+
+/* ── game/index.html:1572-1574 ── */
+const cabinCollection = {
+  items: [],   // [{ id, chapter, source, addedAt }]
+};
+
+/* ── game/index.html:1773 ── */
+const SQUAT_DURATION = 0.25;   // seconds pip squats on empty ↓
+
+/* ── game/index.html:1799 ── */
+const activeTweens = [];
+
+/* ── game/index.html:1802-1810 ── */
+const treatFlash = {
+  active:   false,
+  sprite:   null,
+  elapsed:  0,
+  DURATION: 0.50,   // seconds the wrapper is shown large on screen
+  startX:   0,      // canvas position where the treat was picked up
+  startY:   0,
+  _pending: null,   // pickupCollectible calls store the tween params here
+};
+
+/* ── game/index.html:1816-1821 ── */
+const notebook = {
+  open:     false,
+  page:     0,          // 0=Recipes, 1=Memories, 2=Items (set by openNotebook each time)
+  items:    [],         // collected treats/items: {id, name, annotation, kind, sprite}
+  memories: [],         // R13b paired-memory inventory (warm half): {chapter, backfilled}
+};
+
+/* ── game/index.html:1929-1951 ── */
+const openingSeq = {
+  state:         'materializing', // 'materializing' | 'narrating' | 'complete'
+  elapsed:       0,               // seconds since sequence began
+  MATERIALIZE_T: 1.5,             // total materialization duration
+  YAWN_PEAK_T:   0.6,             // yawn peak at this fraction through materialization
+  YAWN_END_T:    1.0,             // yawn ends at this fraction through materialization
+
+  /* Pixel reveal mask — built lazily when Pip is first drawn */
+  _maskBuilt:    false,
+  revealOrder:   [],              // flat array of pixel indices, shuffled
+
+  /* Yawn accessors — computed from elapsed */
+  get yawnT() {
+    // yawn: 0→1→0 over [0, YAWN_END_T] of MATERIALIZE_T
+    const yawnDur = this.YAWN_END_T * this.MATERIALIZE_T;
+    const t = Math.min(this.elapsed, yawnDur) / yawnDur;
+    if (t <= 0.5) return t * 2;            // open: 0→1
+    return 2 - t * 2;                      // close: 1→0
+  },
+  get isYawning() {
+    return this.state === 'materializing' && this.elapsed < (this.YAWN_END_T * this.MATERIALIZE_T);
+  },
+};
+
+/* ── game/index.html:2884-2896 ── */
+const dialogue = {
+  active:         false,
+  node:           null,
+  lineIndex:      0,       // index into node.lines
+  charIndex:      0,       // characters revealed so far in current line
+  charTimer:      0,       // seconds until next character is revealed
+  lineComplete:   false,   // true once charIndex === line.text.length
+  showingChoices: false,   // true once choice list is visible
+  selectedChoice: 0,       // index of highlighted choice
+  closing:        false,   // true during the 0.3s fade-out
+  _closeTimer:    null,    // pending closeDialogue timeout ID (for cancellation)
+  waitTimer:      0,       // seconds remaining before player can advance (used by pauseAfter lines)
+};
+
+/* ── game/index.html:2915-2927 ── */
+const cinematic = {
+  active:    false,
+  name:      null,     // currently playing cinematic id
+  holdTimer: 0,        // seconds remaining in post-final-line hold
+  fadingOut: false,
+  played:    new Set(),
+  onEnd:     null,
+  /* Sprint 11: memory mist opt-in flag.
+     true = draw the foggy-mist surround during this cinematic.
+     Default false — only memory/flashback cinematics set this.
+     Mirror and bed-reveal cinematics are present-tense: isMemory = false. */
+  isMemory:  false,
+};
+
+/* ── game/index.html:2987-2996 ── */
+const music = {
+  audioA:      null,   // <audio id="bg-music-a">
+  audioB:      null,   // <audio id="bg-music-b">
+  current:     'a',    // which element is the active track right now
+  trackId:     null,   // logical id: 'main' | 'chefs' | 'monster' | null
+  on:          true,   // player wants music? (mirrors toggle state)
+  unlocked:    false,  // has first keypress fired?
+  baseVolume:  0.4,    // target volume when not crossfading
+  crossfading: false,
+};
+
+/* ── game/index.html:3006-3012 ── */
+const sfx = {
+  ctx:       null,    // AudioContext — created lazily in unlockSfx()
+  master:    null,    // master GainNode — every cue connects here
+  on:        true,    // player wants SFX? (read from localStorage on init)
+  unlocked:  false,   // has first gesture fired?
+  baseGain:  1.0,     // master gain when unmuted; cue functions hold their own levels
+};
+
+/* ── game/index.html:3015-3020 ── */
+const moveWhisper = {
+  source:  null,   // BufferSourceNode (looping white-noise)
+  filter:  null,   // BiquadFilterNode (lowpass — keeps it breathy, not tonal)
+  gain:    null,   // GainNode — ramped between 0 and whisper level
+  ready:   false,  // true once the graph has been built
+};
+
+/* ── game/index.html:3023 ── */
+let _sfxWasMoving = false;
+
+/* ── game/index.html:3026-3029 ── */
+const MUSIC_TRACKS = {
+  main:  'assets/audio/stowaway-polka.mp3',
+  chefs: 'assets/audio/chefs.mp3',
+};
+
+/* ── game/index.html:3030-3033 ── */
+const MONSTER_TRACKS = [
+  'assets/audio/monster-1.mp3',
+  'assets/audio/monster-2.mp3',
+];
+
+/* ── game/index.html:3412 ── */
+const keysHeld = Object.create(null);
+
+/* ── game/index.html:3607 ── */
+function movingLeft()  { return keysHeld['ArrowLeft']  || keysHeld['KeyA']; }
+
+/* ── game/index.html:3608 ── */
+function movingRight() { return keysHeld['ArrowRight'] || keysHeld['KeyD']; }
+
+/* ── game/index.html:3616 ── */
+let lastTimestamp = null;
+
+/* ── game/index.html:3624 ── */
+let gamePaused    = false;
+
+/* ── game/index.html:3631-3639 ── */
+const AMBIENT_PALETTE = {
+  ch2: { freq: 380, q: 0.6, level: 0.020 },  // Käsmu coastal wind
+  ch3: { freq: 240, q: 0.5, level: 0.022 },  // Southampton dock water
+  ch4: { freq: 560, q: 0.9, level: 0.013 },  // Istanbul winter hush
+  ch5: { freq: 300, q: 0.6, level: 0.020 },  // Saldanha night / fire
+  ch6: { freq: 950, q: 1.3, level: 0.011 },  // Kolonodale insects
+  ch7: { freq: 230, q: 0.5, level: 0.024 },  // Alter do Chão river night
+  ch8: { freq: 190, q: 0.4, level: 0.015 },  // Greenpoint distant traffic
+};
+
+/* ── game/index.html:3640 ── */
+const chapterAmbient = { started: false, filter: null, gain: null, level: 0 };
+
+/* ── game/index.html:3641-3661 ── */
+function setChapterAmbient(key) {
+  if (!sfx.unlocked || !sfx.ctx) return;
+  const ac = sfx.ctx;
+  if (!chapterAmbient.started) {
+    const buf = ac.createBuffer(1, Math.max(1, Math.floor(ac.sampleRate * 2.0)), ac.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let n = 0; n < d.length; n++) d[n] = (Math.random() * 2 - 1) * 0.5;
+    const src = ac.createBufferSource(); src.buffer = buf; src.loop = true;
+    const f = ac.createBiquadFilter(); f.type = 'bandpass';
+    const g = ac.createGain(); g.gain.value = 0;
+    src.connect(f); f.connect(g); g.connect(sfx.master); src.start();
+    chapterAmbient.filter = f; chapterAmbient.gain = g; chapterAmbient.started = true;
+  }
+  const pal = AMBIENT_PALETTE[key] || null;
+  chapterAmbient.level = pal ? pal.level : 0;
+  if (pal) {
+    chapterAmbient.filter.frequency.setTargetAtTime(pal.freq, ac.currentTime, 0.4);
+    chapterAmbient.filter.Q.setTargetAtTime(pal.q, ac.currentTime, 0.4);
+  }
+  chapterAmbient.gain.gain.setTargetAtTime((pal && !gamePaused) ? pal.level : 0, ac.currentTime, 0.6);
+}
+
+/* ── game/index.html:4849-4896 ── */
+function showDialogue(node) {
+  // Cancel any pending closeDialogue timeout so stale timers can't kill
+  // a new dialogue that starts before the 300ms fade completes.
+  if (dialogue._closeTimer !== null) {
+    clearTimeout(dialogue._closeTimer);
+    dialogue._closeTimer = null;
+  }
+
+  // Guard: if no lines, fire onEnd immediately without activating the dialogue box.
+  // Handles trigger-only nodes (e.g. mirror-trigger) that use onEnd to start a cinematic.
+  if (!node.lines || node.lines.length === 0) {
+    if (node.onEnd) node.onEnd();
+    return;
+  }
+
+  dialogue.active         = true;
+  dialogue.node           = node;
+  dialogue.lineIndex      = 0;
+  dialogue.charIndex      = 0;
+  dialogue.charTimer      = 0.028;
+  dialogue.lineComplete   = false;
+  dialogue.showingChoices = false;
+  dialogue.selectedChoice = 0;
+  dialogue.closing        = false;
+  dialogue.waitTimer      = 0;
+
+  // Reset choices div
+  const choicesEl = document.getElementById('dialogue-choices');
+  choicesEl.innerHTML = '';
+  choicesEl.classList.remove('visible');
+  choicesEl.style.display = 'none';
+
+  // Set up first line in DOM (empty — typewriter fills it)
+  const line = node.lines[0];
+  const speakerEl = document.getElementById('dialogue-speaker');
+  speakerEl.style.display = line.speaker ? 'block' : 'none';
+  if (line.speaker) speakerEl.textContent = line.speaker;
+
+  const textEl = document.getElementById('dialogue-text');
+  textEl.textContent = '';
+  textEl.classList.toggle('italic', !!line.italic);
+
+  // Show box; start in atmospheric mode (choices only appear after last narration line)
+  document.getElementById('dialogue-box').classList.add('active');
+  document.body.classList.remove('dialogue-atmospheric', 'dialogue-choice');
+  document.body.classList.add('dialogue-atmospheric');
+  setControlsStrip('atmospheric-dialogue');
+}
+
+/* ── game/index.html:4899-4919 ── */
+function closeDialogue() {
+  if (dialogue.closing) return;
+  dialogue.closing = true;
+
+  document.getElementById('dialogue-box').classList.remove('active');
+  document.body.classList.remove('dialogue-atmospheric', 'dialogue-choice');
+
+  dialogue._closeTimer = setTimeout(() => {
+    dialogue._closeTimer = null;
+    dialogue.active   = false;
+    dialogue.closing  = false;
+    dialogue.node     = null;
+
+    const choicesEl = document.getElementById('dialogue-choices');
+    choicesEl.innerHTML = '';
+    choicesEl.classList.remove('visible');
+    choicesEl.style.display = 'none';
+
+    setRoomStrip();
+  }, 300);
+}
+
+/* ── game/index.html:4922 ── */
+const CHAR_BASE  = 0.028;                    // 28ms per character
+
+/* ── game/index.html:4923-4924 ── */
+const CHAR_PAUSE = { ',': 0.12, ';': 0.12,  // punctuation extra delays
+                     '.': 0.28, '?': 0.28, '!': 0.28 };
+
+/* ── game/index.html:4926-4964 ── */
+function updateDialogue(dt) {
+  if (dialogue.showingChoices) return;
+
+  // Post-line wait timer: counts down after a line with pauseAfter completes.
+  // Auto-advances when it reaches zero.
+  if (dialogue.lineComplete) {
+    if (dialogue.waitTimer > 0) {
+      dialogue.waitTimer = Math.max(0, dialogue.waitTimer - dt);
+      if (dialogue.waitTimer <= 0) advanceDialogue();
+    }
+    return;
+  }
+
+  dialogue.charTimer -= dt;
+
+  /* While loop handles the case where dt is large enough to reveal
+     multiple characters in a single frame (each char has its own delay). */
+  while (dialogue.charTimer <= 0 && !dialogue.lineComplete) {
+    const line = dialogue.node.lines[dialogue.lineIndex];
+
+    dialogue.charIndex++;
+
+    if (dialogue.charIndex >= line.text.length) {
+      dialogue.lineComplete = true;
+      dialogue.charTimer    = 0;
+      dialogue.waitTimer    = line.pauseAfter || 0;
+      // If this was the last line and there are choices, show them
+      if (dialogue.lineIndex === dialogue.node.lines.length - 1 && dialogue.node.choices) {
+        showChoices();
+      }
+    } else {
+      // Delay based on the character just revealed
+      const prev = line.text[dialogue.charIndex - 1];
+      dialogue.charTimer += CHAR_BASE + (CHAR_PAUSE[prev] || 0);
+    }
+  }
+
+  updateDialogueDOM();
+}
+
+/* ── game/index.html:4967-4977 ── */
+function skipTypewriter() {
+  const line = dialogue.node.lines[dialogue.lineIndex];
+  dialogue.charIndex    = line.text.length;
+  dialogue.lineComplete = true;
+  dialogue.charTimer    = 0;
+  dialogue.waitTimer    = line.pauseAfter || 0;
+  updateDialogueDOM();
+  if (dialogue.lineIndex === dialogue.node.lines.length - 1 && dialogue.node.choices) {
+    showChoices();
+  }
+}
+
+/* ── game/index.html:4980-5007 ── */
+function advanceDialogue() {
+  if (!dialogue.lineComplete || dialogue.showingChoices) return;
+  if (dialogue.waitTimer > 0) return;  // dramatic post-line pause still counting
+  const node = dialogue.node;
+
+  if (dialogue.lineIndex < node.lines.length - 1) {
+    // More lines to show
+    dialogue.lineIndex++;
+    dialogue.charIndex    = 0;
+    dialogue.charTimer    = CHAR_BASE;
+    dialogue.lineComplete = false;
+    dialogue.waitTimer    = 0;
+
+    const line = node.lines[dialogue.lineIndex];
+    const speakerEl = document.getElementById('dialogue-speaker');
+    speakerEl.style.display = line.speaker ? 'block' : 'none';
+    if (line.speaker) speakerEl.textContent = line.speaker;
+
+    const textEl = document.getElementById('dialogue-text');
+    textEl.textContent = '';
+    textEl.classList.toggle('italic', !!line.italic);
+  } else if (node.choices && !dialogue.showingChoices) {
+    showChoices();
+  } else {
+    closeDialogue();
+    if (node.onEnd) node.onEnd();
+  }
+}
+
+/* ── game/index.html:5056-5083 ── */
+function showChoices() {
+  if (dialogue.showingChoices) return;
+  dialogue.showingChoices = true;
+  dialogue.selectedChoice = 0;
+  document.body.classList.remove('dialogue-atmospheric');
+  document.body.classList.add('dialogue-choice');
+
+  const choicesEl = document.getElementById('dialogue-choices');
+  choicesEl.innerHTML = '';
+
+  dialogue.node.choices.forEach((choice, i) => {
+    const row = document.createElement('div');
+    row.className = 'choice-row' + (i === 0 ? ' selected' : '');
+    row.innerHTML =
+      `<span class="choice-num">${i + 1}.</span>` +
+      `<span class="choice-arrow">→</span>` +
+      `<span class="choice-text">${choice.text}</span>`;
+    row.addEventListener('mouseover', () => selectChoice(i));
+    row.addEventListener('click',     () => confirmChoice(i));
+    choicesEl.appendChild(row);
+  });
+
+  choicesEl.style.display = 'block';
+  // One-frame delay so display:block is painted before opacity transitions
+  requestAnimationFrame(() => choicesEl.classList.add('visible'));
+
+  setControlsStrip('interactive-dialogue');
+}
+
+/* ── game/index.html:5086-5092 ── */
+function selectChoice(idx) {
+  if (!dialogue.node || !dialogue.node.choices) return;
+  dialogue.selectedChoice = Math.max(0, Math.min(dialogue.node.choices.length - 1, idx));
+  document.querySelectorAll('.choice-row').forEach((row, i) => {
+    row.classList.toggle('selected', i === dialogue.selectedChoice);
+  });
+}
+
+/* ── game/index.html:5095-5111 ── */
+function confirmChoice(idx) {
+  if (!dialogue.node || !dialogue.node.choices) return;
+  if (idx < 0 || idx >= dialogue.node.choices.length) return;
+
+  const choice = dialogue.node.choices[idx];
+
+  // Hide choices immediately before the next node renders
+  const choicesEl = document.getElementById('dialogue-choices');
+  choicesEl.classList.remove('visible');
+  dialogue.showingChoices = false;
+
+  if (choice.onSelect) {
+    choice.onSelect();
+  } else {
+    closeDialogue();
+  }
+}
+
+/* ── game/index.html:5114-5134 ── */
+function tryInspect() {
+  if (dialogue.active) return;
+  if (heldButtonPuzzle.active) return;  // Sprint 20: up held drives puzzle; don't inspect
+
+  // Sprint 24 Stage 3c: silent-open return visit to Cabin 646 (proximity + up, no dialogue)
+  if (currentRoom === 'hallway' && cabinState.beatStage === 'post-bed'
+      && Math.abs(pip.x - 1180) < 18) {
+    startTransition('cabin', 'fromLeft');
+    return;
+  }
+
+  for (const obj of rooms[currentRoom].objects) {
+    const node = obj.node;
+    if (!node) continue;   // Sprint 20: null node = not yet interactive (e.g. stairwell)
+    if (Math.abs(pip.x - obj.x) < 18) {
+      playInspectSfx(); // Sprint 30: faint shimmer when inspect dialogue opens
+      showDialogue(node);
+      break;
+    }
+  }
+}
+
+/* ── game/index.html:5137-5154 ── */
+function tryCollect() {
+  if (dialogue.active) return;
+  const room = rooms[currentRoom];
+  if (!room.collectibles) { pip.squatTimer = SQUAT_DURATION; return; }
+  for (const c of room.collectibles) {
+    if (!c.collected && Math.abs(pip.x - c.x) < 18) {
+      // #141: the requiresVerbLearned gate was CIRCULAR for the cabin Smørbukk — it is
+      // found in Cabin 646 (Scene 4) but the gate needs the kitchen Bamsemums (Scene 6),
+      // two rooms later, so ↓ silently did nothing on the only visit that matters.
+      // Gate removed; the Bamsemums still teaches the verb narratively.
+      
+      pickupCollectible(c);
+      return;
+    }
+  }
+  // Nothing nearby — squat animation
+  pip.squatTimer = SQUAT_DURATION;
+}
+
+/* ── game/index.html:5157-5223 ── */
+function pickupCollectible(c) {
+  c.collected = true;
+
+  // Add to notebook items
+  notebook.items.push({
+    id:         c.id,
+    name:       c.name,
+    annotation: c.annotation,
+    kind:       c.kind,
+    sprite:     c.sprite,
+  });
+  renderNotebookItems();
+
+  // Sprint 24 Stage 3: also track in collection-room data structure
+  cabinCollection.items.push({
+    id:      c.id,
+    chapter: 1,
+    source:  currentRoom,
+    addedAt: new Date().toISOString(),
+  });
+
+  // Compute canvas positions for the tween
+  const camX = getCameraX();
+  const sx = c.x - camX;
+  const sy = FLOOR_Y - 30;
+
+  const notebookEl = document.getElementById('notebook-icon');
+  const gameEl     = document.getElementById('game');
+  const gameRect   = gameEl.getBoundingClientRect();
+  const nbRect     = notebookEl.getBoundingClientRect();
+  const scaleX     = W / gameRect.width;
+  const scaleY     = H / gameRect.height;
+  const ex = (nbRect.left + nbRect.width  / 2 - gameRect.left) * scaleX;
+  const ey = (nbRect.top  + nbRect.height / 2 - gameRect.top)  * scaleY;
+
+  // Sprint 45: wrapper flash — show the treat large for 0.5s, then tween to notebook.
+  // Plays a celebratory horn at the moment of pickup.
+  playCollectSfx();
+  _playCelebratoryHorn();
+
+  treatFlash.active   = true;
+  treatFlash.sprite   = c.sprite;
+  treatFlash.elapsed  = 0;
+  treatFlash.startX   = sx;
+  treatFlash.startY   = sy;
+  treatFlash._pending = {
+    sx, sy, ex, ey,
+    sprite: c.sprite,
+    kind:   c.kind,
+    stomachValue: c.stomachValue || 0,
+    onComplete() {
+      const icon = document.getElementById('notebook-icon');
+      icon.classList.remove('pulse');
+      void icon.offsetWidth;
+      icon.classList.add('pulse');
+      if (c.kind === 'treat') {
+        gainStrength(c.stomachValue);
+        playEatSfx();
+      }
+      if (c.onCollect) c.onCollect();
+      autoSave();
+    },
+  };
+
+  // Lock input during flash + tween
+  setControlsStrip('');
+}
+
+/* ── game/index.html:5226-5229 ── */
+function gainStrength(amount) {
+  pip.stomach.value = Math.min(pip.stomach.max, pip.stomach.value + amount);
+  renderStomachIndicator();
+}
+
+/* ── game/index.html:5240-5243 ── */
+function updateDialogueDOM() {
+  const line = dialogue.node.lines[dialogue.lineIndex];
+  document.getElementById('dialogue-text').textContent = line.text.slice(0, dialogue.charIndex);
+}
+
+/* ── game/index.html:7042-7084 ── */
+function drawObjectAura(camX, now) {
+  if (dialogue.active) return;
+  for (const obj of rooms[currentRoom].objects) {
+    // Sprint 20: skip objects with no active node (e.g. stairwell before janitor walks)
+    if (obj.node === null) continue;
+    const screenX  = Math.round(obj.x - camX);
+    const distance = Math.abs(pip.x - obj.x);
+    // Sprint 11: breadcrumb objects have elevated baseline + slow pulse (~3s cycle)
+    const isBreadcrumb = !!(obj.breadcrumb);
+    const baseline = isBreadcrumb
+      ? 0.45 + Math.sin(now / 1000 * Math.PI / 1.5) * 0.15   // pulses 0.30 → 0.60
+      : 0.15;
+    const intensity = distance < 30 ? 1 - (distance / 30) : baseline;
+
+    /* Aura color: warm-amber for standard inspectables; cool-blue for collection items in cabin */
+    const auraRGB    = obj.coolAura ? '140, 200, 255' : '255, 200, 104';
+    const sparkleHex = obj.coolAura ? '#8cc8ff'       : '#ffc868';
+
+    /* Radial gradient aura — always visible */
+    const auraGrad = ctx.createRadialGradient(screenX, obj.sparkleY, 0, screenX, obj.sparkleY, 20);
+    auraGrad.addColorStop(0, `rgba(${auraRGB}, ${(intensity * 0.35).toFixed(3)})`);
+    auraGrad.addColorStop(1, `rgba(${auraRGB}, 0)`);
+    ctx.fillStyle = auraGrad;
+    ctx.beginPath();
+    ctx.arc(screenX, obj.sparkleY, 20, 0, Math.PI * 2);
+    ctx.fill();
+
+    /* Sparkle particle — close proximity only */
+    if (distance <= 18) {
+      const drift = Math.sin(now / 1000) * 3;
+      const pulse = 0.75 + Math.sin(now / 500) * 0.2;
+      ctx.save();
+      ctx.shadowColor = obj.coolAura ? 'rgba(140, 200, 255, 0.9)' : 'rgba(255, 200, 104, 0.9)';
+      ctx.shadowBlur  = 12;
+      ctx.globalAlpha = pulse;
+      ctx.fillStyle   = sparkleHex;
+      ctx.beginPath();
+      ctx.arc(screenX, obj.sparkleY + drift, 3, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+}
+
+/* ── game/index.html:7132-7226 ── */
+const C = {
+  // Background — moonlit blue
+  bgDeep:       '#0e1a3a',
+  bgBase:       '#1c2858',
+  bgShadow:     '#5a4878',
+  floor:        '#1a2848',
+  floorEdge:    '#0a1428',
+  // Warm amber region
+  warmBgDeep:   '#2a1408',
+  warmBgBase:   '#5a2c18',
+  warmFloor:    '#3a1c0a',
+  // Neutral gray
+  neutralDeep:  '#1a1a1a',
+  neutralBase:  '#2a2a2a',
+  neutralFloor: '#1a1a1a',
+  // Pip
+  pipBody:      '#f0f8ff',
+  pipBodyDeep:  '#c8d8ff',
+  pipEye:       '#1a1428',
+  pipBlush:     '#ff9888',
+  pipGlow:      '#a8c0ff',
+  // Pätu
+  catLight:     '#7a8298',
+  catMid:       '#5a6278',
+  catDark:      '#2a2f3a',
+  catBelly:     '#8a92a8',
+  catEye:       '#ffd84a',
+  catEyeBright: '#ffe88a',
+  catNose:      '#6a3a3a',
+  catMouth:     '#1a0808',
+  catEarInner:  '#8a4a4a',
+  // Henrik
+  hCoat:        '#f4eee0',
+  hApron:       '#e8d8b0',
+  /* #143 — janitor (canonical, from the character gallery). Crew slate + brass name-tag. */
+  jSlate:       '#3a4458',
+  jSlateHi:     '#4a5468',
+  jPocket:      '#30394c',
+  jCapBrim:     '#2a3448',
+  jBoot:        '#2a1c10',
+  jSkin:        '#c8a888',
+  jBrow:        '#4a4438',
+  jMouth:       '#3a2818',
+  jTagPlate:    '#a08664',
+  jTagShine:    '#c8aa80',
+  /* #144 — room set-dressing. Warm props live in the kitchen (the chapter's warm room);
+     the corridor/hallway props stay cool per the bible's cool-world rule. */
+  kRail:        '#4a3a20', kCopper:    '#a07840', kCopperHi: '#c89858', kCopperRim: '#7a5a30',
+  herb:         '#5a7040', herbDark:   '#42542e', twine:     '#b49a68',
+  shelfWood:    '#4a3418', shelfHi:    '#6a4c28', shelfDark: '#38260f',
+  jarAmber:     '#8a6428', jarGreen:   '#3e5a3a', jarClear:  '#5a6a70',
+  jarLid:       '#6a5230', jarShine:   'rgba(255,220,160,0.30)',
+  tin:          '#6a5a48', tinHi:      '#8a7860',
+  spiceA:       '#7a4a24', spiceB:     '#5a4a30',
+  chalkboard:   '#22281f', chalk:      'rgba(220,225,205,0.55)', chalkHi: 'rgba(230,235,215,0.8)',
+  crate:        '#5a4022', crateHi:    '#7a5a32', sack: '#8a7a58', sackHi: '#a89878',
+  cloth:        '#8a94a0', clothHi:    'rgba(220,230,240,0.45)',
+  potBase:      '#8a4a2c', potRim:     '#a05a34', potHi: 'rgba(255,200,150,0.25)', soil: '#3a2a1c',
+  leaf:         '#4e7a48', leafDark:   '#3a5c38', leafStem: '#42623c',
+  frameOuter:   '#241a10', frameGild:  '#8a6a30', frameMat: '#cdbfa0',
+  framePlate:   '#2c3a4e', frameCorner:'#b08840', glassHi: 'rgba(220,235,255,0.10)',
+  printSky:     '#4a6a8e', printSea:   '#24405e', printSail: '#dce4ee',
+  ringRed:      '#a8384c', ringWhite:  '#e8e4d8', wallDeep: '#16203a',
+  vase:         '#4a6a78', vaseHi:     '#6a8a98', brassBell: '#a08040',
+  runner:       '#5a2430', runnerEdge: '#7a3440', runnerMotif: '#8a6a40',
+  pipe:         '#3a4458', pipeHi:     '#4e5a70', pipeJoint: '#2c3648', valve: '#7a6a48',
+  drip:         'rgba(170,210,255,0.55)', dripPool: 'rgba(140,180,230,0.30)',
+  crateCool:    '#33405a', crateCoolHi:'#46566f', rope: '#6a5a3c',
+  cork:         '#6a5230', paper:      '#d8d0bc', paperInk: 'rgba(60,50,40,0.55)',
+  cobweb:       'rgba(200,215,235,0.18)',
+  hBeard:       '#aaaaa0',
+  hSkin:        '#d0b898',
+  hPipe:        '#3a2018',
+  hEmber:       '#a07040',
+  // Babcia
+  bKerchief:    '#8a2a2a',
+  bCoat:        '#2a1f28',
+  bCream:       '#e8d8b0',
+  bBrown:       '#5a3820',
+  bSkin:        '#d0b090',
+  // Erik
+  eHalo:        '#ffd8a8',
+  eHair:        '#d8b860',
+  eSweater:     '#5a4438',
+  eTrousers:    '#3a2818',
+  eSkin:        '#d0b890',
+  // Pocong
+  pShroud:      '#f4eee0',
+  pKnot:        '#b8a888',
+  // Door outline
+  doorOutline:  'rgba(100, 130, 200, 0.3)',
+  doorKnob:     'rgba(180, 160, 100, 0.35)',
+  // Dark eye / mouth
+  dark:         '#1a1428',
+};
+
+/* ── game/index.html:7231-7234 ── */
+function rect(ctx, x, y, w, h, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(Math.round(x), Math.round(y), w, h);
+}
+
+/* ── game/index.html:7236-7239 ── */
+function px(ctx, x, y, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(Math.round(x), Math.round(y), 1, 1);
+}
+
+/* ── game/index.html:7249-7257 ── */
+function floorGlow(ctx, cx, floor, r, hexColor, a) {
+  const n = parseInt(hexColor.slice(1), 16);
+  const rv = (n >> 16) & 255, gv = (n >> 8) & 255, bv = n & 255;
+  const g = ctx.createRadialGradient(cx, floor, 0, cx, floor, r);
+  g.addColorStop(0, `rgba(${rv},${gv},${bv},${a})`);
+  g.addColorStop(1, `rgba(${rv},${gv},${bv},0)`);
+  ctx.fillStyle = g;
+  ctx.fillRect(cx - r, floor - 4, r * 2, r / 2 + 4);
+}
+
+/* ── game/index.html:7275-7350 ── */
+function drawPip(ctx, t, speaking, opts) {
+  // opts (all optional, defaults preserve every existing call site):
+  //   opts.blink     — true/false to force the eye state; omit for the built-in 4s cycle.
+  //   opts.floorGlow — false to suppress the floor glow (e.g. a mirror, where there is no floor).
+  opts = opts || {};
+  const bob   = Math.round(Math.sin(t * 1.8) * (speaking ? 1.5 : 1.0));
+  const inA   = ctx.globalAlpha;        // respect caller fades; multiply through
+  const PIP_H = 40;                     // sprite height; (0,0)=foot, top at -40
+
+  // Floor glow at (0, 0) in local space — caller has already translated here
+  if (opts.floorGlow !== false) floorGlow(ctx, 0, 0, 18, C.pipGlow, 0.5);
+
+  ctx.save();
+  ctx.translate(0, -bob);               // gentle bob lifts the whole sprite
+
+  const headCY  = -PIP_H + 12;          // -28: centre of the head dome
+  const bodyBot = -10;                  // straight body ends 10px above foot
+
+  // ---- Body: round dome + three smooth downward waves, soft glow ----
+  ctx.shadowColor = 'rgba(240,248,255,0.85)';
+  ctx.shadowBlur  = 12;
+  ctx.globalAlpha = inA * 0.85;         // slightly translucent
+  ctx.fillStyle   = '#dce8ff';
+  ctx.beginPath();
+  ctx.arc(0, headCY, 12, Math.PI, 0);   // bald semicircle dome
+  ctx.lineTo(12, bodyBot);              // right wall down to the hem
+  ctx.quadraticCurveTo( 8, 0,  4, bodyBot);   // wave 1
+  ctx.quadraticCurveTo( 0, 0, -4, bodyBot);   // wave 2
+  ctx.quadraticCurveTo(-8, 0, -12, bodyBot);  // wave 3
+  ctx.closePath();
+  ctx.fill();
+  ctx.shadowBlur = 0;
+
+  // Cool underglow pooled beneath Pip
+  ctx.globalAlpha = inA * 0.12;
+  const glowGrad = ctx.createRadialGradient(0, 2, 0, 0, 2, 17);
+  glowGrad.addColorStop(0, '#c0d8ff');
+  glowGrad.addColorStop(1, 'rgba(180, 210, 255, 0)');
+  ctx.fillStyle = glowGrad;
+  ctx.beginPath();
+  ctx.ellipse(0, 2, 17, 5, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // ---- Eyes — open by default; one brief blink (~0.12s) every ~4s ----
+  // A caller may drive the blink itself (the mirror reflection blinks on cue).
+  const blinking = (opts.blink !== undefined) ? !!opts.blink : ((t % 4.0) < 0.12);
+  ctx.globalAlpha = inA * 0.92;
+  ctx.fillStyle   = C.pipEye;
+  if (blinking) {
+    // Closed: a thin line at the lower edge of the eye position.
+    ctx.fillRect(-5, headCY + 2, 3, 1);
+    ctx.fillRect( 3, headCY + 2, 3, 1);
+  } else {
+    ctx.fillRect(-5, headCY - 2, 3, 5);
+    ctx.fillRect( 3, headCY - 2, 3, 5);
+  }
+
+  // Blush
+  ctx.globalAlpha = inA * 0.18;
+  ctx.fillStyle   = '#e8a0a0';
+  ctx.fillRect(-8, headCY + 3, 5, 3);
+  ctx.fillRect( 4, headCY + 3, 5, 3);
+
+  // ---- Mouth — neutral dot, or a simple open/close while speaking ----
+  ctx.globalAlpha = inA * 0.65;
+  ctx.fillStyle   = C.pipEye;
+  if (!speaking) {
+    ctx.fillRect(0, headCY + 8, 2, 2);
+  } else {
+    const open = Math.floor((t % 0.6) * 6.67) % 2;
+    if (open) ctx.fillRect(-1, headCY + 7, 4, 3);
+    else      ctx.fillRect( 0, headCY + 8, 2, 2);
+  }
+
+  ctx.restore();                        // restores globalAlpha to inA, shadow state
+}
+
+/* ── game/index.html:7359-7441 ── */
+function drawPatu(ctx, t) {
+  const x = -15;          // sprite ~30px wide, centred on 0
+  const y = 0;            // foot/floor anchor
+  const baseY = y - 22;
+
+  const tailFlick = (t % 3.5) < 0.25;
+  const earTwitch = (t % 4.0) < 0.15 ? -1 : 0;
+
+  // Shadow
+  const sg = ctx.createRadialGradient(x + 14, y - 1, 0, x + 14, y - 1, 12);
+  sg.addColorStop(0, 'rgba(0,0,0,0.35)');
+  sg.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = sg;
+  ctx.fillRect(x + 2, y - 3, 24, 6);
+
+  // Tail (drawn first, behind body)
+  const tc = tailFlick ? C.catLight : C.catMid;
+  rect(ctx, x+2, baseY+16, 1, 1, tc);
+  rect(ctx, x+2, baseY+17, 2, 1, tc);
+  rect(ctx, x+3, baseY+18, 3, 1, tc);
+  rect(ctx, x+5, baseY+19, 4, 1, tc);
+  rect(ctx, x+8, baseY+20, 5, 1, tc);
+  px(ctx, x+2, baseY+16, C.catDark); // tip
+
+  // Body
+  rect(ctx, x+12, baseY+8,  8, 1, C.catMid);
+  rect(ctx, x+11, baseY+9,  10, 1, C.catMid);
+  rect(ctx, x+10, baseY+10, 12, 1, C.catMid);
+  rect(ctx, x+9,  baseY+11, 13, 1, C.catMid);
+  rect(ctx, x+8,  baseY+12, 14, 1, C.catMid);
+  rect(ctx, x+8,  baseY+13, 14, 1, C.catMid);
+  rect(ctx, x+7,  baseY+14, 15, 1, C.catMid);
+  rect(ctx, x+7,  baseY+15, 15, 1, C.catMid);
+  rect(ctx, x+7,  baseY+16, 15, 1, C.catMid);
+  rect(ctx, x+7,  baseY+17, 15, 1, C.catMid);
+  rect(ctx, x+7,  baseY+18, 15, 1, C.catMid);
+  rect(ctx, x+7,  baseY+19, 15, 1, C.catMid);
+  // Paws
+  rect(ctx, x+9,  baseY+20, 3, 1, C.catMid);
+  rect(ctx, x+14, baseY+20, 3, 1, C.catMid);
+  rect(ctx, x+9,  baseY+21, 3, 1, C.catDark);
+  rect(ctx, x+14, baseY+21, 3, 1, C.catDark);
+  // Belly
+  rect(ctx, x+11, baseY+17, 6, 1, C.catBelly);
+  rect(ctx, x+11, baseY+18, 6, 1, C.catBelly);
+  // Tabby stripes
+  rect(ctx, x+11, baseY+11, 4, 1, C.catDark);
+  rect(ctx, x+17, baseY+11, 3, 1, C.catDark);
+  rect(ctx, x+10, baseY+14, 3, 1, C.catDark);
+  rect(ctx, x+16, baseY+14, 4, 1, C.catDark);
+
+  // Head
+  const et = earTwitch;
+  rect(ctx, x+8,  baseY+0+et, 1, 1, C.catMid);
+  rect(ctx, x+14, baseY+0+et, 1, 1, C.catMid);
+  rect(ctx, x+7,  baseY+1+et, 2, 1, C.catMid);
+  rect(ctx, x+14, baseY+1+et, 2, 1, C.catMid);
+  rect(ctx, x+7,  baseY+2, 3, 1, C.catMid);
+  rect(ctx, x+13, baseY+2, 3, 1, C.catMid);
+  px(ctx, x+8, baseY+2, C.catEarInner);
+  px(ctx, x+14, baseY+2, C.catEarInner);
+  rect(ctx, x+7,  baseY+3, 9, 1, C.catMid);
+  rect(ctx, x+6,  baseY+4, 11, 1, C.catMid);
+  rect(ctx, x+6,  baseY+5, 11, 1, C.catMid);
+  rect(ctx, x+6,  baseY+6, 11, 1, C.catMid);
+  rect(ctx, x+7,  baseY+7, 9, 1, C.catMid);
+  rect(ctx, x+8,  baseY+8, 5, 1, C.catMid);
+  // M stripe
+  px(ctx, x+8,  baseY+3, C.catDark);
+  px(ctx, x+11, baseY+3, C.catDark);
+  px(ctx, x+14, baseY+3, C.catDark);
+  // Eyes
+  rect(ctx, x+8,  baseY+5, 2, 2, C.catEye);
+  rect(ctx, x+13, baseY+5, 2, 2, C.catEye);
+  px(ctx, x+8,  baseY+5, C.catMouth);
+  px(ctx, x+14, baseY+5, C.catMouth);
+  px(ctx, x+9,  baseY+5, C.catEyeBright);
+  px(ctx, x+13, baseY+5, C.catEyeBright);
+  // Nose
+  px(ctx, x+11, baseY+7, C.catNose);
+  // Mouth
+  px(ctx, x+11, baseY+8, C.catMouth);
+}
+
+/* ── game/index.html:7448-7491 ── */
+function renderPip(screenX, groundY, now) {
+  const cx   = Math.round(screenX);
+  const base = Math.round(groundY);
+
+  ctx.save();
+  ctx.translate(cx, base);
+  if (pip.body.facing === 'left') ctx.scale(-1, 1);
+
+  /* Sprint 13: squat animation — compress body vertically while squatTimer > 0 */
+  if (pip.squatTimer > 0) {
+    const squatFrac   = pip.squatTimer / SQUAT_DURATION;
+    const squatAmount = Math.sin(squatFrac * Math.PI);
+    const scaleY      = 1.0 - squatAmount * 0.25;
+    ctx.scale(1, scaleY);
+  }
+
+  drawPip(ctx, now / 1000, false);
+
+  // #140: while Pip is calling the janitor, show the hand radio actually in his hand, so
+  // the player can see what the line refers to. Drawn inside Pip's transform, so it flips
+  // with his facing. Local space: (0,0) is his foot, body top around y=-40.
+  if (dialogue.active && dialogue.node && dialogue.node.id === 'gp-radio-page-choice') {
+    const rx = 9, ry = -22, rw = 5, rh = 7;
+    ctx.globalAlpha = 1;
+    ctx.strokeStyle = 'rgba(190,160,90,0.9)';   // stub antenna
+    ctx.lineWidth   = 1;
+    ctx.beginPath();
+    ctx.moveTo(rx + rw - 1, ry);
+    ctx.lineTo(rx + rw, ry - 4);
+    ctx.stroke();
+    ctx.fillStyle = '#5c3a14';                   // casing
+    ctx.fillRect(rx, ry, rw, rh);
+    ctx.strokeStyle = 'rgba(120,70,20,0.75)';
+    ctx.strokeRect(rx, ry, rw, rh);
+    ctx.fillStyle = 'rgba(80,50,20,0.6)';        // speaker grill
+    ctx.fillRect(rx + 1, ry + 1, rw - 2, 3);
+    ctx.fillStyle = '#ffd98a';                   // live indicator, pulsing while he speaks
+    const pulse = 0.5 + 0.5 * Math.sin(now / 90);
+    ctx.globalAlpha = 0.45 + pulse * 0.55;
+    ctx.fillRect(rx + rw - 2, ry + rh - 2, 1, 1);
+    ctx.globalAlpha = 1;
+  }
+  ctx.restore();
+}
+
+/* ── game/index.html:7494-7499 ── */
+function renderPatu(screenX, groundY, now) {
+  ctx.save();
+  ctx.translate(Math.round(screenX), Math.round(groundY));
+  drawPatu(ctx, now / 1000);
+  ctx.restore();
+}
+
+/* ── game/index.html:8208-8293 ── */
+function showCinematic(name, onEnd) {
+  if (cinematic.played.has(name)) {
+    if (onEnd) onEnd();
+    return;
+  }
+
+  cinematic.active    = true;
+  cinematic.name      = name;
+  cinematic.holdTimer = 0;
+  cinematic.fadingOut = false;
+  cinematic.onEnd     = onEnd || null;
+  cinematic.isMemory  = false;   // Sprint 11: present-tense by default; set true for memory cinematics
+  cinematic.played.add(name);
+
+  // Sprint 13: hide HUD during cinematics
+  hideHUD();
+
+  // Sprint 11: reset per-cinematic draw timers
+  if (name === 'mirror-realization') {
+    mirrorCinState.elapsed = 0;
+    mirrorCinState.lastNow = null;
+  } else if (name === 'bed-reveal') {
+    bedRevealCinState.elapsed = 0;
+    bedRevealCinState.lastNow = null;
+  } else if (name === 'wire-shock') {
+    wireShockCin.elapsed = 0;
+    wireShockCin.lastNow = null;
+  } else if (name === 'kitchen-meeting') {
+    kitchenCin.elapsed = 0;
+    kitchenCin.lastNow = null;
+  } else if (name === 'henrik-sits-down') {
+    henrikSitsDownCin.elapsed = 0;
+    henrikSitsDownCin.lastNow = null;
+  } else if (name === 'first-taste') {
+    firstTasteCin.elapsed       = 0;
+    firstTasteCin.lastNow       = null;
+    firstTasteCin.phase         = '6a';
+    firstTasteCin.crossfadeStart = 0;
+    firstTasteCin.prevLineIndex = -1;
+  } else if (name === 'lunchbox-taste') {
+    lunchboxCin.elapsed = 0;
+    lunchboxCin.phase   = 'A';
+    cinematic.isMemory  = true;
+  } else if (name === 'object-memory-pan') {
+    cinematic.isMemory  = true;
+  } else if (name === 'curry-taste-memory') {
+    cinematic.isMemory  = true;
+  } else if (name === 'muhammara-orchard') {
+    cinematic.isMemory  = true;
+  } else if (name === 'switchblade-memory') {
+    cinematic.isMemory  = true;
+  } else if (name === 'iris-dining-room') {
+    cinematic.isMemory  = false;
+  } else if (name === 'potjie-child-fire') {
+    cinematic.isMemory  = true;
+  } else if (name === 'lemper-family-courtyard') {
+    cinematic.isMemory  = true;
+  } else if (name === 'moqueca-chain') {
+    cinematic.isMemory  = true;
+  } else if (name === 'erik-birthday-memory') {
+    cinematic.isMemory  = true;
+  } else if (name === 'pierogi-table') {
+    cinematic.isMemory  = true;
+  } else if (name === 'parents-through-veil') {
+    cinematic.isMemory  = false;
+  }
+
+  showDialogue({
+    id:      'cinematic-' + name,
+    lines:   CINEMATIC_SCRIPTS[name],
+    choices: null,
+    onEnd() {
+      // Final line dismissed — begin 1.2s silence before fade-out.
+      // #140: the mirror is special — it must not fade before the ghost has resolved and
+      // blinked twice, however fast the player tapped through the two lines. Hold for
+      // whatever is left of the reflection beat.
+      if (name === 'mirror-realization') {
+        cinematic.holdTimer = Math.max(1.2, MIRROR_GHOST_END - mirrorCinState.elapsed);
+      } else {
+        cinematic.holdTimer = 1.2;
+      }
+    },
+  });
+  // Override the 'atmospheric-dialogue' strip that showDialogue just set
+  setControlsStrip('cinematic');
+}
+
+/* ── game/index.html:8315-8340 ── */
+function startCinematicFadeOut() {
+  if (cinematic.fadingOut) return;
+  cinematic.fadingOut = true;
+
+  const overlay = document.getElementById('room-transition');
+  overlay.style.transition = 'opacity 0.6s ease';
+  overlay.style.opacity    = '1';
+
+  setTimeout(() => {
+    const onEnd = cinematic.onEnd;
+    cinematic.active    = false;
+    cinematic.fadingOut = false;
+    cinematic.name      = null;
+    cinematic.onEnd     = null;
+
+    // Restore overlay to standard room-transition speed
+    overlay.style.transition = 'opacity 0.2s ease';
+    overlay.style.opacity    = '0';
+
+    // Sprint 13: restore HUD after cinematic ends (if opening sequence already done)
+    if (openingSeq.state === 'complete') showHUD();
+
+    if (onEnd) onEnd();
+    autoSave();
+  }, 600);
+}
+
+/* ── game/index.html:8390 ── */
+const wireShockCin = { elapsed: 0, lastNow: null };
+
+/* ── game/index.html:8800-8803 ── */
+const mirrorCinState = {
+  elapsed: 0,    // seconds since cinematic started, tracked in draw
+  lastNow: null, // previous timestamp (ms) for delta calc
+};
+
+/* ── game/index.html:8810 ── */
+const MIRROR_HOLD_T  = 1.8;    // human face holds before the melt
+
+/* ── game/index.html:8811 ── */
+const MIRROR_MELT_T  = 2.4;    // melt duration
+
+/* ── game/index.html:8812 ── */
+const MIRROR_BLINK_1 = [0.50, 0.64];   // seconds after the melt completes
+
+/* ── game/index.html:8813 ── */
+const MIRROR_BLINK_2 = [1.15, 1.29];
+
+/* ── game/index.html:8815 ── */
+const MIRROR_GHOST_END = MIRROR_HOLD_T + MIRROR_MELT_T + MIRROR_BLINK_2[1] + 0.60;
+
+/* ── game/index.html:8818-8821 ── */
+const kitchenCin = {
+  elapsed: 0,
+  lastNow: null,
+};
+
+/* ── game/index.html:8824-8827 ── */
+const henrikSitsDownCin = {
+  elapsed: 0,
+  lastNow: null,
+};
+
+/* ── game/index.html:8830-8836 ── */
+const firstTasteCin = {
+  elapsed:        0,
+  lastNow:        null,
+  phase:          '6a',  // '6a' | 'fading-to-6b' | '6b' | 'fading-to-present' | 'present'
+  crossfadeStart: 0,
+  prevLineIndex:  -1,
+};
+
+/* ── game/index.html:8838-9039 ── */
+function drawMirrorCinematic(now) {
+  // Advance internal timer using real time delta
+  if (mirrorCinState.lastNow !== null) {
+    mirrorCinState.elapsed += (now - mirrorCinState.lastNow) / 1000;
+  }
+  mirrorCinState.lastNow = now;
+
+  const HOLD_T  = MIRROR_HOLD_T;
+  const MELT_T  = MIRROR_MELT_T;
+  const BLINK_1 = MIRROR_BLINK_1;
+  const BLINK_2 = MIRROR_BLINK_2;
+  const elapsed = mirrorCinState.elapsed;
+
+  // Dark base
+  ctx.fillStyle = '#06080e';
+  ctx.fillRect(0, 0, W, H);
+
+  // Warm ambient — slight ember glow from offscreen lamp
+  const ambGrad = ctx.createRadialGradient(W * 0.85, H * 0.6, 0, W * 0.85, H * 0.6, W * 0.55);
+  ambGrad.addColorStop(0, 'rgba(90,50,10,0.35)');
+  ambGrad.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = ambGrad;
+  ctx.fillRect(0, 0, W, H);
+
+  // ---- Mirror frame (cinematic close-up — fills most of canvas) ----
+  const mfW = 140, mfH = 190;
+  const mfX = (W - mfW) / 2;
+  const mfY = (H - mfH) / 2 - 8;
+  ctx.fillStyle = '#2e1e0a';
+  ctx.fillRect(mfX, mfY, mfW, mfH);
+  ctx.strokeStyle = 'rgba(160,110,40,0.7)';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(mfX, mfY, mfW, mfH);
+
+  const inset = 8;
+  const msX = mfX + inset, msY = mfY + inset, msW = mfW - inset * 2, msH = mfH - inset * 2;
+
+  // ---- Reflective surface ----
+  // Draw a temporary offscreen-style composite using main canvas save/clip
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(msX, msY, msW, msH);
+  ctx.clip();
+
+  // Melt progress: 0 during hold, 0→1 during melt
+  const meltT = Math.max(0, Math.min(1, (elapsed - HOLD_T) / MELT_T));
+
+  // Mirror glass base — drawn FIRST so everything renders over it.
+  // (Sprint 49 fix: this was previously drawn LAST, covering the face during the hold phase.)
+  ctx.fillStyle = '#0a1020';
+  ctx.fillRect(msX, msY, msW, msH);
+  // Subtle glass shimmer — gives a reflective surface feel before the face appears
+  const shimmerGrad = ctx.createLinearGradient(msX, msY, msX + msW, msY + msH);
+  shimmerGrad.addColorStop(0,   'rgba(80,110,180,0.08)');
+  shimmerGrad.addColorStop(0.5, 'rgba(120,160,220,0.12)');
+  shimmerGrad.addColorStop(1,   'rgba(60,90,160,0.06)');
+  ctx.fillStyle = shimmerGrad;
+  ctx.fillRect(msX, msY, msW, msH);
+
+  // --- Canonical pixel-art face melt (Sprint G1) ---
+  // Token-grid human face (doc-12) melts to gallery-drawPip ghost form.
+  // Const cells (eyes, blush, mouth) persist at same screen position throughout.
+
+  const FS = 6;   // px per cell — face 66×96px, ghost 96×138px, both fit 124×174 glass
+  const FACE_COLS_C = 11, FACE_ROWS_C = 16;
+
+  const HG_C = [
+    ['_','_','K','K','K','K','K','K','K','_','_'],  // row  0 hair top
+    ['_','K','k','K','K','K','K','K','j','K','_'],  // row  1
+    ['_','K','k','K','K','K','K','K','j','K','_'],  // row  2
+    ['f','f','F','G','F','F','F','F','f','f','_'],  // row  3 hairline
+    ['_','f','G','G','F','F','F','F','f','f','_'],  // row  4 forehead
+    ['_','f','G','F','F','F','F','F','f','f','_'],  // row  5 brow
+    ['_','f','W','P','F','F','W','P','f','f','_'],  // row  6 EYES (P=pupil const)
+    ['_','f','F','F','F','F','F','F','f','f','_'],  // row  7
+    ['_','f','L','F','F','.','F','F','L','f','_'],  // row  8 BLUSH+nose (L=const)
+    ['_','f','F','F','F','F','F','F','f','f','_'],  // row  9
+    ['_','f','F','F','M','M','M','F','f','f','_'],  // row 10 MOUTH (M=const)
+    ['_','f','F','F','F','F','F','F','f','f','_'],  // row 11
+    ['_','_','f','F','F','F','F','F','f','_','_'],  // row 12 chin
+    ['_','_','_','f','F','F','F','f','_','_','_'],  // row 13 neck
+    ['_','_','_','A','A','A','A','A','_','_','_'],  // row 14 apron bib
+    ['_','_','A','A','a','a','A','A','A','_','_'],  // row 15 apron wider
+  ];
+  const HP_C = {
+    '_':null,'K':'#4a3020','k':'#2a1808','j':'#6a4832',
+    'F':'#c8a070','f':'#9a6840','G':'#e0bc88',
+    'W':'#4a8068','P':'#1a1428','L':'#ff9888','.':'#9a6840',
+    'M':'#7a3828','A':'#e8d8b0','a':'#c4b890'
+  };
+  // Eyes (pupils), blush, mouth persist at same screen positions through the melt
+  const CC_C = new Set(['6,3','6,7','8,2','8,8','10,4','10,5','10,6']);
+
+  // Face origin: centred in glass, upper-mid vertically
+  const FOX_C = msX + Math.round((msW - FACE_COLS_C * FS) / 2);
+  const FOY_C = msY + Math.round((msH - FACE_ROWS_C * FS) * 0.30);
+
+  // Ghost origin: centred; ghost row-7 aligns with face row-6 (eye alignment)
+  const GS = FS;
+  const GOX = msX + Math.round((msW - 16 * GS) / 2);
+  const GOY = FOY_C + 6 * FS - 7 * GS;
+  // ── Step 1: Ghost silhouette — canonical smooth arc ghost (Sprint G-S3) ──
+  // The melt now resolves onto the same soft arc/bezier ghost the gallery and
+  // gameplay use, scaled to the old pixel-ghost footprint and eye-aligned to
+  // the human face row. (Faithful reproduction of the canonical drawPip body;
+  // floor glow is omitted — there is no floor inside the mirror.)
+  const ghostAlpha = meltT > 0.35 ? Math.min(1, (meltT - 0.35) / 0.50) : 0;
+  if (ghostAlpha > 0) {
+    const gFootY = GOY + 23 * GS;      // ghost foot baseline within the glass
+    const gCX    = GOX + 8 * GS;       // ghost centre x
+    const gS     = (23 * GS) / 40;     // canonical 40px-tall Pip -> the glass footprint
+
+    // Soft halo behind the dome — mirror atmosphere, not part of Pip's own look.
+    const haloCY = gFootY + (-28) * gS;
+    ctx.save();
+    ctx.globalAlpha = ghostAlpha;
+    const halo = ctx.createRadialGradient(gCX, haloCY, 0, gCX, haloCY, 14 * gS);
+    halo.addColorStop(0, 'rgba(240,248,255,0.25)');
+    halo.addColorStop(1, 'rgba(240,248,255,0)');
+    ctx.fillStyle = halo;
+    ctx.fillRect(gCX - 16 * gS, haloCY - 16 * gS, 32 * gS, 36 * gS);
+    ctx.restore();
+
+    // #137: the reflection IS Pip — drawn with the shared art-source drawPip(), the same
+    // function the gallery and gameplay use, so the ghost in the glass matches him exactly
+    // instead of being a hand-rolled lookalike. Floor glow suppressed: no floor in a mirror.
+    const postMelt = elapsed - (HOLD_T + MELT_T);
+    const blink = meltT >= 1 && (
+      (postMelt >= BLINK_1[0] && postMelt < BLINK_1[1]) ||
+      (postMelt >= BLINK_2[0] && postMelt < BLINK_2[1])
+    );
+    ctx.save();
+    ctx.globalAlpha = ghostAlpha;
+    ctx.translate(gCX, gFootY);
+    ctx.scale(gS, gS);
+    drawPip(ctx, elapsed, false, { blink: blink, floorGlow: false });
+    ctx.restore();
+  }
+
+  // ── Step 2: Human face rows dissolving (non-const cells sag + fade) ──
+  const DRIP_C = FS * 2.0;
+  for (let row = 0; row < FACE_ROWS_C; row++) {
+    const rowStart = (row / FACE_ROWS_C) * 0.60;
+    const rowEnd   = rowStart + 0.40;
+    const rowMelt  = Math.min(1, Math.max(0, (meltT - rowStart) / (rowEnd - rowStart)));
+    if (rowMelt >= 1) continue;
+    const sag   = rowMelt * DRIP_C;
+    const alpha = 1 - rowMelt;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    for (let col = 0; col < FACE_COLS_C; col++) {
+      if (CC_C.has(`${row},${col}`)) continue;
+      const token = HG_C[row][col];
+      const color = HP_C[token];
+      if (!color) continue;
+      ctx.fillStyle = color;
+      ctx.fillRect(Math.round(FOX_C + col * FS), Math.round(FOY_C + row * FS + sag), FS, FS);
+    }
+    ctx.restore();
+  }
+
+  // ── Step 3: Const cells (eyes, blush, mouth) — fade out as melt completes ──
+  if (meltT < 1) {
+    const constAlpha = Math.max(0, 1 - Math.max(0, meltT - 0.75) / 0.25);
+    ctx.save();
+    ctx.globalAlpha = constAlpha;
+    for (const key of CC_C) {
+      const [row, col] = key.split(',').map(Number);
+      const token = HG_C[row][col];
+      if (!HP_C[token]) continue;
+      ctx.fillStyle = HP_C[token];
+      ctx.fillRect(Math.round(FOX_C + col * FS), Math.round(FOY_C + row * FS), FS, FS);
+    }
+    ctx.restore();
+  }
+
+  ctx.restore();   // unclip
+
+  // Mirror frame corners
+  const cornerR = 4;
+  for (const [cx, cy] of [[mfX, mfY],[mfX+mfW, mfY],[mfX, mfY+mfH],[mfX+mfW, mfY+mfH]]) {
+    ctx.fillStyle = 'rgba(180,130,50,0.8)';
+    ctx.beginPath(); ctx.arc(cx, cy, cornerR, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // Ambient glow from mirror — cool spirit light spilling into room
+  const glowAlpha = meltT > 0.3 ? 0.12 + (meltT - 0.3) * 0.18 : 0.06;
+  const mirrorGlow = ctx.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, mfW * 0.9);
+  mirrorGlow.addColorStop(0, `rgba(160,200,255,${glowAlpha})`);
+  mirrorGlow.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = mirrorGlow;
+  ctx.fillRect(0, 0, W, H);
+
+  // Subtle trembling during hold phase
+  if (elapsed < HOLD_T && elapsed > 0.3) {
+    const tremble = (Math.sin(now * 0.023) + Math.sin(now * 0.037)) * 0.5;
+    const tAlpha = 0.04 + Math.abs(tremble) * 0.04;
+    ctx.fillStyle = `rgba(240,248,255,${tAlpha.toFixed(3)})`;
+    ctx.fillRect(0, 0, W, H);
+  }
+}
+
+/* ── game/index.html:9048-9051 ── */
+const bedRevealCinState = {
+  elapsed: 0,
+  lastNow: null,
+};
+
+/* ── game/index.html:12845-12855 ── */
+function unlockSfx() {
+  if (sfx.unlocked) return;
+  try {
+    sfx.ctx    = new (window.AudioContext || window.webkitAudioContext)();
+    sfx.master = sfx.ctx.createGain();
+    sfx.master.gain.value = sfx.on ? sfx.baseGain : 0;
+    sfx.master.connect(sfx.ctx.destination);
+    if (sfx.ctx.state === 'suspended') sfx.ctx.resume();
+    sfx.unlocked = true;
+  } catch (e) { /* Web Audio unavailable — all cue calls are silent no-ops */ }
+}
+
+/* ── game/index.html:12893-12906 ── */
+function playCollectSfx() {
+  if (!sfx.unlocked || !sfx.ctx) return;
+  const now = sfx.ctx.currentTime;
+  const osc = sfx.ctx.createOscillator();
+  const g   = sfx.ctx.createGain();
+  osc.type  = 'sine';
+  osc.frequency.setValueAtTime(440, now);
+  osc.frequency.linearRampToValueAtTime(660, now + 0.10);
+  osc.connect(g); g.connect(sfx.master);
+  g.gain.setValueAtTime(0, now);
+  g.gain.linearRampToValueAtTime(0.28, now + 0.015);
+  g.gain.linearRampToValueAtTime(0,    now + 0.14);
+  osc.start(now); osc.stop(now + 0.15);
+}
+
+/* ── game/index.html:12909-12927 ── */
+function _playCelebratoryHorn() {
+  if (!sfx.unlocked || !sfx.ctx) return;
+  const ac  = sfx.ctx;
+  const now = ac.currentTime;
+  // Three short ascending notes: a cheerful little fanfare
+  const notes = [330, 440, 550];
+  notes.forEach((freq, i) => {
+    const osc = ac.createOscillator();
+    const g   = ac.createGain();
+    osc.type  = 'triangle';
+    osc.frequency.setValueAtTime(freq, now);
+    osc.connect(g); g.connect(sfx.master);
+    const t0 = now + i * 0.10;
+    g.gain.setValueAtTime(0, t0);
+    g.gain.linearRampToValueAtTime(0.22, t0 + 0.04);
+    g.gain.linearRampToValueAtTime(0,    t0 + 0.16);
+    osc.start(t0); osc.stop(t0 + 0.18);
+  });
+}
+
+/* ── game/index.html:12983-12997 ── */
+function playEatSfx() {
+  if (!sfx.unlocked || !sfx.ctx) return;
+  const now = sfx.ctx.currentTime;
+  const osc = sfx.ctx.createOscillator();
+  const g   = sfx.ctx.createGain();
+  osc.type  = 'sine';
+  osc.frequency.setValueAtTime(220, now);
+  osc.frequency.linearRampToValueAtTime(255, now + 0.12);
+  osc.frequency.linearRampToValueAtTime(235, now + 0.25);
+  osc.connect(g); g.connect(sfx.master);
+  g.gain.setValueAtTime(0, now);
+  g.gain.linearRampToValueAtTime(0.22, now + 0.06);
+  g.gain.linearRampToValueAtTime(0,    now + 0.25);
+  osc.start(now); osc.stop(now + 0.26);
+}
+
+/* ── game/index.html:13015-13028 ── */
+function playInspectSfx() {
+  if (!sfx.unlocked || !sfx.ctx) return;
+  const now = sfx.ctx.currentTime;
+  const osc = sfx.ctx.createOscillator();
+  const g   = sfx.ctx.createGain();
+  osc.type  = 'sine';
+  osc.frequency.setValueAtTime(1200, now);
+  osc.frequency.linearRampToValueAtTime(1600, now + 0.06);
+  osc.connect(g); g.connect(sfx.master);
+  g.gain.setValueAtTime(0, now);
+  g.gain.linearRampToValueAtTime(0.12, now + 0.015);
+  g.gain.linearRampToValueAtTime(0,    now + 0.12);
+  osc.start(now); osc.stop(now + 0.13);
+}
+
+/* ── game/index.html:13035-13064 ── */
+function _initMoveWhisper() {
+  if (moveWhisper.ready || !sfx.unlocked || !sfx.ctx) return;
+  const rate = sfx.ctx.sampleRate;
+  // 0.5-second looping white-noise buffer
+  const buf  = sfx.ctx.createBuffer(1, rate * 0.5, rate);
+  const data = buf.getChannelData(0);
+  for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+
+  const src    = sfx.ctx.createBufferSource();
+  src.buffer   = buf;
+  src.loop     = true;
+
+  const filt   = sfx.ctx.createBiquadFilter();
+  filt.type    = 'lowpass';
+  filt.frequency.value = 200;
+  filt.Q.value = 0.7;
+
+  const g      = sfx.ctx.createGain();
+  g.gain.value = 0;  // silent until startMoveSfx() ramps it up
+
+  src.connect(filt);
+  filt.connect(g);
+  g.connect(sfx.master);
+  src.start();
+
+  moveWhisper.source = src;
+  moveWhisper.filter = filt;
+  moveWhisper.gain   = g;
+  moveWhisper.ready  = true;
+}
+
+/* ── game/index.html:13066-13074 ── */
+function startMoveSfx() {
+  if (!sfx.unlocked || !sfx.ctx) return;
+  _initMoveWhisper();
+  if (!moveWhisper.gain) return;
+  const now = sfx.ctx.currentTime;
+  moveWhisper.gain.gain.cancelScheduledValues(now);
+  moveWhisper.gain.gain.setValueAtTime(moveWhisper.gain.gain.value, now);
+  moveWhisper.gain.gain.linearRampToValueAtTime(0.055, now + 0.18);  // ~180ms fade-in
+}
+
+/* ── game/index.html:13076-13082 ── */
+function stopMoveSfx() {
+  if (!sfx.unlocked || !sfx.ctx || !moveWhisper.gain) return;
+  const now = sfx.ctx.currentTime;
+  moveWhisper.gain.gain.cancelScheduledValues(now);
+  moveWhisper.gain.gain.setValueAtTime(moveWhisper.gain.gain.value, now);
+  moveWhisper.gain.gain.linearRampToValueAtTime(0, now + 0.22);  // ~220ms fade-out
+}
+
+/* ── game/index.html:13114-13119 ── */
+function resolveSrc(trackId) {
+  if (trackId === 'monster') {
+    return MONSTER_TRACKS[Math.random() < 0.5 ? 0 : 1];
+  }
+  return MUSIC_TRACKS[trackId] || MUSIC_TRACKS.main;
+}
+
+/* ── game/index.html:13121-13181 ── */
+function playMusic(trackId) {
+  const targetSrc = resolveSrc(trackId);
+  const activeEl  = music.current === 'a' ? music.audioA : music.audioB;
+
+  // No-op if the current active element is already playing this src
+  if (activeEl.src.endsWith(targetSrc) && music.trackId !== null) return;
+
+  // First call (nothing loaded yet) — just set src; no crossfade
+  if (music.trackId === null) {
+    activeEl.src    = targetSrc;
+    activeEl.volume = music.baseVolume;
+    music.trackId   = trackId;
+    if (music.on && music.unlocked) {
+      activeEl.play().catch(() => {});
+    }
+    return;
+  }
+
+  // Crossfade: ramp active out, incoming in, over ~1.2s
+  const incomingEl = music.current === 'a' ? music.audioB : music.audioA;
+  // #143 — MUSIC IS CONTINUOUS. Assigning .src invokes the media load algorithm and
+  // restarts that element at 0:00 EVEN IF the URL is unchanged. The incoming element is
+  // usually already holding the track we want (main -> chefs -> main just alternates the
+  // two elements), so the old unconditional assignment restarted the theme from the top
+  // every single time the player left the kitchen. Only load when it is genuinely a
+  // different track; otherwise resume from wherever that element already is.
+  if (!incomingEl.src || !incomingEl.src.endsWith(targetSrc)) {
+    incomingEl.src = targetSrc;
+  }
+  incomingEl.volume = 0;
+
+  if (music.on && music.unlocked) {
+    incomingEl.play().catch(() => {});
+  }
+
+  const FADE_MS   = 1200;
+  const startTime = performance.now();
+  const fromVol   = activeEl.volume;
+
+  music.crossfading = true;
+
+  function fade(now) {
+    const t = Math.min((now - startTime) / FADE_MS, 1);
+    // R02 (#112): clamp to [0,1]. An overlapping crossfade re-trigger (a new switchTrack
+    // while music.crossfading is already true) can drive these computed volumes slightly
+    // out of range (≈ -0.016), throwing IndexSizeError on assignment.
+    activeEl.volume  = Math.max(0, Math.min(1, fromVol * (1 - t)));
+    incomingEl.volume = Math.max(0, Math.min(1, music.on ? music.baseVolume * t : 0));
+
+    if (t < 1) {
+      requestAnimationFrame(fade);
+    } else {
+      activeEl.pause();
+      activeEl.volume   = music.baseVolume;  // reset for next use
+      music.current     = music.current === 'a' ? 'b' : 'a';
+      music.trackId     = trackId;
+      music.crossfading = false;
+    }
+  }
+  requestAnimationFrame(fade);
+}
+
+/* ── game/index.html:13183-13193 ── */
+function unlockMusic() {
+  if (music.unlocked) return;
+  music.unlocked = true;
+  // Unlock gameplay track if one is queued (title track is handled via gate gesture)
+  if (music.on && music.trackId !== null) {
+    const activeEl = music.current === 'a' ? music.audioA : music.audioB;
+    activeEl.play().catch(() => {});
+  }
+  // Sprint 30: also unlock the SFX AudioContext on the same gesture
+  unlockSfx();
+}
+
+/* ── game/index.html:13438-13460 ── */
+function drawCollectAura(ctx, x, y, proximity, now) {
+  // proximity: 0..1 (1 = at peak within 18px, 0 = 60px away)
+  if (proximity <= 0) return;
+
+  const pulse = 0.7 + 0.3 * Math.sin((now / 1000) * (2 * Math.PI / 1.2));
+  const alpha = proximity * pulse;
+
+  // Outer glow
+  const outerR = 12;
+  const gOuter = ctx.createRadialGradient(x, y, 0, x, y, outerR);
+  gOuter.addColorStop(0, `rgba(255,200,104,${(alpha * 0.55).toFixed(3)})`);
+  gOuter.addColorStop(1, 'rgba(255,200,104,0)');
+  ctx.fillStyle = gOuter;
+  ctx.fillRect(x - outerR, y - outerR, outerR * 2, outerR * 2);
+
+  // Inner core
+  const innerR = 6;
+  const gInner = ctx.createRadialGradient(x, y, 0, x, y, innerR);
+  gInner.addColorStop(0, `rgba(255,200,104,${(alpha * 0.9).toFixed(3)})`);
+  gInner.addColorStop(1, 'rgba(255,200,104,0)');
+  ctx.fillStyle = gInner;
+  ctx.fillRect(x - innerR, y - innerR, innerR * 2, innerR * 2);
+}
+
+/* ── game/index.html:13463-13477 ── */
+function drawCollectAuras(camX, now) {
+  const room = rooms[currentRoom];
+  if (!room.collectibles) return;
+  for (const c of room.collectibles) {
+    if (c.collected) continue;
+    const cx = c.x - camX;
+    const cy = FLOOR_Y - 20;
+    const dist = Math.abs(pip.x - c.x);
+    // Scale: 1 at dist<18, 0 at dist>60
+    const proximity = dist < 60 ? Math.max(0, 1 - (dist - 18) / 42) : 0;
+    drawCollectAura(ctx, cx, cy, Math.min(1, proximity), now);
+    // Draw treat sprite placeholder
+    drawTreatSprite(ctx, c.sprite, cx, cy);
+  }
+}
+
+/* ── game/index.html:13481-13540 ── */
+function drawTreatSprite(ctx, key, cx, cy) {
+  // Kvikk Lunsj: iconic Norwegian chocolate biscuit bar — red wrapper, gold foil stripe
+  if (key === 'kvikklunsj') {
+    ctx.fillStyle = '#c82020';                   // red wrapper body
+    ctx.fillRect(cx - 7, cy - 5, 14, 8);
+    ctx.fillStyle = 'rgba(215,178,38,0.88)';     // gold foil stripe
+    ctx.fillRect(cx - 5, cy - 4, 10, 2);
+    ctx.fillStyle = 'rgba(170,16,16,0.90)';      // darker red crimp ends
+    ctx.fillRect(cx - 7, cy - 5, 2, 8);
+    ctx.fillRect(cx + 5, cy - 5, 2, 8);
+    ctx.fillStyle = 'rgba(255,255,255,0.16)';    // shine on top edge
+    ctx.fillRect(cx - 6, cy - 5, 5, 1);
+    return;
+  }
+  // Bamsemums: small colorful bag of gummy bears
+  if (key === 'bamsemums') {
+    // Bag outline
+    ctx.fillStyle = 'rgba(200,180,220,0.85)';
+    ctx.fillRect(cx - 5, cy - 10, 10, 14);
+    // Twist tie
+    ctx.fillStyle = '#a09080';
+    ctx.fillRect(cx - 2, cy - 12, 4, 2);
+    // Bears: red, yellow, green dots
+    const bears = [['#e83030', -2, 0], ['#f0c020', 1, -3], ['#30a030', 2, 2]];
+    for (const [col, dx, dy] of bears) {
+      ctx.fillStyle = col;
+      ctx.fillRect(cx + dx, cy + dy - 3, 2, 2);
+    }
+    return;
+  }
+  // Smørbukk: Norwegian caramel toffee log — yellow wrapper, crimped ends
+  if (key === 'smorbukk') {
+    ctx.fillStyle = 'rgba(230,200,40,0.92)';
+    ctx.fillRect(cx - 4, cy - 7, 8, 7);
+    ctx.fillStyle = 'rgba(180,130,20,0.76)';
+    ctx.fillRect(cx - 2, cy - 5, 4, 4);
+    ctx.fillStyle = 'rgba(210,175,30,0.82)';
+    ctx.fillRect(cx - 5, cy - 8, 3, 2);
+    ctx.fillRect(cx + 2, cy - 8, 3, 2);
+    ctx.fillRect(cx - 5, cy - 1, 3, 2);
+    ctx.fillRect(cx + 2, cy - 1, 3, 2);
+    return;
+  }
+  // Skillingsboller: Bergen cinnamon bun on waxed paper
+  if (key === 'skillingsboller') {
+    ctx.fillStyle = 'rgba(225,200,155,0.90)';
+    ctx.beginPath(); ctx.arc(cx, cy - 4, 6, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = 'rgba(140,80,30,0.72)';
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.arc(cx, cy - 4, 3, 0.5, Math.PI * 1.8); ctx.stroke();
+    ctx.fillStyle = 'rgba(235,225,195,0.65)';
+    ctx.fillRect(cx - 5, cy + 2, 10, 3);
+    return;
+  }
+  // Generic fallback: warm amber diamond
+  ctx.fillStyle = '#ffc868';
+  ctx.fillRect(cx, cy - 8, 3, 3);
+  ctx.fillRect(cx - 2, cy - 6, 7, 3);
+  ctx.fillRect(cx, cy - 4, 3, 3);
+}
+
+/* ── game/index.html:13547-13581 ── */
+function updateAndDrawTweens(dt, now) {
+  tweenCtx.clearRect(0, 0, W, H);
+  const hadTweens = activeTweens.length > 0;
+
+  for (let i = 0; i < activeTweens.length; i++) {
+    const tw = activeTweens[i];
+    tw.t += dt;
+    const progress = Math.min(1, tw.t / tw.duration);
+
+    // Ease-out curve with gentle arc
+    const ease = 1 - Math.pow(1 - progress, 2);
+    const tx = tw.sx + (tw.ex - tw.sx) * ease;
+    // Arc: slight upward bulge at midpoint
+    const arcLift = Math.sin(progress * Math.PI) * 20;
+    const ty = tw.sy + (tw.ey - tw.sy) * ease - arcLift;
+
+    // Draw the sprite at the tween position
+    drawTreatSprite(tweenCtx, tw.sprite, tx, ty);
+
+    if (progress >= 1 && !tw._completed) {
+      tw._completed = true;
+      if (tw.onComplete) tw.onComplete();
+    }
+  }
+
+  // Prune completed tweens
+  for (let i = activeTweens.length - 1; i >= 0; i--) {
+    if (activeTweens[i]._completed) activeTweens.splice(i, 1);
+  }
+
+  // Restore controls strip once all tweens done (only if we had tweens and now they're gone)
+  if (hadTweens && activeTweens.length === 0) {
+    if (!notebook.open && !blinkBack.active) setRoomStrip();
+  }
+}
+
+/* ── game/index.html:13590-13700 ── */
+function renderStomachIndicator() {
+  const sc  = stomachCtx;
+  const v   = pip.stomach.value;
+  const max = pip.stomach.max;
+  const ratio = v / max;
+
+  sc.clearRect(0, 0, 44, 56);
+
+  // Frame: dark oval double-border
+  sc.fillStyle = 'rgba(8,6,12,0.92)';
+  sc.beginPath();
+  sc.ellipse(22, 28, 20, 26, 0, 0, Math.PI * 2);
+  sc.fill();
+  sc.strokeStyle = '#3a4068';
+  sc.lineWidth = 1;
+  sc.beginPath();
+  sc.ellipse(22, 28, 20, 26, 0, 0, Math.PI * 2);
+  sc.stroke();
+  sc.strokeStyle = 'rgba(140,160,200,0.22)';
+  sc.beginPath();
+  sc.ellipse(22, 28, 16, 22, 0, 0, Math.PI * 2);
+  sc.stroke();
+
+  // Face (top half of oval)
+  // Skin tone based on state
+  let skinCol = '#d4c8a8';
+  let faceGlow = '#f0f8ff';
+  if (v === 0) { skinCol = '#a8a898'; faceGlow = '#d0d4e0'; }
+  else if (v <= 25) { skinCol = '#c8bc9c'; }
+
+  sc.fillStyle = skinCol;
+  sc.beginPath();
+  sc.ellipse(22, 22, 10, 11, 0, 0, Math.PI * 2);
+  sc.fill();
+
+  // Soft glow
+  const fg = sc.createRadialGradient(22, 22, 0, 22, 22, 11);
+  fg.addColorStop(0, 'rgba(240,248,255,0.0)');
+  fg.addColorStop(1, 'rgba(240,248,255,0.12)');
+  sc.fillStyle = fg;
+  sc.beginPath();
+  sc.ellipse(22, 22, 10, 11, 0, 0, Math.PI * 2);
+  sc.fill();
+
+  // Eyes
+  const eyeY = 20;
+  if (v === 0) {
+    // Dying: closed eyes
+    sc.strokeStyle = '#6060a0';
+    sc.lineWidth = 1;
+    sc.beginPath(); sc.moveTo(18, eyeY); sc.lineTo(20, eyeY + 1); sc.stroke();
+    sc.beginPath(); sc.moveTo(24, eyeY); sc.lineTo(26, eyeY + 1); sc.stroke();
+  } else {
+    // Eyes: two dots, wider when critical/low
+    const eyeOpen = v <= 25 ? 2 : 1.5;
+    sc.fillStyle = '#303050';
+    sc.fillRect(18, eyeY - 1, 2, Math.ceil(eyeOpen));
+    sc.fillRect(24, eyeY - 1, 2, Math.ceil(eyeOpen));
+    // Whites
+    sc.fillStyle = 'rgba(240,248,255,0.5)';
+    sc.fillRect(18, eyeY - 2, 2, 1);
+    sc.fillRect(24, eyeY - 2, 2, 1);
+  }
+
+  // Mouth
+  if (v > 50) {
+    // Neutral/contented: small O or slight smile
+    sc.fillStyle = '#503030';
+    sc.fillRect(20, 26, 4, 2);
+  } else if (v > 25) {
+    // Slack
+    sc.fillStyle = '#503030';
+    sc.fillRect(19, 26, 5, 1);
+    sc.fillRect(20, 27, 3, 1);
+  } else {
+    // Small worried mouth
+    sc.fillStyle = '#503030';
+    sc.fillRect(20, 26, 3, 1);
+  }
+
+  // Stomach pouch (bottom half)
+  const pouchX = 14;
+  const pouchY = 35;
+  const pouchW = 16;
+  const pouchH = 12;
+
+  // Pouch background
+  sc.fillStyle = 'rgba(30,20,10,0.6)';
+  sc.beginPath();
+  sc.ellipse(22, pouchY + pouchH / 2, pouchW / 2, pouchH / 2, 0, 0, Math.PI * 2);
+  sc.fill();
+
+  // Fill level — clipped to pouch shape
+  if (ratio > 0) {
+    const fillH = Math.round(pouchH * ratio);
+    const fillY = pouchY + pouchH - fillH;
+
+    let fillCol = '#ffc868';
+    if (v <= 25) fillCol = '#a87830';
+    else if (v === 0) fillCol = '#8a7858';
+
+    sc.save();
+    sc.beginPath();
+    sc.ellipse(22, pouchY + pouchH / 2, pouchW / 2, pouchH / 2, 0, 0, Math.PI * 2);
+    sc.clip();
+
+    sc.fillStyle = fillCol;
+    sc.fillRect(pouchX, fillY, pouchW, fillH);
+    sc.restore();
+  }
+}
+
+/* ── game/index.html:13707-13735 ── */
+function renderNotebookIcon() {
+  const ic = notebookIconCtx;
+  ic.clearRect(0, 0, 28, 36);
+
+  // Cover
+  ic.fillStyle = '#7a4c24';
+  ic.fillRect(3, 2, 22, 32);
+
+  // Spine
+  ic.fillStyle = '#5a3814';
+  ic.fillRect(3, 2, 4, 32);
+
+  // Brass corner accents
+  ic.fillStyle = '#c87830';
+  ic.fillRect(3, 2, 3, 3);
+  ic.fillRect(22, 2, 3, 3);
+  ic.fillRect(3, 31, 3, 3);
+  ic.fillRect(22, 31, 3, 3);
+
+  // Page edge
+  ic.fillStyle = '#e8dcc0';
+  ic.fillRect(7, 4, 17, 28);
+
+  // Faint lines on page
+  ic.fillStyle = 'rgba(100,80,40,0.2)';
+  for (let row = 0; row < 5; row++) {
+    ic.fillRect(9, 8 + row * 5, 13, 1);
+  }
+}
+
+/* ── game/index.html:13854-13901 ── */
+function renderNotebookItems() {
+  if (notebook.page !== 2) return;
+  const leftCont  = document.getElementById('notebook-left-content');
+  const rightCont = document.getElementById('notebook-right-content');
+  rightCont.textContent = '';
+  rightCont.className   = '';
+
+  if (notebook.items.length === 0) {
+    leftCont.className   = 'notebook-empty-note';
+    leftCont.textContent = 'Nothing yet.';
+    return;
+  }
+
+  // Build item grid
+  leftCont.className = 'notebook-items-grid';
+  leftCont.innerHTML = '';
+
+  for (const item of notebook.items) {
+    const card = document.createElement('div');
+    card.className = 'notebook-item-card';
+    if (item.kind === 'item' && item.used) card.style.opacity = '0.4';
+
+    // Icon: small inline canvas
+    const iconCanvas = document.createElement('canvas');
+    iconCanvas.width  = 16;
+    iconCanvas.height = 16;
+    iconCanvas.className = 'notebook-item-icon';
+    const ic = iconCanvas.getContext('2d');
+    ic.imageSmoothingEnabled = false;
+    drawTreatSprite(ic, item.sprite, 8, 12);
+    card.appendChild(iconCanvas);
+
+    const name = document.createElement('div');
+    name.className   = 'notebook-item-name';
+    name.textContent = item.name;
+    if (item.kind === 'item' && item.used) {
+      name.style.textDecoration = 'line-through';
+    }
+    card.appendChild(name);
+
+    const ann = document.createElement('div');
+    ann.className   = 'notebook-item-annotation';
+    ann.textContent = item.annotation;
+    card.appendChild(ann);
+
+    leftCont.appendChild(card);
+  }
+}
+
+/* ── game/index.html:13992-13995 ── */
+function showHUD() {
+  document.getElementById('stomach-indicator').classList.add('visible');
+  document.getElementById('notebook-icon').classList.add('visible');
+}
+
+/* ── game/index.html:13997-14000 ── */
+function hideHUD() {
+  document.getElementById('stomach-indicator').classList.remove('visible');
+  document.getElementById('notebook-icon').classList.remove('visible');
+}
+
+/* ── game/index.html:15036 ── */
+const ch2LowerDeckObjects = [];
+
+/* ── game/index.html:15121-15134 ── */
+function triggerHaldjasIntro() {
+  ch2State.haldjasIntroSeen = true;
+  showDialogue({
+    id: 'haldjas-intro',
+    lines: [
+      { speaker: null,     text: "Amber sparkles drift around Pätu's feet, warm as a coal between colors.", italic: true },
+      { speaker: 'HALDJAS', text: '"Not all of you are good. How do I know which one you are?"', italic: false },
+      { speaker: null,     text: 'Pätu blinks. She is watching to see what Pip does.', italic: true },
+      { speaker: 'HALDJAS', text: '"Leida has lost her old pan. It is somewhere on this ship. Help us find it. We will see what kind of ghost you are."', italic: false },
+    ],
+    choices: null,
+    onEnd() { autoSave(); },
+  });
+}
+
+/* ── game/index.html:15400-15428 ── */
+function drawHaldjas(screenX, groundY, now) {
+  const t  = now / 1000;
+  const cx = Math.round(screenX);
+  const cy = Math.round(groundY);
+  const sparks = [
+    { ox: -8, oy: -40, s: 2, p: 0.0 }, { ox:  5, oy: -52, s: 1, p: 1.1 },
+    { ox: -2, oy: -60, s: 2, p: 2.3 }, { ox: 12, oy: -45, s: 1, p: 0.7 },
+    { ox:-12, oy: -32, s: 1, p: 1.8 }, { ox:  8, oy: -36, s: 2, p: 3.1 },
+    { ox: -6, oy: -55, s: 1, p: 2.0 }, { ox:  3, oy: -26, s: 1, p: 0.4 },
+    { ox:-15, oy: -50, s: 1, p: 1.5 }, { ox: 15, oy: -38, s: 2, p: 2.8 },
+    { ox:  0, oy: -65, s: 1, p: 0.9 }, { ox:-10, oy: -20, s: 2, p: 1.6 },
+    { ox:  7, oy: -58, s: 1, p: 2.4 }, { ox: -4, oy: -48, s: 1, p: 3.0 },
+    { ox: 10, oy: -22, s: 1, p: 0.2 }, { ox: -1, oy: -33, s: 2, p: 1.3 },
+  ];
+  for (const sp of sparks) {
+    const alpha = 0.4 + Math.sin(t * 1.8 + sp.p) * 0.35;
+    if (alpha <= 0.05) continue;
+    const drift = Math.sin(t * 0.9 + sp.p) * 2;
+    const sx = Math.round(cx + sp.ox + Math.cos(t * 0.7 + sp.p) * 1.5);
+    const sy = Math.round(cy + sp.oy + drift);
+    ctx.globalAlpha = Math.max(0, alpha * 0.45);
+    ctx.fillStyle = '#ffa030';
+    ctx.fillRect(sx - 1, sy - 1, sp.s + 2, sp.s + 2);
+    ctx.globalAlpha = Math.max(0, alpha);
+    ctx.fillStyle = sp.s > 1 ? '#ffe870' : '#ffc030';
+    ctx.fillRect(sx, sy, sp.s, sp.s);
+  }
+  ctx.globalAlpha = 1.0;
+}
+
+/* ── game/index.html:15578 ── */
+const lunchboxCin = { phase: 'A', elapsed: 0 };
+
+/* ── game/index.html:15661-15757 ── */
+function drawCh2LowerDeck(camX, now) {
+  // Background — cool steel-blue lower deck
+  const wallG = ctx.createLinearGradient(0, 0, 0, FLOOR_Y);
+  wallG.addColorStop(0,   '#0e1428');
+  wallG.addColorStop(0.6, '#141c30');
+  wallG.addColorStop(1,   '#0a1020');
+  ctx.fillStyle = wallG;
+  ctx.fillRect(0, 0, W, FLOOR_Y);
+
+  // Floor
+  ctx.fillStyle = '#080e18';
+  ctx.fillRect(0, FLOOR_Y, W, H - FLOOR_Y);
+  ctx.fillStyle = '#0c1220';
+  ctx.fillRect(0, FLOOR_Y, W, 2);
+
+  // Baseboard
+  ctx.fillStyle = '#1a2038';
+  ctx.fillRect(0, FLOOR_Y - 8, W, 8);
+  ctx.fillStyle = '#232840';
+  ctx.fillRect(0, FLOOR_Y - 8, W, 2);
+
+  // Horizontal pipe
+  ctx.fillStyle = '#1e2848';
+  ctx.fillRect(0, 78, W, 7);
+  ctx.fillStyle = '#2a3460';
+  ctx.fillRect(0, 78, W, 2);
+
+  // Portholes
+  const portXs = [60, 220, 400, 600, 800].map(x => Math.round(x - camX));
+  for (const px of portXs) {
+    if (px < -20 || px > W + 20) continue;
+    ctx.fillStyle = '#4a3820';
+    ctx.beginPath(); ctx.arc(px, 40, 14, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#1a1408';
+    ctx.beginPath(); ctx.arc(px, 40, 11, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#0a0c10';
+    ctx.beginPath(); ctx.arc(px, 40, 9, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // Service candles
+  for (const cx2 of [130, 330, 530, 730, 870].map(x => Math.round(x - camX))) {
+    if (cx2 < -12 || cx2 > W + 12) continue;
+    const flicker = 0.7 + Math.sin(now / 300 + cx2 * 0.1) * 0.22;
+    ctx.fillStyle = `rgba(255,170,50,${(0.10 * flicker).toFixed(2)})`;
+    ctx.fillRect(cx2 - 8, FLOOR_Y - 20, 16, 16);
+    ctx.fillStyle = '#c86820';
+    ctx.fillRect(cx2 - 1, FLOOR_Y - 14, 2, 6);
+    ctx.fillStyle = `rgba(255,215,90,${(0.7 * flicker).toFixed(2)})`;
+    ctx.fillRect(cx2, FLOOR_Y - 15, 1, 2);
+  }
+
+  // Pan (with breadcrumb aura when inspectable)
+  if (ch2State.haldjasIntroSeen && !ch2State.panPickedUp) {
+    const panSX = Math.round(720 - camX);
+    if (panSX > -30 && panSX < W + 30) {
+      const aura = 0.20 + Math.sin(now / 700) * 0.10;
+      ctx.fillStyle = `rgba(255,180,60,${aura.toFixed(2)})`;
+      ctx.fillRect(panSX - 14, FLOOR_Y - 24, 28, 16);
+      // Pan silhouette (cast iron, dark)
+      ctx.fillStyle = '#3a3028';
+      ctx.fillRect(panSX - 9, FLOOR_Y - 18, 18, 11);
+      ctx.fillStyle = '#5a4838';
+      ctx.fillRect(panSX - 7, FLOOR_Y - 16, 14, 7);
+      ctx.fillStyle = '#4a3820';
+      ctx.fillRect(panSX + 5, FLOOR_Y - 15, 10, 4);  // handle
+    }
+  }
+
+  // Pätu before Haldjas intro (glimpse at far right)
+  if (!ch2State.haldjasIntroSeen) {
+    const patuSX = Math.round(640 - camX);
+    if (patuSX > -30 && patuSX < W + 30) {
+      const alpha = 0.6 + Math.sin(now / 800) * 0.2;
+      ctx.globalAlpha = alpha;
+      renderPatu(640 - camX, FLOOR_Y, now);
+      ctx.globalAlpha = 1.0;
+      drawHaldjas(660 - camX, FLOOR_Y, now);
+    }
+  } else if (!ch2State.panPickedUp) {
+    // After intro: Pätu + Haldjas near the pan
+    const patuSX = Math.round(650 - camX);
+    if (patuSX > -30 && patuSX < W + 30) {
+      renderPatu(patuSX, FLOOR_Y, now);
+      drawHaldjas(Math.round(670 - camX), FLOOR_Y, now);
+    }
+  }
+
+  // Pan picked up — Pätu walks with Pip
+  if (ch2State.panPickedUp && !ch2State.arrivedKasmu) {
+    renderPatu(Math.round(pip.x - 40 - camX), FLOOR_Y, now);
+  }
+
+  // Return beat — Pätu beside Pip in now-empty corner
+  if (ch2State.chapter2Complete && patuState.aboard) {
+    renderPatu(Math.round(patuState.x - camX), FLOOR_Y, now);
+  }
+}
+
+/* ── game/index.html:23680-23688 ── */
+const CHAPTER_CARDS = {
+  2: { num: 'II',   place: 'KÄSMU',         sub: 'the captain’s village' },
+  3: { num: 'III',  place: 'SOUTHAMPTON',   sub: 'the omen at the threshold' },
+  4: { num: 'IV',   place: 'ISTANBUL',      sub: 'the longest night of winter' },
+  5: { num: 'V',    place: 'SALDANHA BAY',  sub: 'the river remembers' },
+  6: { num: 'VI',   place: 'KOLONODALE',    sub: 'what mercy costs' },
+  7: { num: 'VII',  place: 'ALTER DO CHÃO', sub: 'the fire that guards the forest' },
+  8: { num: 'VIII', place: 'GREENPOINT',    sub: 'home' },
+};
+
+/* ── game/index.html:23689 ── */
+let chapterCard = { active: false, onDone: null, _timer: null };
+
+/* ── game/index.html:23692-23704 ── */
+function _ensureChapterCardEl() {
+  let el = document.getElementById('chapter-card');
+  if (el) return el;
+  el = document.createElement('div');
+  el.id = 'chapter-card';
+  el.innerHTML =
+    '<div class="cc-spark cc-spark-a"></div><div class="cc-spark cc-spark-b"></div>' +
+    '<div class="cc-spark cc-spark-c"></div>' +
+    '<div class="cc-inner"><div id="cc-num"></div><div id="cc-place"></div><div id="cc-sub"></div></div>';
+  const gameEl = document.getElementById('game');
+  if (gameEl) gameEl.appendChild(el);
+  return el;
+}
+
+/* ── game/index.html:23706-23722 ── */
+function showChapterCard(num, place, sub, onDone) {
+  const el = _ensureChapterCardEl();
+  document.getElementById('cc-num').textContent   = num;
+  document.getElementById('cc-place').textContent = place;
+  const subEl = document.getElementById('cc-sub');
+  subEl.textContent   = sub || '';
+  subEl.style.display = sub ? 'block' : 'none';
+  chapterCard.active = true;
+  chapterCard.onDone = onDone || null;
+  hideHUD();                         // keep stomach/notebook icons off the card
+  el.style.display = 'block';
+  void el.offsetWidth;               // reflow so the fade-in runs from opacity 0
+  el.classList.add('visible');
+  setControlsStrip('chapter-card');
+  clearTimeout(chapterCard._timer);
+  chapterCard._timer = setTimeout(dismissChapterCard, 6000);   // auto-advance
+}
+
+/* ── game/index.html:23724-23733 ── */
+function dismissChapterCard() {
+  if (!chapterCard.active) return;
+  chapterCard.active = false;
+  clearTimeout(chapterCard._timer);
+  const el = document.getElementById('chapter-card');
+  if (el) el.classList.remove('visible');    // fade out (black-on-black, no artifact)
+  const cb = chapterCard.onDone; chapterCard.onDone = null;
+  if (cb) cb();                              // run the chapter body now (sets its own black synchronously)
+  setTimeout(() => { if (el) el.style.display = 'none'; }, 1000);
+}
+
+
+/* ── game/index.html:15996-16005 ── */
+rooms.ch2LowerDeck = {
+  width:         900,
+  pipMaxX:       860,
+  pipMinX:       30,
+  pipEntryX:     60,
+  portholeScene: null,
+  objects:       ch2LowerDeckObjects,
+  collectibles:  [],
+  draw:          drawCh2LowerDeck,
+};
+
+/* =====================================================================
+   4. SLICE HARNESS — new code
+   ===================================================================== */
+/* Stage 1 scaffold: the copied room and Pip, drawn every frame. Nothing moves yet. */
+function getCameraX() {                          // game/index.html:5252, verbatim
+  return Math.max(0, Math.min(pip.x - W / 2, rooms[currentRoom].width - W));
+}
+function sliceLoop(timestamp) {
+  requestAnimationFrame(sliceLoop);
+  const camX = getCameraX();
+  ctx.clearRect(0, 0, W, H);
+  rooms[currentRoom].draw(camX, timestamp);
+  renderPip(pip.x - camX, pip.y - pip.float.altitude, timestamp);
+}
+function sliceResize() {                         // the game's sizing rule (CSS :88)
+  const wrap = document.getElementById('game-wrap'), g = document.getElementById('game');
+  const w = Math.min(wrap.clientWidth, wrap.clientHeight * 16 / 9, 1440);
+  g.style.width = w + 'px';
+  g.style.height = (w * 9 / 16) + 'px';
+}
+window.addEventListener('resize', sliceResize);
+pip.x = 60;
+sliceResize();
+requestAnimationFrame(sliceLoop);
+</script>
+</body>
+</html>

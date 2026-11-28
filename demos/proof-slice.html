@@ -465,6 +465,17 @@
 <audio id="bg-music-b" loop preload="auto"></audio>
 
 <div id="slice-bar">
+  <span class="slice-group"><span class="slice-label">Scene</span>
+    <button type="button" id="btn-scene-a">A · Lower deck</button>
+    <button type="button" id="btn-restart">Restart · R</button>
+  </span>
+  <span class="slice-group"><span class="slice-label">Open decision</span>
+    <button type="button" id="btn-glow"></button>
+  </span>
+  <span class="slice-group">
+    <button type="button" id="btn-track"></button>
+    <span id="slice-audio-note" hidden>Music files not found beside this page, so the music cue is silent.</span>
+  </span>
 </div>
 <div id="slice-error" role="alert" hidden></div>
 
@@ -497,7 +508,18 @@
   </div>
 </div>
 
+<div id="slice-hint">← → move · ↑ inspect · ↓ collect · Space, click or tap: next line · R: restart · G: glow · T: track</div>
 
+<div id="touch-controls">
+  <span class="touch-pair">
+    <button type="button" class="touch-btn" data-key="ArrowLeft" aria-label="Move left">◀</button>
+    <button type="button" class="touch-btn" data-key="ArrowRight" aria-label="Move right">▶</button>
+  </span>
+  <span class="touch-pair">
+    <button type="button" class="touch-btn" data-key="ArrowUp">▲ inspect</button>
+    <button type="button" class="touch-btn" data-key="ArrowDown">▼ collect</button>
+  </span>
+</div>
 
 
 <script>
@@ -2791,26 +2813,549 @@ rooms.ch2LowerDeck = {
 /* =====================================================================
    4. SLICE HARNESS — new code
    ===================================================================== */
-/* Stage 1 scaffold: the copied room and Pip, drawn every frame. Nothing moves yet. */
-function getCameraX() {                          // game/index.html:5252, verbatim
-  return Math.max(0, Math.min(pip.x - W / 2, rooms[currentRoom].width - W));
+
+const SLICE = {
+  started: false,        // false until the gate is dismissed (a first gesture is needed for sound)
+  scene: 'A',            // 'A' lower deck | 'B' mirror
+  mode: 1,               // 1 current | 2 crisp | 3 crisp + dither
+  glow: 'amber',         // 'amber' (canon, current) | 'cool' (plan)
+  track: 0,              // 0 = monster track A, 1 = monster track B
+  running: false,        // Pip can move
+  ended: false,          // the scene's end card is up
+  panelOpen: false,
+  glimpseT0: 0,          // when the Haldjas glimpse began (ms), 0 = not yet
+  wantTrack: 'none',     // 'none' | 'monsterA' | 'monsterB' — sliceMusicTick() makes it so
+  timers: [],
+  startTimer: 0,
+  lockUntil: 0,          // scene restarts wait for the game's own pending timers (see sliceStartScene)
+  scaleN: 1,
+  frames: 0, fpsT: 0,
+  errored: false,
+};
+const CH2_INITIAL = Object.assign({}, ch2State);
+
+/* game/index.html:5252 getCameraX() — copied, plus the plan's one change (recommendation 10):
+   round the camera once, here. Mode 1 returns exactly what the game returns today. */
+function getCameraX() {
+  const x = Math.max(0, Math.min(pip.x - W / 2, rooms[currentRoom].width - W));
+  return SLICE.mode >= 2 ? Math.round(x) : x;     // SLICE CHANGE — the only edit to a copied function
 }
+
+/* ---- Recommendation 6: three inspectables, hung on the lost objects the Ch2 outline names
+   (chapter-specs/ch02-tallinn-outline.md, "The wordless traversal": a photograph stuck behind a
+   pipe, a child's mitten dropped between deck plates, a single button). The outline says Pip
+   cannot retrieve them, so they are inspect-only. ---- */
+function sliceNode(id, lines) {
+  return { id, lines: lines.map(text => ({ speaker: null, text, italic: true })), choices: null, onEnd: null };
+}
+const sliceInspectables = [
+  { id: 'draft-photograph', x: 150, sparkleY: 89,           node: sliceNode('draft-photograph', DRAFT_TEXT.photograph) },
+  { id: 'draft-mitten',     x: 290, sparkleY: FLOOR_Y + 8,  node: sliceNode('draft-mitten',     DRAFT_TEXT.mitten) },
+  { id: 'draft-button',     x: 500, sparkleY: FLOOR_Y - 11, node: sliceNode('draft-button',     DRAFT_TEXT.button) },
+];
+ch2LowerDeckObjects.push(...sliceInspectables);
+
+/* ---- Recommendation 7: one treat. No Ch2 treat is named in the design docs, so this is a
+   placeholder; the key 'DRAFT_TREAT' has no sprite, so the game's own generic fallback draws it. ---- */
+const sliceTreat = {
+  id: 'draft-treat', x: 420, type: 'collectible', kind: 'treat', sprite: 'DRAFT_TREAT',
+  name: DRAFT_TEXT.treatName, annotation: DRAFT_TEXT.treatAnnotation,
+  stomachValue: 10, collected: false,
+};
+rooms.ch2LowerDeck.collectibles.push(sliceTreat);
+
+/* The three lost objects. New art, kept tiny, drawn after the room. Colours are C tokens only. */
+function drawSliceLostObjects(camX) {
+  let x;
+  // Photograph, tucked up behind the pipe (the pipe's lower edge is y = 85 in drawCh2LowerDeck)
+  x = Math.round(150 - camX);
+  ctx.fillStyle = C.paper;    ctx.fillRect(x - 4, 85, 8, 7);
+  ctx.fillStyle = C.printSky; ctx.fillRect(x - 3, 86, 6, 3);
+  ctx.fillStyle = C.printSea; ctx.fillRect(x - 3, 89, 6, 2);
+  // Child's mitten, dropped in the seam between two deck plates
+  x = Math.round(290 - camX);
+  const my = FLOOR_Y + 12;                                            // the mitten's lower edge
+  ctx.fillStyle = C.wallDeep;   ctx.fillRect(x - 14, my - 3, 28, 1);  // the seam
+  ctx.fillStyle = C.bKerchief;  ctx.fillRect(x - 3, my - 7, 5, 5);    // hand
+                                ctx.fillRect(x + 2, my - 5, 2, 2);    // thumb
+  ctx.fillStyle = C.runnerEdge; ctx.fillRect(x - 3, my - 3, 5, 1);    // shade
+  ctx.fillStyle = C.ringWhite;  ctx.fillRect(x - 3, my - 2, 5, 2);    // cuff
+  // Coat button, resting on the baseboard ledge (ledge top is FLOOR_Y - 8)
+  x = Math.round(500 - camX);
+  const by = FLOOR_Y - 13;
+  ctx.fillStyle = C.brassBell;   ctx.fillRect(x - 1, by, 3, 5);
+                                 ctx.fillRect(x - 2, by + 1, 5, 3);
+  ctx.fillStyle = C.frameCorner; ctx.fillRect(x - 1, by, 2, 1);
+  ctx.fillStyle = C.jBoot;       ctx.fillRect(x - 1, by + 1, 1, 1);   // four holes
+                                 ctx.fillRect(x + 1, by + 1, 1, 1);
+                                 ctx.fillRect(x - 1, by + 3, 1, 1);
+                                 ctx.fillRect(x + 1, by + 3, 1, 1);
+}
+
+/* ---- Recommendation 5: the creature is seen once before Pip meets it.
+   Gold-amber sparks gather in the far upper corner, hold, and fade. No fear colour: the Haldjas
+   is benign. The two colours are the ones drawHaldjas() already uses. ---- */
+const GLIMPSE = { triggerX: 210, x: 446, y: 60, dur: 3.2 };
+function drawHaldjasGlimpse(camX, now) {
+  if (!SLICE.glimpseT0) return;
+  const t = (now - SLICE.glimpseT0) / 1000;
+  if (t < 0 || t > GLIMPSE.dur) return;
+  const a = t < 0.8 ? t / 0.8 : t > 2.0 ? 1 - (t - 2.0) / 1.2 : 1;        // gather, hold, fade
+  const spread = 1 + (1 - Math.min(1, t / 1.2)) * 2.5;                     // starts wide, draws in
+  for (let i = 0; i < 12; i++) {
+    const ang = i * 2.4 + t * 0.9;
+    const rad = (5 + (i % 4) * 4) * spread;
+    const sx = Math.round(GLIMPSE.x - camX + Math.cos(ang) * rad);
+    const sy = Math.round(GLIMPSE.y + Math.sin(ang) * rad * 0.6);
+    const s = 1 + (i % 2);
+    ctx.globalAlpha = Math.max(0, a * (0.55 + 0.4 * Math.sin(t * 5 + i)));
+    ctx.fillStyle = i % 3 ? '#ffc030' : '#ffe870';
+    ctx.fillRect(sx, sy, s, s);
+  }
+  ctx.globalAlpha = 1;
+}
+
+/* ---- Recommendations 3 and 4: silence on the walk, a monster track at the creature.
+   The game ships two monster tracks and never plays them; playMusic('monster') would pick one
+   at random. Naming each lets Julia hear A and B. sliceMusicTick() moves the music toward
+   SLICE.wantTrack and never interrupts a crossfade that playMusic() is still running. ---- */
+MUSIC_TRACKS.monsterA = MONSTER_TRACKS[0];
+MUSIC_TRACKS.monsterB = MONSTER_TRACKS[1];
+function sliceMusicTick() {
+  if (music.crossfading) return;
+  if (SLICE.wantTrack === 'none') {
+    if (music.trackId !== null) { music.audioA.pause(); music.audioB.pause(); music.trackId = null; }
+  } else if (music.trackId !== SLICE.wantTrack) {
+    playMusic(SLICE.wantTrack);
+  }
+}
+/* Phones only let a page start sound later if the audio element was first played inside a tap. */
+function slicePrimeAudio() {
+  for (const el of [music.audioA, music.audioB]) {
+    el.muted = true;
+    el.src = MONSTER_TRACKS[0];
+    const p = el.play();
+    const done = () => {                                  // stop the silent priming play, unless the real cue has started on this element
+      const active = music.current === 'a' ? music.audioA : music.audioB;
+      if (music.trackId === null || el !== active) el.pause();
+      el.muted = false;
+    };
+    if (p && p.then) p.then(done, done); else done();
+  }
+}
+
+
+/* ---- Recommendation 10: whole-multiple scaling. Mode 1 sizes the frame the way the game's CSS
+   does (:88 — fit the space, any scale, capped at 1440 px). Modes 2 and 3 use the largest whole
+   multiple of 480×270 that fits, counted in device pixels so it is exact on phone screens too. ---- */
+function sliceResize() {
+  const wrap = document.getElementById('game-wrap');
+  const aw = wrap.clientWidth, ah = wrap.clientHeight;
+  let w;
+  if (SLICE.mode === 1) {
+    w = Math.min(aw, ah * 16 / 9, 1440);
+  } else {
+    const dpr = window.devicePixelRatio || 1;
+    SLICE.scaleN = Math.max(1, Math.floor(Math.min(aw * dpr / W, ah * dpr / H)));
+    w = W * SLICE.scaleN / dpr;
+  }
+  const g = document.getElementById('game');
+  g.style.width  = w + 'px';
+  g.style.height = (w * H / W) + 'px';
+}
+
+/* ---- Recommendation 8: the four-line cap. Checked once per finished line, and loud when broken:
+   no beat may hold more than 4 lines, and no single line may wrap past 4 rows of the box. ---- */
+const SLICE_MAX_LINES = 4;
+let sliceCapSeen = '';
+function sliceCheckCap() {
+  if (!dialogue.active || !dialogue.node || !dialogue.lineComplete) return;
+  const key = dialogue.node.id + ':' + dialogue.lineIndex;
+  if (key === sliceCapSeen) return;
+  sliceCapSeen = key;
+  const el = document.getElementById('dialogue-text');
+  const rows = Math.round(el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight));
+  if (dialogue.node.lines.length > SLICE_MAX_LINES || rows > SLICE_MAX_LINES) {
+    sliceFlag('Text cap broken at ' + key + ': ' + dialogue.node.lines.length + ' lines in the beat, ' + rows + ' rows in the box.');
+  }
+}
+
+/* A problem Julia should see is shown on the page, not left in a console she may not open. */
+function sliceFlag(msg) {
+  const el = document.getElementById('slice-error');
+  el.hidden = false;
+  el.textContent = msg + '  (Please copy this line into your notes.)';
+}
+function sliceShowError(err) {
+  sliceFlag('Slice error: ' + (err && err.message ? err.message : err));
+  if (!SLICE.errored) { SLICE.errored = true; console.error(err); }
+}
+window.addEventListener('error', (e) => sliceShowError(e.error || e.message));
+
+/* ---- Gate and end cards ---- */
+function showSliceCard(title, body, buttons) {
+  const el = document.getElementById('slice-card');
+  el.textContent = '';
+  const h = document.createElement('div');
+  h.className = 'slice-card-title'; h.textContent = title;
+  el.appendChild(h);
+  if (body) {
+    const p = document.createElement('div');
+    p.className = 'slice-card-body'; p.textContent = body;
+    el.appendChild(p);
+  }
+  if (buttons && buttons.length) {
+    const row = document.createElement('div');
+    row.className = 'slice-card-buttons';
+    for (const [label, fn] of buttons) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = label;
+      b.addEventListener('click', fn);
+      row.appendChild(b);
+    }
+    el.appendChild(row);
+  }
+  el.classList.add('visible');
+}
+function hideSliceCard() { document.getElementById('slice-card').classList.remove('visible'); }
+
+/* ---- Scene control ---- */
+function sliceLater(fn, ms) { SLICE.timers.push(setTimeout(fn, ms)); }
+
+function sliceReset() {
+  SLICE.timers.forEach(clearTimeout); SLICE.timers.length = 0;
+  // dialogue — the same teardown skipCinematic() uses (game :8299-8309)
+  if (dialogue._closeTimer !== null) { clearTimeout(dialogue._closeTimer); dialogue._closeTimer = null; }
+  document.getElementById('dialogue-box').classList.remove('active');
+  document.body.classList.remove('dialogue-atmospheric', 'dialogue-choice');
+  dialogue.active = false; dialogue.closing = false; dialogue.node = null;
+  // cinematic
+  cinematic.active = false; cinematic.name = null; cinematic.holdTimer = 0; cinematic.onEnd = null;
+  cinematic.played.clear();
+  // chapter card
+  clearTimeout(chapterCard._timer); chapterCard.active = false; chapterCard.onDone = null;
+  const cc = document.getElementById('chapter-card');
+  if (cc) { cc.classList.remove('visible'); cc.style.display = 'none'; }
+  // treat and notebook
+  treatFlash.active = false; treatFlash._pending = null; activeTweens.length = 0;
+  sliceTreat.collected = false; notebook.items.length = 0; cabinCollection.items.length = 0;
+  pip.stomach.value = 60; pip.squatTimer = 0;
+  // chapter 2 state, input, sound
+  Object.assign(ch2State, CH2_INITIAL);
+  for (const k in keysHeld) keysHeld[k] = false;
+  if (_sfxWasMoving) { _sfxWasMoving = false; stopMoveSfx(); }
+  SLICE.running = false; SLICE.ended = false; SLICE.glimpseT0 = 0; SLICE.wantTrack = 'none';
+  sliceCapSeen = '';
+  hideHUD(); hideSliceCard();
+}
+
+function sliceStartScene(scene) {
+  /* Two of the game's own timers cannot be cancelled from outside: dismissChapterCard() hides the
+     card 1 s later, and startCinematicFadeOut() ends the cinematic 0.6 s later. A restart inside
+     either window would be undone by the stale timer, so it waits them out. */
+  const wait = Math.max(SLICE.lockUntil - performance.now(), cinematic.fadingOut ? 650 : 0);
+  clearTimeout(SLICE.startTimer);
+  if (wait > 0) { SLICE.startTimer = setTimeout(() => sliceStartScene(scene), wait + 30); return; }
+  sliceReset();
+  SLICE.scene = scene;
+  document.getElementById('btn-scene-a').classList.toggle('on', scene === 'A');
+  startSceneA();
+}
+
+/* Scene A — Ch2 lower deck, after the plan. Follows startChapter2() (game :15088-15119), with
+   two differences: the Henrik hand-off and notebook count are added to the chapter card, and the
+   game's two-line opening narration is left out so the walk is wordless (see NOTES). */
+function startSceneA() {
+  ch2State.chapter2Active = true;
+  currentRoom = 'ch2LowerDeck';
+  pip.x = 60;
+  pip.body.facing = 'right';
+  pip.float.altitude = 0;
+  const fade = document.getElementById('room-transition');
+  fade.style.transition = 'none';
+  fade.style.opacity = '1';
+  const cc = CHAPTER_CARDS[2];
+  showChapterCard(cc.num, cc.place, cc.sub, () => {
+    SLICE.lockUntil = performance.now() + 1050;
+    setChapterAmbient('ch2');                          // game :15092 — the only sound on the walk (recommendation 3)
+    sliceLater(() => {
+      fade.style.transition = 'opacity 0.8s ease';
+      fade.style.opacity = '0';
+      sliceLater(() => { showHUD(); SLICE.running = true; }, 900);
+    }, 600);
+  });
+  clearTimeout(chapterCard._timer);                    // SLICE: no 6 s auto-advance — the card now carries a line to read
+  // Recommendation 2: notebook count on the card
+  let count = document.getElementById('cc-count');
+  if (!count) {
+    count = document.createElement('div');
+    count.id = 'cc-count';
+    document.querySelector('#chapter-card .cc-inner').appendChild(count);
+  }
+  count.textContent = DRAFT_TEXT.notebookCount;
+  // Recommendation 1: Henrik's hand-off, spoken over the card (he is in the kitchen, not on this deck)
+  sliceLater(() => showDialogue({
+    id: 'draft-henrik-handoff',
+    lines: [{ speaker: 'HENRIK', text: DRAFT_TEXT.henrikHandoff, italic: false }],
+    choices: null,
+    onEnd() { dismissChapterCard(); },
+  }), 900);
+}
+
+
+/* ---- Update — the parts of the game's update() (:3734) this slice needs, in the same order ---- */
+function sliceUpdate(dt) {
+  if (dialogue.active && !dialogue.closing) updateDialogue(dt);                        // game :3748
+  sliceCheckCap();
+
+  if (cinematic.active && cinematic.holdTimer > 0 && !cinematic.fadingOut) {           // game :3753-3759
+    cinematic.holdTimer -= dt;
+    if (cinematic.holdTimer <= 0) {
+      cinematic.holdTimer = 0;
+      startCinematicFadeOut();
+    }
+  }
+
+  const free = SLICE.scene === 'A' && SLICE.running && !dialogue.active && !cinematic.active && !chapterCard.active;
+  if (!free && _sfxWasMoving) { _sfxWasMoving = false; stopMoveSfx(); }               // game :3777-3780
+  if (free) {
+    /* ── game/index.html:3782-3804 ── */
+    const left  = movingLeft();
+    const right = movingRight();
+
+    if (left && !right) {
+      pip.x -= PIP_SPEED * dt;
+      pip.body.facing = 'left';
+    }
+    if (right && !left) {
+      pip.x += PIP_SPEED * dt;
+      pip.body.facing = 'right';
+    }
+    // When stationary, facing retains its last value.
+
+    // Sprint 30: movement whisper SFX (soft airy glide — NOT footsteps, ghost physics)
+    const pipMovingNow = (left && !right) || (right && !left);
+    if (pipMovingNow !== _sfxWasMoving) {
+      _sfxWasMoving = pipMovingNow;
+      if (pipMovingNow) startMoveSfx(); else stopMoveSfx();
+    }
+
+    // Clamp Pip to current room bounds (uses per-room pipMinX from Sprint 10.7)
+    const roomMin = rooms[currentRoom].pipMinX !== undefined ? rooms[currentRoom].pipMinX : PIP_HALF_W;
+    pip.x = Math.max(roomMin, Math.min(rooms[currentRoom].pipMaxX, pip.x));
+
+    // Recommendation 5: the glimpse, once, well before the meeting
+    if (!SLICE.glimpseT0 && pip.x >= GLIMPSE.triggerX) SLICE.glimpseT0 = performance.now();
+
+    // Haldjas intro — the game's trigger (:4070-4075), plus the music cue (recommendation 4)
+    if (currentRoom === 'ch2LowerDeck' && ch2State.chapter2Active
+        && !ch2State.haldjasIntroSeen && !dialogue.active && !cinematic.active) {
+      if (pip.x > 580 && pip.x < 680) {
+        triggerHaldjasIntro();
+        SLICE.wantTrack = SLICE.track ? 'monsterB' : 'monsterA';
+      }
+    }
+
+    // Pan beat — the game's trigger (:4078-4085). The slice stops here.
+    if (currentRoom === 'ch2LowerDeck' && ch2State.haldjasIntroSeen
+        && !ch2State.panPickedUp && !dialogue.active && !cinematic.active) {
+      if (pip.x > 680 && pip.x < 780) {
+        ch2State.panFound = true;
+        SLICE.running = false;
+        SLICE.ended = true;
+        for (const k in keysHeld) keysHeld[k] = false;
+        showSliceCard(DRAFT_TEXT.sliceEndTitle, DRAFT_TEXT.sliceEndBody, [
+          ['Replay scene A', () => sliceStartScene('A')],
+        ]);
+      }
+    }
+  }
+
+  /* ── game/index.html:4453-4456 ── */
+  // Sprint 13: squat timer decay
+  if (pip.squatTimer > 0) {
+    pip.squatTimer = Math.max(0, pip.squatTimer - dt);
+  }
+
+  /* ── game/index.html:4461-4473 ── */
+  // Sprint 45: treat wrapper flash timer
+  if (treatFlash.active) {
+    treatFlash.elapsed += dt;
+    if (treatFlash.elapsed >= treatFlash.DURATION && treatFlash._pending) {
+      // Flash done — launch the notebook tween
+      const p = treatFlash._pending;
+      treatFlash.active   = false;
+      treatFlash._pending = null;
+      activeTweens.push({ sx: p.sx, sy: p.sy, ex: p.ex, ey: p.ey,
+        t: 0, duration: 0.55, sprite: p.sprite, kind: p.kind,
+        stomachValue: p.stomachValue, onComplete: p.onComplete });
+    }
+  }
+
+  sliceMusicTick();
+}
+
+/* ---- Render — the parts of the game's render() (:5260-5381) this slice needs, in the same order ---- */
+function sliceRender(now) {
+  const camX = getCameraX();
+  const dt = sliceRender._lastNow !== null ? Math.min((now - sliceRender._lastNow) / 1000, 0.1) : 0;   // game :5264
+  sliceRender._lastNow = now;
+
+  ctx.clearRect(0, 0, W, H);
+
+  if (cinematic.active) {
+    drawMirrorCinematic(now);                                     // game :5290 → drawCinematicScene() → :8439
+  } else if (SLICE.scene === 'A' && SLICE.started) {
+    rooms[currentRoom].draw(camX, now);                           // game :5296
+    drawSliceLostObjects(camX);                                   // SLICE ADDITION (recommendation 6)
+    drawHaldjasGlimpse(camX, now);                                // SLICE ADDITION (recommendation 5)
+    drawCollectAuras(camX, now);                                  // game :5302
+    drawObjectAura(camX, now);                                    // game :5310
+    renderPip(pip.x - camX, pip.y - pip.float.altitude, now);     // game :5317
+  }
+
+  /* ── game/index.html:5344-5365 ── */
+  // Sprint 45: draw treat wrapper flash (large sprite shown briefly before notebook tween)
+  if (treatFlash.active && treatFlash.sprite) {
+    const progress = Math.min(1, treatFlash.elapsed / treatFlash.DURATION);
+    const flashAlpha = progress < 0.15 ? progress / 0.15 :
+                       progress > 0.80 ? 1 - (progress - 0.80) / 0.20 : 1;
+    ctx.save();
+    ctx.globalAlpha = flashAlpha * 0.92;
+    // Draw wrapper large at screen center
+    const fcx = W / 2, fcy = H / 2 - 10;
+    // Glow halo
+    const fg = ctx.createRadialGradient(fcx, fcy, 0, fcx, fcy, 50);
+    fg.addColorStop(0, 'rgba(255,240,160,0.35)');
+    fg.addColorStop(1, 'rgba(255,240,160,0)');
+    ctx.fillStyle = fg;
+    ctx.fillRect(fcx - 50, fcy - 50, 100, 100);
+    // Draw the treat sprite large. Rule 3: integer scale only outside cinematic close-ups —
+    // this is a gameplay flash, and it was 3.5 (which also disagreed with its own comment).
+    ctx.translate(fcx, fcy);
+    ctx.scale(4, 4);
+    drawTreatSprite(ctx, treatFlash.sprite, 0, 0);
+    ctx.restore();
+  }
+
+
+  updateAndDrawTweens(dt, now);                                   // game :5376
+  renderStomachIndicator();                                       // game :5379
+  renderNotebookIcon();                                           // game :5380
+}
+sliceRender._lastNow = null;
+
+/* ---- Loop — as the game's loop() (:3718), plus the error catch ---- */
 function sliceLoop(timestamp) {
   requestAnimationFrame(sliceLoop);
-  const camX = getCameraX();
-  ctx.clearRect(0, 0, W, H);
-  rooms[currentRoom].draw(camX, timestamp);
-  renderPip(pip.x - camX, pip.y - pip.float.altitude, timestamp);
+  if (SLICE.panelOpen) return;
+  if (lastTimestamp === null) lastTimestamp = timestamp;
+  const dt = Math.min((timestamp - lastTimestamp) / 1000, 0.1);
+  lastTimestamp = timestamp;
+  try {
+    sliceUpdate(dt);
+    sliceRender(timestamp);
+  } catch (err) {
+    sliceShowError(err);
+  }
 }
-function sliceResize() {                         // the game's sizing rule (CSS :88)
-  const wrap = document.getElementById('game-wrap'), g = document.getElementById('game');
-  const w = Math.min(wrap.clientWidth, wrap.clientHeight * 16 / 9, 1440);
-  g.style.width = w + 'px';
-  g.style.height = (w * 9 / 16) + 'px';
+
+/* ---- Toggles ---- */
+function slicePaintGlow() {
+  document.getElementById('btn-glow').textContent =
+    'Inspect glow: ' + (SLICE.glow === 'amber' ? 'AMBER (canon, as now)' : 'COOL (the plan)') + ' · G';
 }
+function sliceToggleGlow() {
+  SLICE.glow = SLICE.glow === 'amber' ? 'cool' : 'amber';
+  for (const o of sliceInspectables) o.coolAura = SLICE.glow === 'cool';    // drawObjectAura() already reads coolAura (game :7057)
+  slicePaintGlow();
+}
+function slicePaintTrack() {
+  document.getElementById('btn-track').textContent = 'Monster track: ' + (SLICE.track ? 'B' : 'A') + ' · T';
+}
+function sliceToggleTrack() {
+  SLICE.track = 1 - SLICE.track;
+  if (SLICE.wantTrack !== 'none') SLICE.wantTrack = SLICE.track ? 'monsterB' : 'monsterA';
+  slicePaintTrack();
+}
+
+/* ---- Input ---- */
+function sliceBegin() {
+  SLICE.started = true;
+  unlockMusic();                 // game :13183 — also unlocks the sound-effects context
+  slicePrimeAudio();
+  sliceStartScene('A');
+}
+
+/* Recommendation 9: Space, Enter, click and tap all advance narration. The game takes Space only (:3530). */
+function sliceAdvance() {
+  if (!SLICE.started) { sliceBegin(); return; }
+  if (dialogue.active && !dialogue.closing && !dialogue.showingChoices) {
+    if (!dialogue.lineComplete) skipTypewriter(); else advanceDialogue();
+  }
+}
+
+/* One-shot actions — the slice's cut of handleKeyAction() (game :3436-3605). */
+function sliceKeyAction(code) {
+  if (code === 'Space' || code === 'Enter') { sliceAdvance(); return; }
+  if (!SLICE.started) { sliceBegin(); return; }
+  if (code === 'KeyG') { sliceToggleGlow(); return; }
+  if (code === 'KeyT') { sliceToggleTrack(); return; }
+  if (code === 'KeyR') { sliceStartScene(SLICE.scene); return; }
+  if (dialogue.active || cinematic.active || chapterCard.active || !SLICE.running) return;
+  if (code === 'ArrowUp' || code === 'KeyW') tryInspect();                                         // game :3577
+  if ((code === 'ArrowDown' || code === 'KeyS') && activeTweens.length === 0 && !treatFlash.active) tryCollect();   // game :3581
+}
+
+document.addEventListener('keydown', (e) => {
+  const typing = /^(INPUT|TEXTAREA)$/.test(e.target.tagName);
+  if (SLICE.panelOpen || typing) return;
+  if (e.metaKey || e.ctrlKey || e.altKey) return;            // leave browser shortcuts alone
+  if (/^(Arrow|Space)/.test(e.code)) e.preventDefault();     // no page scroll
+  const firstPress = !e.repeat;
+  keysHeld[e.code] = true;
+  if (firstPress) sliceKeyAction(e.code);
+});
+document.addEventListener('keyup', (e) => { keysHeld[e.code] = false; });
+window.addEventListener('blur', () => { for (const k in keysHeld) keysHeld[k] = false; });
+
+document.getElementById('game').addEventListener('click', (e) => {
+  if (e.target.closest('button')) return;                    // end-card buttons do their own thing
+  sliceAdvance();
+});
+
+for (const btn of document.querySelectorAll('.touch-btn')) {
+  const code = btn.dataset.key;
+  const down = (e) => { e.preventDefault(); keysHeld[code] = true; sliceKeyAction(code); };
+  const up   = (e) => { e.preventDefault(); keysHeld[code] = false; };
+  btn.addEventListener('pointerdown', down);
+  btn.addEventListener('pointerup', up);
+  btn.addEventListener('pointercancel', up);
+  btn.addEventListener('pointerleave', up);
+}
+if ('ontouchstart' in window || navigator.maxTouchPoints > 0) document.body.classList.add('touch');   // the game's own test (:14960)
+
+
+/* ---- Wire up and start ---- */
+document.getElementById('btn-scene-a').addEventListener('click', () => { if (SLICE.started) sliceStartScene('A'); else sliceBegin(); });
+document.getElementById('btn-restart').addEventListener('click', () => { if (SLICE.started) sliceStartScene(SLICE.scene); else sliceBegin(); });
+document.getElementById('btn-glow').addEventListener('click', sliceToggleGlow);
+document.getElementById('btn-track').addEventListener('click', sliceToggleTrack);
+// A clicked bar button would keep keyboard focus and swallow the next Space; hand focus back to the game.
+for (const b of document.querySelectorAll('#slice-bar button')) b.addEventListener('click', () => { if (!SLICE.panelOpen) b.blur(); });
 window.addEventListener('resize', sliceResize);
-pip.x = 60;
+
+music.audioA = document.getElementById('bg-music-a');          // as initMusic() (game :13230-13231)
+music.audioB = document.getElementById('bg-music-b');
+for (const el of [music.audioA, music.audioB]) {
+  el.addEventListener('error', () => { document.getElementById('slice-audio-note').hidden = false; });
+}
+
+slicePaintGlow();
+slicePaintTrack();
 sliceResize();
+document.getElementById('btn-scene-a').classList.add('on');
+showSliceCard(DRAFT_TEXT.gate, '', []);      // a first key, click or tap is needed before a browser will play sound; the game gates the same way (:1238)
 requestAnimationFrame(sliceLoop);
 </script>
 </body>

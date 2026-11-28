@@ -483,6 +483,9 @@
     <button type="button" id="btn-track"></button>
     <span id="slice-audio-note" hidden>Music files not found beside this page, so the music cue is silent.</span>
   </span>
+  <span class="slice-group">
+    <button type="button" id="btn-panel">Recommendations · Tab</button>
+  </span>
 </div>
 <div id="slice-error" role="alert" hidden></div>
 
@@ -528,6 +531,19 @@
   </span>
 </div>
 
+<div id="rec-panel" role="dialog" aria-modal="true" aria-labelledby="rec-title" hidden>
+  <div id="rec-head">
+    <h1 id="rec-title">Sprint 52 — recommendations tested</h1>
+    <button type="button" id="btn-panel-close">Back to the slice · Esc</button>
+  </div>
+  <p id="rec-intro">Mark each row Keep, Change or Drop (the button cycles), add a note if you like, then copy the notes back to the planning project. The game is paused while this panel is open.</p>
+  <div id="rec-rows"></div>
+  <div id="rec-actions">
+    <button type="button" id="btn-copy">Copy notes</button>
+    <span id="rec-status" role="status"></span>
+  </div>
+  <textarea id="rec-text" readonly aria-label="Notes as plain text"></textarea>
+</div>
 
 <script>
 /* =====================================================================
@@ -3159,6 +3175,7 @@ function startSceneB() {
     showSliceCard(DRAFT_TEXT.mirrorEndTitle, DRAFT_TEXT.mirrorEndBody, [
       ['Replay', () => sliceStartScene('B')],
       ['Scene A · lower deck', () => sliceStartScene('A')],
+      ['Recommendations', () => slicePanel(true)],
     ]);
   });
 }
@@ -3227,6 +3244,7 @@ function sliceUpdate(dt) {
         showSliceCard(DRAFT_TEXT.sliceEndTitle, DRAFT_TEXT.sliceEndBody, [
           ['Replay scene A', () => sliceStartScene('A')],
           ['Scene B · mirror', () => sliceStartScene('B')],
+          ['Recommendations', () => slicePanel(true)],
         ]);
       }
     }
@@ -3307,7 +3325,7 @@ function sliceRender(now) {
 }
 sliceRender._lastNow = null;
 
-/* ---- Loop — as the game's loop() (:3718), plus the error catch and the FPS readout ---- */
+/* ---- Loop — as the game's loop() (:3718), plus the pause, the error catch and the FPS readout ---- */
 function sliceLoop(timestamp) {
   requestAnimationFrame(sliceLoop);
   if (SLICE.panelOpen) return;
@@ -3385,6 +3403,8 @@ function sliceKeyAction(code) {
 
 document.addEventListener('keydown', (e) => {
   const typing = /^(INPUT|TEXTAREA)$/.test(e.target.tagName);
+  if (e.code === 'Escape' && SLICE.panelOpen) { slicePanel(false); return; }
+  if (e.code === 'Tab' && !typing && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); slicePanel(!SLICE.panelOpen); return; }
   if (SLICE.panelOpen || typing) return;
   if (e.metaKey || e.ctrlKey || e.altKey) return;            // leave browser shortcuts alone
   if (/^(Arrow|Space)/.test(e.code)) e.preventDefault();     // no page scroll
@@ -3411,6 +3431,102 @@ for (const btn of document.querySelectorAll('.touch-btn')) {
 }
 if ('ontouchstart' in window || navigator.maxTouchPoints > 0) document.body.classList.add('touch');   // the game's own test (:14960)
 
+/* ---- Recommendations panel ---- */
+const SLICE_RECS = [
+  'Henrik hand-off line at chapter start',
+  'Notebook count on the chapter card',
+  'Silence on wordless walks',
+  'Monster track at the creature (A vs B)',
+  'Creature glimpse before the meeting',
+  '≥3 inspectables per room with narrator humour',
+  'Treat flash + horn feedback',
+  '4-line text cap',
+  'Click/tap to advance',
+  'Rounded camera + whole-multiple scaling',
+  'Dither palette-snap filter',
+  'Inspect glow: amber vs cool',
+];
+const SLICE_MARKS = ['—', 'Keep', 'Change', 'Drop'];
+const SLICE_STORE = 'tlb-proof-slice-52';
+let sliceVotes = SLICE_RECS.map(() => ({ mark: 0, note: '' }));
+try {                                                          // saved marks are a convenience; the page works without them
+  const saved = JSON.parse(localStorage.getItem(SLICE_STORE));
+  if (Array.isArray(saved) && saved.length === SLICE_RECS.length) {
+    sliceVotes = saved.map(v => ({
+      mark: Math.min(3, Math.max(0, Number(v && v.mark) | 0)),
+      note: String((v && v.note) || ''),
+    }));
+  }
+} catch (e) { /* private mode or blocked storage: start blank */ }
+function sliceSaveVotes() {
+  try { localStorage.setItem(SLICE_STORE, JSON.stringify(sliceVotes)); } catch (e) { /* not saved; the notes text still works */ }
+}
+
+function sliceNotesText() {
+  const lines = ['The Last Bites — Sprint 52 proof slice — notes', ''];
+  SLICE_RECS.forEach((label, i) => {
+    const v = sliceVotes[i];
+    lines.push((i + 1) + '. ' + label + ' — ' + (v.mark ? SLICE_MARKS[v.mark].toUpperCase() : 'not marked') + (v.note ? ' — ' + v.note : ''));
+  });
+  const text = lines.join('\n');
+  document.getElementById('rec-text').value = text;
+  return text;
+}
+
+function sliceBuildPanel() {
+  const list = document.getElementById('rec-rows');
+  SLICE_RECS.forEach((label, i) => {
+    const row  = document.createElement('div');    row.className = 'rec-row';
+    const name = document.createElement('div');    name.className = 'rec-name'; name.textContent = (i + 1) + '. ' + label;
+    const mark = document.createElement('button'); mark.type = 'button'; mark.className = 'rec-mark';
+    const note = document.createElement('input');  note.type = 'text';   note.className = 'rec-note';
+    note.placeholder = 'note (optional)';
+    note.value = sliceVotes[i].note;
+    note.setAttribute('aria-label', 'Note for: ' + label);
+    const paint = () => {
+      mark.textContent = SLICE_MARKS[sliceVotes[i].mark];
+      mark.dataset.mark = sliceVotes[i].mark;
+      mark.setAttribute('aria-label', label + ': ' + (sliceVotes[i].mark ? SLICE_MARKS[sliceVotes[i].mark] : 'not marked') + '. Press to change.');
+    };
+    mark.addEventListener('click', () => { sliceVotes[i].mark = (sliceVotes[i].mark + 1) % 4; paint(); sliceSaveVotes(); sliceNotesText(); });
+    note.addEventListener('input', () => { sliceVotes[i].note = note.value; sliceSaveVotes(); sliceNotesText(); });
+    paint();
+    row.append(name, mark, note);
+    list.appendChild(row);
+  });
+  sliceNotesText();
+}
+
+function sliceCopyNotes() {
+  const text = sliceNotesText();
+  const status = document.getElementById('rec-status');
+  const ta = document.getElementById('rec-text');
+  const byHand = () => {
+    ta.focus(); ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    status.textContent = ok ? 'Copied.' : 'Copy is blocked here. The text below is selected: copy it by hand.';
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => { status.textContent = 'Copied.'; }, byHand);
+  } else {
+    byHand();
+  }
+}
+
+function slicePanel(open) {
+  SLICE.panelOpen = open;
+  document.getElementById('rec-panel').hidden = !open;
+  for (const k in keysHeld) keysHeld[k] = false;
+  if (_sfxWasMoving) { _sfxWasMoving = false; stopMoveSfx(); }
+  if (open) {
+    document.getElementById('btn-panel-close').focus();
+  } else {
+    // the loop was paused: forget the old timestamps so nothing jumps ahead
+    mirrorCinState.lastNow = null; sliceRender._lastNow = null; lastTimestamp = null;
+    document.getElementById('btn-panel').focus();
+  }
+}
 
 /* ---- Wire up and start ---- */
 document.getElementById('btn-scene-a').addEventListener('click', () => { if (SLICE.started) sliceStartScene('A'); else sliceBegin(); });
@@ -3419,6 +3535,9 @@ document.getElementById('btn-restart').addEventListener('click', () => { if (SLI
 for (const k of [1, 2, 3]) document.getElementById('btn-mode-' + k).addEventListener('click', () => sliceSetMode(k));
 document.getElementById('btn-glow').addEventListener('click', sliceToggleGlow);
 document.getElementById('btn-track').addEventListener('click', sliceToggleTrack);
+document.getElementById('btn-panel').addEventListener('click', () => slicePanel(true));
+document.getElementById('btn-panel-close').addEventListener('click', () => slicePanel(false));
+document.getElementById('btn-copy').addEventListener('click', sliceCopyNotes);
 // A clicked bar button would keep keyboard focus and swallow the next Space; hand focus back to the game.
 for (const b of document.querySelectorAll('#slice-bar button')) b.addEventListener('click', () => { if (!SLICE.panelOpen) b.blur(); });
 window.addEventListener('resize', sliceResize);
@@ -3429,6 +3548,7 @@ for (const el of [music.audioA, music.audioB]) {
   el.addEventListener('error', () => { document.getElementById('slice-audio-note').hidden = false; });
 }
 
+sliceBuildPanel();
 slicePaintGlow();
 slicePaintTrack();
 sliceSetMode(1);

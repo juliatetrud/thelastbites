@@ -467,7 +467,14 @@
 <div id="slice-bar">
   <span class="slice-group"><span class="slice-label">Scene</span>
     <button type="button" id="btn-scene-a">A · Lower deck</button>
+    <button type="button" id="btn-scene-b">B · Mirror</button>
     <button type="button" id="btn-restart">Restart · R</button>
+  </span>
+  <span class="slice-group"><span class="slice-label">Render</span>
+    <button type="button" id="btn-mode-1">1 Current</button>
+    <button type="button" id="btn-mode-2">2 Crisp</button>
+    <button type="button" id="btn-mode-3">3 Crisp + dither</button>
+    <span id="slice-fps" aria-live="off"></span>
   </span>
   <span class="slice-group"><span class="slice-label">Open decision</span>
     <button type="button" id="btn-glow"></button>
@@ -508,7 +515,7 @@
   </div>
 </div>
 
-<div id="slice-hint">← → move · ↑ inspect · ↓ collect · Space, click or tap: next line · R: restart · G: glow · T: track</div>
+<div id="slice-hint">← → move · ↑ inspect · ↓ collect · Space, click or tap: next line · X: other scene · 1 2 3: render mode · G: glow · T: track</div>
 
 <div id="touch-controls">
   <span class="touch-pair">
@@ -2944,6 +2951,44 @@ function slicePrimeAudio() {
   }
 }
 
+/* ---- Recommendation 11: palette-snap post-process. One function, one switch (mode 3).
+   Each pixel of the finished frame is nudged by an ordered 4×4 Bayer threshold, then snapped to
+   the nearest hex token in C. The pattern is offset by the rounded camera X, so it is pinned to
+   the world and does not crawl when the room scrolls. The frame is read through a second,
+   read-optimised canvas so the game's own canvas setup stays as copied. ---- */
+const sliceDither = (() => {
+  const pal = [...new Set(Object.values(C).filter(v => /^#[0-9a-f]{6}$/i.test(v)))]
+    .map(h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]);
+  const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  const SPREAD = 28;                                  // threshold strength, in 0-255 colour steps
+  const lut = new Int16Array(32768).fill(-1);         // 5 bits per channel → nearest token, filled on first use
+  const post = document.createElement('canvas'); post.width = W; post.height = H;
+  const pctx = post.getContext('2d', { willReadFrequently: true });
+  pctx.globalCompositeOperation = 'copy';
+  return function (camX) {
+    pctx.drawImage(canvas, 0, 0);
+    const img = pctx.getImageData(0, 0, W, H), d = img.data, ox = ((camX % 4) + 4) % 4;
+    for (let y = 0, i = 0; y < H; y++) {
+      for (let x = 0; x < W; x++, i += 4) {
+        if (d[i + 3] === 0) continue;
+        const t = (BAYER[((y & 3) << 2) | ((x + ox) & 3)] / 16 - 0.47) * SPREAD;
+        const r = Math.max(0, Math.min(255, d[i] + t)), g = Math.max(0, Math.min(255, d[i + 1] + t)), b = Math.max(0, Math.min(255, d[i + 2] + t));
+        const key = ((r >> 3) << 10) | ((g >> 3) << 5) | (b >> 3);
+        let p = lut[key];
+        if (p < 0) {
+          let best = Infinity;
+          for (let k = 0; k < pal.length; k++) {
+            const dr = pal[k][0] - r, dg = pal[k][1] - g, db = pal[k][2] - b, e = dr * dr + dg * dg + db * db;
+            if (e < best) { best = e; p = k; }
+          }
+          lut[key] = p;
+        }
+        d[i] = pal[p][0]; d[i + 1] = pal[p][1]; d[i + 2] = pal[p][2];
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+  };
+})();
 
 /* ---- Recommendation 10: whole-multiple scaling. Mode 1 sizes the frame the way the game's CSS
    does (:88 — fit the space, any scale, capped at 1440 px). Modes 2 and 3 use the largest whole
@@ -3059,6 +3104,8 @@ function sliceStartScene(scene) {
   sliceReset();
   SLICE.scene = scene;
   document.getElementById('btn-scene-a').classList.toggle('on', scene === 'A');
+  document.getElementById('btn-scene-b').classList.toggle('on', scene === 'B');
+  if (scene === 'B') { startSceneB(); return; }
   startSceneA();
 }
 
@@ -3102,6 +3149,19 @@ function startSceneA() {
   }), 900);
 }
 
+/* Scene B — the Ch1 mirror cinematic, started the way the mirror object starts it (game :2087). */
+function startSceneB() {
+  const fade = document.getElementById('room-transition');
+  fade.style.transition = 'none';
+  fade.style.opacity = '0';
+  showCinematic('mirror-realization', () => {
+    SLICE.ended = true;
+    showSliceCard(DRAFT_TEXT.mirrorEndTitle, DRAFT_TEXT.mirrorEndBody, [
+      ['Replay', () => sliceStartScene('B')],
+      ['Scene A · lower deck', () => sliceStartScene('A')],
+    ]);
+  });
+}
 
 /* ---- Update — the parts of the game's update() (:3734) this slice needs, in the same order ---- */
 function sliceUpdate(dt) {
@@ -3166,6 +3226,7 @@ function sliceUpdate(dt) {
         for (const k in keysHeld) keysHeld[k] = false;
         showSliceCard(DRAFT_TEXT.sliceEndTitle, DRAFT_TEXT.sliceEndBody, [
           ['Replay scene A', () => sliceStartScene('A')],
+          ['Scene B · mirror', () => sliceStartScene('B')],
         ]);
       }
     }
@@ -3238,6 +3299,7 @@ function sliceRender(now) {
     ctx.restore();
   }
 
+  if (SLICE.mode === 3) sliceDither(Math.round(camX));            // SLICE ADDITION (recommendation 11)
 
   updateAndDrawTweens(dt, now);                                   // game :5376
   renderStomachIndicator();                                       // game :5379
@@ -3245,7 +3307,7 @@ function sliceRender(now) {
 }
 sliceRender._lastNow = null;
 
-/* ---- Loop — as the game's loop() (:3718), plus the error catch ---- */
+/* ---- Loop — as the game's loop() (:3718), plus the error catch and the FPS readout ---- */
 function sliceLoop(timestamp) {
   requestAnimationFrame(sliceLoop);
   if (SLICE.panelOpen) return;
@@ -3258,9 +3320,21 @@ function sliceLoop(timestamp) {
   } catch (err) {
     sliceShowError(err);
   }
+  SLICE.frames++;
+  if (!SLICE.fpsT) SLICE.fpsT = timestamp;
+  if (timestamp - SLICE.fpsT >= 500) {
+    const fps = Math.round(SLICE.frames * 1000 / (timestamp - SLICE.fpsT));
+    SLICE.frames = 0; SLICE.fpsT = timestamp;
+    document.getElementById('slice-fps').textContent = SLICE.mode >= 2 ? fps + ' fps · ' + SLICE.scaleN + '×' : '';
+  }
 }
 
 /* ---- Toggles ---- */
+function sliceSetMode(m) {
+  SLICE.mode = m;
+  for (const k of [1, 2, 3]) document.getElementById('btn-mode-' + k).classList.toggle('on', k === m);
+  sliceResize();
+}
 function slicePaintGlow() {
   document.getElementById('btn-glow').textContent =
     'Inspect glow: ' + (SLICE.glow === 'amber' ? 'AMBER (canon, as now)' : 'COOL (the plan)') + ' · G';
@@ -3299,8 +3373,10 @@ function sliceAdvance() {
 function sliceKeyAction(code) {
   if (code === 'Space' || code === 'Enter') { sliceAdvance(); return; }
   if (!SLICE.started) { sliceBegin(); return; }
+  if (code === 'Digit1' || code === 'Digit2' || code === 'Digit3') { sliceSetMode(Number(code.slice(5))); return; }
   if (code === 'KeyG') { sliceToggleGlow(); return; }
   if (code === 'KeyT') { sliceToggleTrack(); return; }
+  if (code === 'KeyX') { sliceStartScene(SLICE.scene === 'A' ? 'B' : 'A'); return; }
   if (code === 'KeyR') { sliceStartScene(SLICE.scene); return; }
   if (dialogue.active || cinematic.active || chapterCard.active || !SLICE.running) return;
   if (code === 'ArrowUp' || code === 'KeyW') tryInspect();                                         // game :3577
@@ -3338,7 +3414,9 @@ if ('ontouchstart' in window || navigator.maxTouchPoints > 0) document.body.clas
 
 /* ---- Wire up and start ---- */
 document.getElementById('btn-scene-a').addEventListener('click', () => { if (SLICE.started) sliceStartScene('A'); else sliceBegin(); });
+document.getElementById('btn-scene-b').addEventListener('click', () => { if (!SLICE.started) { SLICE.started = true; unlockMusic(); slicePrimeAudio(); } sliceStartScene('B'); });
 document.getElementById('btn-restart').addEventListener('click', () => { if (SLICE.started) sliceStartScene(SLICE.scene); else sliceBegin(); });
+for (const k of [1, 2, 3]) document.getElementById('btn-mode-' + k).addEventListener('click', () => sliceSetMode(k));
 document.getElementById('btn-glow').addEventListener('click', sliceToggleGlow);
 document.getElementById('btn-track').addEventListener('click', sliceToggleTrack);
 // A clicked bar button would keep keyboard focus and swallow the next Space; hand focus back to the game.
@@ -3353,7 +3431,7 @@ for (const el of [music.audioA, music.audioB]) {
 
 slicePaintGlow();
 slicePaintTrack();
-sliceResize();
+sliceSetMode(1);
 document.getElementById('btn-scene-a').classList.add('on');
 showSliceCard(DRAFT_TEXT.gate, '', []);      // a first key, click or tap is needed before a browser will play sound; the game gates the same way (:1238)
 requestAnimationFrame(sliceLoop);

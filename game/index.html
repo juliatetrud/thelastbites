@@ -891,6 +891,37 @@ const DRAFT_TEXT = {
     /* DRAFT */ deckTelescope:  ['A brass telescope, pointed at nothing in particular.', '*Somebody was looking for something. I hope they found it.'],
     /* DRAFT */ deckRing:       ['A life ring. It says MNEMOSYNE, and under that, BERGEN.', '*A bit late for me.'],
   },
+  ch2: {
+    /* DRAFT */ handoff:        ['HENRIK| “Käsmu, Pip. The captains’ village. Leida’s cottage is the one with the geraniums.”', 'HENRIK| “Her old pan is somewhere below decks. I borrowed it nine winters ago. Take it home to her.”', 'HENRIK| “One taste of eight. Go and find the second.”'],
+    /* DRAFT */ dish:           'Kodused kotletid',
+    /* DRAFT */ memory:         'A winter schoolyard. A girl with a tin pail gives a thin boy one of her two meatballs.',
+    /* DRAFT */ hintGo:         '← go with her',
+    /* DRAFT */ gateNoPan:      '*Henrik said to take her pan back. I should find it first.',
+    /* DRAFT */ gateYard:       '*The door is shut. And she is still watching me.',
+    /* DRAFT */ gateCottageEarly: '*She said come in. It would be rude to leave before I’ve eaten.',
+    /* DRAFT */ gateCottagePatu: '*Pätu is looking at me. I think she has something to say.',
+    /* DRAFT */ haldjasIntro:   'HALDJAS| "This house is mine to keep. The woman, the cat, the bowl on the stone. Show me what you are, ghost."',
+    /* DRAFT */ leidaSees:      'LEIDA| "And I can see you, child. The women of this house always could."',
+    /* DRAFT */ ldMice:         ['Echo-mice, the colour of lamplight, running the same errand they ran a hundred years ago.', '*They don’t mind me. I don’t think they mind anything.'],
+    /* DRAFT */ ldPlate:        ['A brass plate: “S.S. MNEMOSYNE. Built to remember.” The damp has turned the last word green.'],
+    /* DRAFT */ ldPorthole:     ['A harbour the size of a soup bowl. Boat sheds, birch trees, one lit window.', '*That must be Käsmu.'],
+    /* DRAFT */ ksSign:         ['A signpost: KÄSMU. Under it, smaller: “Mind the boulders. They were here first.”'],
+    /* DRAFT */ ksBoulder:      ['A boulder as big as a shed, left here by a glacier that never came back for it.'],
+    /* DRAFT */ ksBoat:         ['A boat, keel up for the winter. Somebody has painted an eye on the bow, so it can see where it isn’t going.'],
+    /* DRAFT */ ksNets:         ['Nets, drying. They smell of the whole Baltic.'],
+    /* DRAFT */ ksPatu:         ['Pätu sits by the gate, pretending she was not waiting.'],
+    /* DRAFT */ ydStone:        ['A flat stone by the path, with a bowl on it. The bowl is empty and very clean.'],
+    /* DRAFT */ ydStoneAfter:   ['The sparks sit over the stone like a cat on a warm step.', '*She is still watching. But not me.'],
+    /* DRAFT */ ydWood:         ['A woodpile stacked so neatly it looks like knitting.'],
+    /* DRAFT */ ydGeraniums:    ['Geraniums, red as a stop sign, in a village that is otherwise entirely blue.'],
+    /* DRAFT */ ctLeida:        ['Leida hums something with no words in it, and wipes a table that is already clean.'],
+    /* DRAFT */ ctChair:        ['A chair at the head of the table. Nobody has moved it in a long time. Nobody has let the dust settle on it either.'],
+    /* DRAFT */ ctWindow:       ['Geraniums on the sill, and past them the bay going dark.', '*Babcia has the same ones. She says they keep the flies out. I think she just likes them.'],
+    /* DRAFT */ ctPhoto:        ['A wedding photograph. She is laughing. He is trying very hard to look like a captain.'],
+    /* DRAFT */ treatKohuke:    'Kohuke — a little curd bar in chocolate, left on a crate below decks.',
+    /* DRAFT */ treatPiparkook: 'Piparkook — a gingerbread star, on the upturned boat in Käsmu.',
+    /* DRAFT */ treatKringel:   'Kringel — a slice of braided cardamom bread, from the shelf in Leida’s cottage.',
+  },
   /* @@DRAFT-TEXT@@ — chapter text is added above this line, one block per chapter */
 };
 
@@ -2081,6 +2112,13 @@ Object.assign(C, {
   salmon: '#e07a52', salmonHi: '#f2a47c', salmonDeep: '#b8532e', dill: '#7aa850', pickle: '#7a8a3a', pickleHi: '#a4b060', mustard: '#d8a030',
   // the northern lights
   aur0: '#3ad6a0', aur1: '#58e8c8', aur2: '#7a6ad8',
+  // Chapter 2, Käsmu. The same blue as the ship; the ground, birch bark, old brass, and one red: geraniums
+  gnd0: '#0c1420', gnd1: '#141e2c', gnd2: '#1c2a3a', gnd3: '#2e4254', birch: '#c8d0e0', verdigris: '#4a9a84',
+  geranium: '#c8303c', geraniumHi: '#e8566a',
+  // the Haldjas: hearth gold when she is at peace, hotter when she is not (never blood-iron: she is not wicked)
+  haldGold: '#ffe088', haldHot: '#ff9a3c',
+  // on the plate: cutlets browned in butter, boiled potatoes
+  kotlet: '#8a5030', kotletHi: '#b87040', kotletDeep: '#5a3018', potato: '#d8c078', potatoHi: '#ecd898', potatoDeep: '#a89050',
   /* @@TOKENS@@ — chapter palettes are added above this line */
 });
 
@@ -2450,6 +2488,17 @@ function collectTry() {
   saveGame();
   return true;
 }
+
+/* ---- Pätu: from the end of Chapter 2 she walks with Pip wherever he goes. A room may say noPatu. ---- */
+const PATU = { x: 0, face: 1, on: false };
+function patuTick(dt) {
+  PATU.on = !!G.flags.patu && !F.on && !ROOM.noPatu;
+  if (!PATU.on) return;
+  const want = pip.x + (pip.body.facing === 'left' ? 30 : -30), d = want - PATU.x;
+  if (Math.abs(d) > 220) PATU.x = want;                  // a new room: she is simply there
+  else if (Math.abs(d) > 10) { PATU.x += Math.sign(d) * Math.min(Math.abs(d), 84 * dt); PATU.face = d < 0 ? -1 : 1; }
+}
+function drawPatuAt(sx, y, t, face) { ctx.save(); ctx.translate(Math.round(sx), Math.round(y)); if (face < 0) ctx.scale(-1, 1); drawPatu(ctx, t); ctx.restore(); }
 
 /* ---- moving ---- */
 const FREEZE = { on: false };                          // a fight's entrance and the like hold Pip still
@@ -3063,6 +3112,7 @@ function showCard(n) {
   el.classList.add('visible');
   document.getElementById('stomach-indicator').classList.remove('visible');
   UI.mode = 'card'; CARD.t = 0; CARD.said = false; CARD.n = n;
+  UI.textRun = 0;                                        // a chapter card is a break: the four-line count starts again
   setMusic('none');
   FADE.a = 1; FADE.to = 1;
 }
@@ -3293,7 +3343,8 @@ function vigTo(paint, sec) {                             // change the held pict
 /* The old game's cinematic drawings keep their own clocks: { elapsed, lastNow }. cine() restarts one and holds it over the room. */
 function cine(draw, state) {
   if (state) { state.elapsed = 0; state.lastNow = null; }
-  vigShow(() => draw(UI.clock * 1000));
+  const t0 = UI.clock;                                   // some of them read the clock itself: give each its own, from zero
+  vigShow(() => draw((UI.clock - t0) * 1000));
 }
 
 /* ---- the hint line under the picture, and what it says right now ---- */
@@ -3419,6 +3470,7 @@ function update(dt) {
   fightTick(dt);
   sealTick(dt);
   if (ROOM.tick) ROOM.tick(dt);
+  patuTick(dt);
   camTick(dt);
   if (SHAKE.t > 0) {                                       // 1 to 2 px, whole pixels
     SHAKE.t -= dt;
@@ -3437,6 +3489,7 @@ function render(stamp) {
   if (ROOM.live) ROOM.live(camX, t);                       // what moves on the wall plane, under the dark
   drawProps(camX, t);
   drawActors(camX, t, false);
+  if (PATU.on) drawPatuAt(PATU.x - camX, FLOOR_Y, t, PATU.face);
   drawDark(camX, t);
   if (ROOM.glow) ROOM.glow(camX, t);                       // flame, sparks, moonlight: over the dark
   drawMarks(camX, t);
@@ -3490,6 +3543,7 @@ const PAL = {
           f0: C.dcBoard0, f1: C.dcBoard1, f2: C.dcBoard2, fh: C.dcBoardHi },
   cabin:  { w0: C.m0, w1: C.m1, w2: C.m2, w3: C.m3, w4: C.m4, hi: C.mHi, p0: C.mp0, p1: C.mp1, p2: C.mp2, pm: C.mpMotif, pp: C.mpPeel, f0: C.mf0, f1: C.mf1, f2: C.mf2, fh: C.mfHi },
   galley: { w0: C.gal0, w1: C.gal1, w2: C.gal2, w3: C.shelfWood, w4: C.shelfHi, hi: C.kCopperHi, p0: C.gal1, p1: C.gal2, p2: C.gal3, pm: C.shelfWood, pp: C.kCopper, f0: C.gal0, f1: C.gal1, f2: C.gal2, fh: C.shelfWood },
+  shore:  { w0: C.m0, w1: C.m1, w2: C.m2, w3: C.m3, w4: C.m4, hi: C.mHi, p0: C.m1, p1: C.m2, p2: C.m3, pm: C.m4, pp: C.mHi, f0: C.gnd0, f1: C.gnd1, f2: C.gnd2, fh: C.gnd3 },
   /* @@PALETTES@@ — chapter palettes are added above this line */
 };
 
@@ -4369,6 +4423,169 @@ function _spiderUnit(ctx, cx, cy, r, t, phase) {
   ctx.fillStyle = 'rgba(255,250,190,0.98)';
   ctx.fillRect(cx - 1, hcy - 1, 1, 1);
   ctx.fillRect(cx + 1, hcy - 1, 1, 1);
+}
+/* ── art/galleries/character-gallery.html:1369-1456 ── */
+function drawLeida(ctx, cx, floor, t, speaking) {
+  const sway = Math.round(Math.sin(t * 1.2) * 0.4);
+  const bob  = speaking ? Math.round(Math.sin(t * 2.8) * 0.7) : 0;
+  const lean = 2;
+  const cy   = Math.round(floor);
+  cx = Math.round(cx);
+
+  ctx.save();
+  ctx.translate(cx, cy);
+
+  // Floor glow (warm blue pool)
+  const fg = ctx.createRadialGradient(0, 0, 0, 0, 0, 18);
+  fg.addColorStop(0, 'rgba(60,90,160,0.12)');
+  fg.addColorStop(1, 'rgba(60,90,160,0)');
+  ctx.fillStyle = fg;
+  ctx.fillRect(-18, -4, 36, 6);
+
+  // Shoes
+  ctx.fillStyle = '#3a2818';
+  ctx.fillRect(-7 + sway, -3, 6, 3);
+  ctx.fillRect( 1 + sway, -3, 6, 3);
+
+  // Coat body
+  ctx.fillStyle = '#2a2430';
+  ctx.fillRect(-10 + sway, -56, 21, 53);
+  ctx.fillStyle = '#332838';
+  ctx.fillRect(-1 + sway, -50, 1, 30);
+  ctx.fillRect(-6 + sway, -50, 1, 30);
+  ctx.fillRect( 6 + sway, -50, 1, 30);
+  ctx.fillRect(-10 + sway, -54, 3, 1);
+  ctx.fillRect(  7 + sway, -54, 3, 1);
+
+  // Cream apron (front panel)
+  ctx.fillStyle = '#e8d8b0';
+  ctx.fillRect(-5 + sway, -52, 11, 44);
+  ctx.fillStyle = '#d0c090';
+  ctx.fillRect(-4 + sway, -38, 9, 2);
+
+  // Hands clasped at waist
+  ctx.fillStyle = '#d0a880';
+  ctx.fillRect(-3 + sway, -28, 6, 4);
+
+  // Neck
+  ctx.fillStyle = '#d0a880';
+  ctx.fillRect(-2 + sway + lean, -58, 4, 2);
+
+  // Head (slight forward lean)
+  const hx = sway + lean;
+  const ht = -63 + bob;
+  ctx.fillStyle = '#d0a880';
+  ctx.fillRect(hx - 4, ht + 2, 9, 4);
+  ctx.fillRect(hx - 3, ht + 6, 7, 2);
+
+  // Eyes
+  ctx.fillStyle = '#e8e0d0';
+  ctx.fillRect(hx - 3, ht + 3, 2, 2);
+  ctx.fillRect(hx + 1, ht + 3, 2, 2);
+  ctx.fillStyle = '#2a1f28';
+  ctx.fillRect(hx - 2, ht + 4, 1, 1);
+  ctx.fillRect(hx + 2, ht + 4, 1, 1);
+
+  // Mouth
+  ctx.fillStyle = speaking ? '#7a3820' : '#8a5040';
+  ctx.fillRect(hx - 1, ht + 7, 3, 1);
+
+  // Gray hair below scarf
+  ctx.fillStyle = '#7a7060';
+  ctx.fillRect(hx - 4, ht + 1, 2, 3);
+  ctx.fillRect(hx + 2, ht + 1, 2, 3);
+
+  // Estonian-blue headscarf
+  ctx.fillStyle = '#3a5080';
+  ctx.fillRect(hx - 5, ht - 3, 11, 2);
+  ctx.fillRect(hx - 4, ht - 5, 9,  2);
+  ctx.fillRect(hx - 3, ht - 7, 7,  2);
+  ctx.fillRect(hx - 2, ht - 9, 5,  2);
+  ctx.fillRect(hx - 1, ht - 11, 3, 2);
+  ctx.fillRect(hx - 6, ht - 3, 2, 8);
+  ctx.fillRect(hx + 4, ht - 3, 2, 8);
+  ctx.fillStyle = '#4a6898';
+  ctx.fillRect(hx - 4, ht - 3, 1, 2);
+  ctx.fillRect(hx + 3, ht - 3, 1, 2);
+  ctx.fillStyle = '#2a3860';
+  ctx.fillRect(hx - 5, ht - 3, 1, 2);
+  ctx.fillRect(hx + 5, ht - 3, 1, 2);
+
+  ctx.restore();
+}
+
+/* ── art/galleries/character-gallery.html:1460-1487 ── */
+function drawHaldjas(ctx, cx, floor, t) {
+  const cxr = Math.round(cx);
+  const cy  = Math.round(floor);
+  const sparks = [
+    { ox: -8, oy: -40, s: 2, p: 0.0 }, { ox:  5, oy: -52, s: 1, p: 1.1 },
+    { ox: -2, oy: -60, s: 2, p: 2.3 }, { ox: 12, oy: -45, s: 1, p: 0.7 },
+    { ox:-12, oy: -32, s: 1, p: 1.8 }, { ox:  8, oy: -36, s: 2, p: 3.1 },
+    { ox: -6, oy: -55, s: 1, p: 2.0 }, { ox:  3, oy: -26, s: 1, p: 0.4 },
+    { ox:-15, oy: -50, s: 1, p: 1.5 }, { ox: 15, oy: -38, s: 2, p: 2.8 },
+    { ox:  0, oy: -65, s: 1, p: 0.9 }, { ox:-10, oy: -20, s: 2, p: 1.6 },
+    { ox:  7, oy: -58, s: 1, p: 2.4 }, { ox: -4, oy: -48, s: 1, p: 3.0 },
+    { ox: 10, oy: -22, s: 1, p: 0.2 }, { ox: -1, oy: -33, s: 2, p: 1.3 },
+  ];
+  for (const sp of sparks) {
+    const alpha = 0.4 + Math.sin(t * 1.8 + sp.p) * 0.35;
+    if (alpha <= 0.05) continue;
+    const drift = Math.sin(t * 0.9 + sp.p) * 2;
+    const sx = Math.round(cxr + sp.ox + Math.cos(t * 0.7 + sp.p) * 1.5);
+    const sy = Math.round(cy + sp.oy + drift);
+    ctx.globalAlpha = Math.max(0, alpha * 0.45);
+    ctx.fillStyle = '#ffa030';            // soft amber halo
+    ctx.fillRect(sx - 1, sy - 1, sp.s + 2, sp.s + 2);
+    ctx.globalAlpha = Math.max(0, alpha);
+    ctx.fillStyle = sp.s > 1 ? '#ffe870' : '#ffc030';   // bright gold core
+    ctx.fillRect(sx, sy, sp.s, sp.s);
+  }
+  ctx.globalAlpha = 1.0;
+}
+
+/* ── art/galleries/character-gallery.html:2983-2995 ── */
+function _echoBlob(ctx, x, y, rx, ry, alpha, rot) {
+  ctx.save();
+  ctx.translate(x, y); if (rot) ctx.rotate(rot);
+  const g = ctx.createRadialGradient(0, 0, 0, 0, 0, Math.max(rx, ry) * 1.6);
+  g.addColorStop(0, `rgba(255,206,120,${(alpha).toFixed(3)})`);
+  g.addColorStop(0.55, `rgba(255,180,80,${(alpha * 0.55).toFixed(3)})`);
+  g.addColorStop(1, 'rgba(255,170,70,0)');
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.ellipse(0, 0, rx * 1.6, ry * 1.6, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = `rgba(255,222,150,${(alpha * 0.9).toFixed(3)})`;
+  ctx.beginPath(); ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}
+
+/* ── art/galleries/character-gallery.html:3221-3247 ── */
+function drawEchoMice(ctx, cx, floor, t, speaking) {
+  // baseboard hint
+  ctx.fillStyle = 'rgba(255,190,110,0.06)'; ctx.fillRect(0, floor - 4, 150, 4);
+  const mice = [
+    { base: cx - 34, span: 30, spd: 1.30, ph: 0.0, s: 1.00 },
+    { base: cx + 6,  span: 24, spd: 1.75, ph: 2.1, s: 0.82 },
+    { base: cx + 34, span: 18, spd: 2.30, ph: 4.0, s: 0.68 },
+  ];
+  mice.forEach(m => {
+    // stop-start scurry: fast dash, brief freeze
+    const raw = (Math.sin(t * m.spd + m.ph) + 1) / 2;
+    const eased = raw < 0.5 ? raw * raw * 2 : 1 - (1 - raw) * (1 - raw) * 2;
+    const x = m.base + eased * m.span;
+    const dir = Math.cos(t * m.spd + m.ph) >= 0 ? 1 : -1;
+    const y = floor - 5 * m.s;
+    const bob = Math.abs(Math.sin(t * 9 + m.ph)) * 0.7 * m.s;
+    _echoBlob(ctx, x, y - bob, 5.5 * m.s, 3.2 * m.s, 0.50);          // body
+    _echoBlob(ctx, x + dir * 5 * m.s, y - 1 * m.s - bob, 2.6 * m.s, 2.3 * m.s, 0.55); // head
+    _echoBlob(ctx, x + dir * 4 * m.s, y - 3.6 * m.s - bob, 1.5 * m.s, 1.5 * m.s, 0.40); // ear
+    // tail
+    ctx.strokeStyle = 'rgba(255,196,110,0.42)'; ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(x - dir * 5 * m.s, y - bob);
+    ctx.quadraticCurveTo(x - dir * 11 * m.s, y - 3 * m.s - bob, x - dir * 13 * m.s, y + 1 * m.s - bob);
+    ctx.stroke();
+  });
 }
 /* @@CHARACTERS@@ — each chapter adds the drawings it needs above this line */
 
@@ -7289,7 +7506,7 @@ function kitEllipse(g, cx, cy, rx, ry, col) {              // a filled pixel ell
     if (hw > 0) rect(g, cx - hw, cy + dy, hw * 2, 1, col);
   }
 }
-function dishView(g, t, food) {
+function dishView(g, t, food, wood) {
   rect(g, 0, 0, W, H, C.gal0);
   softGlowOn(g, 240, 30, 250, C.dcWarm, 0.18);
   const r = mulberry(8);
@@ -7301,12 +7518,14 @@ function dishView(g, t, food) {
   kitEllipse(g, 70, 158, 5, 3, C.shelfDark); kitEllipse(g, 70, 158, 3, 1, C.gal0);
   rect(g, 0, 118, W, 8, C.gal1); rect(g, 0, 125, W, 1, C.gal0);                // the table's far edge, and the dark beyond it
   kitEllipse(g, 244, 196, 156, 54, ca(C.gal0, 0.55));                         // the plate's shadow
-  kitEllipse(g, 240, 185, 150, 54, C.cloth);                                  // its underside, in cool shadow
-  kitEllipse(g, 240, 181, 150, 54, C.paper);
-  kitEllipse(g, 240, 180, 145, 51, C.ringWhite);
-  kitEllipse(g, 240, 181, 137, 46, C.printSky); kitEllipse(g, 240, 181, 135, 45, C.ringWhite);   // one painted blue line round the rim
-  kitEllipse(g, 240, 183, 116, 37, C.frameMat);                               // the well
-  kitEllipse(g, 240, 182, 114, 36, C.paper);
+  const P = wood ? [C.shelfDark, C.kCopperRim, C.kCopper, C.shelfHi, C.kCopper, C.kCopperRim, C.shelfHi] : [C.cloth, C.paper, C.ringWhite, C.printSky, C.ringWhite, C.frameMat, C.paper];
+  kitEllipse(g, 240, 185, 150, 54, P[0]);                                     // its underside, in shadow
+  kitEllipse(g, 240, 181, 150, 54, P[1]);
+  kitEllipse(g, 240, 180, 145, 51, P[2]);
+  kitEllipse(g, 240, 181, 137, 46, P[3]); kitEllipse(g, 240, 181, 135, 45, P[4]);   // one line round the rim: painted blue on china, turned on wood
+  kitEllipse(g, 240, 183, 116, 37, P[5]);                                     // the well
+  kitEllipse(g, 240, 182, 114, 36, P[6]);
+  if (wood) for (let i = 0; i < 40; i++) rect(g, 150 + ((i * 47) % 180), 156 + ((i * 13) % 52), 6 + (i % 5) * 3, 1, i % 2 ? C.kCopper : C.shelfWood);   // its grain
   for (let i = 0; i < 26; i++) px(g, 150 + i * 2, 137 + Math.round(Math.abs(i - 13) * 0.2), C.pipBody);   // the lamp, caught on the rim
   rect(g, 20, 200, 52, 44, C.cloth); rect(g, 20, 200, 52, 2, C.pipBodyDeep); rect(g, 44, 200, 2, 44, C.pipBodyDeep); rect(g, 20, 242, 52, 2, C.dcIron4);   // a folded napkin
   rect(g, 418, 150, 3, 86, C.tinHi); rect(g, 418, 150, 1, 86, C.pipBody); rect(g, 414, 150, 11, 3, C.tinHi); for (const fx of [414, 418, 422]) rect(g, fx, 132, 2, 20, C.tinHi);   // a fork
@@ -7584,6 +7803,679 @@ scene('ch1_offer', function* () {                          // the notebook, and 
 });
 
 chapter({ n: 1, num: 'I', place: 'BERGEN', sub: D1.cardSub, room: 'ch1_hall', entry: 'start', dish: D1.dish, recipe: 'recipe-lefse-gravlaks', memory: D1.memory });
+
+/* ---------------------------------------------------------------------
+   OUTDOORS — ports and villages (first used in Chapter 2). The ground line is FLOOR_Y, as indoors.
+   --------------------------------------------------------------------- */
+function outSky(g, w, cols, stars) {                       // a night sky in flat bands down to a horizon at y 110
+  const h = Math.ceil(110 / cols.length);
+  cols.forEach((c, i) => rect(g, 0, i * h, w, h, c));
+  for (let i = 0; i < (stars || 0); i++) px(g, (i * 137) % w, (i * 29) % 84, ca(C.dcMoon, 0.25 + (i % 5) * 0.12));
+}
+function outSea(g, w, y, col, glint) {
+  rect(g, 0, y, w, H - y, col);
+  for (let i = 0; i < w / 8; i++) rect(g, (i * 53) % w, y + 3 + (i * 7) % 64, 3 + i % 5, 1, glint);
+}
+function outGround(g, x0, x1, P, seed) {                   // earth from the floor line down: a lit top edge, pebbles, tufts of grass
+  const r = mulberry(seed || 1), w = x1 - x0;
+  rect(g, x0, FLOOR_Y, w, H - FLOOR_Y, P.f1); rect(g, x0, FLOOR_Y, w, 1, P.fh); rect(g, x0, FLOOR_Y + 1, w, 2, P.f2);
+  for (let i = 0; i < w / 3; i++) { const x = x0 + Math.floor(r() * w), y = FLOOR_Y + 4 + Math.floor(r() * 80); rect(g, x, y, 2 + Math.floor(r() * 7), 1, r() < 0.5 ? P.f0 : P.f2); }
+  for (let i = 0; i < w / 12; i++) { const x = x0 + Math.floor(r() * w); rect(g, x, FLOOR_Y - 2, 1, 2, P.fh); px(g, x - 1, FLOOR_Y - 1, P.f2); px(g, x + 1, FLOOR_Y - 3, P.fh); }
+  kitFloorFade(g, x0, x1);
+}
+/* A timber house front. o: { wall, board, trim, roof, roofHi, windows: [[ox, oy, w, h, lit]], door: ox } */
+function outHouse(g, x, w, h, o) {
+  const y = FLOOR_Y - h;
+  rect(g, x, y, w, h, o.wall);
+  for (let yy = y + 5; yy < FLOOR_Y; yy += 6) rect(g, x, yy, w, 1, o.board);
+  rect(g, x, y, 2, h, o.trim); rect(g, x + w - 2, y, 2, h, o.board); rect(g, x, FLOOR_Y - 3, w, 3, o.board);
+  for (let i = 0; i * 12 < w + 12; i++) { const rw = w + 12 - i * 12; rect(g, x - 6 + i * 6, y - 4 - i * 4, rw, 4, o.roof); rect(g, x - 6 + i * 6, y - 4 - i * 4, rw, 1, o.roofHi); }   // a pitched roof, in steps
+  for (const [ox, oy, ww, wh, lit] of o.windows || []) {
+    rect(g, x + ox - 2, y + oy - 2, ww + 4, wh + 4, o.trim); rect(g, x + ox, y + oy, ww, wh, lit ? C.dcWarm : C.m0);
+    if (lit) rect(g, x + ox, y + oy, ww, 2, C.dcFlameTip);
+    rect(g, x + ox + (ww >> 1), y + oy, 1, wh, o.trim); rect(g, x + ox, y + oy + (wh >> 1), ww, 1, o.trim);
+  }
+  if (o.door !== undefined) {
+    const dx = x + o.door;
+    rect(g, dx - 2, FLOOR_Y - 62, 30, 62, o.trim); rect(g, dx, FLOOR_Y - 60, 26, 60, C.shelfWood); rect(g, dx, FLOOR_Y - 60, 1, 60, C.shelfHi);
+    rect(g, dx + 4, FLOOR_Y - 54, 18, 22, C.shelfDark); rect(g, dx + 4, FLOOR_Y - 28, 18, 22, C.shelfDark); px(g, dx + 21, FLOOR_Y - 30, C.brassBell);
+  }
+}
+function outFence(g, x0, x1, col, hi) {
+  rect(g, x0, FLOOR_Y - 16, x1 - x0, 2, col); rect(g, x0, FLOOR_Y - 8, x1 - x0, 2, col);
+  for (let x = x0; x < x1; x += 9) { rect(g, x, FLOOR_Y - 20, 3, 20, col); px(g, x, FLOOR_Y - 20, hi); px(g, x + 1, FLOOR_Y - 21, col); }
+}
+function outBirch(g, x, h, r) {                            // a birch: a pale trunk with dark flecks and a few thin limbs
+  rect(g, x, FLOOR_Y - h, 4, h, C.birch); rect(g, x + 3, FLOOR_Y - h, 1, h, C.m4);
+  for (let y = FLOOR_Y - h + 4; y < FLOOR_Y; y += 5 + Math.floor(r() * 7)) rect(g, x + Math.floor(r() * 2), y, 2 + Math.floor(r() * 2), 1, C.m0);
+  for (let i = 0; i < 5; i++) { const y = FLOOR_Y - h + 6 + i * 9, dir = i % 2 ? 1 : -1; for (let k = 0; k < 12 + i * 2; k++) px(g, x + 2 + dir * k, y - Math.round(k * 0.5), k % 3 ? C.m4 : C.birch); }
+}
+function outBoulder(g, x, w, h) {                          // an erratic boulder, lit from the upper left
+  for (let i = 0; i < h; i++) { const ww = Math.round(w * (0.55 + 0.45 * Math.sin(i / h * Math.PI * 0.5 + 0.3))); rect(g, x + ((w - ww) >> 1), FLOOR_Y - h + i, ww, 1, i < 2 ? C.mHi : i < h * 0.5 ? C.m4 : C.m3); }
+  rect(g, x + (w >> 2), FLOOR_Y - h + 3, w >> 2, 1, C.mHi); rect(g, x + (w >> 1), FLOOR_Y - (h >> 1), w >> 2, 1, C.m2);
+}
+function outGeraniums(g, x, y, w) {                        // a window box: the one red thing in a blue village
+  rect(g, x, y, w, 5, C.shelfWood); rect(g, x, y, w, 1, C.shelfHi);
+  for (let i = 0; i < w / 5; i++) { const fx = x + 2 + i * 5; rect(g, fx, y - 5, 1, 5, C.leafDark); px(g, fx - 1, y - 3, C.leaf); px(g, fx + 1, y - 4, C.leaf); rect(g, fx - 1, y - 8 - (i % 2), 3, 3, C.geranium); px(g, fx, y - 8 - (i % 2), C.geraniumHi); }
+}
+
+/* ---------------------------------------------------------------------
+   CHAPTER 2 — Käsmu
+   The old game's lines are kept word for word wherever its scene survives. What is new is
+   DRAFT_TEXT.ch2 (RULINGS C2): Henrik's hand-off, the Haldjas fight, the things to look at.
+   --------------------------------------------------------------------- */
+const D2 = DRAFT_TEXT.ch2;
+function ch2Far(g, w) {                                    // Käsmu at dusk: a pale band along the horizon, the bay, pines on the far shore
+  outSky(g, w, [C.bgDeep, C.dcSea0, C.dcSea1, C.bgBase, C.m3], 50);
+  rect(g, 0, 102, w, 8, ca(C.dcMoon, 0.2));
+  const r = mulberry(22);
+  let h = 8;
+  for (let x = 0; x < w; x += 4) { h = clamp(h + Math.round((r() - 0.5) * 5), 4, 14); rect(g, x, 110 - h, 4, h, C.m1); }
+  outSea(g, w, 110, C.dcSea1, C.dcSeaGlint);
+}
+
+/* ---- THE LOWER DECK: a wordless walk, a cat, and a pan ---- */
+room({
+  id: 'ch2_lower', ch: 2, w: 960, minX: 30, maxX: 930, entry: { left: 60, right: 900, start: 70 },
+  exits: { right: { to: 'ch2_kasmu', entry: 'left', gate: () => (G.flags.pan ? null : D2.gateNoPan) } },
+  paint(L) {
+    const r = mulberry(202), g = L.wall;
+    ch2Far(L.far, L.far.canvas.width);
+    kitInterior(g, 0, 960, PAL.ship, { seed: 9, cover: 'plate', floor: 'plates', wear: 0.3 });
+    kitPipe(g, 0, 960, 28, 7, r); kitPipe(g, 300, 960, 44, 4, r);
+    for (const x of [150, 420, 610]) {
+      kitPorthole(g, x, 78, 10);
+      rect(g, x - 12, 90, 3, 2, C.verdigris); px(g, x + 9, 86, C.verdigris); rect(g, x - 2, 89, 5, 1, C.verdigris); px(g, x - 7, 70, C.verdigris);   // brass going green in the damp
+      for (let k = 0; k < 9; k++) px(g, x - 3 + (k % 3), 92 + k * 3, ca(C.verdigris, 0.5 - k * 0.05));                                                // and weeping down the plate
+    }
+    for (const x of [90, 520, 860]) kitNiche(g, x, PAL.ship);
+    kitDownpipe(g, 690, 35, 168); kitValve(g, 250, 44);
+    rect(g, 322, 100, 38, 24, C.kRail); rect(g, 324, 102, 34, 20, C.brassBell); rect(g, 324, 102, 34, 1, C.frameCorner);                               // the builder's plate
+    for (const yy of [107, 111, 115]) rect(g, 329, yy, 24 - (yy % 5), 1, C.frameOuter);
+    rect(g, 324, 118, 12, 4, C.verdigris); px(g, 350, 104, C.verdigris); px(g, 338, 121, C.verdigris);
+    rect(g, 704, 140, 34, 34, C.dcIron4); rect(g, 706, 142, 30, 30, C.dcIron0);                                                                      // the locker behind the pipe (its door is drawn live)
+    kitCrate(g, 380, FLOOR_Y, 30, 24); kitCrate(g, 386, FLOOR_Y - 24, 22, 16); kitCrate(g, 800, FLOOR_Y, 26, 20);
+    rect(g, 876, 56, 68, 124, C.dcIron4); rect(g, 880, 60, 60, 120, C.m2);                                                                           // the gangway door stands open on the evening
+    for (let y = 60; y < 180; y++) rect(g, 880, y, 60, 1, ca(C.dcMoon, 0.06 + 0.24 * (y - 60) / 120));
+    rect(g, 876, 56, 68, 1, C.dcIronHi);
+    kitWeb(g, 4, 24, 26, 1, 0.2); kitFloorFade(g, 0, 960);
+    for (const x of [200, 640, 1010]) { for (let y = 0; y < 34; y += 3) rect(L.fore, x + (y % 6 ? 0 : 1), y, 1, 2, C.dcIron0); rect(L.fore, x - 1, 34, 4, 2, C.dcIron0); }
+    for (let x = 120; x < L.near.canvas.width; x += 460) { rect(L.near, x, 246, 60, 24, C.dcDark); rect(L.near, x, 246, 60, 1, C.dcIron1); }
+  },
+  onEnter() { actor('patu').hidden = actor('haldjas').hidden = !!G.done.ch2_patu; },
+  light: { dark: 0.55, aura: 72, lights: (camX, t) => [90, 520, 860].map(x => [x - camX, 110, 30, 0.62 * flick(t, x), 0.15]).concat([[910 - camX, 130, 80, 0.7, 0.3]], [150, 420, 610].map(x => [x - camX, 78, 18, 0.5, 0.3])) },
+  live(camX, t) {
+    const sx = Math.round(720 - camX), rattle = !G.flags.hatch && Math.sin(t * 1.7) > 0.96 ? 1 : 0;       // the locker: shut, and now and then something shifts inside it
+    if (!G.flags.hatch) { rect(ctx, sx - 14 + rattle, 142, 30, 30, C.dcIron3); rect(ctx, sx - 14 + rattle, 142, 30, 1, C.dcIronHi); rect(ctx, sx + 10 + rattle, 155, 3, 5, C.dcRivet); for (const yy of [146, 152]) rect(ctx, sx - 10 + rattle, yy, 14, 1, C.dcIron1); }
+    else {
+      rect(ctx, sx - 20, 142, 6, 30, C.dcIron3); rect(ctx, sx - 20, 142, 1, 30, C.dcIronHi);                // its door, swung open
+      if (!G.flags.pan) { rect(ctx, sx - 9, 160, 18, 5, C.neutralBase); rect(ctx, sx - 9, 160, 18, 1, C.tin); rect(ctx, sx + 9, 161, 9, 2, C.neutralBase); px(ctx, sx - 6, 161, C.tinHi); }   // Leida's pan
+    }
+  },
+  glow(camX, t) { for (const x of [90, 520, 860]) { const f = flick(t, x); softGlow(x - camX, 108, 22, C.dcWarm, 0.34 * f); drawFlame(x - camX, 110, f); } },
+  actors: [
+    { id: 'mice', draw: drawEchoMice, x: 300, glow: true },
+    { id: 'patu', name: 'PATU', x: 836, face: -1, draw: (g, cx, fl, t) => { g.save(); g.translate(cx, fl); drawPatu(g, t); g.restore(); } },
+    { id: 'haldjas', name: 'HALDJAS', x: 850, glow: true, draw: (g, cx, fl, t) => drawHaldjas(g, cx, fl + 38, t) },
+  ],
+  possess: [{ id: 'locker', kind: 'hatch', x: 720, y: 157, w: 30, h: 30, reach: 30, trick: 'open', when: () => !G.flags.hatch, draw() {},
+    onTrick(p) { G.flags.hatch = true; p.locked = true; sfxClank(); saveGame(); } }],
+  props: [
+    { id: 'ld-mice', x: 300, y: 168, text: D2.ldMice },
+    { id: 'ld-plate', x: 341, y: 94, text: D2.ldPlate },
+    { id: 'ld-porthole', x: 610, y: 62, text: D2.ldPorthole },
+    { id: 'ld-pan', x: 720, y: 150, when: () => !!G.flags.hatch && !G.flags.pan, scene: 'ch2_pan' },
+  ],
+  treats: [{ id: 'kohuke', x: 396, y: FLOOR_Y - 45, name: 'Kohuke', note: D2.treatKohuke, kind: 'bar', a: C.bBrown, b: C.pipBody }],
+  triggers: [{ scene: 'ch2_opening', x0: 0, x1: 960 }, { scene: 'ch2_patu', x0: 742, x1: 960 }],
+});
+scene('ch2_opening', function* () {
+  yield S.wait(0.8);
+  yield S.say(['Below decks. The brass fittings are going green in the damp. Echo-mice scurry along the baseboards.', 'Something warm and amber flickers at the far end of the corridor.']);
+});
+scene('ch2_pan', function* () {                            // the old game's object-memory, then the pan itself
+  cine(drawObjectMemoryPanCinematic);
+  yield S.wait(0.8);
+  yield S.say(['*The pan is cold. Then: heat. A kitchen somewhere. A woman’s hands. A small cat watching from the window.', '*Someone has cooked love into this pan for a long time.', '*Pip knows, suddenly, where this pan belongs. And to whom.']);
+  yield S.fade(1, 0.3); vigHide(); yield S.fade(0, 0.4);
+  yield S.say(['Pip lifts the pan from behind the pipe. It is heavier than it looks. It is clearly loved.']);
+  G.flags.pan = true;
+});
+scene('ch2_patu', function* () {                           // the cat, and what watches over her: seen once, well before the yard
+  const cat = actor('patu'), h = actor('haldjas');
+  yield S.say(['Amber sparkles drift around Pätu’s feet, warm as a coal between colors.', 'HALDJAS| "Not all of you are good. How do I know which one you are?"', 'Pätu blinks. She is watching to see what Pip does.']);
+  yield S.timed(0.9, (t) => { h.y = FLOOR_Y - t * 30; });                    // the sparks lift, hold a shape for a moment, and go
+  yield S.wait(0.5);
+  cat.face = 1;
+  yield S.timed(1.6, (t, dt) => { cat.x += 90 * dt; h.x += 110 * dt; h.alpha = Math.max(0, 1 - t / 1.4); });
+  cat.hidden = h.hidden = true;
+});
+
+/* ---- KÄSMU: the captains' village, at dusk ---- */
+const HOUSE_COOL = { wall: C.m2, board: C.m1, trim: C.m4, roof: C.m1, roofHi: C.m3 };
+room({
+  id: 'ch2_kasmu', ch: 2, w: 1200, minX: 30, maxX: 1170, entry: { left: 60, right: 1140 },
+  exits: { left: { to: 'ch2_lower', entry: 'right' }, right: { to: 'ch2_yard', entry: 'left' } },
+  paint(L) {
+    const r = mulberry(77), g = L.wall, d = L.deep;
+    ch2Far(L.far, L.far.canvas.width);
+    for (let x = 30; x < d.canvas.width; x += 170) {                                                 // the village behind: sheds and houses, a few windows lit
+      const w = 70 + Math.floor(r() * 50), h = 44 + Math.floor(r() * 26);
+      outHouse(d, x, w, h, { wall: C.m1, board: C.m0, trim: C.m2, roof: C.m0, roofHi: C.m2, windows: [[12, 14, 10, 12, r() < 0.5], [w - 26, 14, 10, 12, r() < 0.3]] });
+      rect(d, x - 40, FLOOR_Y - 60, 2, 60, C.m2); for (let k = 0; k < 8; k++) px(d, x - 39 + (k % 2 ? 3 : -3), FLOOR_Y - 56 + k * 6, C.m2);          // a mast between the houses
+    }
+    rect(d, 0, FLOOR_Y - 2, d.canvas.width, 2, C.m0);
+    outGround(g, 0, 1200, PAL.shore, 5);
+    for (let x = 0; x < 1200; x += 3) rect(g, x, FLOOR_Y + 8 + ((x * 7) % 5), 2, 1, C.gnd3);                                                         // the path, worn pale
+    rect(g, 0, FLOOR_Y - 26, 56, 26, C.dcIron2); rect(g, 0, FLOOR_Y - 26, 56, 1, C.dcIronHi); for (let i = 0; i < 6; i++) rect(g, 6 + i * 9, FLOOR_Y - 5 - i * 4, 50 - i * 9, 2, C.dcIron4);   // the foot of the gangway
+    rect(g, 116, FLOOR_Y - 52, 3, 52, C.shelfWood); rect(g, 100, FLOOR_Y - 58, 44, 12, C.shelfWood); rect(g, 100, FLOOR_Y - 58, 44, 1, C.shelfHi);     // the signpost
+    for (const [ox, w] of [[5, 5], [12, 3], [17, 5], [24, 6], [32, 7]]) rect(g, 100 + ox, FLOOR_Y - 54, w, 4, C.paper);
+    outBoulder(g, 190, 46, 30); outBoulder(g, 232, 24, 14);
+    for (let i = 0; i < 46; i++) { const k = i / 45, yy = FLOOR_Y - Math.round(Math.sin(k * Math.PI) * 22); rect(g, 300 + i * 2, yy, 2, FLOOR_Y - yy, i % 9 ? C.shelfWood : C.shelfDark); px(g, 300 + i * 2, yy, C.shelfHi); }   // a boat, keel up
+    rect(g, 296, FLOOR_Y - 3, 100, 3, C.shelfDark);
+    for (const x of [470, 560]) rect(g, x, FLOOR_Y - 56, 3, 56, C.shelfWood);                                                                         // nets drying on a rack
+    rect(g, 466, FLOOR_Y - 56, 102, 2, C.shelfHi);
+    for (let x = 474; x < 560; x += 5) for (let y = FLOOR_Y - 52; y < FLOOR_Y - 10; y += 5) { px(g, x + ((y >> 2) % 2) * 2, y, C.m4); px(g, x + 2, y + 2, C.m3); }
+    for (const x of [486, 512, 540]) kitDisc(g, x, FLOOR_Y - 12, 3, C.cork);
+    outHouse(g, 640, 120, 74, Object.assign({ windows: [[14, 20, 16, 18, true], [84, 20, 16, 18, false]], door: 48 }, HOUSE_COOL));                    // a captain's house
+    outGeraniums(g, 652, FLOOR_Y - 34, 20);
+    outFence(g, 780, 1010, C.m3, C.mHi);
+    for (const x of [820, 905, 960]) outBirch(g, x, 96 + ((x * 3) % 30), r);
+    outBoulder(g, 1040, 60, 40);
+    rect(g, 1140, FLOOR_Y - 34, 4, 34, C.m4); rect(g, 1180, FLOOR_Y - 34, 4, 34, C.m4); rect(g, 1138, FLOOR_Y - 38, 48, 4, C.m3);                      // Leida's gate
+    for (const x of [60, 500, 900, 1300]) outBirch(L.fore, x, 180, r);
+    for (let x = 0; x < L.near.canvas.width; x += 380) { outBoulder(L.near, x + 40, 90, 20); }
+    for (let x = 0; x < L.near.canvas.width; x += 7) rect(L.near, x, 262 - ((x * 13) % 9), 1, 8 + ((x * 13) % 9), C.dcDark);
+  },
+  onEnter() { actor('patu').hidden = !!G.flags.patu || !!G.done['fight-haldjas']; },
+  light: { dark: 0.34, aura: 72, lights: (camX) => [[662 - camX, FLOOR_Y - 46, 60, 0.7, 0.2], [240 - camX, 80, 200, 0.3, 0.2], [900 - camX, 80, 220, 0.3, 0.2]] },
+  glow(camX, t) { softGlow(662 - camX, FLOOR_Y - 46, 34, C.dcWarm, 0.22); for (let i = 0; i < 26; i++) { const u = (t * 0.03 + i * 0.13) % 1; rect(ctx, Math.round(u * 1400 - 100 - camX * 0.6), 100 + (i * 17) % 60, 40 + (i % 5) * 12, 1, ca(C.dcMoon, 0.05)); } },   // sea fog, drifting in
+  actors: [{ id: 'patu', x: 1120, draw: (g, cx, fl, t) => { g.save(); g.translate(cx, fl); drawPatu(g, t); g.restore(); } }],
+  props: [
+    { id: 'ks-sign', x: 122, y: 112, text: D2.ksSign },
+    { id: 'ks-boulder', x: 213, y: 140, text: D2.ksBoulder },
+    { id: 'ks-boat', x: 346, y: 150, text: D2.ksBoat },
+    { id: 'ks-nets', x: 517, y: 116, text: D2.ksNets },
+    { id: 'ks-patu', x: 1120, y: 150, when: () => !G.flags.patu && !G.done['fight-haldjas'], text: D2.ksPatu },
+  ],
+  treats: [{ id: 'piparkook', x: 372, y: FLOOR_Y - 20, name: 'Piparkook', note: D2.treatPiparkook, kind: 'bun', a: C.kCopperRim, b: C.pipBody }],
+});
+
+/* ---- LEIDA'S YARD: the Haldjas's ground ---- */
+const YARD = { lamps: [100, 205, 310], lampY: 128, hearthX: 56, altarX: 160, panX: 236, doorX: 424 };
+function drawYardHearth(sx, fire, t) {                     // a fieldstone summer hearth; fire 0 to 3
+  rect(ctx, sx - 16, FLOOR_Y - 26, 32, 26, C.m3); rect(ctx, sx - 16, FLOOR_Y - 26, 32, 1, C.mHi); rect(ctx, sx - 18, FLOOR_Y - 30, 36, 4, C.m4);
+  for (const [ox, oy] of [[-12, -20], [-2, -22], [8, -19], [-8, -8], [6, -7]]) rect(ctx, sx + ox, FLOOR_Y + oy, 7, 4, C.m2);
+  rect(ctx, sx - 9, FLOOR_Y - 16, 18, 16, C.m0);
+  if (fire > 0) { for (let i = 0; i < fire; i++) drawFlame(sx - 4 + i * 4, FLOOR_Y - 3 - (i % 2) * 2, flick(t, i * 3) * (0.7 + fire * 0.15)); rect(ctx, sx - 7, FLOOR_Y - 3, 14, 3, C.dcWarm); }
+  else { rect(ctx, sx - 6, FLOOR_Y - 3, 12, 2, C.m1); px(ctx, sx - 2, FLOOR_Y - 4, C.m2); }
+}
+function drawPanAt(sx, y) {                                // Leida's cast-iron pan
+  rect(ctx, sx - 9, y, 18, 5, C.neutralBase); rect(ctx, sx - 9, y, 18, 1, C.tin); rect(ctx, sx + 9, y + 1, 10, 2, C.neutralBase); px(ctx, sx - 6, y + 1, C.tinHi);
+}
+room({
+  id: 'ch2_yard', ch: 2, w: 480, minX: 24, maxX: 450, entry: { left: 46, right: 420 },
+  exits: { left: { to: 'ch2_kasmu', entry: 'right' }, right: { to: 'ch2_cottage', entry: 'left', gate: () => (G.done.ch2_leida_meets ? null : D2.gateYard) } },
+  paint(L) {
+    const r = mulberry(31), g = L.wall;
+    ch2Far(L.far, L.far.canvas.width);
+    for (const x of [20, 96, 250]) outBirch(L.deep, x, 110 + (x % 40), r);
+    rect(L.deep, 0, FLOOR_Y - 12, 480, 12, C.m0);
+    outGround(g, 0, 480, PAL.shore, 9);
+    outFence(g, 0, 40, C.m3, C.mHi);
+    outHouse(g, 350, 140, 84, Object.assign({ windows: [[14, 26, 22, 20, true]], door: 62 }, HOUSE_COOL));
+    outGeraniums(g, 362, FLOOR_Y - 36, 28);
+    for (const x of YARD.lamps) { rect(g, x - 1, YARD.lampY + 7, 3, FLOOR_Y - YARD.lampY - 7, C.m4); rect(g, x - 4, FLOOR_Y - 2, 9, 2, C.m3); }       // lantern posts
+    rect(g, YARD.altarX - 18, FLOOR_Y - 8, 36, 8, C.m3); rect(g, YARD.altarX - 18, FLOOR_Y - 8, 36, 1, C.mHi); rect(g, YARD.altarX - 14, FLOOR_Y - 10, 28, 2, C.m4);   // the flat stone by the path
+    rect(g, YARD.altarX - 6, FLOOR_Y - 14, 12, 4, C.kCopperRim); rect(g, YARD.altarX - 6, FLOOR_Y - 14, 12, 1, C.kCopperHi);                              // and its bowl
+    for (let i = 0; i < 5; i++) { rect(g, 268 + i * 9, FLOOR_Y - 8, 8, 8, C.shelfWood); kitDisc(g, 272 + i * 9, FLOOR_Y - 4, 3, C.shelfHi); }           // the woodpile
+    for (let i = 0; i < 4; i++) { rect(g, 273 + i * 9, FLOOR_Y - 16, 8, 8, C.shelfWood); kitDisc(g, 277 + i * 9, FLOOR_Y - 12, 3, C.shelfHi); }
+    outBirch(L.fore, 470, 190, r);
+    for (let x = 0; x < L.near.canvas.width; x += 7) rect(L.near, x, 262 - ((x * 13) % 9), 1, 8 + ((x * 13) % 9), C.dcDark);
+  },
+  onEnter() { actor('leida').hidden = true; },
+  light: { dark: 0.42, aura: 72, lights: (camX, t) => { const L = [[373 - camX, FLOOR_Y - 48, 50, 0.7, 0.2]]; if (G.done['fight-haldjas']) { for (const x of YARD.lamps) L.push([x - camX, YARD.lampY, 54, 0.75 * flick(t, x), 0.2]); L.push([YARD.hearthX - camX, FLOOR_Y - 10, 60, 0.8, 0.2]); } return L; } },
+  live(camX, t) {
+    const won = !!G.done['fight-haldjas'];
+    if (!F.on) { for (const x of YARD.lamps) PROP_ART.lantern({ x, y: YARD.lampY, lit: won }, Math.round(x - camX), t); drawYardHearth(Math.round(YARD.hearthX - camX), won ? 3 : 0, t); }
+  },
+  glow(camX, t) {
+    softGlow(373 - camX, FLOOR_Y - 48, 30, C.dcWarm, 0.22);
+    if (G.done['fight-haldjas']) {                         // she has gone gold, and keeps to the stone
+      softGlow(YARD.altarX - camX, FLOOR_Y - 30, 30, C.haldGold, 0.2);
+      drawHaldjas(ctx, YARD.altarX - camX, FLOOR_Y + 6, t * 0.6);
+    }
+  },
+  actors: [{ id: 'leida', name: 'LEIDA', draw: drawLeida, x: YARD.doorX, face: -1, hidden: true }],
+  props: [
+    { id: 'yd-stone', x: YARD.altarX, y: 158, text: () => (G.done['fight-haldjas'] ? D2.ydStoneAfter : D2.ydStone) },
+    { id: 'yd-wood', x: 290, y: 156, text: D2.ydWood },
+    { id: 'yd-geraniums', x: 376, y: 128, text: D2.ydGeraniums },
+  ],
+  triggers: [{ fight: 'haldjas', x0: 64, x1: 480 }],
+});
+
+/* The Haldjas: the house-spirit of Leida's family, a cloud of sparks with no body. She is not wicked; she thinks
+   Pip is. Nothing Pip does can hurt her. He shows her what he is by looking after the house, in three ways:
+     Phase 1  light the three lanterns on the path      (slip in, Space: light)
+     Phase 2  stoke the cold summer hearth, three times  (slip in, Space: blow)
+     Phase 3  ring the family's pan while she is still   (slip in, Space: ring); it hums when she can hear it
+   Her attacks, each with its tell:
+     the sweep  she bunches at one edge, and a dotted line shows its height: low (float over it) or high (stay down)
+     the rain   she rises, and three patches of ground glow: stand between them
+   A sweep is aimed at wherever Pip is, on the floor, in the air or inside a lantern. */
+const HD = { L: 20, R: 460, lowY: FLOOR_Y - 14, highY: FLOOR_Y - 52, restX: 240, restY: 96, tellSweep: 0.6, tellRain: 0.7, sweepV: 500, rest: 1.4, rainFor: 0.6 };
+function sfxGust()  { fxNoise(0.5, 0.2, 1200, 0.7); fxTone('sine', 300, 900, 0.5, 0.06); }
+function sfxChime() { fxTone('triangle', 1320, 1320, 0.3, 0.1); fxTone('triangle', 1760, 1760, 0.3, 0.07, 0.1); }
+function sfxPanRing() { fxTone('triangle', 620, 600, 0.7, 0.2); fxTone('sine', 1240, 1200, 0.5, 0.08); }
+function sfxPanDull() { fxTone('square', 140, 120, 0.08, 0.1); }
+function hdHeat() { return clamp(1 - ((F.phase - 1) + F.marks / F.def.need) / F.def.phases, 0, 1); }
+function hdMark() { F.B.flinch = 0.5; if (fightMark()) { F.v.rain = null; fightSet('soften'); } }
+fight({
+  id: 'haldjas', ch: 2, phases: 3, need: 3, music: 'monsterB', after: 'ch2_leida_meets',
+  arena: { camX: 0, minX: 24, maxX: 440, start: 46 },
+  boss: () => ({ x: YARD.altarX, y: FLOOR_Y - 6, flinch: 0, gold: 0 }),
+  props: () => YARD.lamps.map((x, i) => ({ id: 'lantern' + i, kind: 'lantern', x, y: YARD.lampY, w: 12, h: 18, reach: 30, trick: 'light',
+      onTrick(p) { if (p.lit) return; p.lit = true; p.locked = true; sfxChime(); puff(p.x, p.y, 8, C.dcFlameTip, 50); hdMark(); } }))
+    .concat([
+      { id: 'hearth', x: YARD.hearthX, y: FLOOR_Y - 12, w: 30, h: 26, reach: 30, trick: 'blow', locked: true, fire: 0, draw(p, sx, t) { drawYardHearth(sx, p.fire, t); },
+        onTrick(p) { p.fire++; p.spent = 1.3; sfxGust(); puff(p.x, p.y, 10, C.dcFlame, 60); hdMark(); } },
+      { id: 'pan', x: YARD.panX, y: FLOOR_Y - 5, w: 22, h: 10, reach: 28, trick: 'ring', locked: true, draw(p, sx) { drawPanAt(sx, FLOOR_Y - 5 - (p.busy > 0 ? 3 : 0)); },
+        onTrick(p) { p.busy = 0.3; p.spent = 0.9; if (F.state === 'p0_rest') { sfxPanRing(); puff(p.x, p.y - 4, 6, C.haldGold, 40); hdMark(); } else sfxPanDull(); } },
+    ]),
+  begin(resume) {
+    const B = F.B;
+    Object.assign(F.v, { lane: 'low', dir: 1, n: 0, rain: null, fromX: 0, fromY: 0 });
+    B.vis = true;
+    if (resume) { B.x = HD.restX; B.y = HD.restY; F.v.showMarks = true; fightSet('p0_rest'); }
+    else { FREEZE.on = true; fightSet('intro_rise'); }
+  },
+  phaseStart(n) {
+    for (const p of PROPS) { if (p.id === 'hearth') p.locked = n !== 2; if (p.id === 'pan') p.locked = n !== 3; }
+    fightSet('p0_rest');
+  },
+  finish() { F.v.showMarks = false; F.v.fromX = F.B.x; F.v.fromY = F.B.y; fightSet('exit_gold'); },
+  cheat() {                                                // the walk does the phase's own trick, through the prop's own code
+    if (F.state !== 'p0_rest') return false;
+    const p = F.phase === 1 ? PROPS.find(q => q.kind === 'lantern' && !q.lit) : PROPS.find(q => q.id === (F.phase === 2 ? 'hearth' : 'pan'));
+    if (!p) return false;
+    p.spent = 0; p.onTrick(p);
+    return true;
+  },
+  tick(dt) { const B = F.B; if (B.flinch > 0) B.flinch -= dt; },
+  states: {
+    intro_rise(dt, t) {                                    // she lifts out of the flat stone, a spark at a time
+      const B = F.B, k = Math.min(1, t / 1.8), e = k * k * (3 - 2 * k);
+      B.x = YARD.altarX + (HD.restX - YARD.altarX) * e; B.y = FLOOR_Y - 6 + (HD.restY - FLOOR_Y + 6) * e;
+      if (k >= 1) { fightSet('intro_wait'); say('haldjas-intro', [D2.haldjasIntro]); }
+    },
+    intro_wait(dt, t) { if (t > 0.3) { FREEZE.on = false; F.v.showMarks = true; fightSet('p0_rest'); } },
+    p0_rest(dt, t) {                                       // gathered, watching, drifting back to the middle: the only time she can hear the pan
+      const B = F.B, V = F.v;
+      B.x += (HD.restX + Math.sin(UI.clock * 0.9) * 40 - B.x) * Math.min(1, dt * 2.2); B.y += (HD.restY + Math.sin(UI.clock * 1.7) * 8 - B.y) * Math.min(1, dt * 2.2);
+      if (t < HD.rest * (F.phase === 3 ? 1.25 : 1)) return;
+      V.n++;
+      if (F.phase > 1 && V.n % 2 === 0) {                  // the rain: one patch where Pip is, two more beside it
+        const at = POSS.prop ? POSS.prop.x : pip.x, side = at < 240 ? 1 : -1;
+        V.rain = [at, clamp(at + side * 96, 30, 450), clamp(at + side * 192, 30, 450)];
+        sfxChime(); fightSet('p0_tell_rain');
+      } else {                                             // the sweep, at whatever height Pip is
+        V.lane = POSS.prop ? (POSS.prop.y < FLOOR_Y - 30 ? 'high' : 'low') : pip.float.altitude > 10 ? 'high' : 'low';
+        V.dir = pip.x < 240 ? 1 : -1;                      // she starts from the far side, so he sees her coming (1: from the right, moving left)
+        V.fromX = B.x; V.fromY = B.y;
+        sfxGust(); fightSet('p0_tell_sweep');
+      }
+    },
+    p0_tell_sweep(dt, t) {                                 // TELL: she bunches at one edge, and a dotted line shows the height
+      const B = F.B, V = F.v, T = HD.tellSweep * tellK(), k = Math.min(1, t / (T * 0.7)), e = k * k * (3 - 2 * k);
+      B.x = V.fromX + ((V.dir > 0 ? HD.R : HD.L) - V.fromX) * e; B.y = V.fromY + ((V.lane === 'low' ? HD.lowY : HD.highY) - V.fromY) * e;
+      if (t >= T) fightSet('p0_sweep');
+    },
+    p0_sweep(dt) {                                         // COUNTER: low, float over it; high, keep to the ground
+      const B = F.B, V = F.v;
+      B.x -= V.dir * HD.sweepV * dt;
+      if (Math.random() < 0.7) puff(B.x, B.y, 1, C.haldHot, 30);
+      if (touchesPip(B.x, B.y, 11)) fightHurt();
+      hitPossessed(B.x, B.y, 11);
+      if (V.dir > 0 ? B.x <= HD.L : B.x >= HD.R) fightSet('p0_rest');
+    },
+    p0_tell_rain(dt, t) {                                  // TELL: she rises, and three patches of ground glow
+      const B = F.B;
+      B.x += (HD.restX - B.x) * Math.min(1, dt * 4); B.y += (58 - B.y) * Math.min(1, dt * 4);
+      if (t >= HD.tellRain * tellK()) { sfxGust(); fightSet('p0_rain'); }
+    },
+    p0_rain(dt, t) {                                       // COUNTER: stand between the patches
+      for (const x of F.v.rain) {
+        if (!POSS.prop && Math.abs(pip.x - x) < 14) fightHurt();
+        if (POSS.prop && Math.abs(POSS.prop.x - x) < 16) possEject();
+        if (Math.random() < 0.5) puff(x + (Math.random() - 0.5) * 20, FLOOR_Y - 4, 1, C.haldHot, 20);
+      }
+      if (t >= HD.rainFor) { F.v.rain = null; fightSet('p0_rest'); }
+    },
+    soften(dt, t) {                                        // a phase is done: she shivers, and is a little more gold
+      const B = F.B;
+      B.x += (HD.restX - B.x) * Math.min(1, dt * 3); B.y += (HD.restY - B.y) * Math.min(1, dt * 3) + Math.sin(t * 40) * 0.6;
+      if (t >= 1.5) fightNextPhase();
+    },
+    exit_gold(dt, t) {                                     // she sees him. Gold all through, she goes back to her stone
+      const B = F.B, k = Math.min(1, t / 2.0), e = k * k * (3 - 2 * k);
+      B.gold = k;
+      B.x = F.v.fromX + (YARD.altarX - F.v.fromX) * e; B.y = F.v.fromY + (FLOOR_Y - 40 - F.v.fromY) * e;
+      if (k >= 1) { fightSet('exit_say'); say('pan-after-vision', ['HALDJAS| "Yes. You are made of bonds. Go on, then — bring her her pan."']); }
+    },
+    exit_say(dt, t) { if (t > 0.4) fightWin(); },
+  },
+  lights(camX, L) {
+    const B = F.B;
+    L.push([B.x - camX, B.y, 64, 0.6, 0.2]);
+    for (const p of PROPS) { if (p.lit) L.push([p.x - camX, p.y, 54, 0.75, 0.2]); if (p.fire) L.push([p.x - camX, p.y, 30 + p.fire * 14, 0.8, 0.2]); }
+  },
+  drawBack(camX, t) {
+    const B = F.B, V = F.v, s = F.state;
+    if (s === 'p0_tell_sweep' || s === 'p0_sweep') {       // the lane she will take, dotted from edge to edge
+      const y = V.lane === 'low' ? HD.lowY : HD.highY, on = s === 'p0_sweep' || Math.floor(t * 14) % 2;
+      for (let x = HD.L; x < HD.R; x += 8) rect(ctx, Math.round(x - camX), y, 3, 1, ca(C.haldHot, on ? 0.7 : 0.3));
+      const ex = (V.dir > 0 ? HD.L + 8 : HD.R - 8) - camX; glyph(Math.round(ex), y, V.dir > 0 ? 'left' : 'right', ca(C.haldHot, 0.8));
+    }
+    if (V.rain) for (const x of V.rain) {                  // the patches: glowing while she gathers, burning while it falls
+      const sx = Math.round(x - camX), hot = s === 'p0_rain';
+      softGlow(sx, FLOOR_Y, 20, C.haldHot, hot ? 0.6 : 0.2 + 0.25 * Math.abs(Math.sin(t * 10)));
+      rect(ctx, sx - 13, FLOOR_Y, 26, 1, ca(C.haldHot, 0.8)); rect(ctx, sx - 9, FLOOR_Y + 2, 18, 1, ca(C.haldHot, 0.4));
+      if (hot) for (let i = 0; i < 14; i++) { const u = (t * 3 + i * 0.37) % 1; rect(ctx, sx - 12 + (i * 5) % 24, Math.round(40 + u * (FLOOR_Y - 44)), 1, 4, ca(i % 3 ? C.haldHot : C.dcFlameTip, 0.9)); }
+      else for (let y = 60; y < FLOOR_Y; y += 9) px(ctx, sx, y, ca(C.haldHot, 0.35));
+    }
+    const pan = PROPS.find(p => p.id === 'pan');           // the pan hums when she can hear it
+    if (pan && !pan.locked && !(pan.spent > 0) && s === 'p0_rest') softGlow(Math.round(pan.x - camX), pan.y, 24, C.uiPossess, 0.22 + 0.14 * Math.sin(t * 9));
+  },
+  drawBoss(camX, t) {                                      // the gallery's Haldjas, hotter and quicker the angrier she is
+    const B = F.B, sx = Math.round(B.x - camX + (B.flinch > 0 ? Math.sin(t * 60) * 2 : 0)), heat = Math.max(0, hdHeat() * (1 - B.gold));
+    softGlow(sx, Math.round(B.y), 50, heat > 0.5 ? C.haldHot : C.haldGold, 0.3 + 0.2 * heat);
+    drawHaldjas(ctx, sx, Math.round(B.y) + 42, t * (1 + heat * 2.5));
+    ctx.save(); ctx.translate(sx, Math.round(B.y)); ctx.scale(-0.7, 0.7); drawHaldjas(ctx, 0, 42, t * (1.3 + heat * 2) + 4); ctx.restore();   // and again, smaller and mirrored, so she reads as a body of sparks
+    for (let i = 0; i < Math.round(heat * 12); i++) px(ctx, sx + Math.cos(t * 9 + i * 1.9) * (8 + i), Math.round(B.y) + Math.sin(t * 7 + i * 2.3) * (6 + i * 0.7), C.haldHot);
+  },
+});
+scene('ch2_leida_meets', function* () {                    // the door opens
+  const le = actor('leida');
+  le.hidden = false;
+  yield S.wait(0.6);
+  yield S.say(['Leida’s face does something quiet when she sees the pan. She takes it without asking how.', 'LEIDA| "Oh. Oh, you brought her back. And you brought him."', D2.leidaSees, 'LEIDA| "Come in. I am making kotletid."']);
+  yield S.move(le, YARD.doorX + 20, 50);
+  le.hidden = true;
+});
+
+/* ---- LEIDA'S COTTAGE ---- */
+/* ── archive/game-v1/index.html:15526-15575 ── */
+function drawObjectMemoryPanCinematic(now) {
+  const t = now / 1000;
+  ctx.fillStyle = '#0a0804';
+  ctx.fillRect(0, 0, W, H);
+
+  // Amber memory warmth
+  const mist = ctx.createRadialGradient(W / 2, H / 2, 10, W / 2, H / 2, 150);
+  mist.addColorStop(0,   'rgba(255,160,40,0.22)');
+  mist.addColorStop(0.5, 'rgba(160,80,20,0.10)');
+  mist.addColorStop(1,   'rgba(0,0,0,0)');
+  ctx.fillStyle = mist;
+  ctx.fillRect(0, 0, W, H);
+
+  // Table
+  ctx.fillStyle = '#2a1808';
+  ctx.fillRect(50, 130, 380, 40);
+  ctx.fillStyle = '#3a2010';
+  ctx.fillRect(50, 128, 380, 4);
+
+  // Old woman cooking
+  ctx.fillStyle = '#3a2818';
+  ctx.fillRect(70, 78, 28, 70);
+  ctx.fillStyle = '#c8a060';
+  ctx.fillRect(74, 60, 20, 20);
+  ctx.fillStyle = '#2a3860';
+  ctx.fillRect(70, 50, 26, 14);
+
+  // Pan on stove
+  ctx.fillStyle = '#2a2020';
+  ctx.fillRect(120, 116, 65, 18);
+  ctx.fillStyle = '#3a2a1a';
+  ctx.fillRect(122, 118, 60, 12);
+  const fire = 0.30 + Math.sin(t * 3.5) * 0.15;
+  ctx.fillStyle = `rgba(255,110,30,${fire.toFixed(2)})`;
+  ctx.fillRect(115, 116, 75, 8);
+
+  // Pätu watching
+  ctx.fillStyle = '#3a3830';
+  ctx.fillRect(265, 118, 30, 18);
+  ctx.fillRect(269, 106, 22, 14);
+  ctx.fillStyle = '#ffd84a';
+  ctx.fillRect(271, 110, 4, 3);
+  ctx.fillRect(281, 110, 4, 3);
+
+  ctx.fillStyle = 'rgba(200,165,110,0.85)';
+  ctx.font = 'italic 11px "Special Elite", monospace';
+  ctx.textAlign = 'center';
+  ctx.fillText('Someone has cooked love into this pan for a long time.', W / 2, H - 28);
+  ctx.textAlign = 'left';
+}
+
+/* ── archive/game-v1/index.html:15578 ── */
+const lunchboxCin = { phase: 'A', elapsed: 0 };
+
+/* ── archive/game-v1/index.html:15580-15655 ── */
+function drawLunchboxTasteCinematic(now) {
+  const t = now / 1000;
+  lunchboxCin.elapsed = t;
+
+  ctx.fillStyle = '#0c0e10';
+  ctx.fillRect(0, 0, W, H);
+
+  // Cool blue-white memory mist
+  ctx.fillStyle = `rgba(150,170,190,${(0.10 + Math.sin(t * 0.7) * 0.04).toFixed(2)})`;
+  ctx.fillRect(0, 0, W, H);
+
+  // Ground
+  ctx.fillStyle = '#1a1c14';
+  ctx.fillRect(0, 142, W, H - 142);
+  ctx.fillStyle = '#22201a';
+  ctx.fillRect(0, 140, W, 4);
+
+  // School building (left)
+  ctx.fillStyle = '#1a1408';
+  ctx.fillRect(0, 48, 175, 94);
+  ctx.fillStyle = '#141008';
+  ctx.fillRect(0, 48, 175, 14);
+
+  // Birch trees
+  ctx.fillStyle = '#c0b8a8';
+  ctx.fillRect(355, 72, 3, 68);
+  ctx.fillRect(395, 62, 3, 78);
+  ctx.fillStyle = 'rgba(170,180,160,0.10)';
+  for (let l = 0; l < 4; l++) {
+    ctx.fillRect(345 + l * 13, 72 + l * 9, 28 - l * 4, 7);
+    ctx.fillRect(390 + l * 11, 64 + l * 9, 26 - l * 4, 6);
+  }
+
+  // Step
+  ctx.fillStyle = '#2a2820';
+  ctx.fillRect(115, 130, 110, 12);
+  ctx.fillStyle = '#302e24';
+  ctx.fillRect(115, 128, 110, 4);
+
+  // Young Leida (left, blue-scarved)
+  ctx.fillStyle = '#2a2430';
+  ctx.fillRect(155, 98, 24, 46);
+  ctx.fillStyle = '#c0a068';
+  ctx.fillRect(160, 80, 14, 20);
+  ctx.fillStyle = '#3a5080';
+  ctx.fillRect(156, 74, 18, 11);
+  ctx.fillRect(153, 80, 5, 16);
+  ctx.fillRect(174, 80, 5, 16);
+  // Tin pail
+  ctx.fillStyle = '#3a3828';
+  ctx.fillRect(162, 112, 12, 8);
+  ctx.fillStyle = '#4a4a38';
+  ctx.fillRect(163, 112, 10, 3);
+
+  // Thin boy
+  ctx.fillStyle = '#2a2820';
+  ctx.fillRect(200, 102, 16, 42);
+  ctx.fillStyle = '#c0a060';
+  ctx.fillRect(202, 84, 12, 20);
+  ctx.fillStyle = '#3a3020';
+  ctx.fillRect(200, 76, 14, 10);
+
+  // Meatball being passed
+  ctx.fillStyle = '#8a5030';
+  ctx.beginPath();
+  ctx.arc(190, 115, 5, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = 'rgba(155,175,195,0.90)';
+  ctx.font = 'italic 11px "Special Elite", monospace';
+  ctx.textAlign = 'center';
+  const line = t < 4.5 ? '"My mother always packs two. Take it."'
+                        : 'They sit on the cold step. The birches move.';
+  ctx.fillText(line, W / 2, H - 28);
+  ctx.textAlign = 'left';
+}
+
+/* Chapter 2 on its wooden plate: kotletid browned in butter, potatoes with dill, a spoon of sour cream, a little pickle. */
+function foodKotletid(g, cx, cy) {
+  for (const [ox, oy] of [[-78, -22], [-40, -30], [-6, -24], [-58, 0], [-20, 4]]) {     // five cutlets
+    const x = cx + ox, y = cy + oy;
+    kitEllipse(g, x + 2, y + 5, 21, 11, ca(C.gal0, 0.4));
+    kitEllipse(g, x, y + 2, 20, 11, C.kotletDeep); kitEllipse(g, x, y, 20, 10, C.kotlet); kitEllipse(g, x - 3, y - 3, 13, 5, C.kotletHi);
+    for (let i = 0; i < 9; i++) px(g, x - 12 + ((i * 7) % 24), y - 4 + ((i * 5) % 9), i % 2 ? C.kotletDeep : C.kCopperHi);      // the crust
+    rect(g, x - 8, y - 6, 7, 1, C.echoHi); px(g, x + 4, y - 5, C.echoHi);                                                    // butter, shining
+  }
+  for (const [ox, oy, rx] of [[44, -24, 15], [72, -8, 16], [42, 2, 14]]) {              // boiled potatoes, split, with dill
+    const x = cx + ox, y = cy + oy;
+    kitEllipse(g, x + 1, y + 4, rx + 1, 10, ca(C.gal0, 0.35));
+    kitEllipse(g, x, y + 1, rx, 10, C.potatoDeep); kitEllipse(g, x, y, rx, 9, C.potato); kitEllipse(g, x - 2, y - 3, rx - 5, 4, C.potatoHi);
+    for (let i = 0; i < 7; i++) px(g, x - 8 + ((i * 5) % 17), y - 4 + ((i * 3) % 8), i % 2 ? C.dill : C.herbDark);
+    rect(g, x - 4, y + 2, 9, 1, C.dcFlame);                                                                                // butter
+  }
+  kitEllipse(g, cx + 84, cy + 20, 20, 8, ca(C.gal0, 0.3));                               // sour cream
+  kitEllipse(g, cx + 82, cy + 17, 19, 8, C.cloth); kitEllipse(g, cx + 82, cy + 15, 19, 8, C.ringWhite); kitEllipse(g, cx + 80, cy + 13, 11, 3, C.pipBody);
+  for (let i = 0; i < 5; i++) px(g, cx + 74 + i * 4, cy + 14 + (i % 2), C.dill);
+  for (let i = 0; i < 6; i++) {                                                          // pickled cucumber
+    const x = cx - 86 + i * 12, y = cy + 26 - Math.round(Math.sin(i * 0.6) * 3);
+    kitEllipse(g, x, y + 1, 8, 4, C.jarGreen); kitEllipse(g, x, y, 7, 3, C.pickle); kitEllipse(g, x, y, 3, 1, C.pickleHi);
+  }
+}
+room({
+  id: 'ch2_cottage', ch: 2, w: 480, minX: 24, maxX: 456, entry: { left: 50, right: 430 },
+  music: () => (G.flags.meal2 ? 'chefs' : 'none'),
+  exits: {},                                               // the door is behind him until the chapter ends at it; it always says why
+  blocked: { left: () => (G.flags.promise ? null : G.flags.meal2 ? D2.gateCottagePatu : D2.gateCottageEarly) },
+  noPatu: true,                                            // she is drawn here by the room itself, at Leida's feet or at the door
+  paint(L) {
+    const r = mulberry(88), g = L.wall;
+    ch2Far(L.far, L.far.canvas.width);
+    kitInterior(g, 0, 480, PAL.cabin, { seed: 61, cover: 'panel', floor: 'boards', wear: 0.04 });
+    rect(g, 56, FLOOR_Y - 70, 52, 70, C.m4); rect(g, 56, FLOOR_Y - 70, 52, 2, C.mHi); rect(g, 58, FLOOR_Y - 66, 48, 30, C.m3);                 // the tiled stove, floor to shoulder
+    for (let y = FLOOR_Y - 64; y < FLOOR_Y - 38; y += 9) for (let x = 60; x < 104; x += 11) { rect(g, x, y, 9, 7, C.m4); px(g, x, y, C.mHi); }
+    rect(g, 66, FLOOR_Y - 30, 32, 22, C.gal0); rect(g, 68, FLOOR_Y - 28, 28, 18, C.warmBgDeep); rect(g, 70, FLOOR_Y - 14, 24, 4, C.dcWarm); rect(g, 74, FLOOR_Y - 17, 6, 3, C.dcFlame); rect(g, 86, FLOOR_Y - 18, 5, 4, C.dcFlame);
+    rect(g, 78, 20, 8, FLOOR_Y - 90, C.m3); rect(g, 78, 20, 1, FLOOR_Y - 90, C.mHi);                                                           // its pipe
+    rect(g, 60, FLOOR_Y - 76, 44, 6, C.neutralBase); rect(g, 60, FLOOR_Y - 76, 44, 1, C.tin); rect(g, 104, FLOOR_Y - 75, 12, 2, C.neutralBase);   // the hob, and a place for a pan
+    kitTable(g, 292, FLOOR_Y, 186);
+    kitStool(g, 226, FLOOR_Y); kitStool(g, 350, FLOOR_Y);
+    rect(g, 388, FLOOR_Y - 44, 4, 44, C.shelfWood); rect(g, 388, FLOOR_Y - 44, 22, 3, C.shelfHi); rect(g, 392, FLOOR_Y - 20, 18, 3, C.shelfHi); rect(g, 406, FLOOR_Y - 20, 3, 20, C.shelfWood); rect(g, 388, FLOOR_Y - 58, 3, 16, C.shelfWood);   // the husband's chair
+    kitWindow(g, 330, 46, 78, 56, PAL.cabin);
+    outGeraniums(g, 332, 104, 74);
+    kitHangingPots(g, 150, 196, 40);
+    for (let i = 0; i < 5; i++) { rect(g, 126 + i * 4, 22, 1, 10, C.twine); rect(g, 124 + i * 4, 32, 5, 12 + (i % 2) * 4, i % 2 ? C.herb : C.herbDark); }   // herbs, drying
+    kitFrame(g, 204, 58, 30, 24, (gg, x, y, w, h) => { rect(gg, x, y, w, h, C.paper); rect(gg, x + 6, y + 6, 7, 12, C.bCoat); rect(gg, x + 16, y + 8, 7, 10, C.printSky); px(gg, x + 9, y + 4, C.jSkin); px(gg, x + 19, y + 6, C.jSkin); });   // a wedding photograph
+    kitShelf(g, 420, 96, 44); kitJarRow(g, 424, 96, 5, r);
+    softGlowOn(g, 82, FLOOR_Y - 14, 90, C.dcWarm, 0.14);
+    kitFloorFade(g, 0, 480);
+    rect(L.near, 0, 250, 90, 20, C.dcDark); rect(L.near, 0, 250, 90, 1, C.m1);
+  },
+  onEnter() {
+    const le = actor('leida');
+    le.x = G.flags.cooked ? 262 : 124; le.face = G.flags.cooked ? 1 : -1;
+  },
+  light: { dark: 0.36, aura: 72, lights: (camX, t) => [[82 - camX, FLOOR_Y - 18, 110, 0.85 * flick(t, 2), 0.2], [369 - camX, 74, 60, 0.5, 0.3], [292 - camX, 130, 80, 0.4, 0.2]] },
+  live(camX, t) {
+    drawPatuAt((G.flags.promise ? 60 : 300) - camX, FLOOR_Y, t, G.flags.promise ? -1 : 1);     // Pätu: at Leida's feet, then waiting at the door
+    if (G.flags.cooked && !G.flags.meal2) { const sx = Math.round(292 - camX); rect(ctx, sx - 12, FLOOR_Y - 33, 24, 3, C.kCopper); rect(ctx, sx - 12, FLOOR_Y - 33, 24, 1, C.kCopperHi); for (const ox of [-7, 0, 7]) { rect(ctx, sx + ox - 3, FLOOR_Y - 36, 6, 3, C.kotlet); px(ctx, sx + ox - 1, FLOOR_Y - 37, C.kotletHi); } }   // the plate, on the table
+    drawPanAt(Math.round(82 - camX), FLOOR_Y - 81);                                           // the pan, home on its hob
+  },
+  glow(camX, t) { softGlow(82 - camX, FLOOR_Y - 16, 36, C.dcWarm, 0.3 * flick(t, 2)); },
+  actors: [{ id: 'leida', name: 'LEIDA', draw: drawLeida, x: 124, face: -1 }],
+  props: [
+    { id: 'ct-stove', x: 96, y: 96, when: () => !G.flags.cooked, scene: 'ch2_cook' },
+    { id: 'ct-plate', x: 292, y: 136, down: true, when: () => !!G.flags.cooked && !G.flags.meal2, scene: 'ch2_meal' },
+    { id: 'ct-leida', x: 262, y: 112, when: () => !!G.flags.meal2, again: () => !G.flags.heLiked, scene: () => (G.flags.heLiked ? null : 'ch2_he_liked'), text: D2.ctLeida },
+    { id: 'ct-patu', x: 300, y: 152, when: () => !!G.flags.heLiked && !G.flags.promise, scene: 'ch2_promise' },
+    { id: 'ct-chair', x: 398, y: 118, text: D2.ctChair },
+    { id: 'ct-window', x: 369, y: 42, text: D2.ctWindow },
+    { id: 'ct-photo', x: 219, y: 52, text: D2.ctPhoto },
+  ],
+  treats: [{ id: 'kringel', x: 442, y: 90, name: 'Kringel', note: D2.treatKringel, kind: 'bun', a: C.kCopper, b: C.pipBody }],
+  triggers: [{ scene: 'ch2_altar', x0: 0, x1: 150, when: () => !!G.flags.promise && !G.flags.patu }],
+});
+scene('ch2_cook', function* () {                           // two questions at the stove; a wrong answer is only asked again
+  for (;;) {
+    yield S.ask(['LEIDA| "What goes in first, Pip — the egg and breadcrumbs, or the butter?"'], ['Mix the egg and breadcrumbs into the meat.', 'Add the butter to the pan first.']);
+    if (S.answer === 0) break;
+    yield S.say(['LEIDA| "Not yet, Pip. The butter waits. Watch."']);
+  }
+  yield S.say(['LEIDA| "Yes. Wet hands — so it doesn’t stick."']);
+  for (;;) {
+    yield S.ask(['LEIDA| "Now — when is the pan ready? You will smell it."'], ['When it smells of butter, just before it catches.', 'When it starts smoking.']);
+    if (S.answer === 0) break;
+    yield S.say(['LEIDA| "Too late then. Butter burns. Try again."']);
+  }
+  yield S.say(['LEIDA| "There. Now lay them in. Gently."', 'The meatballs go in four at a time. The sound is everything.']);
+  const le = actor('leida');
+  le.face = 1;
+  yield S.move(le, 262, 60);
+  G.flags.cooked = true;
+});
+scene('ch2_meal', function* () {
+  setMusic('chefs');
+  yield S.say(['LEIDA| "Sit, Pip. Eat."', 'Wooden plate. Sour cream. Potatoes. The table is long. The window full of geraniums.']);
+  vigTo((g, t) => dishView(g, t, foodKotletid, true));
+  yield S.wait(0.9);
+  yield S.press('ArrowDown', D1.hintBite);
+  playEatSfx();
+  yield S.say(['Pip takes a bite.']);
+  yield S.fade(1, 0.4);
+  lunchboxCin.phase = 'A';
+  cine(drawLunchboxTasteCinematic);
+  yield S.fade(0, 0.6);
+  yield S.say(['*The cottage falls away.', 'Winter. A wooden schoolhouse. A thin boy in a too-light jacket, sitting alone on a step.', 'The girl with the tin pail walks to him and sits down without asking.']);
+  yield S.press('ArrowDown', D1.hintBite);
+  playEatSfx();
+  yield S.say(['LEIDA| “My mother always packs two. Take it.”', 'He takes it carefully, the way someone eats who has learned not to rush food.', '*They sit on the step. The wind moves in the birches. No words. Just the warmth of a meatball passed between cold hands.']);
+  yield S.fade(1, 0.5);
+  vigHide();
+  G.flags.meal2 = true;
+  if (G.meals.indexOf(2) < 0) G.meals.push(2);
+  gainStrength(100);
+  yield S.fade(0, 0.6);
+});
+scene('ch2_he_liked', function* () {
+  yield S.say(['LEIDA| "He liked them too."', 'She does not explain further. The husband’s chair is empty. It has been empty a long time.']);
+  G.flags.heLiked = true;
+});
+scene('ch2_promise', function* () {
+  yield S.say(['Pätu walks to the door. She turns. She meows.', 'Pip kneels beside her.', 'PIP| "I’ll protect you, Pätu. As long as you choose to come aboard."']);
+  G.flags.promise = true;
+});
+scene('ch2_altar', function* () {                          // seen from the doorway: Leida's thanks to the old friend at the stone
+  const le = actor('leida');
+  le.face = -1;
+  yield S.move(le, 96, 70);
+  yield S.say(['Leida steps outside with a small wrapped meatball.', 'She places it in the bowl on the flat stone near the path.', 'LEIDA| "Thank you, old friend. For watching over her. For watching over them."', 'The Haldjas’s sparkles thicken at the altar. She accepts the offering. She stays with Leida.']);
+  yield S.press('ArrowLeft', D2.hintGo);
+  yield S.say(['Pätu walks to the door. She does not look back.']);
+  yield S.fade(1, 0.8);
+  G.flags.patu = true;                                     // from here she walks with Pip
+  endChapter();
+});
+
+chapter({ n: 2, num: 'II', place: 'KÄSMU', sub: 'the captain’s village', room: 'ch2_lower', entry: 'start', handoff: D2.handoff, dish: D2.dish, recipe: 'recipe-kotletid', memory: D2.memory });
 /* @@CHAPTERS@@ — each chapter is added above this line */
 
 /* =====================================================================

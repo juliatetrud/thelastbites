@@ -10,14 +10,23 @@ addendum at its end), not from memory. Update this file after every stage.
 | 0 | Canon and setup | **Done** 2026-11-28 |
 | 1 | Engine, title screen, credits shell | **Done** 2026-11-28 |
 | 2 | Chapter 1, Bergen / the ship | **Done** 2026-11-28 |
-| 3 | Chapter 2, Käsmu | Next |
-| 4 | Chapter 3, Southampton | — |
+| 3 | Chapter 2, Käsmu | **Done** 2026-11-28 |
+| 4 | Chapter 3, Southampton | Next |
 | 5 | Chapter 4, Istanbul, and the chant | — |
 | 6 | Chapter 5, Saldanha Bay | — |
 | 7 | Chapter 6, Kolonodale | — |
 | 8 | Chapter 7, Alter do Chão | — |
 | 9 | Chapter 8, Greenpoint | — |
 | 10 | Whole-game pass | — |
+
+## Stage 3: what was done
+- Chapter 2: rooms `ch2_lower`, `ch2_kasmu`, `ch2_yard` (the fight), `ch2_cottage`; fight `haldjas`; 3 treats. Rulings: C2.
+- New for later chapters: outdoor painters `outSky, outSea, outGround, outHouse, outFence, outBirch, outBoulder, outGeraniums`,
+  palette `PAL.shore`; Pätu as a companion (`G.flags.patu`, a room may set `noPatu`); `dishView(g, t, food, wood)`.
+- `cine(draw)` now gives each old cinematic a clock that starts at zero. A chapter card restarts the four-line count.
+- The old game keeps every cinematic's lines in `CINEMATIC_SCRIPTS` (archive line 8019): look there first for a chapter's memory text.
+- How a chapter is put in: write part files in the scratchpad, copy `game/index.html` aside, `port.py insert` each part at its marker
+  (DRAFT-TEXT, TOKENS, PALETTES, CHARACTERS, CHAPTERS), run `check.py`, then `tools/shot.js` with a new `tools/shots/chN.js`.
 
 ## Stage 2: what was done
 - Chapter 1 is in `game/index.html` (now about 7,600 lines): rooms `ch1_hall`, `ch1_gp`, `ch1_cabin`, `ch1_corridor`, `ch1_junction`

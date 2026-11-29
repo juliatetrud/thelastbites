@@ -7,7 +7,7 @@ moving, is tagged `DRAFT` in `game/index.html`, and stays a draft until Julia ru
 Every DRAFT line of text in the game lives in one table, `DRAFT_TEXT`, near the top of the script, keyed by
 the ids used below, so a ruling is a one-line edit.
 
-Sprint 54 (issue #148). Last updated: stage 2 (Chapter 1), 2026-11-28.
+Sprint 54 (issue #148). Last updated: stage 3 (Chapter 2), 2026-11-28.
 
 ## A. Whole game
 
@@ -26,6 +26,8 @@ Sprint 54 (issue #148). Last updated: stage 2 (Chapter 1), 2026-11-28.
 | A11 | Seal containers | Ch5 Johannes's chutney jar. Ch6 Tirta's sambal jar. Ch7 Joana's dendê oil bottle | "A container from that chapter's kitchen (Claude Code chooses; DRAFT)" |
 | A12 | Recipe links | The old game's eight placeholder addresses, unchanged | `recipes.md` says no real address was ever on record. **Needs Julia's eight real URLs** |
 | A13 | Notebook count on chapter cards | "Notebook · N of 8", counting meals eaten so far | The plan asks for the count; the wording is mine |
+| A14 | The four-line count and chapter cards | A chapter card is a break: the count of lines starts again when it appears, so Henrik's hand-off (up to three lines) can follow a chapter's last scene | The rule says "before the player moves or chooses"; a card is neither, but it is a full stop |
+| A15 | Pätu after Chapter 2 | She walks a few steps behind Pip in every room from then on, and stays out of fights unless a fight calls her in | The bible has her come aboard; the old game drew her only in some rooms |
 
 ## B. Not done, and why
 
@@ -87,4 +89,39 @@ playscript's, word for word; `tools/check.py` compares all 110 playscript lines 
 | C1.23 | Babcia on the bed | The gallery's Babcia, drawn a little higher with the bed's near side over her, so she reads as sitting. No new figure | The gallery has no seated Babcia |
 | C1.24 | Henrik on his stool | The old game's seated Henrik (`drawHenrikSitting`), which the cinematics also use. Standing, he is the gallery's Henrik | The gallery has no seated Henrik |
 | C1.25 | The cinematic pictures | The old game's eight Chapter 1 cinematic drawings are carried over unchanged and held over the room. They show the old kitchen, not the new one | "Port… cinematics". Repainting them is a later pass if you want it |
+
+### C2. Chapter 2, Käsmu (stage 3)
+
+New text is in `DRAFT_TEXT.ch2`. Lines from the old game's Chapter 2 are kept word for word wherever their scene survives.
+
+**The shape of the chapter**
+
+| # | What | Built as (DRAFT) | Why it needed a ruling |
+|---|---|---|---|
+| C2.1 | Why Pip goes ashore | Henrik's hand-off on the card (`handoff`): "Käsmu, Pip. The captains’ village. Leida’s cottage is the one with the geraniums." / "Her old pan is somewhere below decks. I borrowed it nine winters ago. Take it home to her." / "One taste of eight. Go and find the second." | The old game had the Haldjas ask Pip to find the pan. She is now the one who distrusts him, so someone else has to send him. **Henrik having borrowed the pan is my invention** |
+| C2.2 | The lower deck | A wordless walk. The pan is in a locker that rattles now and then; Pip slips into the locker and opens it (possession outside a fight). The old pan-memory cinematic and its three lines follow, then "Pip lifts the pan from behind the pipe…" | Keeps possession in use between fights |
+| C2.3 | The Haldjas is shown before the fight | At the far end of the deck, around Pätu's feet. She says her old first line there: "Not all of you are good. How do I know which one you are?" Then the sparks lift and both go ashore | "Show each creature once before the fight" |
+| C2.4 | Old lines not used | Haldjas: "Leida has lost her old pan. It is somewhere on this ship. Help us find it. We will see what kind of ghost you are." and "You saw her. The spell is done. Go." Narration: "Pip is already carrying it. The pan is warm in his hands." and "Walk left to leave the cottage." | The first two belong to the cooperative Haldjas and the three-doors test; the third to a state that cannot happen now; the fourth is an instruction, replaced by a key hint |
+| C2.5 | **The three-doors sincerity test is cut** | After the meal the chapter goes: "He liked them too." → Pätu's promise → Leida's offering at the stone → Pip and Pätu leave | The fight in the yard is now the Haldjas's test of Pip. A second test after it, made of three long choices, slowed the chapter. The text is in `archive/game-v1/` and can come back |
+| C2.6 | Where the chapter ends | At the cottage door, on "Pätu walks to the door. She does not look back." (after a ← press). Pip cannot leave the cottage earlier; the door says why | The old game walked back through the village |
+
+**The fight**
+
+| # | What | Built as (DRAFT) | Why |
+|---|---|---|---|
+| C2.7 | The Haldjas's trick | She cannot be hurt. Pip shows her what he is by looking after the house. Phase 1: light the three lanterns on the path (slip in, Space). Phase 2: stoke the cold summer hearth three times. Phase 3: ring the family's pan three times while she is still; the pan hums when she can hear it. Gentle mode plays 1 and 2 | The addendum: "show her he means the family no harm, e.g. relight the family hearth or return a lost heirloom" |
+| C2.8 | Her attacks | The sweep: she bunches at one edge and a dotted line shows the height, low (float over it) or high (stay on the ground). It is aimed at wherever Pip is, including inside a lantern. The rain (from phase 2): she rises, three patches of ground glow, sparks fall on them; stand between | Both have a tell of 0.6 s or more, seen and heard |
+| C2.9 | Her lines | Before: `haldjasIntro` "This house is mine to keep. The woman, the cat, the bowl on the stone. Show me what you are, ghost." After, gold, back on her stone, the old game's line: "Yes. You are made of bonds. Go on, then — bring her her pan." | The old line fits the end of the fight exactly |
+| C2.10 | How she looks | The gallery's sparkle cluster, drawn twice for body, with a glow that is hot orange (`haldHot`) while she is angry and hearth gold (`haldGold`) as she softens. Never blood-iron | "She softens to gold" |
+
+**New lines and names**
+
+| # | Key | Text | Why |
+|---|---|---|---|
+| C2.11 | `leidaSees` | Leida: "And I can see you, child. The women of this house always could." | "Each cook gets half a line when first noticing Pip" |
+| C2.12 | Treats (three, all new) | `treatKohuke` Kohuke, a curd bar in chocolate (lower deck) · `treatPiparkook` Piparkook, a gingerbread star (on the upturned boat) · `treatKringel` Kringel, braided cardamom bread (Leida's shelf) | The old game had no treats after Chapter 1. These are ordinary Estonian sweets, not brands |
+| C2.13 | Gate lines | `gateNoPan` "Henrik said to take her pan back. I should find it first." · `gateYard` · `gateCottageEarly` "She said come in. It would be rude to leave before I’ve eaten." · `gateCottagePatu` "Pätu is looking at me. I think she has something to say." | Blocked ways say why |
+| C2.14 | Things to look at | Lower deck: `ldMice`, `ldPlate`, `ldPorthole`. Village: `ksSign`, `ksBoulder`, `ksBoat`, `ksNets`, `ksPatu`. Yard: `ydStone`, `ydStoneAfter`, `ydWood`, `ydGeraniums`. Cottage: `ctLeida`, `ctChair`, `ctWindow`, `ctPhoto` | Three or more per room |
+| C2.15 | Notebook and hint | `dish` "Kodused kotletid"; `memory` "A winter schoolyard. A girl with a tin pail gives a thin boy one of her two meatballs."; `hintGo` "← go with her" | |
+| C2.16 | The meal | Kotletid on a wooden plate with potatoes, sour cream and pickle. The old lunchbox-memory cinematic is carried over unchanged, with its six lines split by one more bite | "Wooden plate. Sour cream. Potatoes." |
 

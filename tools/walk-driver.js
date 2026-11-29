@@ -128,6 +128,18 @@ function walkTo(x) {
   }
   keysHeld[key] = false;
 }
+function crossEdge(room, side) {                           // walk off one side of a room; true if it led somewhere
+  const key = side === 'left' ? 'ArrowLeft' : 'ArrowRight';
+  walkTo(side === 'left' ? room.minX + 20 : room.maxX - 20);
+  for (const k in keysHeld) keysHeld[k] = false;
+  tick(2);                                                 // let go, so the edge takes a fresh press
+  keysHeld[key] = true;
+  for (let i = 0; i < 900 && UI.mode === 'play' && ROOM === room && !dialogue.active && !RUN.it && !F.on; i++) tick(1);
+  keysHeld[key] = false;
+  if (ROOM !== room) { WALK.edges[room.id + ':' + side] = 'crossed'; return true; }
+  if (dialogue.active && dialogue.node && /^gate-/.test(dialogue.node.id) && !WALK.edges[room.id + ':' + side]) WALK.edges[room.id + ':' + side] = '';
+  return false;
+}
 function progressSig() {
   return Object.keys(G.done).length + '/' + JSON.stringify(G.flags) + '/' + G.meals.length + '/' + G.treats.length + '/' + G.jars.length + '/' + G.chapter + '/' + Object.keys(G.seen).length;
 }
@@ -199,16 +211,14 @@ function playThrough() {
     if (!sides.length) throw new Error('Room ' + room.id + ' has nothing left to do and no way out (' + where() + ')');
     const shut = s => (room.exits[s].gate && room.exits[s].gate() ? 1 : 0);                 // an open way first, then the one tried least
     sides.sort((a, b) => (shut(a) - shut(b)) || ((tries[room.id + a] || 0) - (tries[room.id + b] || 0)));
-    const side = fresh.length ? fresh[0] : sides[0], key = side === 'left' ? 'ArrowLeft' : 'ArrowRight';
+    const side = fresh.length ? fresh[0] : sides[0];
     tries[room.id + side] = (tries[room.id + side] || 0) + 1;
-    walkTo(side === 'left' ? room.minX + 20 : room.maxX - 20);
-    for (const k in keysHeld) keysHeld[k] = false;
-    tick(2);                                               // let go, so the edge takes a fresh press
-    keysHeld[key] = true;
-    for (let i = 0; i < 900 && UI.mode === 'play' && ROOM === room && !dialogue.active && !RUN.it && !F.on; i++) tick(1);
-    keysHeld[key] = false;
-    if (ROOM !== room) WALK.edges[room.id + ':' + side] = 'crossed';
-    else if (dialogue.active && dialogue.node && /^gate-/.test(dialogue.node.id)) { if (!WALK.edges[room.id + ':' + side]) WALK.edges[room.id + ':' + side] = ''; }
+    if (!crossEdge(room, side)) continue;
+    const back = side === 'right' ? 'left' : 'right', here = ROOM;                           // a way that leads straight back is walked there and back at once
+    settle();
+    if (UI.mode === 'play' && ROOM === here && here.exits && here.exits[back] && here.exits[back].to === room.id && WALK.edges[here.id + ':' + back] !== 'crossed' && !(here.exits[back].gate && here.exits[back].gate())) {
+      if (crossEdge(here, back)) { settle(); if (UI.mode === 'play' && ROOM === room) crossEdge(room, side); }
+    }
   }
   throw new Error('The walk did not finish (' + where() + ')');
 }

@@ -1,0 +1,17 @@
+const D = { ch2_opening: true };
+place('ch2_lower', 'start', { done: D, flags: { float: 2 }, x: 330 }); snap('201-lower-a');
+place('ch2_lower', 'start', { done: D, flags: { float: 2, hatch: true }, x: 700 }); snap('202-lower-pan-patu');
+place('ch2_kasmu', 'left', { flags: { float: 2, pan: true }, x: 250 }); snap('203-kasmu-a');
+place('ch2_kasmu', 'left', { flags: { float: 2, pan: true }, x: 640 }); snap('204-kasmu-b');
+place('ch2_kasmu', 'left', { flags: { float: 2, pan: true }, x: 1000 }); snap('205-kasmu-c');
+place('ch2_yard', 'left', { flags: { float: 2, pan: true }, ticks: 0 });
+pip.x = 70; tick(70); runOn(4); tick(30); snap('206-fight-rest');
+fightSet('p0_rest'); F.t = 5; tick(12); snap('207-fight-sweep-tell');
+F.phase = 2; F.marks = 1; FIGHTS.haldjas.phaseStart(2); PROPS.forEach(p => { if (p.kind === 'lantern') { p.lit = true; p.locked = true; } }); F.v.n = 1; F.t = 5; tick(14); snap('208-fight-rain-tell');
+tick(12); snap('209-fight-rain');
+place('ch2_yard', 'left', { flags: { float: 2, pan: true }, done: { 'fight-haldjas': true, ch2_leida_meets: true }, x: 250 }); snap('210-yard-after');
+place('ch2_cottage', 'left', { flags: { float: 2, pan: true }, done: { 'fight-haldjas': true, ch2_leida_meets: true }, x: 200 }); snap('211-cottage');
+place('ch2_cottage', 'left', { flags: { float: 2, pan: true, cooked: true, meal2: true, heLiked: true }, done: { 'fight-haldjas': true, ch2_leida_meets: true }, x: 330 }); snap('212-cottage-after');
+paint('213-dish-kotletid', (g) => dishView(g, 2.0, foodKotletid, true));
+paint('214-cine-pan', () => drawObjectMemoryPanCinematic(2000));
+paint('215-cine-lunchbox', () => drawLunchboxTasteCinematic(3000));

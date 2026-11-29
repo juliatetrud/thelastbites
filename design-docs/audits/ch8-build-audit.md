@@ -87,7 +87,7 @@ Babcia/Dziadek gift scene fully written. Final line: "Mmmm. That was a perfect l
 | Babcia feels him (not sees) | `triggerBabciaFeels()` | built / reachable |
 | She tastes the pierogi | embedded in babcia-feels narration | built / in dialogue |
 | "Filipek?" | Babcia dialogue line | built / in dialogue |
-| "He's here, Marta." | Dziadek dialogue line | built / in dialogue |
+| "He's here, Babciu." (the old build used her retired first name) | Dziadek dialogue line | built / in dialogue |
 | "He's all right." | Babcia dialogue line | built / in dialogue |
 | Hands joining | narration | built / in dialogue |
 | Walk back to apartment | ch8BabciaApartment → ch8Street → ch8ApartmentHall → ch8PipKitchen | built / reachable |

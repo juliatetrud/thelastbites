@@ -27,8 +27,8 @@ reordered, skipped, or auto-fired without an explicit decision logged against TH
 3. **Pip sees the treat.** A collectible treat is visible in the hallway with its collect
    aura. Pip can notice/collect it. (Treat identity per `cabin-646.md` / art docs.)
 
-4. **Grandparents' cabin — grief.** Pip enters the grandparents' cabin. Marta (Babcia) is
-   weeping on the bed; Jan (Dziadek) stands at the window, back turned. The grandparents'
+4. **Grandparents' cabin — grief.** Pip enters the grandparents' cabin. Babcia is
+   weeping on the bed; Dziadek stands at the window, back turned. The grandparents'
    cinematic plays. They cannot see Pip.
 
 5. **Wall-phase DISCOVERY at the grandparents' cabin → into Cabin 646.** Pip tries to
@@ -83,7 +83,7 @@ These have regressed before. They are part of canon and must hold:
   them is a regression.
 
 - **Step 4 (Grandparents' cabin) has NO entry cinematic.** Pip walks in directly and
-  sees Marta and Jan in gallery art (no `showCinematic('grandparents')` call). The mirror
+  sees Babcia and Dziadek in gallery art (no `showCinematic('grandparents')` call). The mirror
   gate (`cinematic.played.has('grandparents')`) must be satisfied by setting
   `cinematic.played.add('grandparents')` directly on room entry.
 

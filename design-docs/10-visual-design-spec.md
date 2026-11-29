@@ -169,9 +169,9 @@ The ship's interior locations (listed above under The Mnemosyne) are all relevan
 
 **Henrik (present-day).** Tall white chef's toque (~14 px) + amber-cream apron (`#e8d8b0`) over near-black shirt and slacks (`#1a1a24`). Gray beard and hair. Pipe in right hand, smoke drifting. Sleek, fit, straight-backed — authoritative via hat. Total figure ~86 px (body ~72 px + 14 px toque). High-contrast silhouette against the moonlit-blue kitchen. *(`08-character-reference-sheets.md`)*
 
-**Babcia (Marta).** Elderly Polish woman. Red kerchief (`#8a2a2a`) — the silhouette tell. Wide soft dark coat with small cream/brown grid squares. ~60–72 px. Crying overlay available. Sob-bob animation. *(`08-character-reference-sheets.md`)*
+**Babcia.** Elderly Polish woman. Red kerchief (`#8a2a2a`) — the silhouette tell. Wide soft dark coat with small cream/brown grid squares. ~60–72 px. Crying overlay available. Sob-bob animation. *(`08-character-reference-sheets.md`)*
 
-**Dziadek (Jan).** Elderly Polish man. Dark flat cap (`#1a1f2a`), wool coat with quilt patches matching Babcia's fabric. ~60–72 px. Faces left only — no mirror. *(`08-character-reference-sheets.md`)*
+**Dziadek.** Elderly Polish man. Dark flat cap (`#1a1f2a`), wool coat with quilt patches matching Babcia's fabric. ~60–72 px. Faces left only — no mirror. *(`08-character-reference-sheets.md`)*
 
 **The Janitor (J. Henriksen).** Crew uniform muted slate (`#3a4458`) + brass name-tag. ~60–72 px. Mop and cart. Scripted walk through dark corridor post-puzzle. *(`08-character-reference-sheets.md`; `art-checklist.md`)*
 

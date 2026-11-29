@@ -497,7 +497,7 @@ These are the static graphics needed for Cabin 646. Format: 480×270 pixel art.
 **Animation:** This is one of the few cinematics that gets hand animation. The melt drips slowly. The skin sags slowly. The face is alive and wrong.
 
 ### Cinematic 3: GRANDPARENTS' CABIN
-**Description:** Pip stands in the doorway of his grandparents' cabin. Inside, his grandmother (Babcia, Marta) is sitting on the bed, holding her face in her hands, weeping. His grandfather (Dziadek, Jan) is by the window, his back to us, shoulders shaking. Pip's small body, in the doorway, watching. Warm lamp on the nightstand. A small suitcase open, half-packed. A photograph of Pip on the nightstand.
+**Description:** Pip stands in the doorway of his grandparents' cabin. Inside, his grandmother (Babcia) is sitting on the bed, holding her face in her hands, weeping. His grandfather (Dziadek) is by the window, his back to us, shoulders shaking. Pip's small body, in the doorway, watching. Warm lamp on the nightstand. A small suitcase open, half-packed. A photograph of Pip on the nightstand.
 
 **Composition:** Wide shot. Pip small in the doorway, foreground silhouetted. Grandparents in middle distance. Lamp creates warm pool. Most of the room is in shadow.
 
@@ -565,8 +565,8 @@ These are the static graphics needed for Cabin 646. Format: 480×270 pixel art.
 
 ## Sprite Specs (NPCs for Chapter 1)
 
-- **Babcia (Marta):** Elderly, kerchief, soft features, dark coat. Carries grief in her shoulders.
-- **Dziadek (Jan):** Elderly, wool flat cap, beard. Stooped slightly.
+- **Babcia:** Elderly, kerchief, soft features, dark coat. Carries grief in her shoulders.
+- **Dziadek:** Elderly, wool flat cap, beard. Stooped slightly.
 - **Henrik:** Older man, gray beard, white chef's coat, apron with flour. Pipe sometimes.
 - **The Janitor (J. Henriksen):** Crew uniform, mop or cart. Walks past Pip without noticing — establishes the rule that Henrik will break.
 - **The Passenger:** Wealthy older traveler in evening clothes, walking down the corridor. Walks past Pip without noticing — second confirmation of the rule.
@@ -682,7 +682,7 @@ Here's a clean spec sheet to give any artist. Includes the locked decisions; exp
 
 **Pip's two registers.** The pixel sprite Pip and the present-day cinematic Pip must be unmistakably the same character. Same face (eye-dots, blush, mouth), same proportions, same soft cool glow. The cinematic Pip is just *more pixels of the same ghost*, not a redesign. No hair, no apron in present-day — those belong to memory-Pip only (flashback beats, Register B).
 
-**Sprite-rig layering.** Pip's gameplay sprite is rendered as a *stack of separately animatable layers* on the canvas, not as a single monolithic image. Three layers, drawn back to front: **body** (silhouette, hair, apron, glow), **eyes** (two eye-dots, positioned and scaled independently of the body), **mouth** (small mouth-shape, positioned independently). Each layer can be replaced or animated on its own timeline. This means Pip can blink without redrawing his apron, can widen his eyes at a horror beat while his body stays still, can break into a small smile during tasting cinematics without a new full-sprite commission. The same pattern extends to every other character sprite — Henrik, Marta, Jan, Leida, Sandy, Muhittin, Johannes, etc. — when their commissioned art arrives. Sprite art should be authored with this decomposition in mind. *Eye and mouth layers in particular do heavy emotional work; commissioning them as their own asset stacks pays off across the whole game.*
+**Sprite-rig layering.** Pip's gameplay sprite is rendered as a *stack of separately animatable layers* on the canvas, not as a single monolithic image. Three layers, drawn back to front: **body** (silhouette, hair, apron, glow), **eyes** (two eye-dots, positioned and scaled independently of the body), **mouth** (small mouth-shape, positioned independently). Each layer can be replaced or animated on its own timeline. This means Pip can blink without redrawing his apron, can widen his eyes at a horror beat while his body stays still, can break into a small smile during tasting cinematics without a new full-sprite commission. The same pattern extends to every other character sprite — Henrik, Babcia, Dziadek, Leida, Sandy, Muhittin, Johannes, etc. — when their commissioned art arrives. Sprite art should be authored with this decomposition in mind. *Eye and mouth layers in particular do heavy emotional work; commissioning them as their own asset stacks pays off across the whole game.*
 
 **Sprite direction (left/right flip).** Pip faces the direction he's moving. Flipping is done at draw time via a horizontal scale transform on the canvas (`ctx.scale(-1, 1)` around the sprite's anchor), not via separate left- and right-facing art. Pip's silhouette and apron have no asymmetric details that would suffer from this. When his sprite is eventually commissioned, the artist should be told: *Pip is drawn facing one direction only; the engine mirrors him.* This rule extends to most NPCs whose silhouette has no asymmetric tells. Exceptions (e.g., a character holding a tool only in their right hand that should never appear in their left) get explicit left/right sprite variants.
 

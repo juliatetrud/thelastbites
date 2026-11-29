@@ -46,7 +46,7 @@ Pip never punches, shoots or hurts anything directly. All damage comes from obje
 - "How can you see me?" is answered by Henrik in Chapter 7, after Erik. Each cook gets half a line the first time they notice Pip.
 - Henrik says plainly in Chapter 7 that Henrietta and Erik drowned. The dates are settled once (see `RULINGS.md`).
 - Henrik gives a hand-off line at the start of every chapter: the port, the cook, and what Pip is still missing.
-- Names: **Babcia and Dziadek are canonical. "Marta" and "Jan" are retired** and do not appear in the game.
+- Names: **Babcia and Dziadek only.** Their first names are retired (Julia, 28 and 29 Nov 2026) and do not appear in the game or in these docs.
 - The Chapter 2 port is **Käsmu**. The chapter is Estonia.
 
 ---
@@ -177,7 +177,7 @@ A standard for how ghosts occupy space in the game's pixel-art visuals and in th
 
 **Status:** Alive. Living. They are mourning Pip throughout the entire game.
 
-**Names:** Babcia and Dziadek. *(Their first names, Marta and Jan, were retired on 2026-11-28 and must not appear in the game.)*
+**Names:** Babcia and Dziadek only. *(Their first names were retired on 2026-11-28, confirmed 2026-11-29, and must not appear in the game.)*
 
 **Their function in the story:**
 - **Chapter 1:** Seen briefly, grieving, leaving the ship with Pip's body to take him home to Greenpoint.

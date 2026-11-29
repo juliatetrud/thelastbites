@@ -179,7 +179,7 @@ ctx.restore();
 
 No separate left/right sprite art needed. This rule applies to every character whose silhouette has no asymmetric tells.
 
-**Why this matters.** Most of the game's emotional bandwidth from sprites lives in the eyes and the mouth — Pip widening his eyes at the mirror, his small smile when tasting Henrik's gravlaks, his eyes filling with the held-still grief on the dock. Treating those layers as independent rigs gives every future cinematic and gameplay beat the room to do that work without a new sprite commission. Same pattern extends to NPCs (Henrik's weary patience in the eyes, Marta's grief in the mouth).
+**Why this matters.** Most of the game's emotional bandwidth from sprites lives in the eyes and the mouth — Pip widening his eyes at the mirror, his small smile when tasting Henrik's gravlaks, his eyes filling with the held-still grief on the dock. Treating those layers as independent rigs gives every future cinematic and gameplay beat the room to do that work without a new sprite commission. Same pattern extends to NPCs (Henrik's weary patience in the eyes, Babcia's grief in the mouth).
 
 ---
 

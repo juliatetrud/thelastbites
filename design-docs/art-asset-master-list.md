@@ -30,11 +30,11 @@
   source: ch01-cabin-646-outline.md (Beat 6 cinematic); 08-character-reference-sheets.md §Doctor.
   gallery: existing (designed: true).
 
-- **CH1-CHAR-04 — Babcia (Marta).** Pip's grandmother; red kerchief, dark coat, grief-sway, hands clasped or covering face; seated on bed in Grandparents' Cabin (Beat 6).
+- **CH1-CHAR-04 — Babcia.** Pip's grandmother; red kerchief, dark coat, grief-sway, hands clasped or covering face; seated on bed in Grandparents' Cabin (Beat 6).
   source: ch01-cabin-646-outline.md (Beat 6); grandparents-cabin.md; 08-character-reference-sheets.md §Babcia.
   gallery: existing (designed: true). also-appears: Ch8.
 
-- **CH1-CHAR-05 — Dziadek (Jan).** Pip's grandfather; deep-blue wool coat with cream quilted patches, flat cap, grey beard; stands back-to-camera at window in Grandparents' Cabin.
+- **CH1-CHAR-05 — Dziadek.** Pip's grandfather; deep-blue wool coat with cream quilted patches, flat cap, grey beard; stands back-to-camera at window in Grandparents' Cabin.
   source: ch01-cabin-646-outline.md (Beat 6); grandparents-cabin.md; 08-character-reference-sheets.md §Dziadek.
   gallery: existing (designed: true). also-appears: Ch8.
 
@@ -624,8 +624,8 @@ All assets with `also-appears` notes, sorted by ID. Full chapter list in each ro
 | ID | Name | Chapters |
 |---|---|---|
 | CH1-CHAR-01 | Pip | Ch1, Ch2, Ch3, Ch4, Ch5, Ch6, Ch7, Ch8 |
-| CH1-CHAR-04 | Babcia (Marta) | Ch1, Ch8 |
-| CH1-CHAR-05 | Dziadek (Jan) | Ch1, Ch8 |
+| CH1-CHAR-04 | Babcia | Ch1, Ch8 |
+| CH1-CHAR-05 | Dziadek | Ch1, Ch8 |
 | CH1-CHAR-08 | Erik (young boy in Cin.6b / Ch7 ghost) | Ch1, Ch4 (photo), Ch6 (photo), Ch7 (ghost, full), Ch8 (memory chain) |
 | CH1-CHAR-09 | Henrik | Ch1, Ch4, Ch5, Ch6, Ch7, Ch8 |
 | CH1-PROP-04 | Porthole assembly | Ch1, Ch2, Ch3, Ch4, Ch5, Ch6, Ch7 |

@@ -410,6 +410,11 @@
 <div id="slice-bar">
   <span class="slice-group">
     <button type="button" id="btn-restart">Restart · R</button>
+    <button type="button" id="btn-fight">To the fight · F</button>
+  </span>
+  <span class="slice-group">
+    <button type="button" id="btn-track"></button>
+    <span id="slice-audio-note" hidden>Music files not found beside this page, so the fight is silent apart from its effects.</span>
   </span>
   <span class="slice-group">
     <button type="button" id="btn-light"></button>
@@ -441,7 +446,7 @@
   </div>
 </div>
 
-<div id="slice-hint">← → move · hold Space to float · L: lighting · R: restart</div>
+<div id="slice-hint">← → move · hold Space to float · Space, click or tap: next line · F: to the fight · T: music track · L: lighting · R: restart</div>
 
 <!-- game/index.html:1246-1253 and :1256 — the game's touch controls, verbatim. The notebook and
      pause buttons (:1254-1255) are left out: the slice has neither. -->
@@ -500,8 +505,11 @@ const rooms = {                                 // game :2764 holds the Ch1 room
 const chapterState = { floatBoosted: true, floatUnlocked: true };   // game :1505 — Pip already has the full float (cap 75 px, :1514)
 function setControlsStrip() {}                  // the game's bottom hint strip; the slice shows one fixed hint under the frame
 function setRoomStrip() {}
-function triggerBlinkBack() {}                  // game :13909 — the 4.6 s blink-back; nothing can drain strength yet
-function boopPip() {}                           // game :10402 — knock-back; unused until the fight
+function triggerBlinkBack() {                   // game :13909 — the 4.6 s blink-back. Stage 3 has no retry yet: strength refills
+  pip.stomach.value = pip.stomach.max;
+  renderStomachIndicator();
+}
+function boopPip() { fightHurt(); }             // game :10402 knocks Pip toward the corridor entrance. In a fight a baby's touch is a hit instead
 
 /* =====================================================================
    3. COPIED CODE — verbatim from game/index.html
@@ -2146,6 +2154,7 @@ function artDrawWorld(camX, t) {
     if (d < 1.6) rect(ctx, dsx, 36 + Math.round(d * d * 55), 1, 3, C.drip);
     else rect(ctx, dsx - 3, FLOOR_Y - 1, 7, 1, C.dripPool);
   }
+  if (FIGHT.ventOpen > 0) rect(ctx, VENT.x - camX, VENT.y, VENT.w, Math.round(VENT.h * FIGHT.ventOpen), C.dcDark);
 }
 
 /* Where there is light: [screen x, y, radius, strength 0..1, inner fraction]. */
@@ -2175,6 +2184,7 @@ function artDrawDarkness(camX, t) {
   d.fillRect(0, 0, W, H);
   d.globalCompositeOperation = 'destination-out';
   const L = artLights(camX, t);
+  fightLights(camX, L);
   for (const l of L) {
     if (l[0] < -l[2] || l[0] > W + l[2]) continue;
     const gr = d.createRadialGradient(l[0], l[1], l[2] * l[4], l[0], l[1], l[2]);
@@ -2239,6 +2249,777 @@ function artDrawFront(camX) {
   ctx.drawImage(ART.near, -Math.round(camX * NEAR_F), 0);
 }
 
+/* =====================================================================
+   6. BOSS — MOTHER SPIDER
+   The echo-spider register at boss scale (docs 08; approved 28 Nov 2026): warm-amber and a
+   little see-through, round abdomen, smaller head, eight legs, two glinting eyes, bouncy.
+   About 64 px from foot to crown. Her babies are the game's own small spiders, drawn by the
+   copied _drawDCSpider(). She is drawn here at the game's own pixel size, not by scaling a
+   baby up (docs 13, rule 1). Arcs are used because she is a spirit body (rule 9).
+   ===================================================================== */
+const MOTHER = { R: 17, HEAD_R: 10 };
+
+/* One leg: hip, knee, foot, relative to the centre of her abdomen. s is the side (-1, 1), i the pair (0 = front). */
+function motherLeg(pose, s, i, t, tap) {
+  const hx = s * 5, hy = -17 + i * 3;
+  if (pose === 'run') {                         // low to the floor, legs a blur
+    return [s * 6, -6 + i * 2, s * (13 + i * 6), -20 + i * 2, s * (18 + i * 8) + Math.sin(t * 30 + i * 1.9 + s) * 4, 14];
+  }
+  if (pose === 'hang') {                        // on a thread or under the pipe: legs curled in
+    return [hx, hy, s * (15 + i * 3), -24 + i * 7 + Math.sin(t * 3 + i), s * (11 + i * 2), -8 + i * 9 + Math.sin(t * 3 + i * 1.3) * 1.5];
+  }
+  if (pose === 'bundle') {                      // bound up in her own silk
+    return [hx, hy, s * (9 + i * 2), -12 + i * 6, s * (5 + i), -2 + i * 7];
+  }
+  // standing: feet on the floor, 26 px below the abdomen's centre
+  const step = pose === 'stand' ? Math.max(0, Math.sin(t * 8 + i * 1.7 + (s > 0 ? 0 : Math.PI))) * 2 : 0;
+  let kx = s * (12 + i * 6), ky = -26 + i * 4 - step, fx = s * (15 + i * 7), fy = 26 - step;
+  if (pose === 'dizzy') { fx += Math.sin(t * 6 + i * 2) * 2 + s * 3; ky += 5; }
+  if (pose === 'rear' && i < 2) {               // the tell: front legs up, jabbing down on each tap
+    kx = s * (17 + i * 4); ky = -30 + tap * 3;
+    fx = s * (9 + i * 7);  fy = -36 - i * 3 + tap * 9;
+  }
+  return [hx, hy, kx, ky, fx, fy];
+}
+
+/* Her two eyes, which carry her mood. (hx, hy) is the centre of her head. */
+function motherEyes(hx, hy, kind, look, t, a) {
+  const lx = Math.round(look * 1.5), bright = ca(C.echoEye, 0.98 * a), dark = ca(C.dark, 0.9 * a);
+  for (const s of [-1, 1]) {
+    const ex = hx + s * 4 - 1 + lx, ey = hy - 2;
+    if (kind === 'dizzy') {                     // a cross and a plus, taking turns
+      ctx.fillStyle = bright;
+      if (Math.floor(t * 8) % 2) {
+        ctx.fillRect(ex, ey, 1, 1); ctx.fillRect(ex + 2, ey, 1, 1); ctx.fillRect(ex + 1, ey + 1, 1, 1);
+        ctx.fillRect(ex, ey + 2, 1, 1); ctx.fillRect(ex + 2, ey + 2, 1, 1);
+      } else {
+        ctx.fillRect(ex + 1, ey, 1, 3); ctx.fillRect(ex, ey + 1, 3, 1);
+      }
+    } else if (kind === 'happy') {              // two little arches
+      ctx.fillStyle = bright;
+      ctx.fillRect(ex, ey + 1, 1, 1); ctx.fillRect(ex + 1, ey, 1, 1); ctx.fillRect(ex + 2, ey + 1, 1, 1);
+    } else if (kind === 'smug') {               // half-lidded
+      ctx.fillStyle = bright; ctx.fillRect(ex, ey + 1, 3, 2);
+      ctx.fillStyle = dark;   ctx.fillRect(ex + 1 + Math.sign(look), ey + 1, 1, 1);
+    } else if (kind === 'sheepish') {           // small, and not quite meeting Pip's
+      ctx.fillStyle = bright; ctx.fillRect(ex + 1, ey + 1, 2, 2);
+      ctx.fillStyle = dark;   ctx.fillRect(ex + 1 + (look > 0 ? 1 : 0), ey + 2, 1, 1);
+    } else {                                    // 'open' and 'wide'
+      const w = kind === 'wide' ? 4 : 3;
+      ctx.fillStyle = bright; ctx.fillRect(ex, ey - (w - 3), w, w);
+      ctx.fillStyle = dark;   ctx.fillRect(ex + 1 + Math.sign(look), ey + 1, 1, 1);
+      ctx.fillStyle = ca(C.echoHi, a); ctx.fillRect(ex, ey - (w - 3), 1, 1);
+    }
+  }
+  if (kind === 'sheepish') { ctx.fillStyle = ca(C.dcSilk, 0.8 * a); ctx.fillRect(hx + 8, hy - 6, 1, 2); }   // one bead of sweat
+}
+
+/* Draw her with the centre of her abdomen at screen (sx, sy).
+   o: pose 'stand' | 'rear' | 'run' | 'dizzy' | 'hang' | 'bundle', t (s), look (-1..1), eyes,
+      rot (rad), glow 0..1, tap 0..1, lead -1..1 (her head swings forward as she runs),
+      wraps 0..3 (silk caught on her, one per knot), bundle 0..1, squash, scale, alpha. */
+function drawMother(sx, sy, o) {
+  const a = o.alpha;
+  if (a <= 0) return;
+  const pose = o.bundle > 0.5 ? 'bundle' : o.pose;
+  ctx.save();
+  ctx.translate(Math.round(sx), Math.round(sy));
+  const halo = ctx.createRadialGradient(0, 0, 0, 0, 0, 52);
+  halo.addColorStop(0, ca(C.echoAmber, (0.26 + o.glow * 0.3) * a));
+  halo.addColorStop(1, ca(C.echoAmber, 0));
+  ctx.fillStyle = halo; ctx.fillRect(-52, -52, 104, 104);
+  if (o.rot) ctx.rotate(o.rot);
+  if (o.scale !== 1) ctx.scale(o.scale, o.scale);                 // only as she squeezes into the vent
+  if (o.squash) ctx.scale(1 + o.squash, 1 - o.squash);           // a landing bounce on a soft body, never more than 12%
+
+  ctx.lineCap = 'round';                                          // legs
+  for (let s = -1; s <= 1; s += 2) for (let i = 0; i < 4; i++) {
+    const L = motherLeg(pose, s, i, o.t, o.tap);
+    const kx = Math.round(L[2]), ky = Math.round(L[3]);
+    ctx.strokeStyle = ca(C.echoDeep, 0.78 * a); ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(L[0], L[1]); ctx.lineTo(kx, ky); ctx.stroke();
+    ctx.strokeStyle = ca(C.echoAmber, 0.72 * a); ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(kx, ky); ctx.lineTo(Math.round(L[4]), Math.round(L[5])); ctx.stroke();
+    ctx.fillStyle = ca(C.echoHi, 0.7 * a); ctx.fillRect(kx - 1, ky - 1, 2, 2);
+  }
+
+  ctx.fillStyle = ca(C.echoAmber, 0.84 * a);                      // abdomen
+  ctx.beginPath(); ctx.arc(0, 0, MOTHER.R, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = ca(C.echoCore, 0.5 * a);
+  ctx.beginPath(); ctx.arc(-2, -3, 11, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = ca(C.echoDeep, 0.55 * a); ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(0, 0, MOTHER.R - 1, 0.15, Math.PI * 0.85); ctx.stroke();
+  ctx.fillStyle = ca(C.echoHi, 0.75 * a);                         // three pale buttons
+  ctx.fillRect(-1, -7, 3, 2); ctx.fillRect(-1, -1, 2, 2); ctx.fillRect(-1, 4, 2, 1);
+  ctx.fillStyle = ca(C.echoHi, 0.42 * a);                         // sheen
+  ctx.fillRect(-10, -11, 4, 2); ctx.fillRect(-12, -9, 2, 3);
+  if (o.glow > 0) {                                               // the spit tell: her abdomen brightens
+    const gl = ctx.createRadialGradient(0, 0, 0, 0, 0, 24);
+    gl.addColorStop(0, ca(C.echoHi, 0.8 * o.glow * a)); gl.addColorStop(1, ca(C.echoHi, 0));
+    ctx.fillStyle = gl; ctx.fillRect(-24, -24, 48, 48);
+  }
+
+  const hx = Math.round(o.lead * 21), hy = Math.round(-25 + Math.abs(o.lead) * 19);   // head
+  ctx.fillStyle = ca(C.echoCore, 0.92 * a);
+  ctx.beginPath(); ctx.arc(hx, hy, MOTHER.HEAD_R, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = ca(C.echoHi, 0.4 * a); ctx.fillRect(hx - 6, hy - 7, 3, 2);
+  motherEyes(hx, hy, o.eyes, o.look, o.t, a);
+
+  ctx.strokeStyle = ca(C.dcSilk, 0.7 * a); ctx.lineWidth = 1;     // silk caught on her: one loop per knot
+  for (let k = 0; k < o.wraps; k++) {
+    ctx.beginPath(); ctx.moveTo(-16, -6 + k * 6 + 0.5); ctx.lineTo(16, k * 6 + 0.5); ctx.stroke();
+  }
+  if (o.bundle > 0) {                                             // and all of it at once
+    ctx.fillStyle = ca(C.dcSilk, 0.28 * o.bundle * a);
+    ctx.beginPath(); ctx.arc(0, -6, 26, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = ca(C.dcSilk, 0.8 * o.bundle * a);
+    for (let k = 0; k < 7; k++) {
+      const yy = -28 + k * 7 + 0.5;
+      ctx.beginPath(); ctx.moveTo(-22, yy + (k % 2 ? 4 : -3)); ctx.lineTo(22, yy + (k % 2 ? -3 : 4)); ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
+
+/* The foreshadow: on the walk in, one leg hooks over the pipe and two eyes glint under it,
+   in the dark above the stairwell. It holds, blinks once, and withdraws. No sound. */
+const FORE = { triggerX: 700, x: 880, dur: 2.8, t0: -1 };
+function drawForeshadow(camX) {
+  if (FORE.t0 < 0) return;
+  const t = V2.clock - FORE.t0;
+  if (t > FORE.dur) return;
+  const a = t < 0.5 ? t / 0.5 : t > 2.0 ? Math.max(0, 1 - (t - 2.0) / 0.6) : 1;
+  const sx = Math.round(FORE.x - camX + (t > 2.0 ? (t - 2.0) * 26 : 0));     // she backs away along the pipe
+  const tapY = (t > 1.0 && t < 1.12) || (t > 1.35 && t < 1.47) ? 2 : 0;     // two idle taps of the toe
+  ctx.lineCap = 'round';
+  ctx.strokeStyle = ca(C.echoDeep, 0.7 * a); ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(sx + 10, 30); ctx.lineTo(sx - 2, 22); ctx.stroke();
+  ctx.strokeStyle = ca(C.echoAmber, 0.65 * a); ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(sx - 2, 22); ctx.lineTo(sx - 9, 40 + tapY); ctx.stroke();
+  ctx.lineCap = 'butt';
+  if (!(t > 1.6 && t < 1.72)) {                                              // one blink
+    ctx.fillStyle = ca(C.echoEye, 0.95 * a);
+    ctx.fillRect(sx + 14, 38, 2, 2); ctx.fillRect(sx + 20, 38, 2, 2);
+  }
+  artGlow(sx + 18, 39, 16, C.echoAmber, 0.16 * a);
+}
+
+/* =====================================================================
+   7. FIGHT — FLOW & RETRY
+   Pip has no attack. Every move she makes leaves a line of silk behind, from where she
+   anchored (up on the pipe) to where the move ended (down by the floor). When a new line
+   crosses an old one it knots. Three knots and she is tangled in her own silk; the phase
+   ends. Pip wins by choosing where he stands, so that her next line has to cross.
+
+     Phase 1  floor charges    tell: rears up, two taps      counter: float over her
+     Phase 2  ceiling drops    tell: thread and dust fall    counter: leave the spot; time her bob
+     Phase 3  babies and webs  tell: abdomen glows           counter: float the babies, get off the blob's line
+
+   The spec names threads from her drops only. Phase 1 has no drops, so the rule here is one
+   line per move in every phase. See NOTES.
+   ===================================================================== */
+const AR = {
+  pipMin: 980, pipMax: V2_PIP_MAX,          // where Pip can stand once the way back is webbed shut
+  L: 990, R: 1386, cx: 1190,                // where she can stand: within 10 px of both ends, so no corner is out of her reach
+  ceilY: 21,                                // the underside of the big pipe: every line is anchored here
+  hangY: 44,                                // her abdomen when she is under the pipe
+  standY: FLOOR_Y - 26, runY: FLOOR_Y - 14, dropY: FLOOR_Y - 30,
+};
+/* Starting values, to tune. Times are seconds; Gentle multiplies the four tells by 1.5. */
+const TUNE = {
+  knots: 3,            // crossed lines needed to end a phase
+  hitCost: 25,         // one hit takes one band of the game's 0-100 meter, so four hits lose (see NOTES)
+  invuln: 1.0,
+  tellCharge: 0.6, tellDrop: 0.7, tellSpit: 0.5, tellPeek: 0.6,
+  chargeV: 280, crawlV: 170, dizzy: 1.5, bob: 1.7,
+  webSlow: 0.45, webTime: 2.5, blobV: 320,
+  babyV: 85, babyGap: 4.6,
+};
+const FIGHT = {
+  on: false, state: 'off', t: 0, phase: 0,
+  knots: 0, threads: [], knotMarks: [], particles: [],
+  boss: { x: 0, y: 0, vis: false, pose: 'hang', eyes: 'open', look: 0, rot: 0, glow: 0, tap: 0, lead: 0, squash: 0, wraps: 0, bundle: 0, alpha: 1, scale: 1 },
+  anchorX: 0, targetX: 0, targetY: 0, stopX: 0, fromX: 0, fromY: 0, dir: 1, bonk: false, taps: 0,
+  landed: false, popped: false, nagT: 0,
+  blob: null, peek: null, babyT: 0, babySide: 1,
+  hurtT: 0, webT: 0, ventOpen: 0,
+  retry: null,
+};
+function tellK() { return 1; }
+function fightSet(state) { FIGHT.state = state; FIGHT.t = 0; FIGHT.nagT = 2.5; }
+
+/* ---- sound: every tell, hit and tangle has one. Built on the game's sfx context (:3006). ---- */
+function fxTone(type, f0, f1, dur, vol, delay) {
+  if (!sfx.unlocked || !sfx.ctx) return;
+  const ac = sfx.ctx, t0 = ac.currentTime + (delay || 0);
+  const osc = ac.createOscillator(), g = ac.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(f0, t0);
+  if (f1 !== f0) osc.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t0 + dur);
+  g.gain.setValueAtTime(0, t0);
+  g.gain.linearRampToValueAtTime(vol, t0 + Math.min(0.02, dur * 0.3));
+  g.gain.linearRampToValueAtTime(0, t0 + dur);
+  osc.connect(g); g.connect(sfx.master);
+  osc.start(t0); osc.stop(t0 + dur + 0.02);
+}
+let _fxNoiseBuf = null;
+function fxNoise(dur, vol, freq, q, delay) {
+  if (!sfx.unlocked || !sfx.ctx) return;
+  const ac = sfx.ctx, t0 = ac.currentTime + (delay || 0);
+  if (!_fxNoiseBuf) {
+    _fxNoiseBuf = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
+    const d = _fxNoiseBuf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  }
+  const src = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+  src.buffer = _fxNoiseBuf; src.loop = true;
+  f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = q;
+  g.gain.setValueAtTime(0, t0);
+  g.gain.linearRampToValueAtTime(vol, t0 + Math.min(0.01, dur * 0.3));
+  g.gain.linearRampToValueAtTime(0, t0 + dur);
+  src.connect(f); f.connect(g); g.connect(sfx.master);
+  src.start(t0); src.stop(t0 + dur + 0.02);
+}
+function sfxTap()      { fxNoise(0.05, 0.3, 2600, 6); fxTone('square', 180, 120, 0.04, 0.06); }              // TELL 1: a scratchy tap
+function sfxCharge()   { fxNoise(0.45, 0.16, 900, 0.8); for (let i = 0; i < 6; i++) fxNoise(0.02, 0.12, 3000, 6, i * 0.06); }
+function sfxSkid()     { fxNoise(0.16, 0.16, 600, 1); }
+function sfxBonk()     { fxTone('sine', 140, 50, 0.18, 0.32); fxNoise(0.08, 0.2, 400, 1); }
+function sfxDizzy()    { fxTone('sine', 700, 350, 0.5, 0.08); fxTone('sine', 760, 380, 0.5, 0.06, 0.12); }
+function sfxDropTell() { fxTone('sine', 1900, 900, 0.45, 0.08); fxNoise(0.3, 0.07, 5000, 2, 0.05); }         // TELL 2: a thread paying out
+function sfxLand()     { fxTone('sine', 160, 45, 0.22, 0.35); fxNoise(0.1, 0.18, 300, 1); }
+function sfxGlow()     { fxTone('triangle', 220, 660, 0.45, 0.11); }                                         // TELL 3: a rising hum
+function sfxSpit()     { fxNoise(0.12, 0.22, 1800, 3); fxTone('square', 500, 200, 0.08, 0.05); }
+function sfxSplat()    { fxNoise(0.14, 0.2, 700, 1.5); }
+function sfxChitter()  { for (let i = 0; i < 4; i++) fxNoise(0.03, 0.16, 3400, 8, i * 0.07); }               // the babies' tell
+function sfxHurt()     { fxTone('triangle', 520, 180, 0.25, 0.24); }
+function sfxKnot()     { fxTone('triangle', 880, 880, 0.12, 0.18); fxTone('triangle', 1320, 1320, 0.2, 0.16, 0.09); }
+function sfxTangle()   { for (let i = 0; i < 5; i++) fxTone('triangle', 1200 - i * 160, 1100 - i * 160, 0.1, 0.15, i * 0.08); fxTone('sine', 900, 1500, 0.25, 0.1, 0.5); }
+function sfxPop()      { fxNoise(0.1, 0.2, 1500, 1); fxTone('sine', 500, 900, 0.12, 0.1); }
+function sfxSheepish() { fxTone('sine', 600, 420, 0.3, 0.09); }
+function sfxVent()     { fxNoise(0.12, 0.16, 500, 2); fxTone('square', 90, 70, 0.1, 0.08); }
+
+/* ---- small helpers ---- */
+function fightShake(mag, dur) { V2.shakeMag = mag; V2.shakeT = dur; }
+function fightDust(x, y, n) {
+  for (let i = 0; i < n; i++) {
+    FIGHT.particles.push({ x, y, vx: (Math.random() - 0.5) * 70, vy: -Math.random() * 45, age: 0, life: 0.35 + Math.random() * 0.3 });
+  }
+}
+function fightParticles(dt) {
+  for (let i = FIGHT.particles.length - 1; i >= 0; i--) {
+    const p = FIGHT.particles[i];
+    p.age += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 90 * dt;
+    if (p.age >= p.life) FIGHT.particles.splice(i, 1);
+  }
+}
+function fightLand(mag) {                                    // every landing shakes the frame 1-2 whole pixels
+  sfxLand(); fightShake(mag, 0.2);
+  FIGHT.boss.squash = 0.12;
+  fightDust(FIGHT.boss.x, FLOOR_Y - 2, 7);
+}
+
+/* ---- the rule: lines, crossings, knots ---- */
+/* Where two lines cross, or null. Ends that only touch do not count. */
+function segCross(a, b) {
+  const d1x = a.bx - a.ax, d1y = a.by - a.ay, d2x = b.bx - b.ax, d2y = b.by - b.ay;
+  const den = d1x * d2y - d1y * d2x;
+  if (Math.abs(den) < 1e-6) return null;
+  const u = ((b.ax - a.ax) * d2y - (b.ay - a.ay) * d2x) / den;
+  const v = ((b.ax - a.ax) * d1y - (b.ay - a.ay) * d1x) / den;
+  if (u <= 0.03 || u >= 0.97 || v <= 0.03 || v >= 0.97) return null;
+  return { x: a.ax + d1x * u, y: a.ay + d1y * u };
+}
+/* She has finished a move: its line stays. Returns true when that makes the third knot. */
+function fightAddThread(ax, ay, bx, by) {
+  const line = { ax, ay, bx, by, age: 0 };
+  let hit = null;
+  for (const th of FIGHT.threads) {
+    const p = segCross(th, line);
+    if (p) hit = p;
+  }
+  FIGHT.threads.push(line);
+  if (FIGHT.threads.length > 6) FIGHT.threads.shift();         // old lines fall away, so the room stays readable
+  if (hit) {
+    FIGHT.knots++;
+    FIGHT.boss.wraps = FIGHT.knots;
+    FIGHT.knotMarks.push({ x: hit.x, y: hit.y, age: 0 });
+    sfxKnot();
+  }
+  return FIGHT.knots >= TUNE.knots;
+}
+
+/* ---- hurting Pip ---- */
+function fightHurt() {
+  if (!FIGHT.on || FIGHT.hurtT > 0 || FIGHT.retry) return;
+  if (!/^p\d/.test(FIGHT.state)) return;                       // only while a phase is being fought
+  FIGHT.hurtT = TUNE.invuln;                                   // about a second of flicker in which nothing can hit him
+  sfxHurt();
+  fightShake(1, 0.15);
+  loseStrength(TUNE.hitCost);                                  // copied (game :5231). At 0 it calls triggerBlinkBack(), which the slice points at the retry
+}
+function fightContact() {
+  if (FIGHT.hurtT > 0) return;
+  const B = FIGHT.boss, s = FIGHT.state, feet = pip.y - pip.float.altitude;
+  if (s === 'p1_charge') {                                     // low and wide: only a floating Pip clears her
+    if (Math.abs(pip.x - B.x) < 26 && pip.float.altitude < 24) fightHurt();
+  } else if (s === 'p2_drop' || s === 'p2_bob') {              // abdomen and head as two circles, Pip's body as a box
+    for (const [cy, rr] of [[B.y, 14], [B.y - 25, 7]]) {
+      const nx = Math.max(pip.x - 8, Math.min(B.x, pip.x + 8)), ny = Math.max(feet - 36, Math.min(cy, feet - 4));
+      if ((nx - B.x) * (nx - B.x) + (ny - cy) * (ny - cy) < rr * rr) { fightHurt(); return; }
+    }
+  }
+}
+
+/* ---- her babies: the game's echo-spiders, sent across the floor in pairs ---- */
+function fightBabies(dt) {
+  if (FIGHT.peek) {                                            // TELL: two of them peek in at the edge and chitter
+    FIGHT.peek.t -= dt;
+    if (FIGHT.peek.t <= 0) {
+      const s = FIGHT.peek.side, x0 = s < 0 ? AR.pipMin - 14 : AR.pipMax + 14;
+      for (let i = 0; i < 2; i++) {
+        const x = x0 + s * i * 44;                             // the second follows 44 px behind the first
+        echoSpiders.floor.push({ x, dir: -s, timer: 99, anchor: x, range: 4, speed: 30, touched: false, touchTimer: 0, run: -s * TUNE.babyV });
+      }
+      FIGHT.peek = null;
+    }
+  } else {
+    FIGHT.babyT -= dt;
+    if (FIGHT.babyT <= 0 && echoSpiders.floor.length === 0) {
+      FIGHT.babySide = -FIGHT.babySide;
+      FIGHT.peek = { side: FIGHT.babySide, t: TUNE.tellPeek * tellK() };
+      FIGHT.babyT = TUNE.babyGap;
+      sfxChitter();
+    }
+  }
+}
+/* Babies that are running somewhere. The copied updateEchoSpiders() keeps each one within
+   `range` of its `anchor`, so moving the anchor moves the spider; its skitter and its contact
+   test stay the game's own. Used for the pairs in phase 3 and for the shy ones on the walk in. */
+function babiesMove(dt) {
+  for (let i = echoSpiders.floor.length - 1; i >= 0; i--) {
+    const s = echoSpiders.floor[i];
+    if (s.shy && !s.run && pip.x > s.x - 74) s.run = 135;      // on the walk in: they bolt for the junction before Pip can reach them
+    if (!s.run) continue;
+    s.anchor += s.run * dt; s.dir = Math.sign(s.run); s.timer = 9;
+    const gone = s.shy ? s.anchor > ARENA_X + 70 : s.run > 0 ? s.anchor > AR.pipMax + 30 : s.anchor < AR.pipMin - 30;
+    if (gone) echoSpiders.floor.splice(i, 1);
+  }
+}
+
+/* ---- starting, phases, the tangle, the win ---- */
+function fightPhase(n) {
+  const B = FIGHT.boss;
+  FIGHT.phase = n; FIGHT.knots = 0; FIGHT.threads.length = 0; FIGHT.knotMarks.length = 0;
+  FIGHT.blob = null; FIGHT.peek = null; FIGHT.babyT = 1.6;
+  FIGHT.fromY = B.y; FIGHT.anchorX = B.x;
+  B.wraps = 0; B.bundle = 0; B.rot = 0; B.glow = 0; B.lead = 0; B.tap = 0;
+  fightSet(n === 1 ? 'p1_idle' : n === 2 ? 'p2_climb' : 'p3_climb');
+}
+function fightBegin(skipIntro) {
+  const B = FIGHT.boss;
+  V2.mode = 'fight'; FIGHT.on = true;
+  rooms.darkCorridor.pipMinX = AR.pipMin;                      // the way back is webbed shut
+  echoSpiders.floor.length = 0;
+  pip.stomach.value = pip.stomach.max; renderStomachIndicator();   // every attempt starts at full strength
+  FIGHT.hurtT = 0; FIGHT.webT = 0; FIGHT.retry = null; FIGHT.ventOpen = 0; FIGHT.particles.length = 0;
+  FIGHT.threads.length = 0; FIGHT.knotMarks.length = 0; FIGHT.knots = 0; FIGHT.phase = 0; FIGHT.blob = null; FIGHT.peek = null;
+  Object.assign(B, { vis: true, pose: 'stand', eyes: 'smug', look: -1, rot: 0, glow: 0, tap: 0, lead: 0, squash: 0, wraps: 0, bundle: 0, alpha: 1, scale: 1 });
+  V2.wantTrack = V2.track ? 'monsterB' : 'monsterA';
+  if (skipIntro) {                                             // a retry: no entrance, no text
+    B.x = AR.R - 20; B.y = AR.standY;
+    V2.freeze = false;
+    fightPhase(1);
+  } else {
+    V2.freeze = true;                                          // Pip watches her come down
+    B.vis = false; B.x = AR.cx; B.y = -30; FIGHT.anchorX = AR.cx;
+    fightSet('intro_lower');
+  }
+}
+function fightCrawlTo(state) {                                 // she picks a spot across the room from Pip, so her next line reaches over
+  const far = pip.x < AR.cx ? [AR.cx + 50, AR.R - 10] : [AR.L + 10, AR.cx - 50];
+  FIGHT.anchorX = Math.round(far[0] + Math.random() * (far[1] - far[0]));
+  fightSet(state);
+}
+function fightTangleStart() {
+  const B = FIGHT.boss;
+  FIGHT.fromX = B.x; FIGHT.fromY = B.y; FIGHT.landed = false; FIGHT.popped = false;
+  echoSpiders.floor.length = 0; FIGHT.peek = null; FIGHT.blob = null; FIGHT.webT = 0;   // the babies scatter
+  B.glow = 0; B.squash = 0; B.tap = 0;
+  sfxTangle();
+  fightSet('tangle');
+}
+function fightWin() {
+  FIGHT.on = false; fightSet('off');
+  V2.mode = 'won'; V2.wantTrack = 'none';
+  _playCelebratoryHorn();                                      // copied (game :12909)
+  v2Later(() => showSliceCard(DRAFT_TEXT.mealTitle, DRAFT_TEXT.mealBody, [
+    ['Fight again', () => v2Start(true)],
+    ['From the corridor', () => v2Start(false)],
+  ]), 900);
+}
+
+
+/* ---- the fight, one frame at a time ---- */
+function fightUpdate(dt) {
+  if (!FIGHT.on) return;
+  const B = FIGHT.boss;
+  if (FIGHT.hurtT > 0) FIGHT.hurtT -= dt;
+  if (FIGHT.webT > 0) FIGHT.webT -= dt;
+  for (const k of FIGHT.knotMarks) k.age += dt;
+  for (const th of FIGHT.threads) th.age += dt;
+  fightParticles(dt);
+  if (dialogue.active) return;                                 // the one narrator line holds the fight
+  FIGHT.t += dt;
+  const t = FIGHT.t, toPip = Math.sign(pip.x - B.x) || 1;
+  B.squash = Math.max(0, B.squash - dt * 0.5);
+
+  switch (FIGHT.state) {
+
+    // ---------- INTRO (about 3.6 s, then one line) ----------
+    case 'intro_lower': {                                      // she lowers into the moonlight on one thread
+      const k = Math.min(1, t / 1.6), e = 1 - (1 - k) * (1 - k);
+      B.vis = true; B.pose = 'hang'; B.eyes = 'open'; B.look = toPip;
+      B.x = AR.cx; B.y = -30 + 134 * e;
+      if (k >= 1) fightSet('intro_look');
+      break;
+    }
+    case 'intro_look': {                                       // sizes Pip up
+      B.look = toPip; B.rot = Math.sin(t * 3) * 0.08; B.eyes = t > 0.45 ? 'smug' : 'wide';
+      B.y = 104 + Math.sin(t * 4) * 2;
+      if (t >= 1.0) { sfxChitter(); fightSet('intro_wiggle'); }
+      break;
+    }
+    case 'intro_wiggle': {                                     // "this will be fun"
+      B.eyes = 'happy'; B.rot = Math.sin(t * 16) * 0.2; B.y = 104 - Math.abs(Math.sin(t * 8)) * 6;
+      if (t >= 1.0) {
+        B.rot = 0; B.eyes = 'smug'; B.y = 104;
+        fightSet('intro_swing');
+        showDialogue({ id: 'draft-mother-intro', lines: [{ speaker: null, text: DRAFT_TEXT.motherIntro, italic: true }], choices: null, onEnd: null });
+      }
+      break;
+    }
+    case 'intro_swing': {                                      // down to the floor on the far side, and it begins
+      const k = Math.min(1, t / 0.8), e = k * k * (3 - 2 * k);
+      B.x = AR.cx + (AR.R - 20 - AR.cx) * e;
+      B.y = 104 + (AR.standY - 104) * e - Math.sin(k * Math.PI) * 24;
+      B.pose = k < 0.85 ? 'hang' : 'stand'; B.look = toPip;
+      if (k >= 1) { B.y = AR.standY; fightLand(1); V2.freeze = false; fightPhase(1); }
+      break;
+    }
+
+    // ---------- PHASE 1: floor charges ----------
+    case 'p1_idle': {
+      B.pose = 'stand'; B.eyes = 'smug'; B.look = toPip; B.lead = 0; B.rot = 0; B.y = AR.standY;
+      if (t >= 0.7) {
+        if (pip.float.altitude < 10) { FIGHT.dir = toPip; FIGHT.anchorX = B.x; FIGHT.taps = 0; fightSet('p1_tell'); }
+        else {                                                 // Pip is hovering out of reach: she waits him out, bouncing, and will not charge
+          B.y = AR.standY - Math.round(Math.abs(Math.sin(t * 6)) * 3);
+          if (t >= FIGHT.nagT) { FIGHT.nagT = t + 2; sfxChitter(); }
+        }
+      }
+      break;
+    }
+    case 'p1_tell': {                                          // TELL: she rears up and taps her front legs twice
+      const k = t / (TUNE.tellCharge * tellK());
+      B.pose = 'rear'; B.eyes = 'wide'; B.look = FIGHT.dir; B.tap = 0;
+      for (let i = 0; i < 2; i++) {
+        const at = i ? 0.68 : 0.30;
+        if (k >= at && FIGHT.taps === i) { FIGHT.taps = i + 1; sfxTap(); fightDust(B.x + FIGHT.dir * 12, FLOOR_Y - 2, 3); }
+        if (k >= at && k < at + 0.16) B.tap = 1;
+      }
+      if (k >= 1) {                                            // she runs at where Pip is now, and 70 px past it
+        const ahead = (pip.x - B.x) * FIGHT.dir > 0;
+        const stop = ahead ? pip.x + FIGHT.dir * 70 : (FIGHT.dir > 0 ? AR.R : AR.L);
+        FIGHT.bonk = stop <= AR.L || stop >= AR.R;
+        FIGHT.stopX = Math.max(AR.L, Math.min(AR.R, stop));
+        B.tap = 0;
+        sfxCharge(); fightSet('p1_charge');
+      }
+      break;
+    }
+    case 'p1_charge': {                                        // COUNTER: float over her
+      B.pose = 'run'; B.eyes = 'wide'; B.lead = FIGHT.dir; B.look = FIGHT.dir; B.y = AR.runY;
+      B.x += FIGHT.dir * TUNE.chargeV * dt;
+      if ((B.x - FIGHT.stopX) * FIGHT.dir >= 0) {
+        B.x = FIGHT.stopX;
+        fightContact();                                        // the last step of the charge can still catch him
+        if (FIGHT.bonk) { sfxBonk(); fightShake(2, 0.22); } else sfxSkid();
+        fightDust(B.x + FIGHT.dir * 16, FLOOR_Y - 2, 6);
+        if (fightAddThread(FIGHT.anchorX, AR.ceilY, B.x, FLOOR_Y - 8)) fightTangleStart();
+        else { sfxDizzy(); fightSet('p1_dizzy'); }
+      }
+      break;
+    }
+    case 'p1_dizzy': {                                         // OPENING: she stumbles for 1.5 s and cannot hurt Pip
+      B.pose = 'dizzy'; B.eyes = 'dizzy'; B.lead = 0; B.look = 0; B.y = AR.standY + 2; B.rot = Math.sin(t * 7) * 0.12;
+      B.x = Math.max(AR.L, Math.min(AR.R, B.x + Math.sin(t * 5) * 6 * dt));
+      if (t >= TUNE.dizzy) { B.rot = 0; fightSet('p1_idle'); }
+      break;
+    }
+
+    // ---------- up into the pipes (start of phases 2 and 3) ----------
+    case 'p2_climb': case 'p3_climb': {
+      const k = Math.min(1, t / 1.0), e = k * k * (3 - 2 * k);
+      B.pose = 'hang'; B.eyes = 'smug'; B.look = toPip; B.lead = 0; B.rot = 0;
+      B.y = FIGHT.fromY + (AR.hangY - FIGHT.fromY) * e;
+      if (k >= 1) fightCrawlTo(FIGHT.state === 'p2_climb' ? 'p2_crawl' : 'p3_crawl');
+      break;
+    }
+    case 'p2_crawl': case 'p3_crawl': {                        // along the big pipe to a spot across the room from Pip
+      const d = FIGHT.anchorX - B.x, step = TUNE.crawlV * dt;
+      B.pose = 'hang'; B.eyes = 'open'; B.look = Math.sign(d) || toPip; B.y = AR.hangY + Math.round(Math.sin(t * 18));
+      if (Math.abs(d) <= step) {
+        B.x = FIGHT.anchorX; B.y = AR.hangY;
+        FIGHT.targetX = Math.max(AR.L, Math.min(AR.R, pip.x));   // she aims at where Pip is when the tell begins
+        FIGHT.targetY = pip.y - pip.float.altitude - 18;         // (phase 3 aims at his middle, wherever he is floating)
+        if (FIGHT.state === 'p2_crawl') { sfxDropTell(); fightSet('p2_tell'); }
+        else { sfxGlow(); fightSet('p3_tell'); }
+      } else B.x += Math.sign(d) * step;
+      break;
+    }
+
+    // ---------- PHASE 2: ceiling drops ----------
+    case 'p2_tell': {                                          // TELL: a thread and dust fall on the spot
+      B.eyes = 'wide'; B.look = Math.sign(FIGHT.targetX - B.x) || 1; B.squash = 0.06 + 0.04 * Math.sin(t * 30);
+      if (t >= TUNE.tellDrop * tellK()) { B.squash = 0; fightSet('p2_drop'); }
+      break;
+    }
+    case 'p2_drop': {                                          // COUNTER: be somewhere else
+      const k = Math.min(1, t / 0.30), e = k * k;
+      B.pose = 'hang'; B.eyes = 'happy';
+      B.x = FIGHT.anchorX + (FIGHT.targetX - FIGHT.anchorX) * e;
+      B.y = AR.hangY + (AR.dropY - AR.hangY) * e;
+      if (k >= 1) { fightLand(2); fightSet('p2_bob'); }
+      break;
+    }
+    case 'p2_bob': {                                           // she bobs on the line as her babies do; pass her at the top of a bob
+      B.eyes = 'happy'; B.x = FIGHT.targetX;
+      B.y = AR.dropY - 13 * (1 - Math.cos(t * Math.PI * 2 / 0.85));
+      if (t >= TUNE.bob) {
+        if (fightAddThread(FIGHT.anchorX, AR.ceilY, FIGHT.targetX, FLOOR_Y - 12)) fightTangleStart();
+        else { FIGHT.fromX = B.x; FIGHT.fromY = B.y; fightSet('p2_return'); }
+      }
+      break;
+    }
+    case 'p2_return': {                                        // back up the line; she cannot hurt Pip
+      const k = Math.min(1, t / 0.9), e = k * k * (3 - 2 * k);
+      B.eyes = 'smug'; B.look = toPip;
+      B.x = FIGHT.fromX + (FIGHT.anchorX - FIGHT.fromX) * e;
+      B.y = FIGHT.fromY + (AR.hangY - FIGHT.fromY) * e;
+      if (k >= 1) fightCrawlTo('p2_crawl');
+      break;
+    }
+
+    // ---------- PHASE 3: babies and webs ----------
+    case 'p3_tell': {                                          // TELL: her abdomen glows brighter
+      const T = TUNE.tellSpit * tellK();
+      B.eyes = 'smug'; B.look = Math.sign(FIGHT.targetX - B.x) || 1; B.glow = Math.min(1, t / T);
+      if (t >= T) {                                            // it flies in a straight line through where Pip was, down to the floor
+        const x0 = B.x, y0 = B.y + 10, dx = FIGHT.targetX - x0, dy = FIGHT.targetY - y0, len = Math.sqrt(dx * dx + dy * dy) || 1;
+        FIGHT.blob = { x0, y0, x: x0, y: y0, vx: dx / len * TUNE.blobV, vy: dy / len * TUNE.blobV };
+        sfxSpit(); fightSet('p3_spit');
+      }
+      break;
+    }
+    case 'p3_spit': {                                          // COUNTER: get off its line. A hit slows Pip and weighs him down; it does not drain him
+      const bl = FIGHT.blob, feet = pip.y - pip.float.altitude;
+      B.glow = Math.max(0, B.glow - dt * 4); B.eyes = 'happy';
+      bl.x += bl.vx * dt; bl.y += bl.vy * dt;
+      const nx = Math.max(pip.x - 8, Math.min(bl.x, pip.x + 8)), ny = Math.max(feet - 36, Math.min(bl.y, feet - 4));
+      const onPip = (nx - bl.x) * (nx - bl.x) + (ny - bl.y) * (ny - bl.y) < 36;
+      if (onPip || bl.y >= FLOOR_Y - 5 || bl.x <= AR.pipMin - 6 || bl.x >= AR.pipMax + 8 || t > 2) {
+        sfxSplat(); fightDust(bl.x, bl.y, 5);
+        if (onPip) FIGHT.webT = TUNE.webTime;
+        FIGHT.blob = null; B.glow = 0;
+        if (fightAddThread(bl.x0, bl.y0, bl.x, bl.y)) fightTangleStart();
+        else fightSet('p3_rest');
+      }
+      break;
+    }
+    case 'p3_rest': {
+      B.eyes = 'smug'; B.look = toPip;
+      if (t >= 1.1) fightCrawlTo('p3_crawl');
+      break;
+    }
+
+    // ---------- TANGLE: her own lines pull tight around her ----------
+    case 'tangle': {
+      const fall = Math.min(1, t / 0.7);
+      B.pose = 'bundle'; B.eyes = t < 2.0 ? 'dizzy' : 'wide'; B.lead = 0; B.look = 0;
+      B.bundle = t < 2.0 ? Math.min(1, t / 0.5) : Math.max(0, 1 - (t - 2.0) / 0.25);
+      B.y = FIGHT.fromY + (AR.standY + 8 - FIGHT.fromY) * fall * fall;
+      if (fall >= 1) B.y -= Math.abs(Math.sin((t - 0.7) * 9)) * Math.max(0, 5 - (t - 0.7) * 6);
+      B.rot = fall < 1 ? fall * Math.PI * 4 : t < 2.0 ? Math.sin(t * 13) * 0.16 : 0;
+      if (!FIGHT.landed && fall >= 1) { FIGHT.landed = true; fightLand(2); }
+      if (!FIGHT.popped && t >= 2.0) {                         // she wriggles free
+        FIGHT.popped = true; FIGHT.threads.length = 0; FIGHT.knotMarks.length = 0; B.wraps = 0;
+        fightDust(B.x, B.y, 12); sfxPop();
+      }
+      if (t >= 2.6) {
+        B.rot = 0; B.bundle = 0; B.y = AR.standY; B.pose = 'stand';
+        if (FIGHT.phase === 3) { sfxSheepish(); fightSet('exit_sheepish'); }
+        else fightPhase(FIGHT.phase + 1);
+      }
+      break;
+    }
+
+    // ---------- EXIT: mischievous, not destroyed ----------
+    case 'exit_sheepish': {                                    // caught out, and she knows it
+      B.pose = 'stand'; B.eyes = 'sheepish'; B.look = -toPip; B.y = AR.standY + Math.round(Math.sin(Math.min(1, t / 0.5) * Math.PI) * 3);
+      if (t >= 1.2) fightSet('exit_scuttle');
+      break;
+    }
+    case 'exit_scuttle': {                                     // off to the vent, not too proud to hurry
+      B.pose = 'run'; B.eyes = 'sheepish'; B.lead = 1; B.look = 1; B.y = AR.runY;
+      B.x += 150 * dt;
+      FIGHT.ventOpen = Math.min(1, FIGHT.ventOpen + dt * 3);
+      if (B.x >= VENT.x - 20) { B.x = VENT.x - 20; sfxVent(); fightSet('exit_squeeze'); }
+      break;
+    }
+    case 'exit_squeeze': {
+      const k = Math.min(1, t / 0.7);
+      FIGHT.ventOpen = 1;
+      B.scale = 1 - 0.7 * k; B.alpha = 1 - k * k;
+      B.x = VENT.x - 20 + 30 * k; B.y = AR.runY + (VENT.y + VENT.h / 2 - AR.runY) * k;
+      if (k >= 1) { B.vis = false; fightSet('exit_peek'); }
+      break;
+    }
+    case 'exit_peek': {                                        // one last look back through the slats
+      if (t >= 1.3) { FIGHT.ventOpen = 0; fightWin(); }
+      break;
+    }
+  }
+
+  if (FIGHT.phase === 3 && FIGHT.state.indexOf('p3') === 0) fightBabies(dt);
+  fightContact();
+}
+
+/* ---- on the walk in ---- */
+function walkUpdate() {
+  if (V2.mode !== 'walk') return;
+  if (FORE.t0 < 0 && pip.x >= FORE.triggerX) FORE.t0 = V2.clock;   // the foreshadow, once
+  if (pip.x >= ARENA_X + 46) fightBegin(false);
+}
+
+/* ---- light she and hers give off, for the darkness pass ---- */
+function fightLights(camX, L) {
+  const B = FIGHT.boss;
+  if (B.vis) L.push([B.x - camX, B.y - 8, 58, 0.6 * B.alpha, 0.2]);
+  for (const s of echoSpiders.floor) L.push([s.x - camX, FLOOR_Y - 6, 15, 0.5, 0.1]);
+  for (const k of FIGHT.knotMarks) L.push([k.x - camX, k.y, 12, 0.4, 0.1]);
+  if (FORE.t0 >= 0 && V2.clock - FORE.t0 < FORE.dur) L.push([FORE.x - camX + 18, 39, 18, 0.3, 0.1]);
+}
+
+/* ---- drawing the fight ---- */
+/* The line she is spinning right now, if any: [x0, y0, x1, y1] in world x. */
+function fightLiveLine() {
+  const B = FIGHT.boss, s = FIGHT.state;
+  if (!B.vis) return null;
+  if (s === 'p1_tell') {                                       // it shoots up to the pipe as she rears
+    const k = Math.min(1, FIGHT.t / (TUNE.tellCharge * tellK() * 0.3));
+    return [B.x, B.y - 30, B.x, B.y - 30 + (AR.ceilY - (B.y - 30)) * k];
+  }
+  if (s === 'p1_charge') return [FIGHT.anchorX, AR.ceilY, B.x, B.y - 4];
+  if (/^intro|climb|p2_drop|p2_bob|p2_return/.test(s)) return [FIGHT.anchorX, AR.ceilY, B.x, B.y - 34];
+  return null;
+}
+/* Behind her: the webbed-shut entrance, the lines, the knots, and every tell. */
+function fightDrawBack(camX, t) {
+  if (!FIGHT.on) return;
+  const B = FIGHT.boss, bsx = B.x - camX;
+  ctx.lineWidth = 1;
+  ctx.strokeStyle = ca(C.dcSilk, 0.3);                         // the way back, webbed shut
+  for (let k = 0; k < 5; k++) {
+    const x = ARENA_X + 12 - camX + k * 3 + 0.5;
+    ctx.beginPath(); ctx.moveTo(x, 21); ctx.lineTo(x + Math.sin(t * 1.3 + k) * 1.5, FLOOR_Y); ctx.stroke();
+  }
+  const pull = FIGHT.state === 'tangle' ? Math.min(1, FIGHT.t / 0.6) : 0;   // in a tangle every line is drawn in to her
+  for (const th of FIGHT.threads) {
+    ctx.strokeStyle = ca(C.dcSilk, th.age < 0.5 ? 0.9 : 0.5);
+    ctx.beginPath(); ctx.moveTo(th.ax - camX + 0.5, th.ay);
+    ctx.lineTo(th.bx + (B.x - th.bx) * pull - camX + 0.5, th.by + (B.y - th.by) * pull); ctx.stroke();
+  }
+  const live = fightLiveLine();
+  if (live) {
+    ctx.strokeStyle = ca(C.dcSilk, 0.75);
+    ctx.beginPath(); ctx.moveTo(live[0] - camX + 0.5, live[1]); ctx.lineTo(live[2] - camX + 0.5, live[3]); ctx.stroke();
+  }
+  for (const k of FIGHT.knotMarks) {                           // knots: where two lines crossed
+    const kx = Math.round(k.x - camX), ky = Math.round(k.y);
+    artGlow(kx, ky, k.age < 0.4 ? 15 : 9, C.echoHi, 0.4);
+    rect(ctx, kx - 1, ky, 3, 1, C.echoHi); rect(ctx, kx, ky - 1, 1, 3, C.echoHi);
+  }
+  if (FIGHT.state === 'p2_tell') {                             // TELL 2, seen: a first thread feels its way down, dust falls, a ring settles
+    const k = Math.min(1, FIGHT.t / (TUNE.tellDrop * tellK())), tx = FIGHT.targetX - camX;
+    ctx.strokeStyle = ca(C.dcSilk, 0.25 + 0.3 * (Math.floor(t * 20) % 2));
+    ctx.beginPath(); ctx.moveTo(bsx + 0.5, B.y + 14);
+    ctx.lineTo(bsx + (tx - bsx) * k + 0.5, B.y + 14 + (FLOOR_Y - 18 - B.y) * k); ctx.stroke();
+    for (let i = 0; i < 7; i++) {
+      const u = (t * 1.6 + i * 0.143) % 1;
+      px(ctx, tx - 9 + (i * 5) % 19, 70 + u * (FLOOR_Y - 72), ca(C.dcSilk, 0.7 * (1 - u * 0.5)));
+    }
+    const rw = Math.round(20 - 8 * k);
+    rect(ctx, tx - rw, FLOOR_Y, rw * 2, 1, ca(C.dcSilk, 0.55)); rect(ctx, tx - rw + 3, FLOOR_Y + 2, rw * 2 - 6, 1, ca(C.dcSilk, 0.3));
+  }
+  if (FIGHT.state === 'p3_tell') {                             // TELL 3, seen: she glows, and a dotted line finds the spot
+    const k = Math.min(1, FIGHT.t / (TUNE.tellSpit * tellK())), tx = FIGHT.targetX - camX, ty = FIGHT.targetY;
+    for (let i = 1; i <= 10; i++) {
+      const u = i / 10;
+      if (u > k) break;
+      px(ctx, bsx + (tx - bsx) * u, B.y + 10 + (ty - B.y - 10) * u, ca(C.echoHi, 0.6));
+    }
+    if (k >= 1 || Math.floor(t * 16) % 2) { rect(ctx, Math.round(tx) - 2, Math.round(ty), 5, 1, ca(C.echoHi, 0.7 * k)); rect(ctx, Math.round(tx), Math.round(ty) - 2, 1, 5, ca(C.echoHi, 0.7 * k)); }
+  }
+  if (FIGHT.peek) {                                            // the babies' tell, seen: two of them peek in at the edge
+    const s = FIGHT.peek.side, ex = (s < 0 ? AR.pipMin - 8 : AR.pipMax + 10) - camX;
+    _drawDCSpider(ex, FLOOR_Y - 6 - Math.abs(Math.sin(t * 9)) * 2, 5, t * 1000, 0.4);             // copied (game :10467)
+    _drawDCSpider(ex + s * 12, FLOOR_Y - 6 - Math.abs(Math.sin(t * 9 + 1)) * 2, 5, t * 1000, 2.1);
+  }
+  if (FIGHT.state === 'exit_peek' && FIGHT.t > 0.25 && FIGHT.t < 1.05 && !(FIGHT.t > 0.6 && FIGHT.t < 0.7)) {
+    const vx = VENT.x - camX;                                  // two eyes in the vent, one blink, gone
+    rect(ctx, vx + 8, VENT.y + 11, 2, 2, C.echoEye); rect(ctx, vx + 15, VENT.y + 11, 2, 2, C.echoEye);
+    artGlow(vx + 13, VENT.y + 12, 14, C.echoAmber, 0.25);
+  }
+}
+function fightDrawBoss(camX, t) {
+  const B = FIGHT.boss;
+  if (!B.vis) return;
+  drawMother(B.x - camX, B.y, { pose: B.pose, t, look: B.look, eyes: B.eyes, rot: B.rot, glow: B.glow, tap: B.tap, lead: B.lead,
+    wraps: B.wraps, bundle: B.bundle, squash: B.squash, scale: B.scale, alpha: B.alpha });
+  if (FIGHT.state === 'p1_dizzy') {                            // little stars going round her head
+    for (let i = 0; i < 3; i++) {
+      const a = t * 5 + i * 2.1, sx = Math.round(B.x - camX + Math.cos(a) * 14), sy = Math.round(B.y - 40 + Math.sin(a) * 4);
+      rect(ctx, sx - 1, sy, 3, 1, C.echoHi); rect(ctx, sx, sy - 1, 1, 3, C.echoHi);
+    }
+  }
+}
+/* In front of Pip: the web blob, dust, silk on Pip while he is slowed, and the knot count. */
+function fightDrawFront(camX) {
+  const bl = FIGHT.blob;
+  ctx.lineWidth = 1;
+  if (bl) {
+    const x = Math.round(bl.x - camX), y = Math.round(bl.y);
+    ctx.strokeStyle = ca(C.dcSilk, 0.6);
+    ctx.beginPath(); ctx.moveTo(bl.x0 - camX + 0.5, bl.y0); ctx.lineTo(x + 0.5, y); ctx.stroke();
+    ctx.fillStyle = ca(C.dcSilk, 0.95);
+    ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2); ctx.fill();
+    artGlow(x, y, 10, C.dcSilk, 0.3);
+  }
+  for (const p of FIGHT.particles) px(ctx, p.x - camX, p.y, ca(C.dcSilk, 0.8 * (1 - p.age / p.life)));
+  if (FIGHT.webT > 0) {
+    const sx = Math.round(pip.x - camX), fy = Math.round(pip.y - pip.float.altitude);
+    ctx.strokeStyle = ca(C.dcSilk, 0.8);
+    for (let k = 0; k < 3; k++) { ctx.beginPath(); ctx.moveTo(sx - 12, fy - 14 + k * 5 + 0.5); ctx.lineTo(sx + 12, fy - 9 + k * 5 + 0.5); ctx.stroke(); }
+    ctx.beginPath(); ctx.moveTo(sx - 9.5, fy - 12); ctx.lineTo(sx - 14.5, fy); ctx.moveTo(sx + 8.5, fy - 8); ctx.lineTo(sx + 13.5, fy); ctx.stroke();
+  }
+  if (FIGHT.on && /^p\d|tangle/.test(FIGHT.state)) {           // three small diamonds on the deck: one lights for each knot
+    for (let k = 0; k < TUNE.knots; k++) {
+      const x = W / 2 - (TUNE.knots - 1) * 7 + k * 14, y = 200, col = k < FIGHT.knots ? C.echoHi : ca(C.dcSilk, 0.4);
+      rect(ctx, x, y - 2, 1, 1, col); rect(ctx, x - 1, y - 1, 3, 1, col); rect(ctx, x - 2, y, 5, 1, col);
+      rect(ctx, x - 1, y + 1, 3, 1, col); rect(ctx, x, y + 2, 1, 1, col);
+    }
+  }
+}
 
 
 /* =====================================================================
@@ -2312,6 +3093,47 @@ function v2Layout() {
   sliceResize();
 }
 
+/* ---- music: one of the game's two unused monster tracks, the other on a toggle.
+   v2MusicTick() moves the music toward V2.wantTrack and never interrupts a crossfade that the
+   game's playMusic() is still running. ---- */
+MUSIC_TRACKS.monsterA = MONSTER_TRACKS[0];
+MUSIC_TRACKS.monsterB = MONSTER_TRACKS[1];
+function v2MusicTick(dt) {
+  if (music.crossfading) return;
+  if (V2.wantTrack === 'none') {
+    if (music.trackId !== null) {                              // fade out over about half a second, then stop
+      const el = music.current === 'a' ? music.audioA : music.audioB;
+      el.volume = Math.max(0, el.volume - dt * 0.8);
+      if (el.volume <= 0.01) { music.audioA.pause(); music.audioB.pause(); el.volume = music.baseVolume; music.trackId = null; }
+    }
+  } else if (music.trackId !== V2.wantTrack) {
+    const el = music.current === 'a' ? music.audioA : music.audioB;
+    if (music.trackId === null) el.volume = music.baseVolume;
+    playMusic(V2.wantTrack);
+  }
+}
+/* Phones only let a page start sound later if the audio element was first played inside a tap. */
+function v2PrimeAudio() {
+  for (const el of [music.audioA, music.audioB]) {
+    el.muted = true;
+    el.src = MONSTER_TRACKS[0];
+    const p = el.play();
+    const done = () => {                                       // stop the silent priming play, unless the real cue has started on this element
+      const active = music.current === 'a' ? music.audioA : music.audioB;
+      if (music.trackId === null || el !== active) el.pause();
+      el.muted = false;
+    };
+    if (p && p.then) p.then(done, done); else done();
+  }
+}
+function v2PaintTrack() {
+  document.getElementById('btn-track').textContent = 'Fight music: ' + (V2.track ? 'B' : 'A') + ' · T';
+}
+function v2ToggleTrack() {
+  V2.track = 1 - V2.track;
+  if (V2.wantTrack !== 'none') V2.wantTrack = V2.track ? 'monsterB' : 'monsterA';
+  v2PaintTrack();
+}
 
 /* ---- lighting: the spec's dark, the game's present dark, or lit, so the art can be judged under each ---- */
 function v2PaintLight() {
@@ -2338,6 +3160,18 @@ function v2Start(atFight) {
   pip.x = 60; pip.body.facing = 'right'; pip.float.altitude = 0; pip.float.vy = 0;
   pip.stomach.value = pip.stomach.max;
   echoSpiders.ceiling.length = 0; echoSpiders.floor.length = 0;   // the game's four corridor spiders are not placed (see NOTES)
+  FIGHT.on = false; FIGHT.state = 'off'; FIGHT.retry = null; FIGHT.boss.vis = false;
+  FIGHT.threads.length = 0; FIGHT.knotMarks.length = 0; FIGHT.particles.length = 0;
+  FIGHT.hurtT = 0; FIGHT.webT = 0; FIGHT.ventOpen = 0; FIGHT.blob = null; FIGHT.peek = null;
+  FORE.t0 = -1;
+  if (atFight) {
+    pip.x = AR.pipMin + 26; V2.camX = ARENA_X;
+    fightBegin(false);
+  } else {
+    for (const x of [330, 560, 790]) {                         // three shy babies on the walk in
+      echoSpiders.floor.push({ x, dir: 1, timer: 1 + x % 3, anchor: x, range: 22, speed: 30, touched: false, touchTimer: 0, shy: true });
+    }
+  }
   document.getElementById('stomach-indicator').classList.add('visible');
   renderStomachIndicator();
   const fade = document.getElementById('room-transition');
@@ -2359,9 +3193,10 @@ function v2Camera(dt) {
 function v2Update(dt) {
   V2.clock += dt;
   if (dialogue.active && !dialogue.closing) updateDialogue(dt);                        // game :3748
-  const free = V2.started && V2.mode !== 'won' && !V2.freeze && !dialogue.active;
+  const free = V2.started && V2.mode !== 'won' && !V2.freeze && !dialogue.active && !FIGHT.retry;
   if (!free && _sfxWasMoving) { _sfxWasMoving = false; stopMoveSfx(); }               // game :3777-3780
   if (free) {
+    const xBefore = pip.x;
     /* ── game/index.html:3782-3804 ── */
     const left  = movingLeft();
     const right = movingRight();
@@ -2386,15 +3221,21 @@ function v2Update(dt) {
     // Clamp Pip to current room bounds (uses per-room pipMinX from Sprint 10.7)
     const roomMin = rooms[currentRoom].pipMinX !== undefined ? rooms[currentRoom].pipMinX : PIP_HALF_W;
     pip.x = Math.max(roomMin, Math.min(rooms[currentRoom].pipMaxX, pip.x));
+    if (FIGHT.webT > 0) pip.x = xBefore + (pip.x - xBefore) * TUNE.webSlow;           // webbed: slowed, not stopped
   }
-  pip.float.unlocked = free;             // Pip only rises while he is free to move; gravity still brings him down
+  pip.float.unlocked = free && FIGHT.webT <= 0;   // Pip only rises while he is free to move and not weighed down by web; gravity still brings him down
   updateFloat(dt);                       // game :4519
+  babiesMove(dt);
+  updateEchoSpiders(dt);                 // game :10418 — the babies' skitter and their contact test
+  walkUpdate();
+  fightUpdate(dt);
   v2Camera(dt);
   if (V2.shakeT > 0) {                   // 1-2 px, whole pixels, a fifth of a second
     V2.shakeT -= dt;
     V2.shakeX = V2.shakeT > 0 ? Math.round((Math.random() * 2 - 1) * V2.shakeMag) : 0;
     V2.shakeY = V2.shakeT > 0 ? Math.round((Math.random() * 2 - 1) * V2.shakeMag) : 0;
   }
+  v2MusicTick(dt);
 }
 
 /* ---- render ---- */
@@ -2407,11 +3248,18 @@ function v2Render(now) {
   artDrawWorld(camX, t);
   artDrawDarkness(camX, t);
   artDrawLights(camX, t);
+  drawForeshadow(camX);
+  fightDrawBack(camX, t);
+  drawEchoSpiders(camX, now);                                          // game :10507 — the babies
+  fightDrawBoss(camX, t);
   let pipAlpha = 1;
+  if (FIGHT.retry) pipAlpha = FIGHT.retry.alpha;                       // the retry's fade out and re-form
+  else if (FIGHT.hurtT > 0) pipAlpha = Math.floor(t * 12.5) % 2 ? 0.3 : 1;   // hurt: an 80 ms flicker for the second he cannot be hit
   ctx.save();
   ctx.globalAlpha = pipAlpha;
   renderPip(pip.x - camX, pip.y - pip.float.altitude, now);            // game :5317 — Pip, unchanged
   ctx.restore();
+  fightDrawFront(camX);
   artDrawFront(camX);
   ctx.restore();
   renderStomachIndicator();                                            // game :5379
@@ -2443,6 +3291,7 @@ function v2Loop(timestamp) {
 function v2Begin() {
   V2.started = true;
   unlockMusic();                 // game :13183 — also unlocks the sound-effects context
+  v2PrimeAudio();
   v2Start(false);
 }
 /* Space, Enter, click and tap all advance narration. (Space also floats while it is held.) */
@@ -2455,6 +3304,8 @@ function v2Advance() {
 function v2KeyAction(code) {
   if (code === 'Space' || code === 'Enter') { v2Advance(); return; }
   if (!V2.started) { v2Begin(); return; }
+  if (code === 'KeyT') { v2ToggleTrack(); return; }
+  if (code === 'KeyF') { v2Start(true); return; }
   if (code === 'KeyL') { v2ToggleLight(); return; }
   if (code === 'KeyR') { v2Start(false); return; }
 }
@@ -2479,10 +3330,18 @@ document.getElementById('game').addEventListener('click', (e) => {
 initTouchControls();                                         // game :15010 — the D-pad and the round action button send key events
 document.getElementById('btn-restart').addEventListener('click', () => { if (V2.started) v2Start(false); else v2Begin(); });
 document.getElementById('btn-light').addEventListener('click', v2ToggleLight);
+document.getElementById('btn-fight').addEventListener('click', () => { if (!V2.started) { V2.started = true; unlockMusic(); v2PrimeAudio(); } v2Start(true); });
+document.getElementById('btn-track').addEventListener('click', v2ToggleTrack);
 // A clicked bar button would keep keyboard focus and swallow the next Space; hand focus back to the game.
 for (const b of document.querySelectorAll('#slice-bar button')) b.addEventListener('click', () => { if (!V2.panelOpen) b.blur(); });
 window.addEventListener('resize', v2Layout);
 
+music.audioA = document.getElementById('bg-music-a');        // as initMusic() (game :13230-13231)
+music.audioB = document.getElementById('bg-music-b');
+for (const el of [music.audioA, music.audioB]) {
+  el.addEventListener('error', () => { document.getElementById('slice-audio-note').hidden = false; });
+}
+v2PaintTrack();
 v2PaintLight();
 try { artBuild(); } catch (err) { sliceShowError(err); }
 v2Layout();

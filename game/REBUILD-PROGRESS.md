@@ -8,8 +8,8 @@ addendum at its end), not from memory. Update this file after every stage.
 | Stage | What | Status |
 |---|---|---|
 | 0 | Canon and setup | **Done** 2026-11-28 |
-| 1 | Engine, title screen, credits shell | Next |
-| 2 | Chapter 1, Bergen / the ship | — |
+| 1 | Engine, title screen, credits shell | **Done** 2026-11-28 |
+| 2 | Chapter 1, Bergen / the ship | Next |
 | 3 | Chapter 2, Käsmu | — |
 | 4 | Chapter 3, Southampton | — |
 | 5 | Chapter 4, Istanbul, and the chant | — |
@@ -18,6 +18,11 @@ addendum at its end), not from memory. Update this file after every stage.
 | 8 | Chapter 7, Alter do Chão | — |
 | 9 | Chapter 8, Greenpoint | — |
 | 10 | Whole-game pass | — |
+
+## Stage 1: what was done
+- `game/index.html` is the new engine (about 3,800 lines): the old game's core carried over verbatim (Pip, dialogue, strength meter, sound, the `C` table), then save, rooms, scenes, possession, the fight framework, chant and seal, treats, notebook, pause menu, title, chapter cards, credits shell, and the art kit.
+- With no chapter built, Play shows the "to be continued" card.
+- `tools/port.py`, `tools/chunks.py`, `tools/check.py`, `tools/walk.js`, `tools/walk-driver.js` added. The walk passes on the engine fixture.
 
 ## Stage 0: what was done
 - Spec and addendum saved to `design-docs/sprint-54-full-rebuild.md`. `research-redesign-references.md` was already in `design-docs/` (Julia put it there) and is now committed.
@@ -42,8 +47,54 @@ addendum at its end), not from memory. Update this file after every stage.
 - Engine base: `demos/proof-slice-v2.html` (Sprint 53).
 - The 27 Nov plan is a Claude Doc: https://claude.ai/artifact/G6cubZfP9iR5EvnG7CTFFk
 
-## Engine notes
-(Written in stage 1: the room table, scene system, fight framework, possession, save format, and how to add a chapter.)
+## How to check a stage
+```
+python3 tools/check.py        # static checks, then the headless walk; must end "WALK OK"
+```
+`tools/walk.js` + `tools/walk-driver.js` play the game in the Mac's JavaScript shell (`jsc`). The bot looks at
+everything, takes every treat, possesses every prop, crosses every edge, times one retry per fight, leaves and
+resumes mid-fight, wins each fight through the fight's own `cheat()`, and repeats the run in Gentle mode.
+While no chapter exists the driver registers a small fixture (rooms `fx_a`, `fx_b`); it disappears on its own
+once `CHAPTERS[1]` is real.
+
+## How code gets into the game
+`game/index.html` is the one source. Markers in it take new blocks:
+`@@DRAFT-TEXT@@` (text), `@@TOKENS@@`, `@@PALETTES@@`, `@@PROP-ART@@`, `@@CHARACTERS@@`, `@@CHAPTERS@@`.
+```
+python3 tools/port.py insert game/index.html CHAPTERS part.js     # expand part.js and insert it above the marker
+```
+A part file may hold `@@GALLERY drawHenrik drawLeida@@` (gallery drawings, with the helpers they need) or
+`@@ARCHIVE name …@@` / `@@ARCHIVE-LINES a-b@@` (old game code, verbatim). Ported blocks carry a source tag;
+`tools/check.py` skips them when it looks for raw colours.
+
+## Engine notes (section 3 of the script)
+- **State:** `G` is the save (`chapter, room, entry, done{}, flags{}, seen{}, treats[], meals[], jars[], fightAt`).
+  `SET` is settings (`gentle, music, sfx`). Saved to `tlb-save-v3` at room entry, fight start, scene end, treat pickup.
+  `CH_START` is the snapshot Restart Chapter returns to.
+- **Rooms:** `room({ id, ch, w, minX, maxX, entry: {left, right, start}, exits: {left|right: {to, entry, gate()}},
+  paint(L), live(camX,t), glow(camX,t), light: {dark, aura, lights(camX,t)}, props[], treats[], possess[], actors[],
+  triggers[], tick(dt), onEnter() })`. `paint(L)` draws once into `L.far/deep/wall/fore/near` (parallax 0.35, 0.75,
+  1, 1.25, 1.6). A gate returns a line in Pip's voice when shut. `goRoom(id, entry)` changes room with a fade.
+- **Props to look at:** `{ id, x, y, text: [..] | fn, scene?, when? }`. **Treats:** `{ id, x, y?, name, note, kind, a, b }`
+  with kind `twist | bar | bun | tin | cone`.
+- **Speaking:** `say(id, lines, onEnd)`, at most 4 lines or it throws. `'Narration.'`, `'*Pip's thought.'`, `'HENRIK| "Aloud."'`.
+- **Scenes:** `scene(id, function* () { yield S.say([..]); yield S.wait(1); yield S.walk(x); yield S.move(actor, x);
+  yield S.rise(alt); yield S.fade(a, sec); yield S.until(fn); })`. Marked done only when the generator ends.
+  Triggers: `{ scene, x0, x1, when }`, `{ fight, x0, x1 }`, `{ run, x0, x1 }`. `vigShow(paint)` / `vigHide()` hold a picture over the room.
+- **Possession:** `possess: [{ id, kind, x, y, trick: 'swing', onTrick(p), reach, w, h, tick(p,dt), when }]`. Kinds drawn by
+  `PROP_ART`: lamp, crate, candle, valve, pot, lantern, hatch, rope, barrel. ↑ in, Space trick, ↓ out. `hitPossessed(x,y,r)` throws Pip out.
+- **Fights:** `fight({ id, ch, arena: {camX, minX, maxX, start}, phases, need, boss(), props(), begin(resume), states: {name(dt,t)},
+  tick(dt), phaseStart(n), finish(), cheat(), drawBack/drawBoss/drawFront(camX,t), lights(camX,L), after: 'scene' })`.
+  Phase states are named `p…` (the marks show then). Helpers: `fightSet, fightMark() → true when the phase is won, fightNextPhase,
+  fightHurt, fightWin, touchesPip(cx,cy,r), puff, shake, tellK()` (1.5 in Gentle), `F.B` (the creature), `F.v` (scratch), `F.slowT`.
+  Every fight must have `cheat()`: grant one opening through the same code a real trick uses, return true if it did.
+- **Seal:** `sealStart({ x, y, eyes: {tint, lines}, count, jar: {id, …JARS[id]}, drawCreature(sx,sy,scale,alpha,t), onDone })`;
+  `practice: true` runs the chant alone. `JARS[id] = { name, note, freed, dark, glow }`.
+- **Chapters:** `chapter({ n, num, place, sub, room, entry, handoff: [lines], dish, recipe, memory })`. A chapter's last scene
+  pushes its number onto `G.meals` and calls `endChapter()`, which opens the next card, or "to be continued", or the credits.
+- **Art kit (section 4):** `PAL.ship`, `kitInterior(g, x0, x1, PAL, {cover: paper|panel|plate, floor: boards|plates|tiles, seed, wear})`,
+  `kitPipe, kitDownpipe, kitValve, kitPorthole, kitSconce, kitNiche, kitCrate, kitDoor, kitFrame, kitShelf, kitRunner, kitWeb,
+  kitDrape, kitRing, kitDisc, kitFloorFade, drawFlame, flick, softGlow, glyph, drawTreat, drawJar`.
 
 ## Open DRAFT items
 All in `design-docs/RULINGS.md`.

@@ -2,16 +2,3770 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Last Bites</title>
+<!--
+  THE LAST BITES — the rebuilt game (Sprint 54, issue #148).
+
+  One file, no build step, no dependencies. Open it in a browser to play.
+  Blocks tagged "archive/game-v1/index.html:a-b" are carried over verbatim from the old game;
+  blocks tagged "art/galleries/character-gallery.html:a-b" are the canonical character drawings.
+  Everything else is new. Where things stand: REBUILD-PROGRESS.md, beside this file.
+
+  No external requests: the old game's Google Fonts import is not carried over, so text uses the
+  fallback fonts named in each rule unless the two fonts are installed.
+-->
 <style>
-  html, body { height: 100%; margin: 0; background: #0e1a3a; color: #fff4d8; font-family: serif; }
-  body { display: flex; align-items: center; justify-content: center; text-align: center; }
-  p { max-width: 28em; padding: 1em; line-height: 1.5; }
+  /* ── archive/game-v1/index.html:25-57 ── */
+  /* ============================================================
+     LOCKED COLOR TOKENS — from 03b-ui-spec.md §Color Tokens
+     Universal tokens: never change per chapter.
+     Regional tokens: swap per chapter (Estonia defaults here).
+     ============================================================ */
+  :root {
+    /* Universal text */
+    --text-narration:    #fff4d8;
+    --text-speaker:      #f0c898;
+    --text-prompt:       #c8a878;
+    --text-faint:        #8a7858;
+
+    /* Universal panels */
+    --panel-bg:          rgba(8, 6, 12, 0.92);
+    --panel-bg-deeper:   rgba(20, 16, 32, 0.92);
+    --panel-border:      #3a4068;
+    --panel-border-soft: rgba(140, 160, 200, 0.22);
+
+    /* Warm pools (home, food, safety) */
+    --warm-pool-amber:   #ffc868;
+    --warm-pool-deep:    #c87830;
+    --warm-pool-glow:    #ffe088;
+
+    /* Spirits */
+    --spirit-pip:        #f0f8ff;
+
+    /* Regional — deep moonlit blue (Chapter 1 / ship interior)
+       See 03-art-and-aesthetic.md for full regional palette */
+    --region-base:       #1c2858;
+    --region-deep:       #0e1a3a;
+    --region-shadow:     #5a4878;
+    --region-floor:      #1a2848;
+  }
+
+  /* ============================================================
+     PAGE — new for the rebuild
+     ============================================================ */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%;
+    background: #000; overflow: hidden;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    user-select: none; -webkit-user-select: none;
+    touch-action: manipulation;
+  }
+  body { display: flex; flex-direction: column; height: 100dvh; }
+  #game-error {
+    flex: 0 0 auto; padding: 6px 10px;
+    background: #5a1414; color: #fff4d8;
+    font: 12px/1.3 ui-monospace, Menlo, Consolas, monospace;
+    user-select: text; -webkit-user-select: text;
+    position: relative; z-index: 130;
+  }
+  [hidden] { display: none !important; }
+  /* The frame is sized in script to a whole multiple of 480×270, so every art pixel is the same size. */
+  #game-wrap {
+    flex: 1 1 auto; min-height: 0; position: relative;
+    display: flex; align-items: center; justify-content: center;
+    background: #000;
+  }
+  body.mobile-portrait #game-wrap { align-items: flex-start; }
+  #game { position: relative; overflow: hidden; flex: 0 0 auto; }
+
+  /* ── archive/game-v1/index.html:95-103 ── */
+  /* The canvas: internal resolution set via width/height attrs (480×270).
+     CSS stretches it to fill #game. image-rendering keeps pixels crisp. */
+  #canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges; /* Firefox */
+  }
+  /* ── archive/game-v1/index.html:105-137 ── */
+  /* ============================================================
+     VIGNETTE + FILM GRAIN
+     Both are CSS-only overlays on top of the canvas.
+     Pattern from 03-art-and-aesthetic.md §Aesthetic Rules and
+     matching the three-doors-demo.html implementation.
+     ============================================================ */
+  #grain {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    /* Vignette: viewport-sized ellipse centered at the viewport center.
+       Using 100vw / 100vh as explicit ellipse radii means the 100% stop falls
+       at the viewport edges, so the gradient ramps identically at both the
+       game/padding boundary and at the outer viewport edges — no seam.
+       (#grain is centered in #game which is centered in the viewport, so
+       "50% 50%" of #grain == viewport center.) */
+    background-image: radial-gradient(ellipse 100vw 100vh at 50% 50%, transparent 15%, rgba(0, 0, 0, 1.0) 100%);
+    z-index: 50;
+  }
+  #grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    /* SVG fractal noise grain */
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/><feColorMatrix values='0 0 0 0 0.85 0 0 0 0 0.78 0 0 0 0 0.6 0 0 0 0.18 0'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");
+    opacity: 0.45;
+    mix-blend-mode: overlay;
+    animation: grain-shift 0.4s steps(2) infinite;
+  }
+  @keyframes grain-shift {
+    0%, 100% { transform: translate(0, 0); }
+    50%       { transform: translate(-3px, 2px); }
+  }
+  /* ── archive/game-v1/index.html:181-202 ── */
+  /* ============================================================
+     CONTROLS STRIP
+     Persistent context-sensitive hint at the bottom of the screen.
+     Updates instantly on context change — no transition.
+     See 03b-ui-spec.md §1.
+     ============================================================ */
+  #controls-strip {
+    position: absolute;
+    bottom: 2%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Special Elite', serif;
+    font-size: clamp(9px, 1.1vw, 12px);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    opacity: 0.7;
+    text-shadow: 0 0 8px rgba(0,0,0,0.95);
+    pointer-events: none;
+    white-space: nowrap;
+    z-index: 60;
+  }
+  /* ── archive/game-v1/index.html:204-302 ── */
+  /* ============================================================
+     DIALOGUE BOX
+     Primary interaction surface. HTML overlay, not canvas-drawn,
+     matching the display pipeline in 05-tech-architecture.md.
+     See 03b-ui-spec.md §2 for full spec.
+     ============================================================ */
+  #dialogue-box {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 10%;
+    width: 76%;
+    max-width: 700px;
+    padding: 16px 24px;
+    border-radius: 0;
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    backdrop-filter: blur(2px);
+    box-sizing: border-box;
+    z-index: 70;
+    /* Hidden by default; revealed via .active class */
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+  #dialogue-box.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  /* Inner border — the game's signature double-border chrome */
+  #dialogue-box::before {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border: 1px solid var(--panel-border-soft);
+    pointer-events: none;
+  }
+
+  #dialogue-speaker {
+    font-family: 'Special Elite', serif;
+    font-size: clamp(10px, 1.3vw, 13px);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-speaker);
+    margin-bottom: 8px;
+    display: none;
+  }
+
+  #dialogue-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(13px, 1.95vw, 19px);
+    color: var(--text-narration);
+    line-height: 1.5;
+    min-height: 1.5em; /* prevents box from collapsing when text is empty */
+  }
+  #dialogue-text.italic { font-style: italic; }
+
+  #dialogue-choices {
+    margin-top: 14px;
+    opacity: 0;
+    display: none;
+    transition: opacity 0.4s ease;
+  }
+  #dialogue-choices.visible { opacity: 1; }
+
+  .choice-row {
+    display: flex;
+    align-items: baseline;
+    margin-bottom: 6px;
+    cursor: pointer;
+    padding-left: 0;
+    transition: padding-left 0.15s ease;
+  }
+  .choice-row.selected { padding-left: 2px; }
+
+  .choice-num {
+    font-family: 'Special Elite', serif;
+    font-size: clamp(10px, 1.3vw, 13px);
+    color: var(--text-prompt);
+    transition: color 0.15s ease;
+    min-width: 1.6em;
+    flex-shrink: 0;
+  }
+  .choice-arrow {
+    font-family: 'Special Elite', serif;
+    color: var(--text-prompt);
+    transition: color 0.15s ease;
+    margin: 0 8px;
+    flex-shrink: 0;
+  }
+  .choice-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(13px, 1.85vw, 18px);
+    color: var(--text-narration);
+    transition: color 0.15s ease;
+  }
+  .choice-row.selected .choice-num,
+  .choice-row.selected .choice-arrow { color: var(--warm-pool-amber); }
+  .choice-row.selected .choice-text  { color: var(--warm-pool-glow); }
+  /* ── archive/game-v1/index.html:376-390 ── */
+  /* ============================================================
+     ROOM TRANSITION OVERLAY
+     Full-screen black div fades in/out during room transitions.
+     z-index 45 — above canvas and grain, below dialogue and strip.
+     Opacity driven by startTransition() via JS.
+     ============================================================ */
+  #room-transition {
+    position: absolute;
+    inset: 0;
+    background: #000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    z-index: 45;
+  }
+  /* ── archive/game-v1/index.html:392-415 ── */
+  /* ============================================================
+     SPRINT 13: STOMACH INDICATOR
+     Top-left corner HUD. The chewing-boy stomach meter.
+     See 03b-ui-spec.md §3 for full spec.
+     ============================================================ */
+  #stomach-indicator {
+    position: absolute;
+    top: 4%;
+    left: 5%;
+    width: 44px;
+    height: 56px;
+    pointer-events: none;
+    z-index: 60;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  #stomach-indicator.visible { opacity: 1; }
+  #stomach-canvas {
+    width: 44px;
+    height: 56px;
+    display: block;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+  /* ── archive/game-v1/index.html:636-688 ── */
+  /* R16: chapter card (03b §9) — brief setting card at the start of Ch2–Ch8. */
+  #chapter-card {
+    display: none;
+    position: absolute;
+    inset: 0;
+    z-index: 60;
+    background: #000;
+    opacity: 0;
+    transition: opacity 1.5s ease;
+  }
+  #chapter-card.visible { opacity: 1; }
+  #chapter-card .cc-inner {
+    position: absolute;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    width: 90%;
+  }
+  #cc-num {
+    font-family: 'Special Elite', monospace;
+    font-size: clamp(14px, 1.8vw, 18px);
+    letter-spacing: 0.3em;
+    color: rgba(180, 165, 135, 0.7);
+    margin-bottom: 0.6em;
+  }
+  #cc-place {
+    font-family: 'Special Elite', monospace;
+    font-size: clamp(28px, 4.2vw, 44px);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(235, 222, 192, 0.95);
+  }
+  #cc-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(14px, 2vw, 20px);
+    color: rgba(210, 190, 150, 0.85);
+    margin-top: 0.7em;
+  }
+  .cc-spark {
+    position: absolute;
+    width: 3px; height: 3px;
+    border-radius: 50%;
+    background: rgba(255, 225, 150, 0.7);
+    opacity: 0;
+  }
+  .cc-spark-a { left: 30%; top: 38%; animation: ccDrift 5.5s ease-in-out infinite; }
+  .cc-spark-b { left: 66%; top: 60%; animation: ccDrift 6.8s ease-in-out infinite 1.2s; }
+  .cc-spark-c { left: 52%; top: 30%; animation: ccDrift 6.0s ease-in-out infinite 2.4s; }
+  @keyframes ccDrift {
+    0%, 100% { opacity: 0;   transform: translateY(6px); }
+    50%      { opacity: 0.8; transform: translateY(-6px); }
+  }
+  /* ── archive/game-v1/index.html:720-763 ── */
+  /* ============================================================
+     PAUSE OVERLAY
+     Minimal pause menu: Resume + Restart Chapter.
+     z-index 82 — above notebook (80), below blink-back (75 is lower but
+     pause can't open during blink-back — gated in handleKeyAction).
+     ============================================================ */
+  #pause-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(8, 6, 12, 0.88);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+    z-index: 82;
+  }
+  #pause-overlay.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  #pause-box {
+    text-align: center;
+  }
+  .pause-title {
+    font-family: 'Special Elite', serif;
+    font-size: clamp(11px, 1.6vw, 16px);
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    margin-bottom: 28px;
+  }
+  .pause-item {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(16px, 2.6vw, 26px);
+    color: var(--text-narration);
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: color 0.15s ease;
+  }
+  .pause-item.selected  { color: var(--warm-pool-amber); }
+  .pause-item:hover     { color: var(--warm-pool-glow); }
+  .pause-item.disabled  { color: var(--text-faint); pointer-events: none; }
+  /* ── archive/game-v1/index.html:765-900 ── */
+  /* ============================================================
+     SPRINT 15: TITLE SCREEN
+     z-index 55 — above canvas and grain (50), below controls strip (60).
+     Canvas draws the parallax scene; DOM text and menu sit on top.
+     About panel at z-index 75 — covers controls strip when open.
+     ============================================================ */
+  #title-screen {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    pointer-events: none;
+    z-index: 55;
+  }
+
+  #title-text {
+    font-family: 'Special Elite', serif;
+    font-size: clamp(36px, 6vw, 64px);
+    letter-spacing: 0.18em;
+    color: var(--text-narration);
+    text-shadow: 0 0 30px rgba(255, 244, 216, 0.4);
+    text-align: center;
+    margin-top: 26%;
+    line-height: 1;
+  }
+
+  #title-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(14px, 2vw, 20px);
+    color: var(--text-speaker);
+    text-align: center;
+    margin-top: 2%;
+    font-style: italic;
+    letter-spacing: 0.04em;
+  }
+  /* R02 (#24): one-line save-dropped notice, subtle and warm */
+  #save-notice {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(11px, 1.4vw, 14px);
+    color: var(--text-amber, #d8b46a);
+    text-align: center;
+    margin-top: 1.5%;
+    opacity: 0.82;
+    font-style: italic;
+    letter-spacing: 0.03em;
+  }
+
+  #title-menu-panel {
+    margin-top: 5%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    pointer-events: auto;
+    padding: 10px 28px;
+    border: 1px solid var(--panel-border);
+    position: relative;
+  }
+  #title-menu-panel::before {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border: 1px solid var(--panel-border-soft);
+    pointer-events: none;
+  }
+
+  .title-item {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(15px, 2.2vw, 22px);
+    color: var(--text-narration);
+    padding: 3px 14px;
+    cursor: pointer;
+    transition: color 0.15s ease;
+    letter-spacing: 0.06em;
+    text-align: center;
+    min-width: 90px;
+  }
+  .title-item.selected  { color: var(--warm-pool-amber); }
+  .title-item:hover     { color: var(--warm-pool-glow); }
+
+  /* About overlay — z-index 75, covers controls strip */
+  #about-panel {
+    position: absolute;
+    inset: 0;
+    background: rgba(8, 6, 12, 0.93);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 6% 10%;
+    pointer-events: auto;
+    z-index: 75;
+    overflow-y: auto;
+  }
+  #about-panel.visible { display: flex; }
+
+  .about-title {
+    font-family: 'Special Elite', serif;
+    font-size: clamp(15px, 2.2vw, 22px);
+    color: var(--text-narration);
+    text-align: center;
+    margin-bottom: 4%;
+    letter-spacing: 0.1em;
+  }
+
+  .about-body {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(12px, 1.7vw, 17px);
+    color: var(--text-narration);
+    line-height: 1.75;
+    max-width: 480px;
+    padding: 18px 24px;
+    border: 1px solid var(--panel-border);
+    position: relative;
+    background: rgba(4, 3, 8, 0.7);
+  }
+  .about-body::before {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border: 1px solid var(--panel-border-soft);
+    pointer-events: none;
+  }
+  .about-body p { margin-bottom: 0.75em; }
+  .about-body p:last-child { margin-bottom: 0; }
+
+  .about-cta {
+    font-family: 'Special Elite', serif;
+    font-size: clamp(9px, 1.1vw, 12px);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    margin-top: 14px;
+    text-align: center;
+  }
+  /* ── archive/game-v1/index.html:902-1004 ── */
+  /* ============================================================
+     SPRINT M1: MOBILE TOUCH CONTROLS
+     body.mobile-landscape / body.mobile-portrait drive layout.
+     No class = desktop — touch controls stay hidden.
+     All buttons: minimum 44px tap target, dark semi-transparent,
+     always-visible for v1 per the 2026-05-16 Decisions Log.
+     ============================================================ */
+
+  .touch-btn {
+    background: rgba(20, 16, 36, 0.70);
+    border: 1px solid rgba(140, 160, 200, 0.30);
+    color: var(--text-narration);
+    font-size: 18px;
+    line-height: 1;
+    text-align: center;
+    cursor: pointer;
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.1s ease, border-color 0.1s ease;
+  }
+  .touch-btn:active {
+    background: rgba(58, 48, 88, 0.82);
+    border-color: rgba(180, 200, 255, 0.50);
+  }
+
+  /* Hidden by default (desktop) */
+  #touch-controls { display: none; }
+
+  /* D-pad: + shaped 3×3 grid with corner gaps */
+  #touch-dpad {
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    pointer-events: auto;
+  }
+  #touch-up    { position: absolute; top:  0;  left: 42px; width: 36px; height: 36px; }
+  #touch-left  { position: absolute; top: 42px; left: 0;  width: 36px; height: 36px; }
+  #touch-down  { position: absolute; top: 84px; left: 42px; width: 36px; height: 36px; }
+  #touch-right { position: absolute; top: 42px; left: 84px; width: 36px; height: 36px; }
+
+  /* Action button */
+  #touch-action {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    font-size: 26px;
+    pointer-events: auto;
+    position: absolute;
+  }
+
+  /* Notebook and pause icon buttons */
+  #touch-notebook, #touch-pause {
+    width: 44px;
+    height: 44px;
+    border-radius: 6px;
+    font-size: 18px;
+    pointer-events: auto;
+    position: absolute;
+  }
+
+  /* ---- Mobile landscape and portrait: fixed full-screen overlay ---- */
+  body.mobile-landscape #touch-controls,
+  body.mobile-portrait  #touch-controls {
+    display: block;
+    position: fixed;
+    inset: 0;
+    pointer-events: none; /* container passes through; children opt in */
+    z-index: 120;
+  }
+
+  /* D-pad: bottom-left */
+  body.mobile-landscape #touch-dpad,
+  body.mobile-portrait  #touch-dpad {
+    left: 14px;
+    bottom: 18px;
+  }
+
+  /* Action button: bottom-right, raised 80px for thumb comfort */
+  body.mobile-landscape #touch-action,
+  body.mobile-portrait  #touch-action {
+    right: 14px;
+    bottom: 80px;
+  }
+
+  /* Notebook icon: top-right, left of music toggle (which is at right:16px w:32px) */
+  body.mobile-landscape #touch-notebook,
+  body.mobile-portrait  #touch-notebook {
+    top: 10px;
+    right: 62px;
+  }
+
+  /* Pause icon: top-right, left of notebook */
+  body.mobile-landscape #touch-pause,
+  body.mobile-portrait  #touch-pause {
+    top: 10px;
+    right: 112px;
+  }
+  /* ── archive/game-v1/index.html:1052-1054 ── */
+  /* Landscape: hide controls strip (too small to read, redundant on touch) */
+  body.mobile-landscape #controls-strip,
+  body.mobile-portrait  #controls-strip { display: none; }
+  /* ── archive/game-v1/index.html:1056-1108 ── */
+  /* Pre-title gate: black hold screen with press-any-key prompt */
+  #gate-overlay {
+    position: absolute;
+    inset: 0;
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 80;
+    pointer-events: auto;
+    transition: opacity 0.4s ease;
+  }
+  #gate-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+  #gate-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(13px, 1.9vw, 18px);
+    color: var(--text-narration);
+    letter-spacing: 0.12em;
+    opacity: 0;
+    transition: opacity 1.2s ease;
+  }
+  #gate-text.visible {
+    opacity: 1;
+  }
+
+  /* Sprint 26 Stage 4: end-of-sprint stub screen (kitchen→deck transition placeholder) */
+  #end-sprint-overlay {
+    position: absolute;
+    inset: 0;
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 80;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+  }
+  #end-sprint-overlay.visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  #end-sprint-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(13px, 1.9vw, 18px);
+    color: var(--text-narration);
+    letter-spacing: 0.12em;
+    text-align: center;
+    font-style: italic;
+  }
+
+  /* ============================================================
+     NEW OVERLAYS — notebook count on the chapter card, pause rows, notebook, credits
+     ============================================================ */
+  #cc-count {
+    font-family: 'Special Elite', 'Courier New', monospace;
+    font-size: clamp(10px, 1.3vw, 13px);
+    letter-spacing: 0.25em; text-transform: uppercase;
+    color: rgba(255, 200, 104, 0.85);
+    margin-top: 1.6em;
+  }
+  .pause-item .pause-value { color: var(--warm-pool-amber); margin-left: 0.5em; }
+  #notebook-screen, #credits {
+    position: absolute; inset: 0; z-index: 81;
+    display: none; overflow: auto;
+    padding: 5% 7%;
+    background: rgba(8, 6, 12, 0.96);
+    color: var(--text-narration);
+    font-size: clamp(12px, 1.7vw, 17px); line-height: 1.45;
+    user-select: text; -webkit-user-select: text;
+  }
+  #notebook-screen.open, #credits.open { display: block; }
+  #notebook-screen h2, #credits h2 {
+    font-family: 'Special Elite', 'Courier New', monospace; font-weight: normal;
+    font-size: clamp(11px, 1.5vw, 15px); letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--text-speaker); margin: 1.2em 0 0.5em;
+  }
+  #notebook-screen h2:first-child, #credits h2:first-child { margin-top: 0; }
+  #notebook-screen p, #credits p { margin-bottom: 0.4em; }
+  #notebook-screen .nb-note { color: var(--text-prompt); font-style: italic; }
+  #notebook-screen .nb-empty { color: var(--text-faint); font-style: italic; }
+  #notebook-screen a, #credits a { color: #ffd37a; }
+  #notebook-screen .nb-close, #credits .nb-close {
+    font-family: 'Special Elite', 'Courier New', monospace; font-size: clamp(9px, 1.1vw, 12px);
+    letter-spacing: 0.25em; text-transform: uppercase; color: var(--text-faint); margin-top: 1.6em;
+  }
+  #credits { text-align: center; z-index: 84; }
+  #credits .cr-line { font-style: italic; font-size: clamp(15px, 2.4vw, 24px); margin: 0.6em 0 1.2em; }
 </style>
 </head>
 <body>
-<!-- DRAFT placeholder (Sprint 54, stage 0). The rebuilt game replaces this file in stage 1. -->
-<p>The Last Bites is being rebuilt. The galley is closed for a little while.</p>
+
+<!-- archive/game-v1/index.html:1119-1119 -->
+<audio id="title-track" src="assets/audio/title.mp3" loop preload="auto"></audio>
+<!-- archive/game-v1/index.html:1123-1124 -->
+<audio id="bg-music-a" loop preload="auto"></audio>
+<audio id="bg-music-b" loop preload="auto"></audio>
+
+<div id="game-error" role="alert" hidden></div>
+
+<div id="game-wrap">
+  <div id="game">
+    <!-- archive/game-v1/index.html:1134-1134 -->
+    <canvas id="canvas" width="480" height="270"></canvas>
+    <!-- archive/game-v1/index.html:1162-1162 -->
+    <div id="grain"></div>
+    <!-- archive/game-v1/index.html:1166-1166 -->
+    <div id="room-transition"></div>
+    <!-- archive/game-v1/index.html:1177-1181 -->
+    <div id="dialogue-box">
+      <div id="dialogue-speaker"></div>
+      <div id="dialogue-text"></div>
+      <div id="dialogue-choices"></div>
+    </div>
+    <!-- archive/game-v1/index.html:1185-1187 -->
+    <div id="stomach-indicator">
+      <canvas id="stomach-canvas" width="44" height="56"></canvas>
+    </div>
+
+    <div id="controls-strip"></div>
+
+    <!-- Chapter card: numeral, place, a line under it, and the notebook count. -->
+    <div id="chapter-card">
+      <div class="cc-spark cc-spark-a"></div><div class="cc-spark cc-spark-b"></div><div class="cc-spark cc-spark-c"></div>
+      <div class="cc-inner"><div id="cc-num"></div><div id="cc-place"></div><div id="cc-sub"></div><div id="cc-count"></div></div>
+    </div>
+
+    <!-- Title screen. The canvas draws the night sea behind it. -->
+    <div id="title-screen">
+      <div id="title-text">THE LAST BITES</div>
+      <div id="title-subtitle"><em>A ghost-boy. A haunted ship. One last meal.</em></div>
+      <div id="title-menu-panel"></div>
+    </div>
+    <div id="about-panel">
+      <div class="about-title">About <em>The Last Bites</em></div>
+      <div class="about-body" id="about-body"></div>
+      <div class="about-cta">Press SPACE or ESC to return.</div>
+    </div>
+
+    <!-- "To be continued", and other full-frame closing lines. -->
+    <div id="end-sprint-overlay"><span id="end-sprint-text"></span></div>
+
+    <div id="pause-overlay"><div id="pause-box"></div></div>
+    <div id="notebook-screen"></div>
+    <div id="credits"></div>
+
+    <div id="gate-overlay"><span id="gate-text" class="visible">Press any key to begin.</span></div>
+  </div>
+</div>
+
+  <!-- archive/game-v1/index.html:1246-1256 -->
+  <div id="touch-controls" aria-hidden="true">
+    <div id="touch-dpad">
+      <button class="touch-btn" id="touch-up"    data-key="ArrowUp">▲</button>
+      <button class="touch-btn" id="touch-left"  data-key="ArrowLeft">◀</button>
+      <button class="touch-btn" id="touch-down"  data-key="ArrowDown">▼</button>
+      <button class="touch-btn" id="touch-right" data-key="ArrowRight">▶</button>
+    </div>
+    <button class="touch-btn" id="touch-action"   data-key="Space">●</button>
+    <button class="touch-btn" id="touch-notebook" data-key="Tab" title="Notebook">☰</button>
+    <button class="touch-btn" id="touch-pause"    data-key="KeyP" title="Pause">⏸</button>
+  </div>
+
+<script>
+/* =====================================================================
+   THE LAST BITES — rebuilt (Sprint 54)
+
+   Layout of this script:
+     0. DRAFT_TEXT   every line of text that is new and waits for Julia's ruling
+     1. CARRIED OVER the old game's core, verbatim: Pip, dialogue, strength, sound, the colour table
+     2. TOKENS       new colour tokens and small helpers
+     3. ENGINE       save, rooms, scenes, input, possession, fights, chant and seal, treats, menus
+     4. ART KIT      painters every room is built from
+     5. CHARACTERS   the gallery's drawings, verbatim
+     6. CHAPTERS     rooms, scenes, fights and text, chapter by chapter
+     7. BOOT
+
+   The script is not strict-mode, because the carried-over code is not.
+   ===================================================================== */
+
+/* =====================================================================
+   0. DRAFT_TEXT
+   Every line of text that is NEW in the rebuild and not yet ruled on by Julia lives here and
+   nowhere else, keyed as it is listed in design-docs/RULINGS.md. Text carried over from the old
+   game or from the Chapter 1 playscript is not in this table.
+   ===================================================================== */
+const DRAFT_TEXT = {
+  /* DRAFT */ about: [
+    'Pip is eleven, from Greenpoint, and a ghost. He died in his sleep on the first night of a cruise around the world.',
+    'Henrik, the ship’s cook, is the only one aboard who can see him. He has given Pip a rule: taste the world properly, and stand up to what stands between you and each cook, and the door will open.',
+    'So at every port there is something in the dark, and behind it a kitchen, and in the kitchen a meal that remembers something for him.',
+    'It is a small game. It is frightening sometimes and never cruel. The recipes are real.',
+  ],
+  /* DRAFT */ toBeContinued: 'To be continued. The galley is still cooking the next chapter.',
+  /* DRAFT */ hintMove:     '← → move · hold space to float',
+  /* DRAFT */ hintLook:     '↑ look',
+  /* DRAFT */ hintTake:     '↓ take',
+  /* DRAFT */ hintPossess:  '↑ slip inside',
+  /* DRAFT */ hintInside:   'space: {trick} · ↓ slip out',
+  /* DRAFT */ hintTalk:     'space, click or tap',
+  /* DRAFT */ hintChant:    'press each arrow as it lights',
+  /* DRAFT */ nbCount:      'Notebook · {n} of 8',
+  /* DRAFT */ nbMeals:      'Meals remembered',
+  /* DRAFT */ nbTreats:     'Treats the ship left out',
+  /* DRAFT */ nbJars:       'On the shelf in Cabin 646',
+  /* DRAFT */ nbNone:       'Nothing yet.',
+  /* DRAFT */ nbClose:      'Tab or Esc to close',
+  /* DRAFT */ pauseTitle:   'Paused',
+  /* DRAFT */ pauseResume:  'Carry on',
+  /* DRAFT */ pauseGentle:  'Gentle mode',
+  /* DRAFT */ pauseMusic:   'Music',
+  /* DRAFT */ pauseSound:   'Sound',
+  /* DRAFT */ pauseRestart: 'Restart this chapter',
+  /* DRAFT */ pauseTitleBack: 'Back to the title',
+  /* DRAFT */ titlePlay:    'Play',
+  /* DRAFT */ titleContinue:'Continue',
+  /* DRAFT */ titleNew:     'Start over',
+  /* DRAFT */ titleAbout:   'About',
+  /* DRAFT */ recipeLink:   'the recipe',
+  /* @@DRAFT-TEXT@@ — chapter text is added above this line, one block per chapter */
+};
+
+/* =====================================================================
+   1. CARRIED OVER — verbatim from the old game (archive/game-v1/index.html)
+   Do not edit these blocks here. Each is tagged with the lines it came from.
+   ===================================================================== */
+/* ── archive/game-v1/index.html:1274 ── */
+const W = 480;           // internal canvas width  (pixels)
+
+/* ── archive/game-v1/index.html:1275 ── */
+const H = 270;           // internal canvas height (pixels)
+
+/* ── archive/game-v1/index.html:1276 ── */
+const ROOM_W = 960;      // room width in game-world coordinates (2× canvas)
+
+/* ── archive/game-v1/index.html:1277 ── */
+const FLOOR_Y = 180;     // y of the floor surface (feet land here).
+
+/* ── archive/game-v1/index.html:1282 ── */
+const PIP_HALF_W = 12;   // half of Pip's sprite width (24px total)
+
+/* ── archive/game-v1/index.html:1283 ── */
+const PIP_H = 40;        // Pip's sprite height
+
+/* ── archive/game-v1/index.html:1284 ── */
+const PIP_SPEED = 90;    // movement speed, pixels per second (game coords)
+
+/* ── archive/game-v1/index.html:1287 ── */
+const FLOAT_MAX_ALT    = 75;   // max pixels above floor (≈3× sprite height — bumped from 36 after Sprint 02.5 playtest)
+
+/* ── archive/game-v1/index.html:1288 ── */
+const FLOAT_RISE_ACCEL = 220;  // px/s² upward acceleration while Space held
+
+/* ── archive/game-v1/index.html:1289 ── */
+const FLOAT_GRAVITY    = 180;  // px/s² downward acceleration when Space released
+
+/* ── archive/game-v1/index.html:1290 ── */
+const FLOAT_MAX_RISE_V = 80;   // px/s upward speed cap
+
+/* ── archive/game-v1/index.html:1304 ── */
+const canvas = document.getElementById('canvas');
+
+/* ── archive/game-v1/index.html:1305 ── */
+const ctx    = canvas.getContext('2d');
+
+/* ── archive/game-v1/index.html:1312 ── */
+const stomachCanvas = document.getElementById('stomach-canvas');
+
+/* ── archive/game-v1/index.html:1313 ── */
+const stomachCtx    = stomachCanvas.getContext('2d');
+
+/* ── archive/game-v1/index.html:1323-1395 ── */
+const pip = {
+  x: ROOM_W / 2,   // game-world x; starts at room center
+  y: FLOOR_Y,      // game-world y (feet position)
+
+  body: {
+    facing:    'right', // 'left' | 'right'
+    animState: 'idle',  // reserved: 'idle' | 'walk' (walk cycles come later)
+  },
+
+  /* Eye-state. Each property is a scalar the render layer reads each frame.
+     Future code overrides these for story beats (widen, side-glance, etc.)
+     without re-architecting the rig. */
+  eyes: {
+    openness:   1.0,      // 0 = fully closed, 1 = fully open
+    scaleX:     1.0,      // reserved: widen / squint
+    scaleY:     1.0,      // reserved: widen / squint
+    offsetX:    0,        // reserved: side-glance nudge
+    offsetY:    0,        // reserved: brow-raise nudge
+    blinkTimer: 3.2,      // seconds until next blink fires
+    blinkPhase: 'open',   // 'open' | 'closing' | 'closed' | 'opening'
+    blinkT:     0,        // elapsed seconds within current blink phase
+  },
+
+  /* Mouth-state. Ships as neutral; future beats swap 'shape'. */
+  mouth: {
+    shape:    'neutral', // reserved: 'smile', 'gasp', etc.
+    openness: 0.4,       // reserved: open amount
+    offsetX:  0,         // reserved: horizontal nudge
+    offsetY:  0,         // reserved: vertical nudge
+  },
+
+  /* Float state.
+     unlocked: false in production; set true at Chapter 1 Beat 8 (story sprint)
+               or by ?dev=1 URL flag (playtesting).
+     altitude: pixels above FLOOR_Y (0 = standing on floor).
+     vy:       vertical velocity in px/s (positive = rising, negative = falling).
+     When unlocked===false, altitude stays 0 and vy stays 0 at all times. */
+  float: {
+    unlocked: false,
+    altitude: 0,
+    vy:       0,
+  },
+
+  /* Sprint 13: stomach state (the hunger meter, 03b-ui-spec.md §3).
+     Drained by world hazards only — never by puzzle failure.
+     Refilled by collecting treats (↓) and eating chef meals.
+     At 0: triggers blink-back (see triggerBlinkBack). */
+  stomach: {
+    value:    100,   // current level, 0–100
+    max:      100,   // max level
+    baseline: 60,    // restored-to value after blink-back
+  },
+
+  /* Sprint 13: squat animation when ↓ pressed with no collectible nearby */
+  squatTimer: 0,   // counts down from SQUAT_DURATION; >0 means squatting
+
+  /* Sprint 20: ability flags earned through story puzzles.
+     Gating: used for narrative consistency and future chapters.
+     electricity: earned at Beat 8 broken-sconce puzzle.
+     talkThroughSpeakers: earned at Beat 7 radio discovery. */
+  abilities: {
+    electricity:          false,
+    talkThroughSpeakers:  false,
+    objectMemory:         false,  // Ch2: touch meaningful objects to see their history
+  },
+
+  /* Sprint 50: spider boop — horizontal knockback toward entry point on contact.
+     vx: px/s (negative = leftward); decays at decayRate per second. */
+  boop: {
+    vx:        0,
+    decayRate: 0,
+  },
+};
+
+/* ── archive/game-v1/index.html:1773 ── */
+const SQUAT_DURATION = 0.25;   // seconds pip squats on empty ↓
+
+/* ── archive/game-v1/index.html:2863 ── */
+let mobileOverrideOn  = false;
+
+/* ── archive/game-v1/index.html:2864 ── */
+let mobileOverrideOff = false;
+
+/* ── archive/game-v1/index.html:2884-2896 ── */
+const dialogue = {
+  active:         false,
+  node:           null,
+  lineIndex:      0,       // index into node.lines
+  charIndex:      0,       // characters revealed so far in current line
+  charTimer:      0,       // seconds until next character is revealed
+  lineComplete:   false,   // true once charIndex === line.text.length
+  showingChoices: false,   // true once choice list is visible
+  selectedChoice: 0,       // index of highlighted choice
+  closing:        false,   // true during the 0.3s fade-out
+  _closeTimer:    null,    // pending closeDialogue timeout ID (for cancellation)
+  waitTimer:      0,       // seconds remaining before player can advance (used by pauseAfter lines)
+};
+
+/* ── archive/game-v1/index.html:2987-2996 ── */
+const music = {
+  audioA:      null,   // <audio id="bg-music-a">
+  audioB:      null,   // <audio id="bg-music-b">
+  current:     'a',    // which element is the active track right now
+  trackId:     null,   // logical id: 'main' | 'chefs' | 'monster' | null
+  on:          true,   // player wants music? (mirrors toggle state)
+  unlocked:    false,  // has first keypress fired?
+  baseVolume:  0.4,    // target volume when not crossfading
+  crossfading: false,
+};
+
+/* ── archive/game-v1/index.html:3006-3012 ── */
+const sfx = {
+  ctx:       null,    // AudioContext — created lazily in unlockSfx()
+  master:    null,    // master GainNode — every cue connects here
+  on:        true,    // player wants SFX? (read from localStorage on init)
+  unlocked:  false,   // has first gesture fired?
+  baseGain:  1.0,     // master gain when unmuted; cue functions hold their own levels
+};
+
+/* ── archive/game-v1/index.html:3015-3020 ── */
+const moveWhisper = {
+  source:  null,   // BufferSourceNode (looping white-noise)
+  filter:  null,   // BiquadFilterNode (lowpass — keeps it breathy, not tonal)
+  gain:    null,   // GainNode — ramped between 0 and whisper level
+  ready:   false,  // true once the graph has been built
+};
+
+/* ── archive/game-v1/index.html:3023 ── */
+let _sfxWasMoving = false;
+
+/* ── archive/game-v1/index.html:3026-3029 ── */
+const MUSIC_TRACKS = {
+  main:  'assets/audio/stowaway-polka.mp3',
+  chefs: 'assets/audio/chefs.mp3',
+};
+
+/* ── archive/game-v1/index.html:3030-3033 ── */
+const MONSTER_TRACKS = [
+  'assets/audio/monster-1.mp3',
+  'assets/audio/monster-2.mp3',
+];
+
+/* ── archive/game-v1/index.html:3412 ── */
+const keysHeld = Object.create(null);
+
+/* ── archive/game-v1/index.html:3607 ── */
+function movingLeft()  { return keysHeld['ArrowLeft']  || keysHeld['KeyA']; }
+
+/* ── archive/game-v1/index.html:3608 ── */
+function movingRight() { return keysHeld['ArrowRight'] || keysHeld['KeyD']; }
+
+/* ── archive/game-v1/index.html:4849-4896 ── */
+function showDialogue(node) {
+  // Cancel any pending closeDialogue timeout so stale timers can't kill
+  // a new dialogue that starts before the 300ms fade completes.
+  if (dialogue._closeTimer !== null) {
+    clearTimeout(dialogue._closeTimer);
+    dialogue._closeTimer = null;
+  }
+
+  // Guard: if no lines, fire onEnd immediately without activating the dialogue box.
+  // Handles trigger-only nodes (e.g. mirror-trigger) that use onEnd to start a cinematic.
+  if (!node.lines || node.lines.length === 0) {
+    if (node.onEnd) node.onEnd();
+    return;
+  }
+
+  dialogue.active         = true;
+  dialogue.node           = node;
+  dialogue.lineIndex      = 0;
+  dialogue.charIndex      = 0;
+  dialogue.charTimer      = 0.028;
+  dialogue.lineComplete   = false;
+  dialogue.showingChoices = false;
+  dialogue.selectedChoice = 0;
+  dialogue.closing        = false;
+  dialogue.waitTimer      = 0;
+
+  // Reset choices div
+  const choicesEl = document.getElementById('dialogue-choices');
+  choicesEl.innerHTML = '';
+  choicesEl.classList.remove('visible');
+  choicesEl.style.display = 'none';
+
+  // Set up first line in DOM (empty — typewriter fills it)
+  const line = node.lines[0];
+  const speakerEl = document.getElementById('dialogue-speaker');
+  speakerEl.style.display = line.speaker ? 'block' : 'none';
+  if (line.speaker) speakerEl.textContent = line.speaker;
+
+  const textEl = document.getElementById('dialogue-text');
+  textEl.textContent = '';
+  textEl.classList.toggle('italic', !!line.italic);
+
+  // Show box; start in atmospheric mode (choices only appear after last narration line)
+  document.getElementById('dialogue-box').classList.add('active');
+  document.body.classList.remove('dialogue-atmospheric', 'dialogue-choice');
+  document.body.classList.add('dialogue-atmospheric');
+  setControlsStrip('atmospheric-dialogue');
+}
+
+/* ── archive/game-v1/index.html:4899-4919 ── */
+function closeDialogue() {
+  if (dialogue.closing) return;
+  dialogue.closing = true;
+
+  document.getElementById('dialogue-box').classList.remove('active');
+  document.body.classList.remove('dialogue-atmospheric', 'dialogue-choice');
+
+  dialogue._closeTimer = setTimeout(() => {
+    dialogue._closeTimer = null;
+    dialogue.active   = false;
+    dialogue.closing  = false;
+    dialogue.node     = null;
+
+    const choicesEl = document.getElementById('dialogue-choices');
+    choicesEl.innerHTML = '';
+    choicesEl.classList.remove('visible');
+    choicesEl.style.display = 'none';
+
+    setRoomStrip();
+  }, 300);
+}
+
+/* ── archive/game-v1/index.html:4922 ── */
+const CHAR_BASE  = 0.028;                    // 28ms per character
+
+/* ── archive/game-v1/index.html:4923-4924 ── */
+const CHAR_PAUSE = { ',': 0.12, ';': 0.12,  // punctuation extra delays
+                     '.': 0.28, '?': 0.28, '!': 0.28 };
+
+/* ── archive/game-v1/index.html:4926-4964 ── */
+function updateDialogue(dt) {
+  if (dialogue.showingChoices) return;
+
+  // Post-line wait timer: counts down after a line with pauseAfter completes.
+  // Auto-advances when it reaches zero.
+  if (dialogue.lineComplete) {
+    if (dialogue.waitTimer > 0) {
+      dialogue.waitTimer = Math.max(0, dialogue.waitTimer - dt);
+      if (dialogue.waitTimer <= 0) advanceDialogue();
+    }
+    return;
+  }
+
+  dialogue.charTimer -= dt;
+
+  /* While loop handles the case where dt is large enough to reveal
+     multiple characters in a single frame (each char has its own delay). */
+  while (dialogue.charTimer <= 0 && !dialogue.lineComplete) {
+    const line = dialogue.node.lines[dialogue.lineIndex];
+
+    dialogue.charIndex++;
+
+    if (dialogue.charIndex >= line.text.length) {
+      dialogue.lineComplete = true;
+      dialogue.charTimer    = 0;
+      dialogue.waitTimer    = line.pauseAfter || 0;
+      // If this was the last line and there are choices, show them
+      if (dialogue.lineIndex === dialogue.node.lines.length - 1 && dialogue.node.choices) {
+        showChoices();
+      }
+    } else {
+      // Delay based on the character just revealed
+      const prev = line.text[dialogue.charIndex - 1];
+      dialogue.charTimer += CHAR_BASE + (CHAR_PAUSE[prev] || 0);
+    }
+  }
+
+  updateDialogueDOM();
+}
+
+/* ── archive/game-v1/index.html:4967-4977 ── */
+function skipTypewriter() {
+  const line = dialogue.node.lines[dialogue.lineIndex];
+  dialogue.charIndex    = line.text.length;
+  dialogue.lineComplete = true;
+  dialogue.charTimer    = 0;
+  dialogue.waitTimer    = line.pauseAfter || 0;
+  updateDialogueDOM();
+  if (dialogue.lineIndex === dialogue.node.lines.length - 1 && dialogue.node.choices) {
+    showChoices();
+  }
+}
+
+/* ── archive/game-v1/index.html:4980-5007 ── */
+function advanceDialogue() {
+  if (!dialogue.lineComplete || dialogue.showingChoices) return;
+  if (dialogue.waitTimer > 0) return;  // dramatic post-line pause still counting
+  const node = dialogue.node;
+
+  if (dialogue.lineIndex < node.lines.length - 1) {
+    // More lines to show
+    dialogue.lineIndex++;
+    dialogue.charIndex    = 0;
+    dialogue.charTimer    = CHAR_BASE;
+    dialogue.lineComplete = false;
+    dialogue.waitTimer    = 0;
+
+    const line = node.lines[dialogue.lineIndex];
+    const speakerEl = document.getElementById('dialogue-speaker');
+    speakerEl.style.display = line.speaker ? 'block' : 'none';
+    if (line.speaker) speakerEl.textContent = line.speaker;
+
+    const textEl = document.getElementById('dialogue-text');
+    textEl.textContent = '';
+    textEl.classList.toggle('italic', !!line.italic);
+  } else if (node.choices && !dialogue.showingChoices) {
+    showChoices();
+  } else {
+    closeDialogue();
+    if (node.onEnd) node.onEnd();
+  }
+}
+
+/* ── archive/game-v1/index.html:5056-5083 ── */
+function showChoices() {
+  if (dialogue.showingChoices) return;
+  dialogue.showingChoices = true;
+  dialogue.selectedChoice = 0;
+  document.body.classList.remove('dialogue-atmospheric');
+  document.body.classList.add('dialogue-choice');
+
+  const choicesEl = document.getElementById('dialogue-choices');
+  choicesEl.innerHTML = '';
+
+  dialogue.node.choices.forEach((choice, i) => {
+    const row = document.createElement('div');
+    row.className = 'choice-row' + (i === 0 ? ' selected' : '');
+    row.innerHTML =
+      `<span class="choice-num">${i + 1}.</span>` +
+      `<span class="choice-arrow">→</span>` +
+      `<span class="choice-text">${choice.text}</span>`;
+    row.addEventListener('mouseover', () => selectChoice(i));
+    row.addEventListener('click',     () => confirmChoice(i));
+    choicesEl.appendChild(row);
+  });
+
+  choicesEl.style.display = 'block';
+  // One-frame delay so display:block is painted before opacity transitions
+  requestAnimationFrame(() => choicesEl.classList.add('visible'));
+
+  setControlsStrip('interactive-dialogue');
+}
+
+/* ── archive/game-v1/index.html:5086-5092 ── */
+function selectChoice(idx) {
+  if (!dialogue.node || !dialogue.node.choices) return;
+  dialogue.selectedChoice = Math.max(0, Math.min(dialogue.node.choices.length - 1, idx));
+  document.querySelectorAll('.choice-row').forEach((row, i) => {
+    row.classList.toggle('selected', i === dialogue.selectedChoice);
+  });
+}
+
+/* ── archive/game-v1/index.html:5095-5111 ── */
+function confirmChoice(idx) {
+  if (!dialogue.node || !dialogue.node.choices) return;
+  if (idx < 0 || idx >= dialogue.node.choices.length) return;
+
+  const choice = dialogue.node.choices[idx];
+
+  // Hide choices immediately before the next node renders
+  const choicesEl = document.getElementById('dialogue-choices');
+  choicesEl.classList.remove('visible');
+  dialogue.showingChoices = false;
+
+  if (choice.onSelect) {
+    choice.onSelect();
+  } else {
+    closeDialogue();
+  }
+}
+
+/* ── archive/game-v1/index.html:5226-5229 ── */
+function gainStrength(amount) {
+  pip.stomach.value = Math.min(pip.stomach.max, pip.stomach.value + amount);
+  renderStomachIndicator();
+}
+
+/* ── archive/game-v1/index.html:5231-5237 ── */
+function loseStrength(amount) {
+  pip.stomach.value = Math.max(0, pip.stomach.value - amount);
+  renderStomachIndicator();
+  if (pip.stomach.value <= 0) {
+    triggerBlinkBack();
+  }
+}
+
+/* ── archive/game-v1/index.html:5240-5243 ── */
+function updateDialogueDOM() {
+  const line = dialogue.node.lines[dialogue.lineIndex];
+  document.getElementById('dialogue-text').textContent = line.text.slice(0, dialogue.charIndex);
+}
+
+/* ── archive/game-v1/index.html:7132-7226 ── */
+const C = {
+  // Background — moonlit blue
+  bgDeep:       '#0e1a3a',
+  bgBase:       '#1c2858',
+  bgShadow:     '#5a4878',
+  floor:        '#1a2848',
+  floorEdge:    '#0a1428',
+  // Warm amber region
+  warmBgDeep:   '#2a1408',
+  warmBgBase:   '#5a2c18',
+  warmFloor:    '#3a1c0a',
+  // Neutral gray
+  neutralDeep:  '#1a1a1a',
+  neutralBase:  '#2a2a2a',
+  neutralFloor: '#1a1a1a',
+  // Pip
+  pipBody:      '#f0f8ff',
+  pipBodyDeep:  '#c8d8ff',
+  pipEye:       '#1a1428',
+  pipBlush:     '#ff9888',
+  pipGlow:      '#a8c0ff',
+  // Pätu
+  catLight:     '#7a8298',
+  catMid:       '#5a6278',
+  catDark:      '#2a2f3a',
+  catBelly:     '#8a92a8',
+  catEye:       '#ffd84a',
+  catEyeBright: '#ffe88a',
+  catNose:      '#6a3a3a',
+  catMouth:     '#1a0808',
+  catEarInner:  '#8a4a4a',
+  // Henrik
+  hCoat:        '#f4eee0',
+  hApron:       '#e8d8b0',
+  /* #143 — janitor (canonical, from the character gallery). Crew slate + brass name-tag. */
+  jSlate:       '#3a4458',
+  jSlateHi:     '#4a5468',
+  jPocket:      '#30394c',
+  jCapBrim:     '#2a3448',
+  jBoot:        '#2a1c10',
+  jSkin:        '#c8a888',
+  jBrow:        '#4a4438',
+  jMouth:       '#3a2818',
+  jTagPlate:    '#a08664',
+  jTagShine:    '#c8aa80',
+  /* #144 — room set-dressing. Warm props live in the kitchen (the chapter's warm room);
+     the corridor/hallway props stay cool per the bible's cool-world rule. */
+  kRail:        '#4a3a20', kCopper:    '#a07840', kCopperHi: '#c89858', kCopperRim: '#7a5a30',
+  herb:         '#5a7040', herbDark:   '#42542e', twine:     '#b49a68',
+  shelfWood:    '#4a3418', shelfHi:    '#6a4c28', shelfDark: '#38260f',
+  jarAmber:     '#8a6428', jarGreen:   '#3e5a3a', jarClear:  '#5a6a70',
+  jarLid:       '#6a5230', jarShine:   'rgba(255,220,160,0.30)',
+  tin:          '#6a5a48', tinHi:      '#8a7860',
+  spiceA:       '#7a4a24', spiceB:     '#5a4a30',
+  chalkboard:   '#22281f', chalk:      'rgba(220,225,205,0.55)', chalkHi: 'rgba(230,235,215,0.8)',
+  crate:        '#5a4022', crateHi:    '#7a5a32', sack: '#8a7a58', sackHi: '#a89878',
+  cloth:        '#8a94a0', clothHi:    'rgba(220,230,240,0.45)',
+  potBase:      '#8a4a2c', potRim:     '#a05a34', potHi: 'rgba(255,200,150,0.25)', soil: '#3a2a1c',
+  leaf:         '#4e7a48', leafDark:   '#3a5c38', leafStem: '#42623c',
+  frameOuter:   '#241a10', frameGild:  '#8a6a30', frameMat: '#cdbfa0',
+  framePlate:   '#2c3a4e', frameCorner:'#b08840', glassHi: 'rgba(220,235,255,0.10)',
+  printSky:     '#4a6a8e', printSea:   '#24405e', printSail: '#dce4ee',
+  ringRed:      '#a8384c', ringWhite:  '#e8e4d8', wallDeep: '#16203a',
+  vase:         '#4a6a78', vaseHi:     '#6a8a98', brassBell: '#a08040',
+  runner:       '#5a2430', runnerEdge: '#7a3440', runnerMotif: '#8a6a40',
+  pipe:         '#3a4458', pipeHi:     '#4e5a70', pipeJoint: '#2c3648', valve: '#7a6a48',
+  drip:         'rgba(170,210,255,0.55)', dripPool: 'rgba(140,180,230,0.30)',
+  crateCool:    '#33405a', crateCoolHi:'#46566f', rope: '#6a5a3c',
+  cork:         '#6a5230', paper:      '#d8d0bc', paperInk: 'rgba(60,50,40,0.55)',
+  cobweb:       'rgba(200,215,235,0.18)',
+  hBeard:       '#aaaaa0',
+  hSkin:        '#d0b898',
+  hPipe:        '#3a2018',
+  hEmber:       '#a07040',
+  // Babcia
+  bKerchief:    '#8a2a2a',
+  bCoat:        '#2a1f28',
+  bCream:       '#e8d8b0',
+  bBrown:       '#5a3820',
+  bSkin:        '#d0b090',
+  // Erik
+  eHalo:        '#ffd8a8',
+  eHair:        '#d8b860',
+  eSweater:     '#5a4438',
+  eTrousers:    '#3a2818',
+  eSkin:        '#d0b890',
+  // Pocong
+  pShroud:      '#f4eee0',
+  pKnot:        '#b8a888',
+  // Door outline
+  doorOutline:  'rgba(100, 130, 200, 0.3)',
+  doorKnob:     'rgba(180, 160, 100, 0.35)',
+  // Dark eye / mouth
+  dark:         '#1a1428',
+};
+
+/* ── archive/game-v1/index.html:7231-7234 ── */
+function rect(ctx, x, y, w, h, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(Math.round(x), Math.round(y), w, h);
+}
+
+/* ── archive/game-v1/index.html:7236-7239 ── */
+function px(ctx, x, y, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(Math.round(x), Math.round(y), 1, 1);
+}
+
+/* ── archive/game-v1/index.html:7243-7246 ── */
+function drawHumanEye(ctx, x, y, w, h, whiteColor, pupilColor) {
+  rect(ctx, x, y, w, h, whiteColor);
+  rect(ctx, x + Math.floor(w / 2), y + Math.floor(h / 2), 1, 1, pupilColor);
+}
+
+/* ── archive/game-v1/index.html:7249-7257 ── */
+function floorGlow(ctx, cx, floor, r, hexColor, a) {
+  const n = parseInt(hexColor.slice(1), 16);
+  const rv = (n >> 16) & 255, gv = (n >> 8) & 255, bv = n & 255;
+  const g = ctx.createRadialGradient(cx, floor, 0, cx, floor, r);
+  g.addColorStop(0, `rgba(${rv},${gv},${bv},${a})`);
+  g.addColorStop(1, `rgba(${rv},${gv},${bv},0)`);
+  ctx.fillStyle = g;
+  ctx.fillRect(cx - r, floor - 4, r * 2, r / 2 + 4);
+}
+
+/* ── archive/game-v1/index.html:7275-7350 ── */
+function drawPip(ctx, t, speaking, opts) {
+  // opts (all optional, defaults preserve every existing call site):
+  //   opts.blink     — true/false to force the eye state; omit for the built-in 4s cycle.
+  //   opts.floorGlow — false to suppress the floor glow (e.g. a mirror, where there is no floor).
+  opts = opts || {};
+  const bob   = Math.round(Math.sin(t * 1.8) * (speaking ? 1.5 : 1.0));
+  const inA   = ctx.globalAlpha;        // respect caller fades; multiply through
+  const PIP_H = 40;                     // sprite height; (0,0)=foot, top at -40
+
+  // Floor glow at (0, 0) in local space — caller has already translated here
+  if (opts.floorGlow !== false) floorGlow(ctx, 0, 0, 18, C.pipGlow, 0.5);
+
+  ctx.save();
+  ctx.translate(0, -bob);               // gentle bob lifts the whole sprite
+
+  const headCY  = -PIP_H + 12;          // -28: centre of the head dome
+  const bodyBot = -10;                  // straight body ends 10px above foot
+
+  // ---- Body: round dome + three smooth downward waves, soft glow ----
+  ctx.shadowColor = 'rgba(240,248,255,0.85)';
+  ctx.shadowBlur  = 12;
+  ctx.globalAlpha = inA * 0.85;         // slightly translucent
+  ctx.fillStyle   = '#dce8ff';
+  ctx.beginPath();
+  ctx.arc(0, headCY, 12, Math.PI, 0);   // bald semicircle dome
+  ctx.lineTo(12, bodyBot);              // right wall down to the hem
+  ctx.quadraticCurveTo( 8, 0,  4, bodyBot);   // wave 1
+  ctx.quadraticCurveTo( 0, 0, -4, bodyBot);   // wave 2
+  ctx.quadraticCurveTo(-8, 0, -12, bodyBot);  // wave 3
+  ctx.closePath();
+  ctx.fill();
+  ctx.shadowBlur = 0;
+
+  // Cool underglow pooled beneath Pip
+  ctx.globalAlpha = inA * 0.12;
+  const glowGrad = ctx.createRadialGradient(0, 2, 0, 0, 2, 17);
+  glowGrad.addColorStop(0, '#c0d8ff');
+  glowGrad.addColorStop(1, 'rgba(180, 210, 255, 0)');
+  ctx.fillStyle = glowGrad;
+  ctx.beginPath();
+  ctx.ellipse(0, 2, 17, 5, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // ---- Eyes — open by default; one brief blink (~0.12s) every ~4s ----
+  // A caller may drive the blink itself (the mirror reflection blinks on cue).
+  const blinking = (opts.blink !== undefined) ? !!opts.blink : ((t % 4.0) < 0.12);
+  ctx.globalAlpha = inA * 0.92;
+  ctx.fillStyle   = C.pipEye;
+  if (blinking) {
+    // Closed: a thin line at the lower edge of the eye position.
+    ctx.fillRect(-5, headCY + 2, 3, 1);
+    ctx.fillRect( 3, headCY + 2, 3, 1);
+  } else {
+    ctx.fillRect(-5, headCY - 2, 3, 5);
+    ctx.fillRect( 3, headCY - 2, 3, 5);
+  }
+
+  // Blush
+  ctx.globalAlpha = inA * 0.18;
+  ctx.fillStyle   = '#e8a0a0';
+  ctx.fillRect(-8, headCY + 3, 5, 3);
+  ctx.fillRect( 4, headCY + 3, 5, 3);
+
+  // ---- Mouth — neutral dot, or a simple open/close while speaking ----
+  ctx.globalAlpha = inA * 0.65;
+  ctx.fillStyle   = C.pipEye;
+  if (!speaking) {
+    ctx.fillRect(0, headCY + 8, 2, 2);
+  } else {
+    const open = Math.floor((t % 0.6) * 6.67) % 2;
+    if (open) ctx.fillRect(-1, headCY + 7, 4, 3);
+    else      ctx.fillRect( 0, headCY + 8, 2, 2);
+  }
+
+  ctx.restore();                        // restores globalAlpha to inA, shadow state
+}
+
+/* ── archive/game-v1/index.html:7359-7441 ── */
+function drawPatu(ctx, t) {
+  const x = -15;          // sprite ~30px wide, centred on 0
+  const y = 0;            // foot/floor anchor
+  const baseY = y - 22;
+
+  const tailFlick = (t % 3.5) < 0.25;
+  const earTwitch = (t % 4.0) < 0.15 ? -1 : 0;
+
+  // Shadow
+  const sg = ctx.createRadialGradient(x + 14, y - 1, 0, x + 14, y - 1, 12);
+  sg.addColorStop(0, 'rgba(0,0,0,0.35)');
+  sg.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = sg;
+  ctx.fillRect(x + 2, y - 3, 24, 6);
+
+  // Tail (drawn first, behind body)
+  const tc = tailFlick ? C.catLight : C.catMid;
+  rect(ctx, x+2, baseY+16, 1, 1, tc);
+  rect(ctx, x+2, baseY+17, 2, 1, tc);
+  rect(ctx, x+3, baseY+18, 3, 1, tc);
+  rect(ctx, x+5, baseY+19, 4, 1, tc);
+  rect(ctx, x+8, baseY+20, 5, 1, tc);
+  px(ctx, x+2, baseY+16, C.catDark); // tip
+
+  // Body
+  rect(ctx, x+12, baseY+8,  8, 1, C.catMid);
+  rect(ctx, x+11, baseY+9,  10, 1, C.catMid);
+  rect(ctx, x+10, baseY+10, 12, 1, C.catMid);
+  rect(ctx, x+9,  baseY+11, 13, 1, C.catMid);
+  rect(ctx, x+8,  baseY+12, 14, 1, C.catMid);
+  rect(ctx, x+8,  baseY+13, 14, 1, C.catMid);
+  rect(ctx, x+7,  baseY+14, 15, 1, C.catMid);
+  rect(ctx, x+7,  baseY+15, 15, 1, C.catMid);
+  rect(ctx, x+7,  baseY+16, 15, 1, C.catMid);
+  rect(ctx, x+7,  baseY+17, 15, 1, C.catMid);
+  rect(ctx, x+7,  baseY+18, 15, 1, C.catMid);
+  rect(ctx, x+7,  baseY+19, 15, 1, C.catMid);
+  // Paws
+  rect(ctx, x+9,  baseY+20, 3, 1, C.catMid);
+  rect(ctx, x+14, baseY+20, 3, 1, C.catMid);
+  rect(ctx, x+9,  baseY+21, 3, 1, C.catDark);
+  rect(ctx, x+14, baseY+21, 3, 1, C.catDark);
+  // Belly
+  rect(ctx, x+11, baseY+17, 6, 1, C.catBelly);
+  rect(ctx, x+11, baseY+18, 6, 1, C.catBelly);
+  // Tabby stripes
+  rect(ctx, x+11, baseY+11, 4, 1, C.catDark);
+  rect(ctx, x+17, baseY+11, 3, 1, C.catDark);
+  rect(ctx, x+10, baseY+14, 3, 1, C.catDark);
+  rect(ctx, x+16, baseY+14, 4, 1, C.catDark);
+
+  // Head
+  const et = earTwitch;
+  rect(ctx, x+8,  baseY+0+et, 1, 1, C.catMid);
+  rect(ctx, x+14, baseY+0+et, 1, 1, C.catMid);
+  rect(ctx, x+7,  baseY+1+et, 2, 1, C.catMid);
+  rect(ctx, x+14, baseY+1+et, 2, 1, C.catMid);
+  rect(ctx, x+7,  baseY+2, 3, 1, C.catMid);
+  rect(ctx, x+13, baseY+2, 3, 1, C.catMid);
+  px(ctx, x+8, baseY+2, C.catEarInner);
+  px(ctx, x+14, baseY+2, C.catEarInner);
+  rect(ctx, x+7,  baseY+3, 9, 1, C.catMid);
+  rect(ctx, x+6,  baseY+4, 11, 1, C.catMid);
+  rect(ctx, x+6,  baseY+5, 11, 1, C.catMid);
+  rect(ctx, x+6,  baseY+6, 11, 1, C.catMid);
+  rect(ctx, x+7,  baseY+7, 9, 1, C.catMid);
+  rect(ctx, x+8,  baseY+8, 5, 1, C.catMid);
+  // M stripe
+  px(ctx, x+8,  baseY+3, C.catDark);
+  px(ctx, x+11, baseY+3, C.catDark);
+  px(ctx, x+14, baseY+3, C.catDark);
+  // Eyes
+  rect(ctx, x+8,  baseY+5, 2, 2, C.catEye);
+  rect(ctx, x+13, baseY+5, 2, 2, C.catEye);
+  px(ctx, x+8,  baseY+5, C.catMouth);
+  px(ctx, x+14, baseY+5, C.catMouth);
+  px(ctx, x+9,  baseY+5, C.catEyeBright);
+  px(ctx, x+13, baseY+5, C.catEyeBright);
+  // Nose
+  px(ctx, x+11, baseY+7, C.catNose);
+  // Mouth
+  px(ctx, x+11, baseY+8, C.catMouth);
+}
+
+/* ── archive/game-v1/index.html:7448-7491 ── */
+function renderPip(screenX, groundY, now) {
+  const cx   = Math.round(screenX);
+  const base = Math.round(groundY);
+
+  ctx.save();
+  ctx.translate(cx, base);
+  if (pip.body.facing === 'left') ctx.scale(-1, 1);
+
+  /* Sprint 13: squat animation — compress body vertically while squatTimer > 0 */
+  if (pip.squatTimer > 0) {
+    const squatFrac   = pip.squatTimer / SQUAT_DURATION;
+    const squatAmount = Math.sin(squatFrac * Math.PI);
+    const scaleY      = 1.0 - squatAmount * 0.25;
+    ctx.scale(1, scaleY);
+  }
+
+  drawPip(ctx, now / 1000, false);
+
+  // #140: while Pip is calling the janitor, show the hand radio actually in his hand, so
+  // the player can see what the line refers to. Drawn inside Pip's transform, so it flips
+  // with his facing. Local space: (0,0) is his foot, body top around y=-40.
+  if (dialogue.active && dialogue.node && dialogue.node.id === 'gp-radio-page-choice') {
+    const rx = 9, ry = -22, rw = 5, rh = 7;
+    ctx.globalAlpha = 1;
+    ctx.strokeStyle = 'rgba(190,160,90,0.9)';   // stub antenna
+    ctx.lineWidth   = 1;
+    ctx.beginPath();
+    ctx.moveTo(rx + rw - 1, ry);
+    ctx.lineTo(rx + rw, ry - 4);
+    ctx.stroke();
+    ctx.fillStyle = '#5c3a14';                   // casing
+    ctx.fillRect(rx, ry, rw, rh);
+    ctx.strokeStyle = 'rgba(120,70,20,0.75)';
+    ctx.strokeRect(rx, ry, rw, rh);
+    ctx.fillStyle = 'rgba(80,50,20,0.6)';        // speaker grill
+    ctx.fillRect(rx + 1, ry + 1, rw - 2, 3);
+    ctx.fillStyle = '#ffd98a';                   // live indicator, pulsing while he speaks
+    const pulse = 0.5 + 0.5 * Math.sin(now / 90);
+    ctx.globalAlpha = 0.45 + pulse * 0.55;
+    ctx.fillRect(rx + rw - 2, ry + rh - 2, 1, 1);
+    ctx.globalAlpha = 1;
+  }
+  ctx.restore();
+}
+
+/* ── archive/game-v1/index.html:12845-12855 ── */
+function unlockSfx() {
+  if (sfx.unlocked) return;
+  try {
+    sfx.ctx    = new (window.AudioContext || window.webkitAudioContext)();
+    sfx.master = sfx.ctx.createGain();
+    sfx.master.gain.value = sfx.on ? sfx.baseGain : 0;
+    sfx.master.connect(sfx.ctx.destination);
+    if (sfx.ctx.state === 'suspended') sfx.ctx.resume();
+    sfx.unlocked = true;
+  } catch (e) { /* Web Audio unavailable — all cue calls are silent no-ops */ }
+}
+
+/* ── archive/game-v1/index.html:12893-12906 ── */
+function playCollectSfx() {
+  if (!sfx.unlocked || !sfx.ctx) return;
+  const now = sfx.ctx.currentTime;
+  const osc = sfx.ctx.createOscillator();
+  const g   = sfx.ctx.createGain();
+  osc.type  = 'sine';
+  osc.frequency.setValueAtTime(440, now);
+  osc.frequency.linearRampToValueAtTime(660, now + 0.10);
+  osc.connect(g); g.connect(sfx.master);
+  g.gain.setValueAtTime(0, now);
+  g.gain.linearRampToValueAtTime(0.28, now + 0.015);
+  g.gain.linearRampToValueAtTime(0,    now + 0.14);
+  osc.start(now); osc.stop(now + 0.15);
+}
+
+/* ── archive/game-v1/index.html:12909-12927 ── */
+function _playCelebratoryHorn() {
+  if (!sfx.unlocked || !sfx.ctx) return;
+  const ac  = sfx.ctx;
+  const now = ac.currentTime;
+  // Three short ascending notes: a cheerful little fanfare
+  const notes = [330, 440, 550];
+  notes.forEach((freq, i) => {
+    const osc = ac.createOscillator();
+    const g   = ac.createGain();
+    osc.type  = 'triangle';
+    osc.frequency.setValueAtTime(freq, now);
+    osc.connect(g); g.connect(sfx.master);
+    const t0 = now + i * 0.10;
+    g.gain.setValueAtTime(0, t0);
+    g.gain.linearRampToValueAtTime(0.22, t0 + 0.04);
+    g.gain.linearRampToValueAtTime(0,    t0 + 0.16);
+    osc.start(t0); osc.stop(t0 + 0.18);
+  });
+}
+
+/* ── archive/game-v1/index.html:12983-12997 ── */
+function playEatSfx() {
+  if (!sfx.unlocked || !sfx.ctx) return;
+  const now = sfx.ctx.currentTime;
+  const osc = sfx.ctx.createOscillator();
+  const g   = sfx.ctx.createGain();
+  osc.type  = 'sine';
+  osc.frequency.setValueAtTime(220, now);
+  osc.frequency.linearRampToValueAtTime(255, now + 0.12);
+  osc.frequency.linearRampToValueAtTime(235, now + 0.25);
+  osc.connect(g); g.connect(sfx.master);
+  g.gain.setValueAtTime(0, now);
+  g.gain.linearRampToValueAtTime(0.22, now + 0.06);
+  g.gain.linearRampToValueAtTime(0,    now + 0.25);
+  osc.start(now); osc.stop(now + 0.26);
+}
+
+/* ── archive/game-v1/index.html:13015-13028 ── */
+function playInspectSfx() {
+  if (!sfx.unlocked || !sfx.ctx) return;
+  const now = sfx.ctx.currentTime;
+  const osc = sfx.ctx.createOscillator();
+  const g   = sfx.ctx.createGain();
+  osc.type  = 'sine';
+  osc.frequency.setValueAtTime(1200, now);
+  osc.frequency.linearRampToValueAtTime(1600, now + 0.06);
+  osc.connect(g); g.connect(sfx.master);
+  g.gain.setValueAtTime(0, now);
+  g.gain.linearRampToValueAtTime(0.12, now + 0.015);
+  g.gain.linearRampToValueAtTime(0,    now + 0.12);
+  osc.start(now); osc.stop(now + 0.13);
+}
+
+/* ── archive/game-v1/index.html:13035-13064 ── */
+function _initMoveWhisper() {
+  if (moveWhisper.ready || !sfx.unlocked || !sfx.ctx) return;
+  const rate = sfx.ctx.sampleRate;
+  // 0.5-second looping white-noise buffer
+  const buf  = sfx.ctx.createBuffer(1, rate * 0.5, rate);
+  const data = buf.getChannelData(0);
+  for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+
+  const src    = sfx.ctx.createBufferSource();
+  src.buffer   = buf;
+  src.loop     = true;
+
+  const filt   = sfx.ctx.createBiquadFilter();
+  filt.type    = 'lowpass';
+  filt.frequency.value = 200;
+  filt.Q.value = 0.7;
+
+  const g      = sfx.ctx.createGain();
+  g.gain.value = 0;  // silent until startMoveSfx() ramps it up
+
+  src.connect(filt);
+  filt.connect(g);
+  g.connect(sfx.master);
+  src.start();
+
+  moveWhisper.source = src;
+  moveWhisper.filter = filt;
+  moveWhisper.gain   = g;
+  moveWhisper.ready  = true;
+}
+
+/* ── archive/game-v1/index.html:13066-13074 ── */
+function startMoveSfx() {
+  if (!sfx.unlocked || !sfx.ctx) return;
+  _initMoveWhisper();
+  if (!moveWhisper.gain) return;
+  const now = sfx.ctx.currentTime;
+  moveWhisper.gain.gain.cancelScheduledValues(now);
+  moveWhisper.gain.gain.setValueAtTime(moveWhisper.gain.gain.value, now);
+  moveWhisper.gain.gain.linearRampToValueAtTime(0.055, now + 0.18);  // ~180ms fade-in
+}
+
+/* ── archive/game-v1/index.html:13076-13082 ── */
+function stopMoveSfx() {
+  if (!sfx.unlocked || !sfx.ctx || !moveWhisper.gain) return;
+  const now = sfx.ctx.currentTime;
+  moveWhisper.gain.gain.cancelScheduledValues(now);
+  moveWhisper.gain.gain.setValueAtTime(moveWhisper.gain.gain.value, now);
+  moveWhisper.gain.gain.linearRampToValueAtTime(0, now + 0.22);  // ~220ms fade-out
+}
+
+/* ── archive/game-v1/index.html:13090-13104 ── */
+function playPhaseSfx() {
+  if (!sfx.unlocked || !sfx.ctx) return;
+  const now = sfx.ctx.currentTime;
+  const osc = sfx.ctx.createOscillator();
+  const g   = sfx.ctx.createGain();
+  osc.type  = 'sine';
+  osc.frequency.setValueAtTime(600, now);
+  osc.frequency.exponentialRampToValueAtTime(160, now + 0.36);
+  osc.connect(g); g.connect(sfx.master);
+  g.gain.setValueAtTime(0, now);
+  g.gain.linearRampToValueAtTime(0.20, now + 0.04);
+  g.gain.linearRampToValueAtTime(0.12, now + 0.22);
+  g.gain.linearRampToValueAtTime(0,    now + 0.40);
+  osc.start(now); osc.stop(now + 0.41);
+}
+
+/* ── archive/game-v1/index.html:13114-13119 ── */
+function resolveSrc(trackId) {
+  if (trackId === 'monster') {
+    return MONSTER_TRACKS[Math.random() < 0.5 ? 0 : 1];
+  }
+  return MUSIC_TRACKS[trackId] || MUSIC_TRACKS.main;
+}
+
+/* ── archive/game-v1/index.html:13121-13181 ── */
+function playMusic(trackId) {
+  const targetSrc = resolveSrc(trackId);
+  const activeEl  = music.current === 'a' ? music.audioA : music.audioB;
+
+  // No-op if the current active element is already playing this src
+  if (activeEl.src.endsWith(targetSrc) && music.trackId !== null) return;
+
+  // First call (nothing loaded yet) — just set src; no crossfade
+  if (music.trackId === null) {
+    activeEl.src    = targetSrc;
+    activeEl.volume = music.baseVolume;
+    music.trackId   = trackId;
+    if (music.on && music.unlocked) {
+      activeEl.play().catch(() => {});
+    }
+    return;
+  }
+
+  // Crossfade: ramp active out, incoming in, over ~1.2s
+  const incomingEl = music.current === 'a' ? music.audioB : music.audioA;
+  // #143 — MUSIC IS CONTINUOUS. Assigning .src invokes the media load algorithm and
+  // restarts that element at 0:00 EVEN IF the URL is unchanged. The incoming element is
+  // usually already holding the track we want (main -> chefs -> main just alternates the
+  // two elements), so the old unconditional assignment restarted the theme from the top
+  // every single time the player left the kitchen. Only load when it is genuinely a
+  // different track; otherwise resume from wherever that element already is.
+  if (!incomingEl.src || !incomingEl.src.endsWith(targetSrc)) {
+    incomingEl.src = targetSrc;
+  }
+  incomingEl.volume = 0;
+
+  if (music.on && music.unlocked) {
+    incomingEl.play().catch(() => {});
+  }
+
+  const FADE_MS   = 1200;
+  const startTime = performance.now();
+  const fromVol   = activeEl.volume;
+
+  music.crossfading = true;
+
+  function fade(now) {
+    const t = Math.min((now - startTime) / FADE_MS, 1);
+    // R02 (#112): clamp to [0,1]. An overlapping crossfade re-trigger (a new switchTrack
+    // while music.crossfading is already true) can drive these computed volumes slightly
+    // out of range (≈ -0.016), throwing IndexSizeError on assignment.
+    activeEl.volume  = Math.max(0, Math.min(1, fromVol * (1 - t)));
+    incomingEl.volume = Math.max(0, Math.min(1, music.on ? music.baseVolume * t : 0));
+
+    if (t < 1) {
+      requestAnimationFrame(fade);
+    } else {
+      activeEl.pause();
+      activeEl.volume   = music.baseVolume;  // reset for next use
+      music.current     = music.current === 'a' ? 'b' : 'a';
+      music.trackId     = trackId;
+      music.crossfading = false;
+    }
+  }
+  requestAnimationFrame(fade);
+}
+
+/* ── archive/game-v1/index.html:13183-13193 ── */
+function unlockMusic() {
+  if (music.unlocked) return;
+  music.unlocked = true;
+  // Unlock gameplay track if one is queued (title track is handled via gate gesture)
+  if (music.on && music.trackId !== null) {
+    const activeEl = music.current === 'a' ? music.audioA : music.audioB;
+    activeEl.play().catch(() => {});
+  }
+  // Sprint 30: also unlock the SFX AudioContext on the same gesture
+  unlockSfx();
+}
+
+/* ── archive/game-v1/index.html:13590-13700 ── */
+function renderStomachIndicator() {
+  const sc  = stomachCtx;
+  const v   = pip.stomach.value;
+  const max = pip.stomach.max;
+  const ratio = v / max;
+
+  sc.clearRect(0, 0, 44, 56);
+
+  // Frame: dark oval double-border
+  sc.fillStyle = 'rgba(8,6,12,0.92)';
+  sc.beginPath();
+  sc.ellipse(22, 28, 20, 26, 0, 0, Math.PI * 2);
+  sc.fill();
+  sc.strokeStyle = '#3a4068';
+  sc.lineWidth = 1;
+  sc.beginPath();
+  sc.ellipse(22, 28, 20, 26, 0, 0, Math.PI * 2);
+  sc.stroke();
+  sc.strokeStyle = 'rgba(140,160,200,0.22)';
+  sc.beginPath();
+  sc.ellipse(22, 28, 16, 22, 0, 0, Math.PI * 2);
+  sc.stroke();
+
+  // Face (top half of oval)
+  // Skin tone based on state
+  let skinCol = '#d4c8a8';
+  let faceGlow = '#f0f8ff';
+  if (v === 0) { skinCol = '#a8a898'; faceGlow = '#d0d4e0'; }
+  else if (v <= 25) { skinCol = '#c8bc9c'; }
+
+  sc.fillStyle = skinCol;
+  sc.beginPath();
+  sc.ellipse(22, 22, 10, 11, 0, 0, Math.PI * 2);
+  sc.fill();
+
+  // Soft glow
+  const fg = sc.createRadialGradient(22, 22, 0, 22, 22, 11);
+  fg.addColorStop(0, 'rgba(240,248,255,0.0)');
+  fg.addColorStop(1, 'rgba(240,248,255,0.12)');
+  sc.fillStyle = fg;
+  sc.beginPath();
+  sc.ellipse(22, 22, 10, 11, 0, 0, Math.PI * 2);
+  sc.fill();
+
+  // Eyes
+  const eyeY = 20;
+  if (v === 0) {
+    // Dying: closed eyes
+    sc.strokeStyle = '#6060a0';
+    sc.lineWidth = 1;
+    sc.beginPath(); sc.moveTo(18, eyeY); sc.lineTo(20, eyeY + 1); sc.stroke();
+    sc.beginPath(); sc.moveTo(24, eyeY); sc.lineTo(26, eyeY + 1); sc.stroke();
+  } else {
+    // Eyes: two dots, wider when critical/low
+    const eyeOpen = v <= 25 ? 2 : 1.5;
+    sc.fillStyle = '#303050';
+    sc.fillRect(18, eyeY - 1, 2, Math.ceil(eyeOpen));
+    sc.fillRect(24, eyeY - 1, 2, Math.ceil(eyeOpen));
+    // Whites
+    sc.fillStyle = 'rgba(240,248,255,0.5)';
+    sc.fillRect(18, eyeY - 2, 2, 1);
+    sc.fillRect(24, eyeY - 2, 2, 1);
+  }
+
+  // Mouth
+  if (v > 50) {
+    // Neutral/contented: small O or slight smile
+    sc.fillStyle = '#503030';
+    sc.fillRect(20, 26, 4, 2);
+  } else if (v > 25) {
+    // Slack
+    sc.fillStyle = '#503030';
+    sc.fillRect(19, 26, 5, 1);
+    sc.fillRect(20, 27, 3, 1);
+  } else {
+    // Small worried mouth
+    sc.fillStyle = '#503030';
+    sc.fillRect(20, 26, 3, 1);
+  }
+
+  // Stomach pouch (bottom half)
+  const pouchX = 14;
+  const pouchY = 35;
+  const pouchW = 16;
+  const pouchH = 12;
+
+  // Pouch background
+  sc.fillStyle = 'rgba(30,20,10,0.6)';
+  sc.beginPath();
+  sc.ellipse(22, pouchY + pouchH / 2, pouchW / 2, pouchH / 2, 0, 0, Math.PI * 2);
+  sc.fill();
+
+  // Fill level — clipped to pouch shape
+  if (ratio > 0) {
+    const fillH = Math.round(pouchH * ratio);
+    const fillY = pouchY + pouchH - fillH;
+
+    let fillCol = '#ffc868';
+    if (v <= 25) fillCol = '#a87830';
+    else if (v === 0) fillCol = '#8a7858';
+
+    sc.save();
+    sc.beginPath();
+    sc.ellipse(22, pouchY + pouchH / 2, pouchW / 2, pouchH / 2, 0, 0, Math.PI * 2);
+    sc.clip();
+
+    sc.fillStyle = fillCol;
+    sc.fillRect(pouchX, fillY, pouchW, fillH);
+    sc.restore();
+  }
+}
+
+/* ── archive/game-v1/index.html:14957-14961 ── */
+function isMobile() {
+  if (mobileOverrideOn)  return true;
+  if (mobileOverrideOff) return false;
+  return 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+}
+
+/* ── archive/game-v1/index.html:15010-15027 ── */
+function initTouchControls() {
+  // Wire each data-key button: touchstart → keydown, touchend/touchcancel → keyup.
+  // Dispatch on document so existing document.addEventListener('keydown') catches them.
+  document.querySelectorAll('.touch-btn[data-key]').forEach(btn => {
+    const code = btn.dataset.key;
+    btn.addEventListener('touchstart', e => {
+      e.preventDefault();
+      document.dispatchEvent(new KeyboardEvent('keydown', { code, bubbles: true }));
+    }, { passive: false });
+    btn.addEventListener('touchend', e => {
+      e.preventDefault();
+      document.dispatchEvent(new KeyboardEvent('keyup', { code, bubbles: true }));
+    }, { passive: false });
+    btn.addEventListener('touchcancel', e => {
+      document.dispatchEvent(new KeyboardEvent('keyup', { code, bubbles: true }));
+    });
+  });
+}
+
+
+/* =====================================================================
+   2. TOKENS — colours the rebuild adds to the carried-over C table, and small helpers.
+   New draw code names tokens and never a raw colour. Each token is a proposal for the
+   Decisions Log (design-docs/13, rule 4). Shadows lean blue-violet, highlights lean yellow.
+   Warm is kept for food, hearth and home. One colour is reserved for danger: bloodIron.
+   ===================================================================== */
+Object.assign(C, {
+  // painted iron and old paper (the ship's service decks; first used in the Sprint 53 corridor)
+  dcIron0: '#0c1020', dcIron1: '#141a30', dcIron2: '#1e2540', dcIron3: '#2a3352', dcIron4: '#3a4568', dcIronHi: '#56648a',
+  dcPaper0: '#1a1c36', dcPaper1: '#24274a', dcPaper2: '#2e325c', dcPaperMotif: '#3a3f70', dcPaperPeel: '#565c8c',
+  dcBoard0: '#0a0c18', dcBoard1: '#12162a', dcBoard2: '#1a1f38', dcBoardHi: '#262c4a',
+  dcRunnerShade: '#3a1a2c', dcPipeDark: '#1c2436', dcRivet: '#6a7896',
+  dcSea0: '#0c1830', dcSea1: '#16284a', dcSeaGlint: '#6a8ab8',
+  dcMoon: '#9cb4e8', dcWarm: '#ffb450', dcFlame: '#ffc030', dcFlameTip: '#ffffa0', dcWax: '#ddd8c0',
+  dcSilk: '#c8d7eb', dcGlass: '#c8dcff', dcDark: '#04060c',
+  // the echo register (docs 08: "warm-amber translucent #ffc868 at low alpha")
+  echoAmber: '#ffc868', echoDeep: '#e89a30', echoCore: '#ffd65c', echoHi: '#fff0b0', echoEye: '#fffabe',
+  // what the player can do: look (pale), possess (cold cyan, never used for anything else)
+  uiLook: '#dcecff', uiPossess: '#7ee0e8', uiPossessDeep: '#2a8a9c', uiInk: '#080610',
+  // danger, first seen in Chapter 5
+  bloodIron: '#7a1418', bloodIronHi: '#b02a2c',
+  /* @@TOKENS@@ — chapter palettes are added above this line */
+});
+
+/* A token at an alpha. */
+const _caCache = new Map();
+function ca(hex, a) {
+  a = Math.max(0, Math.min(1, Math.round(a * 50) / 50));
+  const key = hex + a;
+  let v = _caCache.get(key);
+  if (!v) {
+    const n = parseInt(hex.slice(1), 16);
+    v = 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
+    _caCache.set(key, v);
+  }
+  return v;
+}
+/* A repeatable random stream, so painted wear is the same on every load. */
+function mulberry(seed) {
+  let a = seed >>> 0;
+  return function () {
+    a = (a + 0x6D2B79F5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function clone(o) { return JSON.parse(JSON.stringify(o)); }
+
+/* =====================================================================
+   3. ENGINE
+   ===================================================================== */
+
+/* ---- a problem Julia should see is shown on the page, not left in a console ---- */
+let _errShown = false;
+function showError(err) {
+  const el = document.getElementById('game-error');
+  el.hidden = false;
+  el.textContent = 'Game error: ' + (err && err.message ? err.message : err) + '  (Please copy this line into your notes.)';
+  if (!_errShown) { _errShown = true; if (typeof console !== 'undefined') console.error(err); }
+}
+window.addEventListener('error', (e) => showError(e.error || e.message));
+
+/* ---- what is saved ----
+   Saved at every room entry, at every fight start, when a scene ends and when a treat is taken.
+   A scene is marked done only when it ends, so quitting in the middle of one replays it. */
+const SAVE_KEY = 'tlb-save-v3', SET_KEY = 'tlb-settings-v3';
+function freshGame() {
+  return {
+    chapter: 1, room: null, entry: 'start',
+    done: {},          // scene ids that have finished
+    flags: {},         // story flags
+    seen: {},          // things inspected
+    treats: [],        // treat ids taken
+    meals: [],         // chapters whose meal has been eaten: the notebook's "N of 8"
+    jars: [],          // sealed creatures, in order
+    fightAt: null,     // the fight to resume at, if the game was left during one
+  };
+}
+let G = freshGame();
+let CH_START = null;                                   // G as it was when this chapter began, for Restart Chapter
+const SET = { gentle: false, music: 0.4, sfx: 1 };     // settings, kept apart from the story save
+function saveGame() {
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify({ v: 3, g: G, start: CH_START })); } catch (e) { /* storage blocked: play on */ }
+}
+function readSave() {                                  // never trusts the shape of what it finds
+  try {
+    const d = JSON.parse(localStorage.getItem(SAVE_KEY));
+    if (!d || d.v !== 3 || !d.g || !ROOMS[d.g.room] || !CHAPTERS[d.g.chapter]) return null;
+    d.g = Object.assign(freshGame(), d.g);
+    if (!d.start || !ROOMS[d.start.room]) d.start = clone(d.g);
+    else d.start = Object.assign(freshGame(), d.start);
+    return d;
+  } catch (e) { return null; }
+}
+function clearSave() { try { localStorage.removeItem(SAVE_KEY); } catch (e) { /* nothing to clear */ } }
+function saveSettings() { try { localStorage.setItem(SET_KEY, JSON.stringify(SET)); } catch (e) { /* not saved */ } }
+function loadSettings() {
+  try {
+    const d = JSON.parse(localStorage.getItem(SET_KEY));
+    if (d) { SET.gentle = !!d.gentle; SET.music = clamp(Number(d.music) || 0, 0, 1); SET.sfx = clamp(Number(d.sfx) || 0, 0, 1); }
+  } catch (e) { /* defaults */ }
+}
+
+/* ---- the page's own state ---- */
+const UI = {
+  mode: 'gate',            // 'gate' | 'title' | 'card' | 'play' | 'end' | 'credits'
+  clock: 0,                // seconds of play, paused with the game
+  scaleN: 1,
+  hint: '',
+};
+const FADE = { a: 0, to: 0, rate: 4 };                 // a black fade drawn on the canvas, so it runs in step with the game
+const SHAKE = { t: 0, mag: 0, x: 0, y: 0 };
+const LATER = [];                                      // timers that pause with the game
+function later(sec, fn) { LATER.push({ t: sec, fn }); }
+function laterTick(dt) {
+  for (let i = LATER.length - 1; i >= 0; i--) {
+    const l = LATER[i];
+    l.t -= dt;
+    if (l.t <= 0) { LATER.splice(i, 1); l.fn(); }
+  }
+}
+function fadeTo(a, sec) { FADE.to = a; FADE.rate = sec > 0 ? 1 / sec : 999; }
+function shake(mag, dur) { SHAKE.mag = mag; SHAKE.t = dur; }
+
+/* ---- rooms ----
+   Every room names where Pip stands when he comes in from the left and from the right, and
+   where each side leads. A side with no exit is a wall the art shows. An exit can carry a gate:
+   a function that returns a line in Pip's voice when the way is shut, or nothing when it is open. */
+const ROOMS = {};
+const TREATS = {};                                     // every treat in the game, by id (for the notebook)
+function room(def) {
+  if (!def.entry || typeof def.entry.left !== 'number' || typeof def.entry.right !== 'number') throw new Error('Room ' + def.id + ' needs entry.left and entry.right');
+  ROOMS[def.id] = def;
+  for (const tr of def.treats || []) { tr.ch = def.ch; TREATS[tr.id] = tr; }
+  return def;
+}
+function validateRooms() {                             // run once at boot: no exit may lead nowhere
+  for (const id in ROOMS) {
+    const ex = ROOMS[id].exits || {};
+    for (const side of ['left', 'right']) {
+      if (ex[side] && !ROOMS[ex[side].to]) throw new Error('Room ' + id + ' exits ' + side + ' to a room that does not exist: ' + ex[side].to);
+    }
+  }
+}
+let ROOM = null;
+let ACTORS = [];           // people and spirits standing in this room
+let PROPS = [];            // things Pip can possess in this room
+const LAYER_F = { far: 0.35, deep: 0.75, wall: 1, fore: 1.25, near: 1.6 };
+const LAYERS = { far: null, deep: null, wall: null, fore: null, near: null, dark: null, darkCtx: null };
+const CAM = { x: 0, lock: null, glide: false };
+
+function makeLayer(w, h) {
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  return c;
+}
+/* Paint a room's five layers once. The room's paint(L) draws into L.far … L.near (2D contexts). */
+function roomPaint(def) {
+  const L = {};
+  for (const k in LAYER_F) {
+    LAYERS[k] = makeLayer(Math.ceil((def.w - W) * LAYER_F[k]) + W, H);
+    L[k] = LAYERS[k].getContext('2d');
+  }
+  if (!LAYERS.dark) { LAYERS.dark = makeLayer(W, H); LAYERS.darkCtx = LAYERS.dark.getContext('2d'); }
+  def.paint(L);
+}
+function actor(id) { return ACTORS.find(a => a.id === id) || null; }
+
+function enterRoom(id, entry) {
+  const def = ROOMS[id];
+  if (!def) throw new Error('No such room: ' + id);
+  possLeave(true);
+  ROOM = def; G.room = id; G.entry = entry;
+  pip.x = entry === 'right' ? def.entry.right : entry === 'left' ? def.entry.left : (typeof def.entry.start === 'number' ? def.entry.start : def.entry.left);
+  pip.body.facing = entry === 'right' ? 'left' : 'right';
+  pip.float.altitude = 0; pip.float.vy = 0;
+  ACTORS = (def.actors || []).filter(a => !a.when || a.when()).map(a => Object.assign({ y: FLOOR_Y, face: 1, glow: false, hidden: false, alpha: 1, speaking: false }, a));
+  PROPS = (def.possess || []).filter(p => !p.when || p.when()).map(makeProp);
+  roomPaint(def);
+  CAM.lock = null; CAM.glide = false; CAM.x = camFollow();
+  EDGE.latch = true;                                    // Pip must let go of the key, or step off the edge, before an exit will take him again
+  if (def.onEnter) def.onEnter();
+  saveGame();
+}
+/* Leave by a fade: out in a fifth of a second, change rooms on black, in again. */
+const TRANS = { on: false, to: null, entry: null, swapped: false };
+function goRoom(id, entry) {
+  if (TRANS.on) return;
+  TRANS.on = true; TRANS.to = id; TRANS.entry = entry; TRANS.swapped = false;
+  fadeTo(1, 0.2);
+}
+function transTick() {
+  if (!TRANS.on) return;
+  if (!TRANS.swapped && FADE.a >= 1) { TRANS.swapped = true; enterRoom(TRANS.to, TRANS.entry); fadeTo(0, 0.25); }
+  else if (TRANS.swapped && FADE.a <= 0.02) TRANS.on = false;
+}
+/* Walking off an edge. A shut gate always says why, in Pip's voice. */
+const EDGE = { latch: false, saidAt: -9 };
+function edgeTick() {
+  const l = movingLeft(), r = movingRight();
+  if (EDGE.latch) { if ((!l && !r) || (pip.x > ROOM.minX + 12 && pip.x < ROOM.maxX - 12)) EDGE.latch = false; return; }
+  const side = l && !r && pip.x <= ROOM.minX + 0.5 ? 'left' : r && !l && pip.x >= ROOM.maxX - 0.5 ? 'right' : null;
+  if (!side) return;
+  const ex = ROOM.exits && ROOM.exits[side];
+  if (!ex) return;
+  const why = ex.gate ? ex.gate() : null;
+  if (why) {
+    EDGE.latch = true;
+    pip.x += side === 'left' ? 8 : -8;
+    say('gate-' + ROOM.id + '-' + side, [why]);
+    return;
+  }
+  goRoom(ex.to, ex.entry);
+}
+function camFollow() { return clamp(pip.x - W / 2, 0, ROOM.w - W); }
+function camTick(dt) {
+  const target = CAM.lock !== null ? CAM.lock : camFollow();
+  if (CAM.lock === null && !CAM.glide) { CAM.x = target; return; }
+  const step = 420 * dt, d = target - CAM.x;                // a held camera pans there and back; it never cuts
+  CAM.x += clamp(d, -step, step);
+  if (CAM.lock === null && Math.abs(target - CAM.x) < 1) CAM.glide = false;
+}
+function camHold(x) { CAM.lock = x; CAM.glide = true; }
+function camRelease() { CAM.lock = null; }
+
+/* ---- speaking ----
+   say(id, lines) shows up to four lines, then waits for the player. A line is a string:
+     'Plain narration.'   '*A thought of Pip’s, in italics.'   'HENRIK| "Words said aloud."'
+   Four lines is the cap (the plan's rule): more than that throws, so it cannot ship. */
+function say(id, lines, onEnd) {
+  if (lines.length > 4) throw new Error('More than four lines before the player acts: ' + id);
+  const out = lines.map((s) => {
+    let speaker = null, italic = false;
+    const m = /^([A-ZÀ-Ü][A-ZÀ-Ü .'’-]{1,23})\| /.exec(s);
+    if (m) { speaker = m[1]; s = s.slice(m[0].length); }
+    if (s.charAt(0) === '*') { italic = true; s = s.slice(1); }
+    return { speaker, text: s, italic };
+  });
+  showDialogue({ id, lines: out, choices: null, onEnd: onEnd || null });
+}
+function setControlsStrip() {}                         // the carried-over dialogue code calls these; hints are set by hintTick()
+function setRoomStrip() {}
+function triggerBlinkBack() { fightRetry(); }          // the carried-over loseStrength() calls this at 0: in the rebuild that is the fight's retry
+
+/* ---- scenes ----
+   A scene is a generator. It yields steps; each step is a function(dt) that returns true when it
+   is finished. The scene is marked done, and the game saved, only when the generator ends.
+   While a scene runs the player cannot move; narration still waits for them. */
+const SCENES = {};
+function scene(id, fn) { SCENES[id] = fn; }
+const RUN = { it: null, id: null, cur: null, onEnd: null };
+function playScene(id, onEnd) {
+  if (RUN.it) return false;
+  if (!SCENES[id]) throw new Error('No such scene: ' + id);
+  for (const k in keysHeld) keysHeld[k] = false;
+  RUN.id = id; RUN.it = SCENES[id](S); RUN.cur = null; RUN.onEnd = onEnd || null;
+  sceneTick(0);
+  return true;
+}
+function sceneTick(dt) {
+  while (RUN.it) {
+    if (RUN.cur) { if (!RUN.cur(dt)) return; RUN.cur = null; }
+    const r = RUN.it.next();
+    if (r.done) {
+      const id = RUN.id, cb = RUN.onEnd;
+      RUN.it = null; RUN.id = null; RUN.onEnd = null;
+      G.done[id] = true;
+      saveGame();
+      if (cb) cb();
+      return;
+    }
+    RUN.cur = typeof r.value === 'function' ? r.value : null;
+    dt = 0;
+  }
+}
+/* What a scene can yield. */
+const S = {
+  wait(sec) { let t = 0; return (dt) => (t += dt) >= sec; },
+  say(lines, id) { let on = false; return () => { if (!on) { on = true; say(id || RUN.id, lines); return false; } return !dialogue.active; }; },
+  until(test) { return () => !!test(); },
+  fade(a, sec) { fadeTo(a, sec); return () => Math.abs(FADE.a - a) < 0.02; },
+  walk(x, speed) {                                     // Pip glides to x
+    return (dt) => {
+      const d = x - pip.x, step = (speed || PIP_SPEED) * dt;
+      if (Math.abs(d) <= step) { pip.x = x; return true; }
+      pip.x += Math.sign(d) * step; pip.body.facing = d < 0 ? 'left' : 'right';
+      return false;
+    };
+  },
+  move(a, x, speed) {                                  // an actor walks to x
+    return (dt) => {
+      const d = x - a.x, step = (speed || 60) * dt;
+      if (Math.abs(d) <= step) { a.x = x; return true; }
+      a.x += Math.sign(d) * step; a.face = d < 0 ? -1 : 1;
+      return false;
+    };
+  },
+  rise(alt, rate) {                                    // Pip floats to an altitude without the player
+    return (dt) => {
+      const d = alt - pip.float.altitude, step = (rate || 50) * dt;
+      pip.float.vy = 0;
+      if (Math.abs(d) <= step) { pip.float.altitude = alt; return true; }
+      pip.float.altitude += Math.sign(d) * step;
+      return false;
+    };
+  },
+};
+
+/* ---- looking at things ----
+   A room lists props: { id, x, y, text }. text is up to four lines, or a function that returns them. */
+function nearestProp(list, reach) {
+  let best = null, bd = reach;
+  for (const p of list) {
+    if (p.when && !p.when()) continue;
+    const d = Math.abs(pip.x - p.x);
+    if (d < bd) { bd = d; best = p; }
+  }
+  return best;
+}
+function inspectTry() {
+  const p = nearestProp(ROOM.props || [], 22);
+  if (!p) return false;
+  G.seen[p.id] = true;
+  playInspectSfx();
+  if (p.scene) playScene(p.scene);
+  else say('look-' + p.id, typeof p.text === 'function' ? p.text() : p.text, p.onEnd || null);
+  return true;
+}
+
+/* ---- treats: gifts the ship left out ----
+   A room lists treats: { id, x, y, name, note, kind, a, b }. Taking one flashes its wrapper,
+   sounds the horn, drops it into the notebook and gives a little strength. */
+const TREATFX = { t: -1, treat: null };
+function treatsHere() { return (ROOM.treats || []).filter(tr => G.treats.indexOf(tr.id) < 0); }
+function collectTry() {
+  const tr = nearestProp(treatsHere(), 18);
+  if (!tr) { pip.squatTimer = SQUAT_DURATION; return false; }   // nothing here: Pip squats anyway, as he always has
+  G.treats.push(tr.id);
+  gainStrength(10);
+  playCollectSfx(); _playCelebratoryHorn();
+  TREATFX.t = 0; TREATFX.treat = tr;
+  saveGame();
+  return true;
+}
+
+/* ---- moving ---- */
+const FREEZE = { on: false };                          // a fight's entrance and the like hold Pip still
+function isFree() {
+  return UI.mode === 'play' && !dialogue.active && !RUN.it && !TRANS.on && !SEAL.on && !F.retry && !FREEZE.on;
+}
+function floatCap() { return G.flags.float ? FLOAT_MAX_ALT : 0; }
+/* Float: the old game's physics (archive :4519), with the cap and the web's weight as inputs. */
+function floatTick(dt, canRise) {
+  const f = pip.float, rising = canRise && floatCap() > 0 && !!keysHeld['Space'];
+  if (f.altitude <= 0 && !rising) return;
+  if (rising) f.vy = Math.min(FLOAT_MAX_RISE_V, f.vy + FLOAT_RISE_ACCEL * dt);
+  else f.vy = Math.max(-(FLOAT_MAX_RISE_V * 1.5), f.vy - FLOAT_GRAVITY * dt);
+  f.altitude += f.vy * dt;
+  if (f.altitude >= floatCap()) { f.altitude = floatCap(); f.vy = 0; }
+  else if (f.altitude <= 0) { f.altitude = 0; f.vy = 0; }
+}
+function moveTick(dt) {
+  const l = movingLeft(), r = movingRight(), sp = PIP_SPEED * (F.slowT > 0 ? F.slowK : 1);
+  if (l && !r) { pip.x -= sp * dt; pip.body.facing = 'left'; }
+  if (r && !l) { pip.x += sp * dt; pip.body.facing = 'right'; }
+  const moving = (l && !r) || (r && !l);
+  if (moving !== _sfxWasMoving) { _sfxWasMoving = moving; if (moving) startMoveSfx(); else stopMoveSfx(); }
+  const lo = F.on ? Math.max(ROOM.minX, F.def.arena.minX) : ROOM.minX, hi = F.on ? Math.min(ROOM.maxX, F.def.arena.maxX) : ROOM.maxX;
+  pip.x = clamp(pip.x, lo, hi);
+}
+function triggerTick() {                               // a room's scenes and its fight start when Pip walks into them
+  for (const tr of ROOM.triggers || []) {
+    if (pip.x < tr.x0 || pip.x > tr.x1) continue;
+    if (tr.when && !tr.when()) continue;
+    if (tr.scene) { if (!G.done[tr.scene]) { playScene(tr.scene, tr.then || null); return; } }
+    else if (tr.fight) { if (!G.done['fight-' + tr.fight] && !F.on) { fightStart(tr.fight, false); return; } }
+    else if (tr.run) { tr.run(); }
+  }
+}
+
+/* ---- sound building blocks (new): every tell, hit and trick has a sound. Built on the old game's sfx context. ---- */
+function fxTone(type, f0, f1, dur, vol, delay) {
+  if (!sfx.unlocked || !sfx.ctx) return;
+  const ac = sfx.ctx, t0 = ac.currentTime + (delay || 0);
+  const osc = ac.createOscillator(), g = ac.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(f0, t0);
+  if (f1 !== f0) osc.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t0 + dur);
+  g.gain.setValueAtTime(0, t0);
+  g.gain.linearRampToValueAtTime(vol, t0 + Math.min(0.02, dur * 0.3));
+  g.gain.linearRampToValueAtTime(0, t0 + dur);
+  osc.connect(g); g.connect(sfx.master);
+  osc.start(t0); osc.stop(t0 + dur + 0.02);
+}
+let _fxNoiseBuf = null;
+function fxNoise(dur, vol, freq, q, delay) {
+  if (!sfx.unlocked || !sfx.ctx) return;
+  const ac = sfx.ctx, t0 = ac.currentTime + (delay || 0);
+  if (!_fxNoiseBuf) {
+    _fxNoiseBuf = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
+    const d = _fxNoiseBuf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  }
+  const src = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+  src.buffer = _fxNoiseBuf; src.loop = true;
+  f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = q;
+  g.gain.setValueAtTime(0, t0);
+  g.gain.linearRampToValueAtTime(vol, t0 + Math.min(0.01, dur * 0.3));
+  g.gain.linearRampToValueAtTime(0, t0 + dur);
+  src.connect(f); f.connect(g); g.connect(sfx.master);
+  src.start(t0); src.stop(t0 + dur + 0.02);
+}
+function sfxHurt()     { fxTone('triangle', 520, 180, 0.25, 0.24); }
+function sfxMark()     { fxTone('triangle', 880, 880, 0.12, 0.18); fxTone('triangle', 1320, 1320, 0.2, 0.16, 0.09); }
+function sfxLand()     { fxTone('sine', 160, 45, 0.22, 0.35); fxNoise(0.1, 0.18, 300, 1); }
+function sfxStun()     { fxTone('sine', 700, 350, 0.5, 0.08); fxTone('sine', 760, 380, 0.5, 0.06, 0.12); }
+function sfxFade()     { fxTone('sine', 500, 160, 0.4, 0.14); }
+function sfxReform()   { fxTone('sine', 300, 900, 0.4, 0.12); }
+function sfxPossess()  { fxTone('sine', 420, 980, 0.22, 0.14); fxNoise(0.18, 0.06, 4200, 3); }
+function sfxLeave()    { fxTone('sine', 900, 380, 0.18, 0.1); }
+function sfxEject()    { fxNoise(0.12, 0.22, 900, 1); fxTone('square', 300, 120, 0.12, 0.08); }
+function sfxTrick()    { fxNoise(0.1, 0.2, 1400, 2); fxTone('triangle', 300, 520, 0.12, 0.1); }
+function sfxChantOk(i) { fxTone('triangle', 440 * Math.pow(1.122, i * 2), 440 * Math.pow(1.122, i * 2), 0.22, 0.16); }
+function sfxChantMiss(){ fxTone('square', 160, 110, 0.18, 0.08); }
+function sfxSeal()     { fxTone('sine', 900, 120, 0.9, 0.16); fxNoise(0.5, 0.1, 2400, 2, 0.2); fxTone('sine', 90, 60, 0.25, 0.3, 0.9); }
+
+/* ---- possession ----
+   Pip's one power. A prop that can be possessed shows a cold cyan glow. Up slips him inside,
+   Space does the prop's one trick, Down slips him out. Inside, his ghost form is safe, but if the
+   prop is hit he is thrown out, and for a second he cannot slip into anything.
+   A room or a fight lists props as plain objects:
+     { id, kind, x, y, trick: 'swing', onTrick(p), reach, w, h, draw(p, sx, t), when() }
+   kind picks the drawing from PROP_ART (section 4). x, y is the prop's middle in the world. */
+const POSS = { prop: null, cool: 0 };
+function makeProp(def) {
+  return Object.assign({ reach: 30, w: 16, h: 16, busy: 0, spent: 0, locked: false, lit: false, ang: 0, trick: 'trick', t: 0 }, def);
+}
+function pipMidY() { return pip.y - pip.float.altitude - 18; }
+function propInReach() {
+  if (POSS.cool > 0 || POSS.prop) return null;
+  let best = null, bd = 1e9;
+  for (const p of PROPS) {
+    if (p.spent > 0 || p.locked) continue;
+    const dx = Math.abs(pip.x - p.x), dy = Math.abs(pipMidY() - p.y);
+    if (dx <= p.reach && dy <= p.reach + 14 && dx + dy < bd) { bd = dx + dy; best = p; }
+  }
+  return best;
+}
+function possTry() {
+  const p = propInReach();
+  if (!p) return false;
+  POSS.prop = p;
+  pip.x = p.x;
+  if (_sfxWasMoving) { _sfxWasMoving = false; stopMoveSfx(); }
+  sfxPossess();
+  if (p.onEnter) p.onEnter(p);
+  return true;
+}
+function possTrick() {
+  const p = POSS.prop;
+  if (!p || p.busy > 0) return;
+  sfxTrick();
+  p.onTrick(p);
+}
+function possLeave(silent) {
+  const p = POSS.prop;
+  if (!p) return;
+  POSS.prop = null;
+  pip.x = p.x;
+  pip.float.altitude = clamp(FLOOR_Y - p.y - 18, 0, floatCap()); pip.float.vy = 0;   // he comes out where the prop is, and drifts down
+  if (p.onLeave) p.onLeave(p);
+  if (!silent) sfxLeave();
+}
+function possEject() {                                  // the prop he was in has been hit
+  if (!POSS.prop) return;
+  possLeave(true);
+  POSS.cool = 1;
+  sfxEject(); shake(1, 0.15);
+}
+function possTick(dt) {
+  if (POSS.cool > 0) POSS.cool -= dt;
+  for (const p of PROPS) {
+    p.t += dt;
+    if (p.busy > 0) p.busy -= dt;
+    if (p.spent > 0) p.spent -= dt;
+    if (p.tick) p.tick(p, dt);
+  }
+  const p = POSS.prop;
+  if (p) {
+    if (p.spent > 0 || p.locked) possLeave(true);
+    else pip.x = p.x;
+  }
+}
+/* Did something at world (x, y), r wide, strike the prop Pip is in? Fights call this for each attack. */
+function hitPossessed(x, y, r) {
+  const p = POSS.prop;
+  if (!p) return false;
+  if (Math.abs(x - p.x) < r + p.w / 2 && Math.abs(y - p.y) < r + p.h / 2) { possEject(); return true; }
+  return false;
+}
+function drawProps(camX, t) {
+  for (const p of PROPS) {
+    const sx = Math.round(p.x - camX);
+    if (sx < -60 || sx > W + 60) continue;
+    if (p.draw) p.draw(p, sx, t); else PROP_ART[p.kind](p, sx, t);
+  }
+}
+/* The cold glow, drawn over the dark so it reads at a glance: four corner ticks and a soft pool,
+   brighter when Pip is in reach, and two small eyes when he is inside. */
+function drawPropGlow(camX, t) {
+  const near = propInReach();
+  for (const p of PROPS) {
+    const sx = Math.round(p.x - camX), sy = Math.round(p.y);
+    if (sx < -40 || sx > W + 40) continue;
+    const inside = POSS.prop === p;
+    if (!inside && (p.spent > 0 || p.locked)) continue;
+    const pulse = 0.5 + 0.5 * Math.sin(t * 4 + p.x * 0.05), hw = Math.round(p.w / 2) + 3, hh = Math.round(p.h / 2) + 3;
+    const a = inside ? 1 : p === near ? 0.95 : 0.45 + 0.25 * pulse;
+    softGlow(sx, sy, Math.max(hw, hh) + 8, C.uiPossess, inside ? 0.4 : 0.14 + 0.1 * pulse);
+    const col = ca(C.uiPossess, a);
+    for (const [cx, cy, dx, dy] of [[-hw, -hh, 1, 1], [hw, -hh, -1, 1], [-hw, hh, 1, -1], [hw, hh, -1, -1]]) {
+      rect(ctx, sx + cx + (dx < 0 ? -2 : 0), sy + cy, 3, 1, col);
+      rect(ctx, sx + cx, sy + cy + (dy < 0 ? -2 : 0), 1, 3, col);
+    }
+    if (inside) { rect(ctx, sx - 3, sy - 1, 2, 2, C.pipEye); rect(ctx, sx + 2, sy - 1, 2, 2, C.pipEye); }
+    else if (p === near) glyph(sx, sy - hh - 9, 'up', C.uiPossess);
+  }
+}
+
+/* ---- fights ----
+   One per chapter. A fight is a definition with its own states; the engine keeps what every
+   fight shares: the hit and its flicker, the retry, the marks that count toward the end of a
+   phase, the arena, the save point and the music.
+     fight({ id, ch, arena: { camX, minX, maxX, start }, phases: 3, need: 3, music,
+             boss() → her starting fields, props() → the arena's possessables,
+             begin(resume), states: { name(dt, t) }, tick(dt), phaseStart(n), finish(),
+             drawBack(camX, t), drawBoss(camX, t), drawFront(camX, t), lights(camX, list), after: 'scene id' })
+   Rules every fight keeps (spec): every attack has a tell of half a second or more that can be
+   seen and heard; a hit takes 25; floating and possessing are never safe places to stay. */
+const FIGHTS = {};
+function fight(def) { FIGHTS[def.id] = def; }
+const F = {
+  on: false, def: null, state: 'off', t: 0, phase: 0, marks: 0,
+  hurtT: 0, slowT: 0, slowK: 0.45, retry: null,
+  B: { x: 0, y: 0, vis: false },     // the creature
+  v: {},                             // whatever else this fight needs to remember
+  particles: [],
+};
+const HIT_COST = 25, INVULN = 1.0;
+function tellK() { return SET.gentle ? 1.5 : 1; }                       // Gentle: every tell half as long again
+function fightPhases() { return Math.max(1, F.def.phases - (SET.gentle ? 1 : 0)); }   // Gentle: the last phase is dropped
+function fightSet(state) { F.state = state; F.t = 0; }
+function fightStart(id, resume) {
+  const def = FIGHTS[id];
+  if (!def) throw new Error('No such fight: ' + id);
+  possLeave(true);
+  F.on = true; F.def = def; F.phase = 1; F.marks = 0; F.hurtT = 0; F.slowT = 0; F.retry = null; F.particles.length = 0;
+  F.B = Object.assign({ x: 0, y: 0, vis: false, alpha: 1, face: -1 }, def.boss());
+  F.v = {};
+  PROPS = def.props().map(makeProp);
+  POSS.cool = 0;
+  G.fightAt = id;
+  pip.stomach.value = pip.stomach.max;                   // every attempt starts at full strength
+  if (resume) { pip.x = def.arena.start; pip.body.facing = 'right'; pip.float.altitude = 0; pip.float.vy = 0; }
+  pip.x = clamp(pip.x, def.arena.minX, def.arena.maxX);
+  camHold(def.arena.camX);
+  setMusic(def.music || (def.ch % 2 ? 'monsterA' : 'monsterB'));
+  saveGame();                                            // from here a reload comes back to this fight's start
+  fightSet('begin');
+  def.begin(resume);
+}
+function fightMark() {                                   // the player has earned one opening
+  F.marks++;
+  sfxMark();
+  return F.marks >= F.def.need;
+}
+function fightNextPhase() {
+  if (F.phase >= fightPhases()) { F.def.finish(); return; }
+  F.phase++; F.marks = 0;
+  F.def.phaseStart(F.phase);
+}
+function fightHurt() {
+  if (!F.on || F.hurtT > 0 || F.retry || POSS.prop) return;
+  F.hurtT = INVULN;                                      // about a second of flicker in which nothing can hit him
+  sfxHurt(); shake(1, 0.15);
+  loseStrength(HIT_COST);                                // carried over; at 0 it calls triggerBlinkBack(), which is the retry
+}
+/* The retry: no lives, no text, no lost progress. One second from 0 strength to play. */
+function fightRetry() {
+  if (F.retry || !F.on) return;
+  possLeave(true);
+  F.retry = { t: 0, reset: false, alpha: 1 };
+  sfxFade();
+}
+function fightRetryTick(dt) {
+  const R = F.retry;
+  R.t += dt;
+  if (!R.reset) {
+    R.alpha = Math.max(0, 1 - R.t / 0.45);               // Pip fades out
+    if (R.t >= 0.45) {
+      R.reset = true;
+      fightStart(F.def.id, true);                        // phase 1 from the top, strength full, the arena as it was
+      F.retry = R;                                       // fightStart() cleared it; the re-form is still running
+      sfxReform();
+    }
+  } else {
+    R.alpha = Math.min(1, (R.t - 0.45) / 0.55);          // and re-forms where the fight began
+    if (R.t >= 1.0) F.retry = null;
+  }
+}
+function fightWin() {
+  const def = F.def;
+  F.on = false; fightSet('off');
+  F.B.vis = false;
+  possLeave(true);
+  PROPS = (ROOM.possess || []).filter(p => !p.when || p.when()).map(makeProp);
+  camRelease();
+  G.fightAt = null; G.done['fight-' + def.id] = true;
+  setMusic('none');
+  pip.stomach.value = pip.stomach.max;
+  saveGame();
+  if (def.after) later(0.8, () => playScene(def.after));
+}
+function fightTick(dt) {
+  if (!F.on) return;
+  if (F.hurtT > 0) F.hurtT -= dt;
+  if (F.slowT > 0) F.slowT -= dt;
+  for (let i = F.particles.length - 1; i >= 0; i--) {
+    const p = F.particles[i];
+    p.age += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += (p.g === undefined ? 90 : p.g) * dt;
+    if (p.age >= p.life) F.particles.splice(i, 1);
+  }
+  if (F.retry) { fightRetryTick(dt); return; }
+  if (dialogue.active || SEAL.on || RUN.it) return;      // narration, a seal and a scene all hold the fight
+  F.t += dt;
+  const st = F.def.states[F.state];
+  if (st) st(dt, F.t);
+  if (F.on && F.def.tick) F.def.tick(dt);
+}
+function puff(x, y, n, col, spread) {                    // dust, sparks, silk: n specks from a point
+  for (let i = 0; i < n; i++) {
+    F.particles.push({ x, y, vx: (Math.random() - 0.5) * (spread || 70), vy: -Math.random() * 45, age: 0, life: 0.35 + Math.random() * 0.3, col: col || C.dcSilk });
+  }
+}
+/* Does a circle at world (cx, cy) touch Pip's body? His body is a box 16 wide from 4 to 36 px above his feet. */
+function touchesPip(cx, cy, r) {
+  const feet = pip.y - pip.float.altitude;
+  const nx = clamp(cx, pip.x - 8, pip.x + 8), ny = clamp(cy, feet - 36, feet - 4);
+  return (nx - cx) * (nx - cx) + (ny - cy) * (ny - cy) < r * r;
+}
+function fightDrawBack(camX, t) { if (F.on && F.def.drawBack) F.def.drawBack(camX, t); }
+function fightDrawBoss(camX, t) { if (F.on && F.B.vis && F.def.drawBoss) F.def.drawBoss(camX, t); }
+function fightDrawFront(camX, t) {
+  if (!F.on) return;
+  if (F.def.drawFront) F.def.drawFront(camX, t);
+  for (const p of F.particles) px(ctx, p.x - camX, p.y, ca(p.col, 0.85 * (1 - p.age / p.life)));
+  if (/^p\d/.test(F.state) || F.v.showMarks) {             // one small diamond on the floor for each opening this phase needs
+    const n = F.def.need;
+    for (let k = 0; k < n; k++) {
+      const x = W / 2 - (n - 1) * 7 + k * 14, y = 200, col = k < F.marks ? C.echoHi : ca(C.dcSilk, 0.4);
+      rect(ctx, x, y - 2, 1, 1, col); rect(ctx, x - 1, y - 1, 3, 1, col); rect(ctx, x - 2, y, 5, 1, col);
+      rect(ctx, x - 1, y + 1, 3, 1, col); rect(ctx, x, y + 2, 1, 1, col);
+    }
+  }
+}
+
+/* ---- possess, chant, seal (Chapters 5 to 7; Henrik teaches the chant at the end of Chapter 4) ----
+   sealStart({ x, y, eyes: { tint, lines }, count, jar, drawCreature(sx, sy, scale, alpha, t), practice, onDone })
+     enter   Pip streaks into the stunned creature
+     eyes    3 to 6 seconds seen through its eyes: a tinted, narrowed view and up to four lines
+     chant   a ring of arrows; each lights in turn and the player presses it. A miss starts the
+             ring again and costs nothing
+     seal    the creature is drawn down into the jar; an evil jar goes dark, a misguided one glows */
+const JARS = {};           // id → { name, dark, a, b } : every jar the game can put on the shelf
+const SEAL = { on: false, step: 'off', t: 0, o: null, seq: [], idx: 0, beatT: 0, flash: 0 };
+const ARROWS = ['ArrowUp', 'ArrowRight', 'ArrowDown', 'ArrowLeft'];
+function sealStart(o) {
+  possLeave(true);
+  SEAL.on = true; SEAL.o = o; SEAL.t = 0; SEAL.idx = 0; SEAL.flash = 0; SEAL.said = false;
+  SEAL.seq = [];
+  for (let i = 0; i < (o.count || 5); i++) {
+    let k = Math.floor(Math.random() * 4);
+    if (i && k === SEAL.seq[i - 1]) k = (k + 1) % 4;     // never the same arrow twice running
+    SEAL.seq.push(k);
+  }
+  SEAL.step = o.practice ? 'chant' : 'enter';
+  SEAL.beatT = 0;
+  for (const k in keysHeld) keysHeld[k] = false;
+  if (!o.practice) sfxPossess();
+}
+function sealBeat() { return 1.4 * tellK(); }            // how long each arrow stays lit
+function sealKey(code) {
+  if (SEAL.step !== 'chant') return;
+  const k = ARROWS.indexOf(code === 'KeyW' ? 'ArrowUp' : code === 'KeyS' ? 'ArrowDown' : code === 'KeyA' ? 'ArrowLeft' : code === 'KeyD' ? 'ArrowRight' : code);
+  if (k < 0) return;
+  if (k === SEAL.seq[SEAL.idx]) {
+    sfxChantOk(SEAL.idx);
+    SEAL.idx++; SEAL.beatT = 0;
+    if (SEAL.idx >= SEAL.seq.length) { SEAL.step = SEAL.o.practice ? 'done' : 'seal'; SEAL.t = 0; if (!SEAL.o.practice) sfxSeal(); }
+  } else sealMiss();
+}
+function sealMiss() { sfxChantMiss(); SEAL.idx = 0; SEAL.beatT = 0; SEAL.flash = 0.35; }   // start the ring again; nothing is lost
+function sealTick(dt) {
+  if (!SEAL.on) return;
+  const o = SEAL.o;
+  if (SEAL.flash > 0) SEAL.flash -= dt;
+  if (dialogue.active) return;
+  SEAL.t += dt;
+  if (SEAL.step === 'enter') {
+    if (SEAL.t >= 0.7) { SEAL.step = 'eyes'; SEAL.t = 0; SEAL.said = false; }
+  } else if (SEAL.step === 'eyes') {
+    if (!SEAL.said && SEAL.t >= 0.9) { SEAL.said = true; say('eyes-' + o.jar.id, o.eyes.lines); }
+    else if (SEAL.said && SEAL.t >= 3) { SEAL.step = 'chant'; SEAL.t = 0; SEAL.beatT = 0; }
+  } else if (SEAL.step === 'chant') {
+    SEAL.beatT += dt;
+    if (SEAL.beatT >= sealBeat()) sealMiss();
+  } else if (SEAL.step === 'seal') {
+    if (SEAL.t >= 2.2) { SEAL.step = 'done'; SEAL.t = 0; }
+  } else if (SEAL.step === 'done') {
+    SEAL.on = false; SEAL.step = 'off';
+    if (!o.practice && G.jars.indexOf(o.jar.id) < 0) G.jars.push(o.jar.id);
+    if (o.onDone) o.onDone();
+  }
+}
+function sealDraw(t) {
+  if (!SEAL.on) return;
+  const o = SEAL.o, cx = W / 2, cy = 112;
+  if (SEAL.step === 'enter') {                             // a pale streak from Pip into the creature
+    const k = clamp(SEAL.t / 0.7, 0, 1), camX = Math.round(CAM.x);
+    const x0 = pip.x - camX, y0 = pipMidY(), x1 = o.x - camX, y1 = o.y;
+    softGlow(Math.round(x0 + (x1 - x0) * k), Math.round(y0 + (y1 - y0) * k), 16, C.pipBody, 0.7);
+    return;
+  }
+  if (SEAL.step === 'eyes') {                              // through its eyes: the frame closes to a lidded slot and takes its colour
+    const k = clamp(SEAL.t / 0.6, 0, 1), lid = Math.round(52 * k + Math.sin(t * 1.7) * 3);
+    rect(ctx, 0, 0, W, H, ca(o.eyes.tint, 0.34 * k));
+    rect(ctx, 0, 0, W, lid, C.uiInk); rect(ctx, 0, FLOOR_Y + 30 - lid + 52, W, H, C.uiInk);
+    for (let i = 0; i < 6; i++) rect(ctx, 0, lid + i * 2, W, 1, ca(C.uiInk, 0.5 - i * 0.08));
+    return;
+  }
+  rect(ctx, 0, 0, W, H, ca(C.uiInk, 0.55));                // chant and seal: the room dims behind the ring
+  if (!o.practice && o.drawCreature) {
+    const k = SEAL.step === 'seal' ? clamp(SEAL.t / 1.6, 0, 1) : 0;
+    const jx = cx + 70, jy = FLOOR_Y - 6;
+    const sx = Math.round(cx + (jx - cx) * k + Math.sin(k * 12) * 18 * (1 - k)), sy = Math.round(cy + 30 + (jy - 14 - cy - 30) * k);
+    if (k < 1) o.drawCreature(sx, sy, 1 - 0.8 * k, 1 - 0.5 * k, t);
+    drawJar(ctx, jx, jy, o.jar, SEAL.step === 'seal' && SEAL.t > 1.7 ? 1 : 0, t);
+    if (SEAL.step === 'seal') for (let i = 0; i < 10; i++) {
+      const a = t * 9 + i * 0.63, rr = 26 * (1 - k) + 4;
+      px(ctx, sx + Math.cos(a) * rr, sy + Math.sin(a) * rr * 0.6, ca(o.jar.dark ? C.bloodIronHi : C.echoHi, 0.8));
+    }
+  }
+  if (SEAL.step !== 'chant') return;
+  const n = SEAL.seq.length, R = 44;                       // the ring: one arrow for each beat of the chant
+  for (let i = 0; i < n; i++) {
+    const a = -Math.PI / 2 + i * Math.PI * 2 / n, x = Math.round(cx + Math.cos(a) * R), y = Math.round(cy + Math.sin(a) * R);
+    const done = i < SEAL.idx, lit = i === SEAL.idx;
+    const col = done ? C.echoHi : lit ? (SEAL.flash > 0 ? C.bloodIronHi : C.uiPossess) : ca(C.dcSilk, 0.35);
+    if (lit) softGlow(x, y, 14, col, 0.45);
+    glyph(x, y, ['up', 'right', 'down', 'left'][SEAL.seq[i]], col, lit ? 2 : 1);
+  }
+  const left = 1 - clamp(SEAL.beatT / sealBeat(), 0, 1);  // a thin bar under the ring: how long this arrow stays lit
+  rect(ctx, cx - 30, cy + R + 16, 60, 1, ca(C.dcSilk, 0.3)); rect(ctx, cx - 30, cy + R + 16, Math.round(60 * left), 1, C.uiPossess);
+}
+
+/* ---- people and spirits in a room ----
+   A room lists actors: { id, name, draw, x, face, glow, when }. draw is one of the gallery's
+   functions, (ctx, cx, floor, t, speaking). glow marks a spirit, drawn over the dark. */
+function drawActors(camX, t, glow) {
+  for (const a of ACTORS) {
+    if (a.hidden || !!a.glow !== glow || a.alpha <= 0) continue;
+    const sx = Math.round(a.x - camX);
+    if (sx < -80 || sx > W + 80) continue;
+    const talking = dialogue.active && dialogue.node && a.name && dialogue.node.lines[dialogue.lineIndex] && dialogue.node.lines[dialogue.lineIndex].speaker === a.name && !dialogue.lineComplete;
+    ctx.save();
+    ctx.globalAlpha = a.alpha;
+    ctx.translate(sx, 0);
+    if (a.face < 0) ctx.scale(-1, 1);
+    a.draw(ctx, 0, Math.round(a.y), t, !!talking);
+    ctx.restore();
+  }
+}
+
+/* ---- small things drawn over the room ---- */
+function softGlow(x, y, r, col, a) {
+  if (x < -r || x > W + r || a <= 0) return;
+  const gr = ctx.createRadialGradient(x, y, 0, x, y, r);
+  gr.addColorStop(0, ca(col, a)); gr.addColorStop(1, ca(col, 0));
+  ctx.fillStyle = gr;
+  ctx.fillRect(x - r, y - r, r * 2, r * 2);
+}
+/* A 5×5 arrow, so a key can be shown without a word. s is the pixel size. */
+function glyph(x, y, dir, col, s) {
+  s = s || 1;
+  const rows = dir === 'up' ? ['..#..', '.###.', '#.#.#', '..#..', '..#..'] : dir === 'down' ? ['..#..', '..#..', '#.#.#', '.###.', '..#..']
+             : dir === 'left' ? ['..#..', '.#...', '#####', '.#...', '..#..'] : ['..#..', '...#.', '#####', '...#.', '..#..'];
+  for (let r = 0; r < 5; r++) for (let c = 0; c < 5; c++) {
+    if (rows[r].charAt(c) === '#') rect(ctx, x + (c - 2) * s - (s >> 1), y + (r - 2) * s - (s >> 1), s, s, col);
+  }
+}
+function drawMarks(camX, t) {                             // what can be looked at twinkles pale; what can be taken hums warm
+  for (const p of ROOM.props || []) {
+    if (p.when && !p.when()) continue;
+    const sx = Math.round(p.x - camX);
+    if (sx < -10 || sx > W + 10) continue;
+    const a = (G.seen[p.id] ? 0.25 : 0.7) * (0.5 + 0.5 * Math.sin(t * 2.6 + p.x * 0.3));
+    px(ctx, sx, p.y, ca(C.uiLook, a)); px(ctx, sx - 2, p.y + 2, ca(C.uiLook, a * 0.6)); px(ctx, sx + 2, p.y - 2, ca(C.uiLook, a * 0.6));
+  }
+  for (const tr of treatsHere()) {
+    const sx = Math.round(tr.x - camX), y = tr.y || FLOOR_Y - 8;
+    if (sx < -20 || sx > W + 20) continue;
+    softGlow(sx, y, 12, C.dcWarm, 0.25 + 0.1 * Math.sin(t * 3 + tr.x));
+    drawTreat(ctx, sx, y, tr, 1);
+  }
+}
+function drawCues(camX) {                                 // a small arrow over whatever Pip can use right now
+  if (!isFree() || POSS.prop) return;
+  if (propInReach()) return;                              // the prop's own glow shows its arrow
+  const p = nearestProp(ROOM.props || [], 22);
+  if (p) { glyph(Math.round(p.x - camX), p.y - 10, 'up', C.uiLook); return; }
+  const tr = nearestProp(treatsHere(), 18);
+  if (tr) glyph(Math.round(tr.x - camX), (tr.y || FLOOR_Y - 8) - 14, 'down', C.dcWarm);
+}
+function drawHud(t) {
+  if (TREATFX.t >= 0 && TREATFX.treat) {                  // the wrapper flash: large in the middle, then away to the notebook corner
+    const k = TREATFX.t, tr = TREATFX.treat;
+    if (k < 0.9) { softGlow(W / 2, 110, 46, C.dcWarm, 0.5 * (1 - Math.abs(k - 0.45) / 0.45 * 0.5)); drawTreat(ctx, W / 2, 110, tr, 4); }
+    else { const u = clamp((k - 0.9) / 0.5, 0, 1); drawTreat(ctx, Math.round(W / 2 + (W - 22 - W / 2) * u), Math.round(110 + (14 - 110) * u * u), tr, u < 0.5 ? 2 : 1); }
+  }
+  if (UI.mode === 'play' && !RUN.it) {                    // the notebook, top right: a small book and how many treats it holds
+    const x = W - 30, y = 8;
+    rect(ctx, x, y, 14, 11, C.frameOuter); rect(ctx, x + 1, y + 1, 12, 9, C.paper); rect(ctx, x + 6, y + 1, 1, 9, C.frameOuter);
+    rect(ctx, x + 2, y + 3, 3, 1, C.paperInk); rect(ctx, x + 8, y + 3, 4, 1, C.paperInk); rect(ctx, x + 8, y + 6, 3, 1, C.paperInk);
+    for (let i = 0; i < Math.min(8, G.meals.length); i++) rect(ctx, x + i * 2 - 1, y + 13, 1, 2, C.echoAmber);
+  }
+}
+
+/* ---- the dark ----
+   A room may be dark: light: { dark: 0.65, aura: 72, lights(camX, t) → [[x, y, r, strength, inner], …] }.
+   The dark is built on its own layer and cut away at each light, so a light reveals the wall
+   under it (the old game's overlay erased its own wall: issue #146). */
+function drawDark(camX, t) {
+  const lt = ROOM.light;
+  if (!lt || lt.dark <= 0) return;
+  const d = LAYERS.darkCtx;
+  d.globalCompositeOperation = 'source-over';
+  d.clearRect(0, 0, W, H);
+  d.fillStyle = ca(C.dcDark, lt.dark);
+  d.fillRect(0, 0, W, H);
+  d.globalCompositeOperation = 'destination-out';
+  const L = lt.lights ? lt.lights(camX, t) : [];
+  if (!POSS.prop) L.push([Math.round(pip.x - camX), Math.round(pip.y - pip.float.altitude - PIP_H / 2), lt.aura + 8, 0.98, 0.35]);
+  for (const p of PROPS) if (!(p.spent > 0) && !p.locked) L.push([p.x - camX, p.y, 20, 0.5, 0.2]);
+  for (const a of ACTORS) if (a.glow && !a.hidden) L.push([a.x - camX, a.y - 20, 30, 0.5, 0.2]);
+  if (F.on && F.def.lights) F.def.lights(camX, L);
+  for (const l of L) {
+    if (l[0] < -l[2] || l[0] > W + l[2] || l[3] <= 0) continue;
+    const gr = d.createRadialGradient(l[0], l[1], l[2] * l[4], l[0], l[1], l[2]);
+    gr.addColorStop(0, ca(C.dcDark, l[3])); gr.addColorStop(1, ca(C.dcDark, 0));
+    d.fillStyle = gr;
+    d.fillRect(l[0] - l[2], l[1] - l[2], l[2] * 2, l[2] * 2);
+  }
+  ctx.drawImage(LAYERS.dark, 0, 0);
+}
+
+/* ---- music: silence on the wordless walks, a monster track for a fight, the chef track for a meal ----
+   setMusic() names what should be playing; musicTick() moves toward it and never interrupts a
+   crossfade the carried-over playMusic() is still running. */
+MUSIC_TRACKS.title = 'assets/audio/title.mp3';
+MUSIC_TRACKS.monsterA = MONSTER_TRACKS[0];
+MUSIC_TRACKS.monsterB = MONSTER_TRACKS[1];
+const MUS = { want: 'none' };
+function setMusic(id) { MUS.want = id; }
+function musicTick(dt) {
+  if (!music.audioA || music.crossfading) return;
+  const el = music.current === 'a' ? music.audioA : music.audioB;
+  if (MUS.want === 'none' || SET.music <= 0) {
+    if (music.trackId !== null) {                          // fade out over about half a second, then stop
+      el.volume = Math.max(0, el.volume - dt * 0.8);
+      if (el.volume <= 0.01) { music.audioA.pause(); music.audioB.pause(); music.trackId = null; }
+    }
+  } else if (music.trackId !== MUS.want) {
+    music.baseVolume = SET.music;
+    if (music.trackId === null) el.volume = SET.music;
+    playMusic(MUS.want);
+  } else if (Math.abs(el.volume - SET.music) > 0.01) {
+    el.volume = SET.music; music.baseVolume = SET.music;
+  }
+}
+function applySfxVolume() { if (sfx.master) sfx.master.gain.value = SET.sfx; }
+/* Phones only let a page start sound later if the audio element was first played inside a tap. */
+function primeAudio() {
+  for (const el of [music.audioA, music.audioB]) {
+    el.muted = true;
+    el.src = MUSIC_TRACKS.title;
+    const p = el.play();
+    const done = () => {
+      const active = music.current === 'a' ? music.audioA : music.audioB;
+      if (music.trackId === null || el !== active) el.pause();
+      el.muted = false;
+    };
+    if (p && p.then) p.then(done, done); else done();
+  }
+}
+
+/* ---- recipe links: the one place to edit (mirror of recipes.md) ---- */
+/* ── archive/game-v1/index.html:11857 ── */
+const RECIPE_SITE_HOME = 'https://REPLACE-WITH-RECIPE-SITE-HOME/';   // <-- Julia fills
+
+/* ── archive/game-v1/index.html:11858-11867 ── */
+const RECIPE_URLS = {
+  'recipe-lefse-gravlaks': RECIPE_SITE_HOME + '#lefse-gravlaks',
+  'recipe-kotletid':       RECIPE_SITE_HOME + '#kotletid',
+  'recipe-red-curry':      RECIPE_SITE_HOME + '#red-curry',
+  'recipe-muhammara':      RECIPE_SITE_HOME + '#muhammara',
+  'recipe-potjie':         RECIPE_SITE_HOME + '#potjiekos',
+  'recipe-lemper':         RECIPE_SITE_HOME + '#lemper',
+  'recipe-moqueca':        RECIPE_SITE_HOME + '#moqueca',
+  'recipe-pierogi':        RECIPE_SITE_HOME + '#pierogi',
+};
+
+/* ── archive/game-v1/index.html:11869-11871 ── */
+function recipeUrlFor(id) {
+  return (RECIPE_URLS && RECIPE_URLS[id]) ? RECIPE_URLS[id] : RECIPE_SITE_HOME;
+}
+
+
+/* ---- chapters ----
+   chapter({ n, num, place, sub, room, entry, handoff, dish, recipe })
+   A chapter opens on its card (numeral, place, the notebook count) with Henrik's hand-off line
+   spoken over it, then puts Pip in its first room. */
+const CHAPTERS = [null];
+function chapter(def) { CHAPTERS[def.n] = def; }
+const CARD = { t: 0, said: false, n: 0 };
+function startChapter(n) {
+  const def = CHAPTERS[n];
+  G.chapter = n; G.room = def.room; G.entry = def.entry || 'start'; G.fightAt = null;
+  CH_START = clone(G);
+  saveGame();
+  showCard(n);
+}
+function showCard(n) {
+  const def = CHAPTERS[n], el = document.getElementById('chapter-card');
+  document.getElementById('cc-num').textContent = def.num;
+  document.getElementById('cc-place').textContent = def.place;
+  document.getElementById('cc-sub').textContent = def.sub || '';
+  document.getElementById('cc-count').textContent = DRAFT_TEXT.nbCount.replace('{n}', G.meals.length);
+  el.style.display = 'block';
+  el.classList.add('visible');
+  document.getElementById('stomach-indicator').classList.remove('visible');
+  UI.mode = 'card'; CARD.t = 0; CARD.said = false; CARD.n = n;
+  setMusic('none');
+  FADE.a = 1; FADE.to = 1;
+}
+function cardTick(dt) {
+  CARD.t += dt;
+  const def = CHAPTERS[CARD.n];
+  if (!CARD.said && CARD.t >= 1.2) {
+    CARD.said = true;
+    if (def.handoff) say('handoff-' + def.n, def.handoff, cardDone);
+  }
+}
+function cardDone() {
+  if (UI.mode !== 'card') return;
+  const el = document.getElementById('chapter-card');
+  el.classList.remove('visible'); el.style.display = 'none';
+  beginPlay();
+}
+function beginPlay() {                                    // put Pip in G.room and hand over the controls
+  UI.mode = 'play';
+  document.getElementById('stomach-indicator').classList.add('visible');
+  FADE.a = 1; fadeTo(0, 0.8);
+  enterRoom(G.room, G.entry);
+  if (G.fightAt && FIGHTS[G.fightAt]) fightStart(G.fightAt, true);
+}
+function endChapter() {                                   // called by a chapter's last scene
+  const n = G.chapter;
+  if (CHAPTERS[n + 1]) startChapter(n + 1);
+  else if (n >= 8) showCredits();
+  else showEnd(DRAFT_TEXT.toBeContinued);
+}
+function showEnd(text) {
+  UI.mode = 'end';
+  document.getElementById('end-sprint-text').textContent = text;
+  document.getElementById('end-sprint-overlay').classList.add('visible');
+  document.getElementById('stomach-indicator').classList.remove('visible');
+  setMusic('none');
+}
+function showCredits() {
+  UI.mode = 'credits';
+  const el = document.getElementById('credits');
+  el.innerHTML = creditsHtml();
+  el.classList.add('open');
+  document.getElementById('stomach-indicator').classList.remove('visible');
+  setMusic('main');
+}
+function creditsHtml() {
+  let h = '<h2>The Last Bites</h2><p class="cr-line">' + CREDITS.line + '</p><h2>' + CREDITS.recipesHead + '</h2>';
+  for (let n = 1; n < CHAPTERS.length; n++) {
+    const c = CHAPTERS[n];
+    if (c && c.dish) h += '<p>' + c.dish + ' · <a href="' + recipeUrlFor(c.recipe) + '" target="_blank" rel="noopener">' + DRAFT_TEXT.recipeLink + '</a></p>';
+  }
+  for (const [head, lines] of CREDITS.blocks) { h += '<h2>' + head + '</h2>'; for (const l of lines) h += '<p>' + l + '</p>'; }
+  return h + '<p class="nb-close">Space, click or tap to return to the title</p>';
+}
+const CREDITS = { line: '', recipesHead: 'The recipes', blocks: [] };   // filled in with Chapter 8
+
+/* ---- title, about, gate ---- */
+const TITLE = { items: [], sel: 0, about: false };
+function showTitle() {
+  UI.mode = 'title';
+  for (const id of ['end-sprint-overlay']) document.getElementById(id).classList.remove('visible');
+  document.getElementById('credits').classList.remove('open');
+  document.getElementById('chapter-card').style.display = 'none';
+  document.getElementById('stomach-indicator').classList.remove('visible');
+  document.getElementById('title-screen').style.display = '';
+  const hasSave = !!readSave();
+  TITLE.items = (hasSave ? [[DRAFT_TEXT.titleContinue, titleContinue], [DRAFT_TEXT.titleNew, titleNew]] : [[DRAFT_TEXT.titlePlay, titleNew]]).concat([[DRAFT_TEXT.titleAbout, () => aboutShow(true)]]);
+  TITLE.sel = 0;
+  const panel = document.getElementById('title-menu-panel');
+  panel.textContent = '';
+  TITLE.items.forEach(([label, fn], i) => {
+    const d = document.createElement('div');
+    d.className = 'title-item' + (i === 0 ? ' selected' : '');
+    d.textContent = label;
+    d.addEventListener('click', (e) => { e.stopPropagation(); fn(); });
+    d.addEventListener('mouseover', () => titleSelect(i));
+    panel.appendChild(d);
+  });
+  ROOM = null; F.on = false; RUN.it = null; SEAL.on = false; FREEZE.on = false; TRANS.on = false;
+  FADE.a = 0; FADE.to = 0;
+  setMusic('title');
+}
+function titleSelect(i) {
+  TITLE.sel = (i + TITLE.items.length) % TITLE.items.length;
+  document.querySelectorAll('#title-menu-panel .title-item').forEach((d, k) => d.classList.toggle('selected', k === TITLE.sel));
+}
+function titleHide() { document.getElementById('title-screen').style.display = 'none'; }
+function titleNew() {
+  clearSave();
+  G = freshGame();
+  titleHide();
+  if (!CHAPTERS[1]) { showEnd(DRAFT_TEXT.toBeContinued); return; }
+  startChapter(1);
+}
+function titleContinue() {
+  const d = readSave();
+  if (!d) { titleNew(); return; }
+  G = d.g; CH_START = d.start;
+  titleHide();
+  beginPlay();
+}
+function aboutShow(open) {
+  TITLE.about = open;
+  const body = document.getElementById('about-body');
+  body.textContent = '';
+  for (const line of DRAFT_TEXT.about) { const p = document.createElement('p'); p.textContent = line; body.appendChild(p); }
+  document.getElementById('about-panel').classList.toggle('visible', open);
+}
+function gateOpen() {
+  document.getElementById('gate-overlay').classList.add('hidden');
+  unlockMusic();                                          // carried over; also unlocks the sound-effects context
+  applySfxVolume();
+  primeAudio();
+  showTitle();
+}
+
+/* ---- pause menu: Gentle mode, volume, Restart Chapter (in place), back to the title ---- */
+const PAUSE = { open: false, sel: 0, rows: [] };
+function pauseOpen() {
+  if (UI.mode !== 'play' || PAUSE.open) return;
+  PAUSE.open = true; PAUSE.sel = 0;
+  for (const k in keysHeld) keysHeld[k] = false;
+  if (_sfxWasMoving) { _sfxWasMoving = false; stopMoveSfx(); }
+  pausePaint();
+  document.getElementById('pause-overlay').classList.add('open');
+}
+function pauseClose() {
+  PAUSE.open = false;
+  document.getElementById('pause-overlay').classList.remove('open');
+  lastStamp = null;
+}
+function bars(v) { const n = Math.round(v * 4); return '▮'.repeat(n) + '▯'.repeat(4 - n); }
+function pausePaint() {
+  PAUSE.rows = [
+    [DRAFT_TEXT.pauseResume, '', () => pauseClose(), null],
+    [DRAFT_TEXT.pauseGentle, SET.gentle ? 'on' : 'off', () => { SET.gentle = !SET.gentle; saveSettings(); }, null],
+    [DRAFT_TEXT.pauseMusic, bars(SET.music / 0.8), null, (d) => { SET.music = clamp(Math.round((SET.music / 0.8 + d * 0.25) * 4) / 4, 0, 1) * 0.8; saveSettings(); }],
+    [DRAFT_TEXT.pauseSound, bars(SET.sfx), null, (d) => { SET.sfx = clamp(Math.round((SET.sfx + d * 0.25) * 4) / 4, 0, 1); applySfxVolume(); saveSettings(); }],
+    [DRAFT_TEXT.pauseRestart, '', () => restartChapter(), null],
+    [DRAFT_TEXT.pauseTitleBack, '', () => { pauseClose(); saveGame(); showTitle(); }, null],
+  ];
+  const box = document.getElementById('pause-box');
+  box.textContent = '';
+  const h = document.createElement('div'); h.className = 'pause-title'; h.textContent = DRAFT_TEXT.pauseTitle; box.appendChild(h);
+  PAUSE.rows.forEach(([label, value, act, adj], i) => {
+    const d = document.createElement('div');
+    d.className = 'pause-item' + (i === PAUSE.sel ? ' selected' : '');
+    d.textContent = label;
+    if (value) { const s = document.createElement('span'); s.className = 'pause-value'; s.textContent = value; d.appendChild(s); }
+    d.addEventListener('click', (e) => { e.stopPropagation(); PAUSE.sel = i; pauseAct(1); });
+    box.appendChild(d);
+  });
+}
+function pauseAct(dir) {
+  const row = PAUSE.rows[PAUSE.sel];
+  if (row[2]) row[2](); else if (row[3]) row[3](dir >= 0 ? (row[1].indexOf('▯') < 0 ? -4 : 1) : -1);
+  if (PAUSE.open) pausePaint();
+}
+function pauseKey(code) {
+  if (code === 'Escape' || code === 'KeyP') { pauseClose(); return; }
+  if (code === 'ArrowUp' || code === 'KeyW') { PAUSE.sel = (PAUSE.sel + PAUSE.rows.length - 1) % PAUSE.rows.length; pausePaint(); }
+  else if (code === 'ArrowDown' || code === 'KeyS') { PAUSE.sel = (PAUSE.sel + 1) % PAUSE.rows.length; pausePaint(); }
+  else if (code === 'ArrowLeft' || code === 'KeyA') { const r = PAUSE.rows[PAUSE.sel]; if (r[3]) { r[3](-1); pausePaint(); } }
+  else if (code === 'ArrowRight' || code === 'KeyD') { const r = PAUSE.rows[PAUSE.sel]; if (r[3]) { r[3](1); pausePaint(); } }
+  else if (code === 'Space' || code === 'Enter') pauseAct(1);
+}
+/* Restart Chapter, in place: the game goes back to how it stood when this chapter's card came up. */
+function restartChapter() {
+  pauseClose();
+  if (!CH_START) return;
+  if (dialogue._closeTimer !== null) { clearTimeout(dialogue._closeTimer); dialogue._closeTimer = null; }
+  document.getElementById('dialogue-box').classList.remove('active');
+  document.body.classList.remove('dialogue-atmospheric', 'dialogue-choice');
+  dialogue.active = false; dialogue.closing = false; dialogue.node = null;
+  RUN.it = null; RUN.id = null; RUN.cur = null; F.on = false; F.retry = null; SEAL.on = false; FREEZE.on = false; TRANS.on = false;
+  LATER.length = 0; TREATFX.t = -1; POSS.prop = null; VIG.paint = null;
+  G = clone(CH_START);
+  startChapter(G.chapter);
+}
+
+/* ---- the notebook: meals remembered (N of 8), treats, jars ---- */
+const NOTE = { open: false };
+function noteOpen() {
+  if (UI.mode !== 'play' || PAUSE.open || dialogue.active || RUN.it || SEAL.on) return;
+  NOTE.open = true;
+  for (const k in keysHeld) keysHeld[k] = false;
+  if (_sfxWasMoving) { _sfxWasMoving = false; stopMoveSfx(); }
+  const el = document.getElementById('notebook-screen');
+  let h = '<h2>' + DRAFT_TEXT.nbMeals + ' · ' + G.meals.length + ' of 8</h2>';
+  if (!G.meals.length) h += '<p class="nb-empty">' + DRAFT_TEXT.nbNone + '</p>';
+  for (const n of G.meals) {
+    const c = CHAPTERS[n];
+    if (c) h += '<p>' + c.dish + ' · <a href="' + recipeUrlFor(c.recipe) + '" target="_blank" rel="noopener">' + DRAFT_TEXT.recipeLink + '</a>' + (c.memory ? '<br><span class="nb-note">' + c.memory + '</span>' : '') + '</p>';
+  }
+  h += '<h2>' + DRAFT_TEXT.nbTreats + ' · ' + G.treats.length + '</h2>';
+  if (!G.treats.length) h += '<p class="nb-empty">' + DRAFT_TEXT.nbNone + '</p>';
+  for (const id of G.treats) { const tr = TREATS[id]; if (tr) h += '<p>' + tr.name + '<br><span class="nb-note">' + tr.note + '</span></p>'; }
+  if (G.jars.length) {
+    h += '<h2>' + DRAFT_TEXT.nbJars + '</h2>';
+    for (const id of G.jars) { const j = JARS[id]; if (j) h += '<p>' + j.name + '<br><span class="nb-note">' + (G.flags['free-' + id] ? j.freed : j.note) + '</span></p>'; }
+  }
+  el.innerHTML = h + '<p class="nb-close">' + DRAFT_TEXT.nbClose + '</p>';
+  el.classList.add('open');
+}
+function noteClose() {
+  NOTE.open = false;
+  document.getElementById('notebook-screen').classList.remove('open');
+  lastStamp = null;
+}
+
+/* ---- a picture held over the room: the meal on its plate, a memory ---- */
+const VIG = { paint: null, t0: 0 };
+function vigShow(paint) { VIG.paint = paint; VIG.t0 = UI.clock; }
+function vigHide() { VIG.paint = null; }
+
+/* ---- the hint line under the picture, and what it says right now ---- */
+function hintTick() {
+  let h = '';
+  if (UI.mode === 'play') {
+    if (SEAL.on && SEAL.step === 'chant') h = DRAFT_TEXT.hintChant;
+    else if (dialogue.active) h = DRAFT_TEXT.hintTalk;
+    else if (POSS.prop) h = DRAFT_TEXT.hintInside.replace('{trick}', POSS.prop.trick);
+    else if (isFree()) {
+      if (propInReach()) h = DRAFT_TEXT.hintPossess;
+      else if (nearestProp(ROOM.props || [], 22)) h = DRAFT_TEXT.hintLook;
+      else if (nearestProp(treatsHere(), 18)) h = DRAFT_TEXT.hintTake;
+      else h = G.flags.float ? DRAFT_TEXT.hintMove : DRAFT_TEXT.hintMove.split(' · ')[0];
+    }
+  } else if (UI.mode === 'card' && dialogue.active) h = DRAFT_TEXT.hintTalk;
+  if (h !== UI.hint) { UI.hint = h; document.getElementById('controls-strip').textContent = h; }
+}
+
+/* ---- the frame: the largest whole multiple of 480×270 that fits, counted in device pixels ---- */
+function layout() {
+  document.body.classList.remove('mobile-landscape', 'mobile-portrait');
+  if (isMobile()) document.body.classList.add(window.innerWidth > window.innerHeight ? 'mobile-landscape' : 'mobile-portrait');
+  const wrap = document.getElementById('game-wrap'), dpr = window.devicePixelRatio || 1;
+  UI.scaleN = Math.max(1, Math.floor(Math.min(wrap.clientWidth * dpr / W, wrap.clientHeight * dpr / H)));
+  const g = document.getElementById('game');
+  g.style.width = (W * UI.scaleN / dpr) + 'px';
+  g.style.height = (H * UI.scaleN / dpr) + 'px';
+}
+
+/* ---- input ---- */
+function confirmKey(code) { return code === 'Space' || code === 'Enter'; }
+function dialogueKey(code) {
+  if (dialogue.closing) return;
+  if (dialogue.showingChoices) {
+    if (code === 'ArrowUp' || code === 'KeyW') selectChoice(dialogue.selectedChoice - 1);
+    else if (code === 'ArrowDown' || code === 'KeyS') selectChoice(dialogue.selectedChoice + 1);
+    else if (/^Digit[1-4]$/.test(code)) confirmChoice(Number(code.slice(5)) - 1);
+    else if (confirmKey(code)) confirmChoice(dialogue.selectedChoice);
+    return;
+  }
+  if (confirmKey(code)) { if (!dialogue.lineComplete) skipTypewriter(); else advanceDialogue(); }
+}
+function onKey(code) {
+  if (UI.mode === 'gate') { gateOpen(); return; }
+  if (TITLE.about) { if (confirmKey(code) || code === 'Escape') aboutShow(false); return; }
+  if (UI.mode === 'title') {
+    if (code === 'ArrowUp' || code === 'KeyW') titleSelect(TITLE.sel - 1);
+    else if (code === 'ArrowDown' || code === 'KeyS') titleSelect(TITLE.sel + 1);
+    else if (confirmKey(code)) TITLE.items[TITLE.sel][1]();
+    return;
+  }
+  if (UI.mode === 'end' || UI.mode === 'credits') { if (confirmKey(code) || code === 'Escape') showTitle(); return; }
+  if (PAUSE.open) { pauseKey(code); return; }
+  if (NOTE.open) { if (code === 'Tab' || code === 'Escape' || confirmKey(code)) noteClose(); return; }
+  if (dialogue.active) { dialogueKey(code); return; }
+  if (UI.mode === 'card') { if (confirmKey(code) && CARD.said) cardDone(); return; }
+  if (code === 'Escape' || code === 'KeyP') { pauseOpen(); return; }
+  if (code === 'Tab') { noteOpen(); return; }
+  if (SEAL.on) { sealKey(code); return; }
+  if (!isFree()) return;
+  if (POSS.prop) {
+    if (code === 'Space') possTrick();
+    else if (code === 'ArrowDown' || code === 'KeyS') possLeave(false);
+    return;
+  }
+  if (code === 'ArrowUp' || code === 'KeyW') { if (!possTry()) inspectTry(); }
+  else if (code === 'ArrowDown' || code === 'KeyS') collectTry();
+}
+document.addEventListener('keydown', (e) => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;               // leave browser shortcuts alone
+  if (/^(Arrow|Space|Tab)/.test(e.code)) e.preventDefault();    // no page scroll, no focus hop
+  keysHeld[e.code] = true;
+  if (!e.repeat) { try { onKey(e.code); } catch (err) { showError(err); } }
+});
+document.addEventListener('keyup', (e) => { keysHeld[e.code] = false; });
+function dropKeys() { for (const k in keysHeld) keysHeld[k] = false; if (_sfxWasMoving) { _sfxWasMoving = false; stopMoveSfx(); } }
+window.addEventListener('blur', dropKeys);
+/* The game stops while the tab is hidden: no music, no held keys, no time passing. */
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) { lastStamp = null; return; }
+  dropKeys();
+  if (music.audioA) { music.audioA.pause(); music.audioB.pause(); music.trackId = null; }
+});
+/* A click or a tap on the picture is the same as Space for narration, cards and menus. */
+document.getElementById('game').addEventListener('click', (e) => {
+  if (e.target.closest && e.target.closest('a, .title-item, .pause-item, .choice-row')) return;
+  try {
+    if (NOTE.open) { noteClose(); return; }
+    if (PAUSE.open) return;
+    if (UI.mode === 'play' && !dialogue.active) return;         // in play a tap on the picture does nothing; the buttons do
+    onKey('Space');
+  } catch (err) { showError(err); }
+});
+
+/* ---- one frame ---- */
+function update(dt) {
+  laterTick(dt);
+  FADE.a += clamp(FADE.to - FADE.a, -FADE.rate * dt, FADE.rate * dt);
+  if (dialogue.active && !dialogue.closing) updateDialogue(dt);
+  musicTick(dt);
+  hintTick();
+  if (UI.mode === 'card') { cardTick(dt); return; }
+  if (UI.mode !== 'play') return;
+  UI.clock += dt;
+  transTick();
+  sceneTick(dt);
+  if (UI.mode !== 'play') return;                          // a scene may have ended the chapter
+  const free = isFree() && !POSS.prop;
+  if (!free && _sfxWasMoving) { _sfxWasMoving = false; stopMoveSfx(); }
+  if (free) { moveTick(dt); edgeTick(); if (isFree()) triggerTick(); }
+  floatTick(dt, free && F.slowT <= 0);                     // webbed or slowed: too heavy to rise
+  possTick(dt);
+  if (TREATFX.t >= 0) { TREATFX.t += dt; if (TREATFX.t > 1.4) TREATFX.t = -1; }
+  fightTick(dt);
+  sealTick(dt);
+  if (ROOM.tick) ROOM.tick(dt);
+  camTick(dt);
+  if (SHAKE.t > 0) {                                       // 1 to 2 px, whole pixels
+    SHAKE.t -= dt;
+    SHAKE.x = SHAKE.t > 0 ? Math.round((Math.random() * 2 - 1) * SHAKE.mag) : 0;
+    SHAKE.y = SHAKE.t > 0 ? Math.round((Math.random() * 2 - 1) * SHAKE.mag) : 0;
+  }
+}
+function render(stamp) {
+  const t = stamp / 1000;
+  ctx.clearRect(0, 0, W, H);
+  if (UI.mode === 'gate' || UI.mode === 'title' || !ROOM) { drawTitleScene(ctx, t); return; }
+  const camX = Math.round(CAM.x);                          // the camera is rounded once, here
+  ctx.save();
+  ctx.translate(SHAKE.x, SHAKE.y);
+  for (const k of ['far', 'deep', 'wall']) ctx.drawImage(LAYERS[k], -Math.round(camX * LAYER_F[k]), 0);
+  if (ROOM.live) ROOM.live(camX, t);                       // what moves on the wall plane, under the dark
+  drawProps(camX, t);
+  drawActors(camX, t, false);
+  drawDark(camX, t);
+  if (ROOM.glow) ROOM.glow(camX, t);                       // flame, sparks, moonlight: over the dark
+  drawMarks(camX, t);
+  drawPropGlow(camX, t);
+  drawActors(camX, t, true);
+  fightDrawBack(camX, t);
+  fightDrawBoss(camX, t);
+  if (!POSS.prop && !(SEAL.on && SEAL.step !== 'chant' && !SEAL.o.practice)) {
+    let a = 1;
+    if (F.retry) a = F.retry.alpha;                        // the retry's fade out and re-form
+    else if (F.hurtT > 0) a = Math.floor(t * 12.5) % 2 ? 0.3 : 1;   // hurt: an 80 ms flicker
+    if (ROOM.pipAlpha) a *= ROOM.pipAlpha();
+    ctx.save();
+    ctx.globalAlpha = a;
+    renderPip(pip.x - camX, pip.y - pip.float.altitude, stamp);     // carried over: Pip, unchanged
+    ctx.restore();
+  }
+  fightDrawFront(camX, t);
+  drawCues(camX);
+  for (const k of ['fore', 'near']) ctx.drawImage(LAYERS[k], -Math.round(camX * LAYER_F[k]), 0);
+  ctx.restore();
+  sealDraw(t);
+  if (VIG.paint) VIG.paint(ctx, t, UI.clock - VIG.t0);
+  drawHud(t);
+  if (FADE.a > 0.01) rect(ctx, 0, 0, W, H, ca(C.uiInk, FADE.a));
+  renderStomachIndicator();                                // carried over
+}
+let lastStamp = null;
+function frame(stamp) {
+  requestAnimationFrame(frame);
+  if (PAUSE.open || NOTE.open || document.hidden) { lastStamp = null; return; }
+  if (lastStamp === null) lastStamp = stamp;
+  const dt = Math.min((stamp - lastStamp) / 1000, 0.1);
+  lastStamp = stamp;
+  try { update(dt); render(stamp); } catch (err) { showError(err); }
+}
+
+/* =====================================================================
+   4. ART KIT — painters every room is built from
+   Rooms are painted once into five layers that scroll at different speeds (far 0.35×, deep 0.75×,
+   wall 1×, fore 1.25×, near 1.6×). Everything here draws with hard rectangles at whole pixels and
+   names C tokens only. Curves are kept for light and for web. A painter takes the layer's 2D
+   context as its first argument.
+   ===================================================================== */
+
+/* A palette is a place's own steps of colour: five of its cool base from darkest to lightest and a rim
+   light, three of its wall covering with a motif and a pale edge, and four of its floor. */
+const PAL = {
+  ship: { w0: C.dcIron0, w1: C.dcIron1, w2: C.dcIron2, w3: C.dcIron3, w4: C.dcIron4, hi: C.dcIronHi,
+          p0: C.dcPaper0, p1: C.dcPaper1, p2: C.dcPaper2, pm: C.dcPaperMotif, pp: C.dcPaperPeel,
+          f0: C.dcBoard0, f1: C.dcBoard1, f2: C.dcBoard2, fh: C.dcBoardHi },
+  /* @@PALETTES@@ — chapter palettes are added above this line */
+};
+
+/* ---- web, drapes, rings ---- */
+function kitWeb(g, x, y, s, dir, a) {                    // a corner cobweb: spokes from (x, y) and three sagging rings
+  g.strokeStyle = ca(C.dcSilk, a); g.lineWidth = 1;
+  for (let i = 0; i <= 4; i++) {
+    const ang = (i / 4) * (Math.PI / 2);
+    g.beginPath(); g.moveTo(x + 0.5, y + 0.5);
+    g.lineTo(x + 0.5 + Math.cos(ang) * s * dir, y + 0.5 + Math.sin(ang) * s);
+    g.stroke();
+  }
+  for (let k = 1; k <= 3; k++) {
+    const rr = s * k / 3.4;
+    g.beginPath();
+    for (let i = 0; i <= 4; i++) {
+      const ang = (i / 4) * (Math.PI / 2), sag = i % 4 ? 0.9 : 1;
+      const xx = x + 0.5 + Math.cos(ang) * rr * sag * dir, yy = y + 0.5 + Math.sin(ang) * rr * sag;
+      if (i) g.lineTo(xx, yy); else g.moveTo(xx, yy);
+    }
+    g.stroke();
+  }
+}
+function kitDrape(g, x, y, w, h, a) {                    // a hanging sheet of old web
+  g.strokeStyle = ca(C.dcSilk, a); g.lineWidth = 1;
+  for (let k = 0; k < 3; k++) {
+    g.beginPath(); g.moveTo(x, y + 0.5);
+    g.quadraticCurveTo(x + w / 2, y + h * (0.6 + k * 0.35), x + w, y + 0.5);
+    g.stroke();
+  }
+  for (let i = 1; i < 6; i++) {
+    const xx = Math.round(x + w * i / 6) + 0.5, u = i / 6, dip = 4 * u * (1 - u) * h;
+    g.beginPath(); g.moveTo(xx, y); g.lineTo(xx, y + dip * 0.9); g.stroke();
+  }
+}
+function kitRing(g, cx, cy, r, hi, mid, lo) {            // a riveted ring, lit from the top left
+  for (let dy = -r - 2; dy <= r + 2; dy++) for (let dx = -r - 2; dx <= r + 2; dx++) {
+    const d = Math.sqrt(dx * dx + dy * dy);
+    if (d >= r - 2.5 && d < r + 0.5) px(g, cx + dx, cy + dy, dx + dy < -r / 3 ? hi : dx + dy > r / 2 ? lo : mid);
+    else if (d >= r + 0.5 && d < r + 1.5) px(g, cx + dx, cy + dy, C.dcIron0);
+  }
+}
+function kitDisc(g, cx, cy, r, col) {                    // a filled pixel circle
+  for (let dy = -r; dy <= r; dy++) {
+    const hw = Math.floor(Math.sqrt(r * r - dy * dy));
+    rect(g, cx - hw, cy + dy, hw * 2 + 1, 1, col);
+  }
+}
+
+/* ---- an interior: ceiling, wall, dado, wainscot, baseboard, floor ----
+   o: { ceil, dado, base, cover: 'paper' | 'panel' | 'plate', floor: 'boards' | 'plates' | 'tiles', seed, wear } */
+function kitMotif(g, x, y, col) {                        // one faded wallpaper flower, 5×7
+  rect(g, x + 2, y, 1, 1, col);     rect(g, x + 1, y + 1, 3, 1, col);
+  rect(g, x, y + 2, 2, 1, col);     rect(g, x + 3, y + 2, 2, 1, col);
+  rect(g, x + 1, y + 3, 3, 1, col); rect(g, x + 2, y + 4, 1, 2, col);
+  rect(g, x + 1, y + 6, 1, 1, col); rect(g, x + 3, y + 6, 1, 1, col);
+}
+function kitInterior(g, x0, x1, P, o) {
+  const r = mulberry(o.seed || 1), w = x1 - x0, ceil = o.ceil || 20, dado = o.dado || 120, base = o.base || 168, wear = o.wear === undefined ? 0.5 : o.wear;
+  // ceiling and cornice
+  rect(g, x0, 0, w, ceil, P.w0);
+  for (let x = x0; x < x1; x += 96) { rect(g, x, 0, 6, ceil, P.w1); rect(g, x, 0, 1, ceil, P.w2); }
+  rect(g, x0, ceil - 5, w, 2, P.w1);
+  rect(g, x0, ceil, w, 1, P.w4); rect(g, x0, ceil + 1, w, 2, P.w2); rect(g, x0, ceil + 3, w, 1, P.w0);
+  for (let x = x0 + 6; x < x1; x += 12) { px(g, x, ceil + 1, P.hi); px(g, x + 1, ceil + 2, P.w0); }
+  const top = ceil + 4, wh = dado - top;
+  if (o.cover === 'panel') {                             // boarded: wide panels with a raised field
+    rect(g, x0, top, w, wh, P.p1);
+    for (let x = x0; x < x1; x += 60) {
+      rect(g, x, top, 2, wh, P.p0); rect(g, x + 2, top, 1, wh, P.p2);
+      rect(g, x + 8, top + 8, 46, wh - 16, P.p0); rect(g, x + 9, top + 9, 44, wh - 18, P.p1);
+      rect(g, x + 9, top + 9, 44, 1, P.p2); rect(g, x + 9, top + 9, 1, wh - 18, P.p2);
+    }
+  } else if (o.cover === 'plate') {                      // bare riveted plate
+    rect(g, x0, top, w, wh, P.w2);
+    for (let x = x0; x < x1; x += 72) {
+      rect(g, x, top, 1, wh, P.w0); rect(g, x + 1, top, 1, wh, P.w3);
+      for (let y = top + 6; y < dado; y += 12) { px(g, x + 4, y, P.hi); px(g, x + 5, y + 1, P.w0); }
+    }
+    for (let y = top + 30; y < dado; y += 34) { rect(g, x0, y, w, 1, P.w0); rect(g, x0, y + 1, w, 1, P.w3); }
+  } else {                                               // papered, in 48 px strips with a faded motif
+    for (let sx = x0; sx < x1; sx += 48) {
+      const sw = Math.min(48, x1 - sx), strip = Math.round((sx - x0) / 48);
+      rect(g, sx, top, sw, wh, P.p1);
+      rect(g, sx, top, 2, wh, P.p0);
+      rect(g, sx + sw - 1, top, 1, wh, P.p2);
+      for (let row = 0; row * 16 + 11 < wh; row++) {
+        for (const mx of (row + strip) % 2 ? [10, 34] : [22]) {
+          if (r() < 0.1 + wear * 0.14) continue;         // some flowers have faded away
+          if (mx + 5 < sw) kitMotif(g, sx + mx, top + 4 + row * 16, r() < 0.3 ? P.p2 : P.pm);
+        }
+      }
+    }
+    for (let sx = x0 + 48; sx < x1; sx += 48) {          // seams that have let go
+      if (r() > wear * 0.7) continue;
+      const up = r() < 0.5, h = 14 + Math.floor(r() * 22), pw = 6 + Math.floor(r() * 6), y0 = up ? top : dado - h;
+      for (let j = 0; j < h; j++) {
+        const u = up ? 1 - j / h : j / h, ww = Math.max(1, Math.round(pw * u + (r() - 0.5) * 2));
+        rect(g, sx - ww, y0 + j, ww * 2, 1, P.w2);
+        px(g, sx - ww, y0 + j, P.w0);
+        px(g, sx + ww - 1, y0 + j, P.pp);
+        if (j % 3 === 0) px(g, sx + ww, y0 + j, P.pp);
+      }
+    }
+  }
+  for (let i = 0; i < Math.round(w / 36 * wear); i++) {  // stains
+    const x = x0 + Math.floor(r() * w), len = 10 + Math.floor(r() * 46);
+    rect(g, x, top + 8, 1 + Math.floor(r() * 2), len, ca(P.w0, 0.3));
+  }
+  // dado rail, wainscot, baseboard
+  rect(g, x0, dado, w, 1, P.w4); rect(g, x0, dado + 1, w, 2, P.w3); rect(g, x0, dado + 3, w, 1, P.w0);
+  rect(g, x0, dado + 4, w, base - dado - 4, P.w2);
+  for (let x = x0; x < x1; x += 12) { rect(g, x, dado + 4, 1, base - dado - 4, P.w1); rect(g, x + 1, dado + 4, 1, base - dado - 4, P.w3); }
+  for (let i = 0; i < Math.round(w / 14 * wear); i++) {
+    const x = x0 + Math.floor(r() * w), y = dado + 8 + Math.floor(r() * (base - dado - 12));
+    rect(g, x, y, 2 + Math.floor(r() * 5), 1, r() < 0.5 ? P.w3 : P.w1);
+  }
+  rect(g, x0, base - 10, w, 10, ca(P.w0, 0.35));
+  rect(g, x0, base, w, FLOOR_Y - base, P.w1);
+  rect(g, x0, base, w, 1, P.w4); rect(g, x0, base + 1, w, 1, P.w3); rect(g, x0, FLOOR_Y - 2, w, 2, P.w0);
+  kitFloor(g, x0, x1, P, o.floor || 'boards', r);
+}
+function kitFloor(g, x0, x1, P, kind, r) {
+  const w = x1 - x0;
+  if (kind === 'plates') {                               // riveted deck plates
+    rect(g, x0, FLOOR_Y, w, H - FLOOR_Y, P.w1);
+    rect(g, x0, FLOOR_Y, w, 1, P.w4); rect(g, x0, FLOOR_Y + 1, w, 1, P.w2);
+    for (let x = x0 + 20; x < x1; x += 60) {
+      rect(g, x, FLOOR_Y + 2, 1, H - FLOOR_Y - 2, P.w0);
+      for (let y = FLOOR_Y + 6; y < H; y += 9) { px(g, x - 2, y, P.w3); px(g, x + 2, y, P.w3); }
+    }
+    for (const y of [FLOOR_Y + 24, FLOOR_Y + 56]) { rect(g, x0, y, w, 1, P.w0); rect(g, x0, y + 1, w, 1, P.w2); }
+  } else if (kind === 'tiles') {                         // chequered tiles, 12 px
+    rect(g, x0, FLOOR_Y, w, H - FLOOR_Y, P.f1);
+    for (let row = 0; row * 12 < H - FLOOR_Y; row++) for (let x = x0 - ((row % 2) * 12); x < x1; x += 24) {
+      rect(g, Math.max(x0, x), FLOOR_Y + row * 12, Math.min(12, x1 - x), 12, P.f2);
+    }
+    for (let x = x0; x < x1; x += 12) rect(g, x, FLOOR_Y, 1, H - FLOOR_Y, P.f0);
+    for (let y = FLOOR_Y; y < H; y += 12) rect(g, x0, y, w, 1, P.f0);
+    rect(g, x0, FLOOR_Y, w, 1, P.fh);
+  } else {                                               // boards
+    rect(g, x0, FLOOR_Y, w, H - FLOOR_Y, P.f1);
+    for (let row = 0; row < 10; row++) {
+      const y = FLOOR_Y + row * 9;
+      rect(g, x0, y + 8, w, 1, P.f0);
+      for (let x = x0 + (row * 37) % 64; x < x1; x += 64) { rect(g, x, y, 1, 8, P.f0); px(g, x + 2, y + 2, P.fh); px(g, x - 2, y + 5, P.fh); }
+      for (let i = 0; i < Math.round(w / 32); i++) {
+        const x = x0 + Math.floor(r() * w);
+        rect(g, x, y + 1 + Math.floor(r() * 6), 3 + Math.floor(r() * 9), 1, r() < 0.5 ? P.f2 : P.f0);
+      }
+    }
+    rect(g, x0, FLOOR_Y, w, 1, P.fh);
+  }
+}
+function kitFloorFade(g, x0, x1) {                       // the bottom of the frame falls away into dark; text sits there
+  for (let y = 226; y < H; y++) rect(g, x0, y, x1 - x0, 1, ca(C.dcDark, (y - 226) / 44 * 0.7));
+}
+function kitRunner(g, x0, x1, r, a, edge, motif, shade, bare) {   // a worn carpet runner
+  const RY = FLOOR_Y + 8, RH = 28;
+  rect(g, x0, RY, x1 - x0, RH, a);
+  rect(g, x0, RY, x1 - x0, 2, edge); rect(g, x0, RY + RH - 2, x1 - x0, 2, edge);
+  rect(g, x0, RY + 3, x1 - x0, 1, shade); rect(g, x0, RY + RH - 4, x1 - x0, 1, shade);
+  for (let x = x0 + 12; x < x1 - 8; x += 32) {
+    rect(g, x + 3, RY + 11, 1, 1, motif); rect(g, x + 2, RY + 12, 3, 1, motif); rect(g, x + 1, RY + 13, 5, 1, motif);
+    rect(g, x, RY + 14, 7, 1, motif); rect(g, x + 1, RY + 15, 5, 1, motif); rect(g, x + 2, RY + 16, 3, 1, motif); rect(g, x + 3, RY + 17, 1, 1, motif);
+    px(g, x + 3, RY + 14, a);
+  }
+  for (let i = 0; i < Math.round((x1 - x0) * 0.55); i++) {
+    const x = x0 + Math.floor(r() * (x1 - x0)), y = RY + 6 + Math.floor((r() + r()) * 8);
+    rect(g, x, y, 1 + Math.floor(r() * 3), 1, r() < 0.7 ? shade : bare);
+  }
+  for (let y = RY; y < RY + RH; y += 2) rect(g, x1, y, 2 + Math.floor(r() * 4), 1, edge);
+}
+
+/* ---- pipework ---- */
+function kitPipe(g, x0, x1, y, h, r) {                   // a horizontal run with flanges, rivets and condensation
+  rect(g, x0, y, x1 - x0, h, C.pipe); rect(g, x0, y, x1 - x0, 1, C.pipeHi); rect(g, x0, y + h - 2, x1 - x0, 1, C.pipeJoint); rect(g, x0, y + h - 1, x1 - x0, 1, C.dcPipeDark);
+  for (let x = x0 + 60; x < x1; x += 150) {
+    rect(g, x - 3, y - 2, 7, h + 4, C.pipeJoint); rect(g, x - 3, y - 2, 7, 1, C.pipeHi);
+    px(g, x - 2, y, C.dcRivet); px(g, x + 2, y, C.dcRivet); px(g, x - 2, y + h - 1, C.dcRivet); px(g, x + 2, y + h - 1, C.dcRivet);
+  }
+  if (r) for (let i = 0; i < Math.round((x1 - x0) / 24); i++) px(g, x0 + Math.floor(r() * (x1 - x0)), y + h, ca(C.dcMoon, 0.55));
+}
+function kitDownpipe(g, x, y0, y1) {
+  rect(g, x, y0, 5, y1 - y0, C.pipe); rect(g, x, y0, 1, y1 - y0, C.pipeHi); rect(g, x + 4, y0, 1, y1 - y0, C.dcPipeDark);
+  for (let y = y0 + 20; y < y1; y += 40) { rect(g, x - 1, y, 7, 3, C.pipeJoint); px(g, x - 1, y, C.dcRivet); px(g, x + 5, y, C.dcRivet); }
+}
+function kitValve(g, x, y) {
+  rect(g, x - 1, y - 6, 3, 6, C.pipeJoint);
+  rect(g, x - 4, y, 9, 1, C.valve); rect(g, x - 6, y + 1, 2, 5, C.valve); rect(g, x + 5, y + 1, 2, 5, C.valve); rect(g, x - 4, y + 6, 9, 1, C.valve);
+  rect(g, x, y + 1, 1, 5, C.valve); rect(g, x - 4, y + 3, 9, 1, C.valve); px(g, x, y + 3, C.frameCorner);
+}
+
+/* ---- common fittings ---- */
+function kitPorthole(g, x, y, r) {                       // a brass ring with a hole the far layer shows through
+  for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
+    if (dx * dx + dy * dy < (r - 2.5) * (r - 2.5)) g.clearRect(x + dx, y + dy, 1, 1);
+  }
+  kitRing(g, x, y, r, C.frameCorner, C.brassBell, C.kRail);
+  for (let a = 0; a < 8; a++) px(g, x + Math.round(Math.cos(a * Math.PI / 4) * (r - 1)), y + Math.round(Math.sin(a * Math.PI / 4) * (r - 1)), C.kRail);
+  px(g, x - Math.round(r / 3), y - Math.round(r / 2), C.dcIronHi); px(g, x - Math.round(r / 2), y - Math.round(r / 3), C.dcIronHi);
+}
+function kitSconce(g, x, y) {                            // a brass wall lamp; its flame is drawn live
+  rect(g, x - 4, y - 10, 9, 22, C.kRail); rect(g, x - 3, y - 9, 7, 1, C.frameGild);
+  rect(g, x - 2, y + 6, 5, 2, C.frameGild);
+  rect(g, x - 4, y - 4, 9, 9, C.brassBell); rect(g, x - 4, y - 4, 9, 1, C.frameCorner); rect(g, x - 4, y + 4, 9, 1, C.kRail);
+  rect(g, x - 2, y - 2, 5, 5, C.dcIron0);
+}
+function kitNiche(g, x, P) {                             // a candle niche; its flame is drawn live
+  rect(g, x - 7, 98, 15, 25, P.w0);
+  px(g, x - 7, 98, P.p1); px(g, x + 7, 98, P.p1);
+  rect(g, x + 6, 100, 1, 22, P.w1);
+  rect(g, x - 8, 123, 17, 1, P.w4); rect(g, x - 8, 124, 17, 1, P.w1);
+  rect(g, x - 2, 111, 4, 12, C.dcWax); rect(g, x - 2, 111, 1, 12, C.paper);
+  px(g, x + 1, 114, C.paper); px(g, x + 2, 116, C.dcWax); rect(g, x - 4, 122, 8, 1, C.dcWax);
+}
+function kitCrate(g, x, y, w, h) {                       // y is its foot
+  rect(g, x, y - h, w, h, C.crateCool); rect(g, x, y - h, w, 2, C.crateCoolHi); rect(g, x, y - Math.round(h / 2), w, 1, C.crateCoolHi);
+  rect(g, x, y - h, 2, h, C.crateCoolHi); rect(g, x + w - 2, y - h, 2, h, C.dcIron1); rect(g, x, y - 2, w, 2, C.dcIron0);
+  for (let xx = x + 6; xx < x + w - 2; xx += 6) rect(g, xx, y - h + 2, 1, h - 4, C.dcIron1);
+  px(g, x + 2, y - h + 2, C.dcRivet); px(g, x + w - 3, y - h + 2, C.dcRivet); px(g, x + 2, y - 4, C.dcRivet); px(g, x + w - 3, y - 4, C.dcRivet);
+}
+function kitDoor(g, x, P, label, o) {                    // a cabin door, 32×110, the game's unit of scale; x is its left edge
+  o = o || {};
+  const y = FLOOR_Y - 110;
+  rect(g, x - 3, y - 3, 38, 113, P.w4); rect(g, x - 3, y - 3, 38, 1, P.hi);
+  rect(g, x, y, 32, 110, o.body || C.shelfWood); rect(g, x, y, 1, 110, o.hi || C.shelfHi); rect(g, x + 31, y, 1, 110, o.lo || C.shelfDark);
+  for (const [py, ph] of [[8, 38], [54, 46]]) {
+    rect(g, x + 5, y + py, 22, ph, o.lo || C.shelfDark); rect(g, x + 6, y + py + 1, 20, ph - 2, o.body || C.shelfWood);
+    rect(g, x + 6, y + py + 1, 20, 1, o.hi || C.shelfHi);
+  }
+  rect(g, x + 26, y + 60, 3, 3, C.brassBell); px(g, x + 26, y + 60, C.frameCorner);
+  if (label) {                                           // a brass number plate
+    rect(g, x + 9, y - 14, 14, 8, C.kRail); rect(g, x + 10, y - 13, 12, 6, C.brassBell); rect(g, x + 10, y - 13, 12, 1, C.frameCorner);
+    kitDigits(g, x + 11, y - 12, label, C.frameOuter);
+  }
+}
+const DIGITS = { '0': '111101101101111', '1': '010110010010111', '2': '111001111100111', '3': '111001111001111', '4': '101101111001001',
+                 '5': '111100111001111', '6': '111100111101111', '7': '111001010010010', '8': '111101111101111', '9': '111101111001111' };
+function kitDigits(g, x, y, text, col) {                 // 3×5 numerals
+  for (let i = 0; i < text.length; i++) {
+    const d = DIGITS[text.charAt(i)];
+    if (!d) continue;
+    for (let k = 0; k < 15; k++) if (d.charAt(k) === '1') px(g, x + i * 4 + (k % 3), y + Math.floor(k / 3), col);
+  }
+}
+function kitFrame(g, x, y, w, h, paint) {                // a picture in a frame; paint(g, x, y, w, h) draws what is in it
+  rect(g, x - 2, y - 2, w + 4, h + 4, C.frameOuter); rect(g, x - 1, y - 1, w + 2, h + 2, C.frameGild);
+  rect(g, x - 1, y - 1, w + 2, 1, C.frameCorner);
+  rect(g, x, y, w, h, C.frameMat);
+  if (paint) paint(g, x + 1, y + 1, w - 2, h - 2);
+  rect(g, x, y, w, 1, C.glassHi);
+}
+function kitShelf(g, x, y, w) {                          // a plank on two brackets
+  rect(g, x, y, w, 3, C.shelfWood); rect(g, x, y, w, 1, C.shelfHi); rect(g, x, y + 3, w, 1, C.shelfDark);
+  rect(g, x + 3, y + 3, 2, 5, C.shelfDark); rect(g, x + w - 5, y + 3, 2, 5, C.shelfDark);
+}
+
+/* ---- flame and flicker, drawn live ---- */
+function flick(t, seed) { return 0.60 + Math.sin(t * 4.2 + seed) * 0.20 + Math.sin(t * 7.1 + seed) * 0.12; }   // the old game's candle flicker
+function drawFlame(sx, y, f) {
+  const h = 3 + Math.round(f * 2);
+  rect(ctx, sx - 1, y - h, 2, h, C.dcFlame); rect(ctx, sx, y - h, 1, Math.max(1, h - 2), C.dcFlameTip);
+}
+
+/* ---- treats: a wrapper drawn from a kind and two colours. s is the pixel size (1 in the room, 4 in the flash). ---- */
+function drawTreat(g, x, y, tr, s) {
+  const a = tr.a || C.ringRed, b = tr.b || C.paper, R = (dx, dy, w, h, col) => rect(g, x + dx * s, y + dy * s, w * s, h * s, col);
+  if (tr.kind === 'bar') {                               // a wrapped bar
+    R(-5, -2, 10, 5, a); R(-5, -2, 10, 1, b); R(-1, -2, 2, 5, b); R(-5, 2, 10, 1, C.uiInk);
+  } else if (tr.kind === 'bun') {                        // something baked, on a square of paper
+    R(-5, 2, 10, 1, b); R(-4, -1, 8, 3, a); R(-3, -2, 6, 1, a); R(-2, -2, 3, 1, b); R(-4, 1, 8, 1, C.uiInk);
+  } else if (tr.kind === 'tin') {                        // a small round tin
+    R(-4, -3, 8, 6, a); R(-4, -3, 8, 1, b); R(-3, -1, 6, 2, b); R(-4, 2, 8, 1, C.uiInk);
+  } else if (tr.kind === 'cone') {                       // a paper cone
+    R(-3, -3, 6, 2, b); R(-3, -1, 6, 1, a); R(-2, 0, 4, 1, a); R(-1, 1, 2, 2, a);
+  } else {                                               // a sweet in a twist of paper
+    R(-2, -2, 4, 4, a); R(-1, -2, 2, 1, b); R(-4, -1, 2, 2, b); R(2, -1, 2, 2, b); R(-5, -2, 1, 4, b); R(4, -2, 1, 4, b);
+  }
+}
+
+/* ---- jars: a seal's container. state 0 is open and empty, 1 is sealed. An evil jar goes dark; a misguided one glows faintly. ---- */
+function drawJar(g, x, y, jar, state, t) {               // (x, y) is the middle of its foot
+  const full = state > 0;
+  rect(g, x - 5, y - 14, 10, 14, ca(C.dcGlass, 0.3)); rect(g, x - 5, y - 14, 1, 14, ca(C.dcGlass, 0.7)); rect(g, x + 4, y - 14, 1, 14, ca(C.dcGlass, 0.45));
+  rect(g, x - 5, y - 1, 10, 1, ca(C.dcGlass, 0.6));
+  if (full) {
+    rect(g, x - 4, y - 12, 8, 11, jar.dark ? C.uiInk : ca(jar.glow || C.echoAmber, 0.5));
+    if (jar.dark) { const k = Math.floor(t * 2) % 3; px(g, x - 2 + k, y - 8, C.bloodIron); px(g, x + 1 - k, y - 5, C.bloodIron); }
+    else { px(g, x - 1, y - 8 + Math.round(Math.sin(t * 2)), jar.glow || C.echoHi); px(g, x + 1, y - 5 - Math.round(Math.sin(t * 2.6)), jar.glow || C.echoHi); }
+  }
+  rect(g, x - 4, y - 17, 8, 3, jar.lid || C.jarLid); rect(g, x - 4, y - 17, 8, 1, C.tinHi);
+  if (!full) rect(g, x - 4, y - 17, 8, 3, ca(C.uiInk, 0.5));
+  px(g, x - 3, y - 11, ca(C.dcGlass, 0.9)); px(g, x - 3, y - 9, ca(C.dcGlass, 0.6));
+}
+
+/* ---- possessable props: one drawing per kind. p.ang is a swing in radians, p.lit a flame, p.busy a trick in progress. ---- */
+const PROP_ART = {
+  lamp(p, sx) {                                          // a hanging lamp on a chain; it swings from its hook at p.hookY
+    const hy = p.hookY === undefined ? 21 : p.hookY, len = p.y - hy, lx = Math.round(sx + Math.sin(p.ang) * len), ly = Math.round(hy + Math.cos(p.ang) * len);
+    ctx.strokeStyle = C.dcIron4; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(sx + 0.5, hy); ctx.lineTo(lx + 0.5, ly - 6); ctx.stroke();
+    rect(ctx, lx - 2, ly - 7, 5, 2, C.kRail);
+    rect(ctx, lx - 5, ly - 5, 11, 3, C.brassBell); rect(ctx, lx - 5, ly - 5, 11, 1, C.frameCorner);
+    rect(ctx, lx - 4, ly - 2, 9, 7, ca(C.dcGlass, 0.35)); rect(ctx, lx - 4, ly - 2, 1, 7, C.kRail); rect(ctx, lx + 4, ly - 2, 1, 7, C.kRail);
+    rect(ctx, lx - 5, ly + 5, 11, 2, C.kRail);
+    if (p.lit) { rect(ctx, lx - 1, ly, 2, 3, C.dcFlame); px(ctx, lx, ly - 1, C.dcFlameTip); }
+  },
+  crate(p, sx) { kitCrate(ctx, sx - Math.round(p.w / 2), Math.round(p.y + p.h / 2 + (p.drop || 0)), p.w, p.h); },
+  candle(p, sx, t) {                                     // a candle on a saucer
+    const y = Math.round(p.y + 6);
+    rect(ctx, sx - 4, y, 9, 2, C.brassBell); rect(ctx, sx - 4, y, 9, 1, C.frameCorner);
+    rect(ctx, sx - 1, y - 9, 3, 9, C.dcWax); rect(ctx, sx - 1, y - 9, 1, 9, C.paper);
+    if (p.lit) drawFlame(sx, y - 10, flick(t, p.x)); else px(ctx, sx, y - 10, C.uiInk);
+  },
+  valve(p, sx) { kitValve(ctx, sx, Math.round(p.y) - 3); },
+  pot(p, sx) {                                           // a hanging pot; it tips when tricked
+    const y = Math.round(p.y), tip = p.busy > 0 ? 3 : 0;
+    rect(ctx, sx, y - 12, 1, 6, C.dcIron4);
+    rect(ctx, sx - 6, y - 6 + tip, 13, 9, C.kCopper); rect(ctx, sx - 6, y - 6 + tip, 13, 1, C.kCopperHi); rect(ctx, sx - 6, y + 2 + tip, 13, 1, C.kCopperRim);
+    rect(ctx, sx - 8, y - 5 + tip, 2, 2, C.kCopperRim); rect(ctx, sx + 7, y - 5 + tip, 2, 2, C.kCopperRim);
+  },
+  lantern(p, sx, t) {                                    // a standing or hung lantern that can be lit
+    const y = Math.round(p.y);
+    rect(ctx, sx - 4, y - 8, 9, 2, C.kRail); rect(ctx, sx - 1, y - 11, 3, 3, C.kRail);
+    rect(ctx, sx - 3, y - 6, 7, 11, ca(C.dcGlass, 0.3)); rect(ctx, sx - 4, y - 6, 1, 11, C.kRail); rect(ctx, sx + 4, y - 6, 1, 11, C.kRail);
+    rect(ctx, sx - 4, y + 5, 9, 2, C.kRail);
+    if (p.lit) drawFlame(sx, y + 3, flick(t, p.x));
+  },
+  hatch(p, sx) {                                         // a floor or wall hatch; it slams when tricked
+    const y = Math.round(p.y), open = p.busy > 0 ? 0 : 6;
+    rect(ctx, sx - 12, y - 2, 24, 4, C.dcIron0);
+    rect(ctx, sx - 12, y - 2 - open, 24, 3, C.dcIron3); rect(ctx, sx - 12, y - 2 - open, 24, 1, C.dcIron4);
+    px(ctx, sx - 10, y - 1 - open, C.dcRivet); px(ctx, sx + 9, y - 1 - open, C.dcRivet);
+  },
+  rope(p, sx) {                                          // a hanging rope with a weight on it; it swings
+    const hy = p.hookY === undefined ? 21 : p.hookY, len = p.y - hy, lx = Math.round(sx + Math.sin(p.ang) * len), ly = Math.round(hy + Math.cos(p.ang) * len);
+    ctx.strokeStyle = C.rope; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(sx, hy); ctx.lineTo(lx, ly - 4); ctx.stroke();
+    rect(ctx, lx - 4, ly - 5, 8, 9, p.body || C.ringRed); rect(ctx, lx - 4, ly - 1, 8, 2, C.ringWhite); rect(ctx, lx - 4, ly - 5, 8, 1, C.paper);
+  },
+  barrel(p, sx) {                                        // a barrel on its side when it rolls
+    const y = Math.round(p.y + p.h / 2);
+    rect(ctx, sx - 7, y - 16, 14, 16, C.crate); rect(ctx, sx - 7, y - 16, 2, 16, C.crateHi); rect(ctx, sx + 5, y - 16, 2, 16, C.shelfDark);
+    rect(ctx, sx - 8, y - 13, 16, 2, C.dcIron3); rect(ctx, sx - 8, y - 5, 16, 2, C.dcIron3);
+  },
+  /* @@PROP-ART@@ — chapters add kinds above this line */
+};
+
+/* ---- the title's picture: the Mnemosyne on a night sea ---- */
+function drawTitleScene(g, t) {
+  const bands = [C.bgDeep, C.dcSea0, C.dcSea1, C.bgBase];                  // the sky, in steps
+  for (let i = 0; i < 4; i++) rect(g, 0, i * 34, W, 34, bands[i]);
+  for (let i = 0; i < 46; i++) {                                           // stars
+    const x = (i * 97) % W, y = (i * 53) % 120, tw = 0.4 + 0.5 * Math.abs(Math.sin(t * 0.7 + i));
+    px(g, x, y, ca(C.dcMoon, tw));
+  }
+  kitDisc(g, 372, 42, 13, C.dcWax); kitDisc(g, 368, 39, 10, C.paper);     // the moon
+  rect(g, 0, 136, W, H - 136, C.dcSea0);                                   // the sea
+  for (let i = 0; i < 60; i++) {
+    const y = 140 + (i * 7) % 126, x = ((i * 61 + Math.floor(t * (4 + i % 5))) % (W + 40)) - 20;
+    rect(g, x, y, 4 + i % 9, 1, i % 3 ? C.dcSea1 : C.dcSeaGlint);
+  }
+  for (let y = 140; y < 200; y += 3) rect(g, 366 - (y - 140) / 4 + Math.round(Math.sin(t + y) * 2), y, 12 + (y - 140) / 2, 1, ca(C.dcWax, 0.5 - (y - 140) / 160));
+  const bob = Math.round(Math.sin(t * 0.8) * 1), sx = 96, sy = 132 + bob;  // the ship
+  rect(g, sx, sy, 210, 14, C.dcIron0); rect(g, sx + 8, sy + 14, 194, 5, C.dcIron0); rect(g, sx - 12, sy, 12, 6, C.dcIron0);
+  rect(g, sx + 30, sy - 12, 150, 12, C.dcIron1); rect(g, sx + 52, sy - 22, 100, 10, C.dcIron1);
+  for (const fx of [88, 122]) { rect(g, sx + fx, sy - 40, 14, 18, C.dcIron2); rect(g, sx + fx, sy - 40, 14, 3, C.runnerEdge); }
+  for (let i = 0; i < 16; i++) { const lit = (i * 7 + Math.floor(t * 0.2)) % 5 !== 0; rect(g, sx + 14 + i * 12, sy + 4, 3, 3, lit ? C.dcWarm : C.dcIron2); }
+  for (let i = 0; i < 9; i++) rect(g, sx + 38 + i * 15, sy - 8, 4, 3, i % 4 === 2 ? C.dcIron2 : C.dcWarm);
+  rect(g, sx, sy + 19, 210, 1, C.dcSeaGlint);
+}
+
+/* =====================================================================
+   5. CHARACTERS — the gallery's drawings, verbatim (art/galleries/character-gallery.html).
+   Each is drawX(ctx, cx, floor, t, speaking). The gallery is the source of truth for how every
+   person and creature looks; nothing here is redrawn.
+   ===================================================================== */
+/* @@CHARACTERS@@ — each chapter adds the drawings it needs above this line */
+
+/* =====================================================================
+   6. CHAPTERS
+   ===================================================================== */
+/* @@CHAPTERS@@ — each chapter is added above this line */
+
+/* =====================================================================
+   7. BOOT
+   ===================================================================== */
+function boot() {
+  loadSettings();
+  music.audioA = document.getElementById('bg-music-a');       // as the old game's initMusic()
+  music.audioB = document.getElementById('bg-music-b');
+  initTouchControls();                                        // carried over: the D-pad and buttons send key events
+  layout();
+  window.addEventListener('resize', layout);
+  validateRooms();
+  requestAnimationFrame(frame);
+}
+try { boot(); } catch (err) { showError(err); }
+</script>
 </body>
 </html>

@@ -34,7 +34,7 @@ Possessable props use a **cool glow**. Warm amber still means "Pip can pass thro
 - Every attack has a wind-up that can be seen and heard, at least half a second long. If the player fails, they should know why.
 - Pip's meter runs 0 to 100. A hit takes 25, so four hits lose. About a second of flicker follows each hit, in which nothing can hit.
 - Floating is never a safe hiding place. Neither is possessing.
-- **Losing:** Pip fades and re-forms at the start of the fight in under 2 seconds. No lives, no lost progress, no text.
+- **Losing:** Pip fades and re-forms in under 2 seconds, at the start of the phase he was in (Sprint 57; it used to be the start of the fight). No lives, no lost progress, no text.
 - **Gentle mode** drops the last phase and makes every wind-up half as long again. It is a setting in the pause menu.
 - Target 60 to 150 seconds for a first win, most players winning within three tries. Fights get longer and richer chapter by chapter.
 
@@ -54,7 +54,7 @@ Possessable props use a **cool glow**. Warm amber still means "Pip can pass thro
 ### Engine rules that replace known bugs
 - Every room names its left and right entry points and exits. A blocked exit always says why, in Pip's voice.
 - A scene is marked done only when it ends.
-- The game saves at room entry and at fight start. A reload mid-fight resumes at the fight's start.
+- The game saves at room entry and at fight start. A reload mid-fight resumes at the start of the phase reached (Sprint 57).
 - The pause menu has Gentle mode, volume, and Restart Chapter (in place, no page reload). The game pauses when the tab is hidden.
 
 ---

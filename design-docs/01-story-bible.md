@@ -10,7 +10,7 @@ Julia's decisions of 2026-11-28, built in Sprint 54 (`sprint-54-full-rebuild.md`
 
 **Henrik's rule (DRAFT wording).** *Taste the world properly, and stand up to what stands between you and each cook, and the door will open.* Henrik states the goal plainly in Chapter 1.
 
-**Combat.** Each chapter has one real-time, side-scrolling boss fight. This replaces "no combat, no fail states". Losing means Pip fades and re-forms at the start of the fight: no lives, no lost progress.
+**Combat.** Each chapter has one real-time, side-scrolling boss fight. This replaces "no combat, no fail states". Losing means Pip fades and re-forms at the start of the phase he was in (Sprint 57; before that, the start of the fight): no lives, no lost progress.
 
 **How Pip fights.**
 

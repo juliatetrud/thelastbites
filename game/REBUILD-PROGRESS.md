@@ -22,10 +22,32 @@ addendum at its end), not from memory. Update this file after every stage.
 | — | Tidy pass before the first playtest | **Done** 2026-11-29 |
 | — | Sprint 55: denser rooms, toys, cinematics in the rooms (#150) | **Done** 2026-11-29 |
 | — | Sprint 56: the music map and the ship's horn (#151) | **Done** 2026-11-29 |
+| — | Sprint 57: title music back; fights made fair (#152) | **Done** 2026-11-29 |
 
 **The build is finished and waiting for Julia's playthrough in a browser.** Nothing here has been seen on a real screen or a phone.
 
-**Next:** Julia plays it with `design-docs/PLAYTEST.md`, then rules on the questions at the top of `design-docs/RULINGS.md` (35 open, 4 ruled). Issue #148 stays open until then.
+**Next:** Julia plays it with `design-docs/PLAYTEST.md`, then rules on the questions at the top of `design-docs/RULINGS.md` (36 open, 6 ruled). Issue #148 stays open until then.
+
+## Sprint 57: title music, and fights that are fair (29 Nov 2026, issue #152)
+
+The request is saved verbatim as `design-docs/sprint-57-title-music-and-fair-fights.md`. Julia had played Chapter 1 on Normal and lost to the spider repeatedly. The spider's numbers as they were are on the issue.
+
+| Thing | Where |
+|---|---|
+| The title's music | `title: { file: 'title.mp3' }` in `const MUSIC`; `showTitle()` asks for it. The polka still comes in at the hallway wake (`ch1_wake`) |
+| The difficulty table | `const DIFF` in the fights section: one row per chapter, `hits`, `tell`, `speed`. `fight()` refuses a fight whose chapter has no row |
+| Hits | `fightHurt()` counts `F.hits` and sets the meter to what is left of `DIFF[ch].hits` |
+| Tells | every tell is `tell(seconds)`: never shorter than `DIFF[ch].tell` on the player's clock, half as long again in Gentle. The chant's beat is not a tell and is unchanged |
+| Speed | `fightTick()` runs the creature's states and what it has thrown on `dt × DIFF[ch].speed` while its state name starts with `p` (up and fighting). Entrances, tangles and exits keep real time |
+| Safe after a hit | `INVULN = 1.2` |
+| Checkpoints | `G.fstat[id]` (`fightStat(id)`) is saved with the game: `phase`, `lost`, `asked`, `hinted`. `fightNextPhase()` saves the phase. `fightStart(id, true)` begins the fight and then calls `phaseStart(n, true)`: the arena as it stood when that phase began, and nothing said |
+| Hints | `hints: [...]` on each fight, one line per phase, from `DRAFT_TEXT.chN.fightHintN`. `fightTick()` says the line the first time a phase is live |
+| The pulse | `F.stall` counts seconds in live states since the last mark. Past `STALL` (10), `fightDrawBack()` pulses everything `goal()` returns. The Shadow's dark memory pulses in its own drawing |
+| The Gentle offer | `gentleOffer()`, called when a retry has re-formed: after two losses, once. Yes in a phase Gentle leaves out calls the fight's own `finish()` |
+
+**How it is checked.** In every fight the walk loses on purpose three times (the Shuck: twice): once at the start, once after a mark in a later phase, once more. Each retry must take under 2 s and come back at the start of the same phase with a full meter. The second loss must bring the offer and the third must not. The spider's bot says yes and plays on; the Shuck's says yes in the last phase and the fight must end; the others say no. Each phase's hint must come up exactly once per run. Each fight must have something to pulse. A quit to the title and Continue must come back at the phase reached.
+
+**Not checked.** How any of it feels. Whether Chapter 1 is now fair, and whether the later chapters ramp at the right pace, needs Julia's hands.
 
 ## Sprint 56: music and a new ship horn (29 Nov 2026, issue #151)
 

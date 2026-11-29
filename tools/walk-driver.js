@@ -4,17 +4,20 @@
    (update, render, onKey …) and reads its own state (G, ROOM, F, SEAL …). It presses the same
    keys a player would, with these differences, each of which is a deliberate test aid:
      - it answers narration at once and always takes the first choice;
-     - in a fight it first tests the retry, then cannot be hurt, and wins by calling the fight's
-       own cheat(), which must grant an opening through the same code a real trick uses;
+     - in a fight it cannot be hurt. It loses on purpose three times to test the retry, the
+       checkpoint and the Gentle offer, and wins by calling the fight's own cheat(), which must
+       grant an opening through the same code a real trick uses;
      - it presses the lit arrow in a chant (after one deliberate miss).
 
    It fails, loudly, on: any exception; Pip leaving the room; narration, a scene or a fight that
    never ends; a room edge never crossed; a scene never played; a fight never won; a chapter whose
-   meal is not in the notebook; a retry slower than two seconds; a save that does not resume. */
+   meal is not in the notebook; a retry slower than two seconds, or one that does not come back at
+   the start of the phase it was lost in; a phase without its one hint line; a Gentle offer that
+   comes early, late or twice; a save that does not resume. */
 
 const DT = 1 / 30;
 const WALK_DENSE = 8;                                      // Sprint 55: the chapters whose rooms have had the denser pass. Raise it as each chapter is done
-const WALK = { frames: 0, edges: {}, rooms: {}, epoch: {}, doors: {}, looked: 0, taken: 0, wayOut: 0, held: 0, requit: {}, toyed: {}, possessed: 0, retries: 0, seals: 0, saves: 0, notes: [], gentle: false, sinceProgress: 0, sig: '' };
+const WALK = { frames: 0, edges: {}, rooms: {}, epoch: {}, doors: {}, looked: 0, taken: 0, wayOut: 0, held: 0, requit: {}, toyed: {}, possessed: 0, retries: 0, seals: 0, saves: 0, notes: [], gentle: false, sinceProgress: 0, sig: '', pulsed: 0, offers: 0, hints: 0, hintNode: null };
 
 function tick(n) {
   for (let i = 0; i < (n || 1); i++) {
@@ -44,12 +47,31 @@ function where() {
 
 /* ---- fights ---- */
 const FOUGHT = {};
+function offerUp() { return dialogue.active && !!dialogue.node && dialogue.node.id === 'gentle-offer'; }
+function loseOnPurpose(id) {                               // take this chapter's number of hits; time the retry; the fight must come back at the start of the phase it was in
+  const phase = F.phase, t0 = WALK.frames, n = DIFF[F.def.ch].hits;
+  if (POSS.prop) possLeave(true);
+  POSS.cool = 0;
+  for (let i = 1; i <= n; i++) {                           // the meter empties on hit n, and not before
+    F.hurtT = 0; fightHurt();
+    if (F.hits !== i || Math.abs(F.hurtT - INVULN) > 1e-9) throw new Error('Hit ' + i + ' in fight ' + id + ' did not land, or left Pip without his ' + INVULN + ' s (' + where() + ')');
+    if (i === 1) { fightHurt(); if (F.hits !== 1) throw new Error('A second hit landed inside the ' + INVULN + ' s after the first, in fight ' + id); }
+    if (!!F.retry !== (i === n)) throw new Error('Fight ' + id + ' allows ' + n + ' hits, but the attempt ' + (F.retry ? 'ended on hit ' : 'did not end on hit ') + i);
+  }
+  while (F.retry) tick(1);
+  const secs = (WALK.frames - t0) * DT;
+  if (secs > 2) throw new Error('The retry in fight ' + id + ' took ' + secs.toFixed(2) + ' s; the limit is 2 s');
+  if (F.phase !== phase || F.marks !== 0 || F.hits !== 0 || pip.stomach.value !== pip.stomach.max) throw new Error('After a retry, fight ' + id + ' is not back at the start of phase ' + phase + ' with full strength (' + where() + ')');
+  WALK.retries++;
+}
 function driveFight() {
-  const id = F.def.id, st = FOUGHT[id] || (FOUGHT[id] = { t: 0, retried: false, resumed: false, props: false, edge: false, cheats: 0, sinceCheat: 0 });
+  const id = F.def.id, st = FOUGHT[id] || (FOUGHT[id] = { t: 0, resumed: false, props: false, pulse: false, third: false, edge: false, cheats: 0, sinceCheat: 0, hints: {} });
+  const fs = fightStat(id), last = F.def.phases;
   if (typeof F.def.cheat !== 'function') throw new Error('Fight ' + id + ' has no cheat() for the walk to win it with');
   st.t += DT;
   if (st.t > 400) throw new Error('Fight ' + id + ' ran for 400 seconds without ending (' + where() + ')');
   if (F.retry) return;
+  F.hurtT = Math.max(F.hurtT, 2);                          // the bot cannot be hurt: every loss in this walk is one it chose
   if (!/^p\d/.test(F.state)) return;                       // entrances, tangles and exits play themselves
   if (!st.edge) {                                          // once: lean on the arena's left end. Nobody walks out of a fight
     st.edge = true;
@@ -75,28 +97,54 @@ function driveFight() {
     }
     return;
   }
-  if (!WALK.gentle && !st.retried && st.t > 3) {           // once: lose on purpose and time the retry
-    st.retried = true;
-    const t0 = WALK.frames;
-    F.hurtT = 0; POSS.cool = 0;
-    loseStrength(999);
-    if (!F.retry) throw new Error('Strength reached 0 in fight ' + id + ' and no retry began');
-    while (F.retry) tick(1);
-    const secs = (WALK.frames - t0) * DT;
-    if (secs > 2) throw new Error('The retry in fight ' + id + ' took ' + secs.toFixed(2) + ' s; the limit is 2 s');
-    if (F.phase !== 1 || F.marks !== 0 || pip.stomach.value !== pip.stomach.max) throw new Error('After a retry, fight ' + id + ' is not back at its start');
-    WALK.retries++;
+  if (!WALK.gentle && !st.pulse) {                         // once: ten seconds without a mark, and what the phase is won with must be there to pulse
+    st.pulse = true;
+    if (id === 'shadow') { if (F.def.goal) throw new Error('The Shadow has no props: its dark memory pulses in its own drawing'); return; }
+    for (const p of PROPS) p.spent = 0;
+    if (id === 'spider') { const l = PROPS[1]; spLine(l.x - 30, SP.ceilY, l.x - 10, FLOOR_Y - 8); spLine(l.x + 30, SP.ceilY, l.x + 10, FLOOR_Y - 8); }   // two of her lines by the middle lamp
+    if (id === 'mamlambo') { F.v.eye = 0; F.v.eyeA = 1; PROPS[0].shutT = 0; fightSet('p0_tell_eye'); }                                                    // its eye at the first port
+    if (id === 'boitata' && F.phase === 1) F.v.burn[0] = 0.5;                                                                                             // a fire under the first bucket
+    const g = F.def.goal();
+    if (!g.length || g.some(p => !isFinite(p.x) || !isFinite(p.y))) throw new Error('Fight ' + id + ' has nothing to pulse after ten seconds without a mark (' + where() + ')');
+    F.stall = STALL + 1; tick(2);                          // and it is drawn
+    WALK.pulsed++;
     return;
   }
-  if (!WALK.gentle && st.retried && !st.resumed) {         // once: leave to the title in the middle of the fight and come back
+  if (!WALK.gentle && fs.lost === 0 && st.t > 3) {         // the first loss: the retry, timed. One loss is not enough for the offer
+    loseOnPurpose(id);
+    if (offerUp()) throw new Error('Gentle mode was offered after one loss in fight ' + id);
+    return;
+  }
+  if (!WALK.gentle && !st.resumed && fs.lost >= 1 && F.phase >= 2) {   // once, past the first checkpoint: leave to the title and come back
     st.resumed = true;
+    const phase = F.phase;
     showTitle();
     titleContinue();
-    if (!F.on || F.def.id !== id || F.phase !== 1) throw new Error('Leaving during fight ' + id + ' did not resume at its start (' + where() + ')');
+    if (!F.on || F.def.id !== id || F.phase !== phase || F.marks !== 0) throw new Error('Leaving during fight ' + id + ' did not resume at the start of phase ' + phase + ' (' + where() + ')');
     WALK.saves++;
     return;
   }
-  F.hurtT = Math.max(F.hurtT, 0.2);                        // from here the bot cannot be hurt
+  /* The second loss, after a mark in a later phase: the fight comes back at that phase, not at its start, and Gentle is
+     offered. The spider's bot says yes in phase 2 and plays on; the Shuck's says yes in the last phase, which Gentle
+     leaves out, so the fight must end there; every other bot says no. Gentle is switched back off for the rest of this run. */
+  if (!WALK.gentle && fs.lost === 1 && F.phase === (id === 'shuck' ? last : 2) && (F.marks >= 1 || F.def.need === 1)) {
+    loseOnPurpose(id);
+    if (!offerUp()) throw new Error('Two losses in fight ' + id + ' and Gentle mode was not offered (' + where() + ')');
+    const yes = id === 'spider' || id === 'shuck', phase = F.phase;
+    for (let i = 0; offerUp() && i < 600; i++) { if (dialogue.showingChoices) confirmChoice(yes ? 0 : 1); else if (!dialogue.closing) onKey('Space'); tick(1); }
+    if (offerUp()) throw new Error('The Gentle offer in fight ' + id + ' would not close');
+    if (SET.gentle !== yes) throw new Error('Answering ' + (yes ? 'yes' : 'no') + ' to the Gentle offer left Gentle mode ' + (SET.gentle ? 'on' : 'off'));
+    if (id === 'shuck' ? /^p\d/.test(F.state) : !F.on || F.phase !== phase) throw new Error('After the Gentle offer, fight ' + id + ' is in the wrong place (' + where() + ')');
+    SET.gentle = false; saveSettings();
+    WALK.offers++;
+    return;
+  }
+  if (!WALK.gentle && fs.lost === 2 && !st.third) {        // a third loss: it is not offered again in this fight, whatever the answer was
+    st.third = true;
+    loseOnPurpose(id);
+    if (offerUp()) throw new Error('Gentle mode was offered a second time in fight ' + id);
+    return;
+  }
   st.sinceCheat += DT;
   if (st.sinceCheat > 1.2) {
     st.sinceCheat = 0;
@@ -112,6 +160,12 @@ function settle() {
     if (UI.mode === 'title' || UI.mode === 'end' || UI.mode === 'credits') return;
     if (PAUSE.open || NOTE.open) throw new Error('A menu was left open');
     if (dialogue.active) {
+      if (dialogue.node && dialogue.node.id === 'fight-hint' && dialogue.node !== WALK.hintNode) {   // a fight's hint line: counted by fight and phase
+        WALK.hintNode = dialogue.node;
+        if (!F.on || !FOUGHT[F.def.id]) throw new Error('A fight hint came up outside a fight');
+        if (dialogue.node.lines.length !== 1) throw new Error('A fight hint is ' + dialogue.node.lines.length + ' lines; it is to be one');
+        FOUGHT[F.def.id].hints[F.phase] = (FOUGHT[F.def.id].hints[F.phase] || 0) + 1;
+      }
       if (dialogue.closing) { tick(1); continue; }
       if (dialogue.showingChoices) confirmChoice(0); else onKey('Space');
       tick(1);
@@ -316,6 +370,7 @@ function fullRun(gentle) {
   if (UI.mode !== 'gate') showTitle();
   settle();
   if (UI.mode !== 'title') throw new Error('The game did not reach its title (' + where() + ')');
+  tick(2);                                                 // the title's own music is asked for, and checked
   if (TITLE.items.length < 2) throw new Error('The title menu has no entries');
   onKey('ArrowDown'); onKey('ArrowUp');
   aboutShow(true); onKey('Space');
@@ -328,6 +383,16 @@ function fullRun(gentle) {
   for (let n = 1; n <= built; n++) if (G.meals.indexOf(n) < 0) throw new Error('Chapter ' + n + ' finished without its meal in the notebook');
   for (const id in SCENES) if (!G.done[id]) throw new Error('Scene ' + id + ' was never played to its end');
   for (const id in FIGHTS) if (!G.done['fight-' + id]) throw new Error('Fight ' + id + ' was never won');
+  for (const id in FIGHTS) {                               // Sprint 57: every phase that was played showed its one hint line, once, however many times it was lost
+    const st = FOUGHT[id], played = FIGHTS[id].phases - (gentle ? 1 : 0);
+    for (let n = 1; n <= FIGHTS[id].phases; n++) {
+      const got = (st && st.hints[n]) || 0, want = n <= played ? 1 : 0;
+      if (got !== want) throw new Error('Fight ' + id + ', phase ' + n + ': its hint line came up ' + got + ' time(s), not ' + want + (gentle ? ' (Gentle)' : ''));
+      WALK.hints += got;
+    }
+    if (!gentle && fightStat(id).lost !== (id === 'shuck' ? 2 : 3)) throw new Error('Fight ' + id + ' was lost ' + fightStat(id).lost + ' times; the walk loses each on purpose a set number of times');
+  }
+  if (SET.gentle !== gentle) throw new Error('Gentle mode ended the run ' + (SET.gentle ? 'on' : 'off'));
   if (!G.flags.radio || !G.flags.paged) throw new Error('The hand radio was never pocketed, or never used at the cart');
   for (const id in MUSIC) if (!WALK.slots[id]) throw new Error('The music slot ' + id + ' was never asked for in a whole playthrough');
   if (!gentle) {
@@ -363,5 +428,6 @@ print('WALK OK');
 print('  chapters built: ' + (CHAPTERS.length - 1) + ' · rooms: ' + first.rooms + ' · scenes: ' + Object.keys(SCENES).length + ' · fights: ' + Object.keys(FIGHTS).length);
 print('  looked at ' + WALK.looked + ' things · took ' + WALK.taken + ' treats · possessed ' + WALK.possessed + ' props · ' + WALK.retries + ' retries timed · ' + WALK.saves + ' save resumes');
 print('  ' + WALK.held + ' fights leaned on at the edge · ' + WALK.wayOut + ' saves checked on the way out of a room');
+print('  ' + WALK.hints + ' fight hints shown once each · ' + WALK.pulsed + ' goals pulsed · ' + WALK.offers + ' Gentle offers answered');
 print('  normal run: ' + (first.frames * DT / 60).toFixed(1) + ' game-minutes at the bot’s pace · gentle run: ' + ((WALK.frames - first.frames) * DT / 60).toFixed(1) + ' · ' + DRAW_CALLS + ' draw calls checked');
 for (const n of WALK.notes) print('  note: ' + n);

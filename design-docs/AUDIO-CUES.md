@@ -1,6 +1,6 @@
 # Audio cue sheet
 
-First written 29 Nov 2026 (Sprint 55, issue #150). Brought up to date the same day for Sprint 56 (issue #151): the music map, and the ship's horn. **No audio file has been added, edited, re-encoded or renamed.** It records what the game plays today, where each piece starts and stops, and where the gaps are.
+First written 29 Nov 2026 (Sprint 55, issue #150). Brought up to date the same day for Sprint 56 (issue #151): the music map, and the ship's horn; and for Sprint 57 (issue #152): `title.mp3` back on the title, in its own slot. **No audio file has been added, edited, re-encoded or renamed.** It records what the game plays today, where each piece starts and stops, and where the gaps are.
 
 <!-- MUSIC:START (python3 tools/audio-cues.py) -->
 
@@ -10,7 +10,8 @@ Julia's music map of 29 Nov 2026, as it is wired. The whole map is one table in 
 
 | Slot | Plays | File now | Stand-in? |
 |---|---|---|---|
-| `main` | The title, the hallway wake, ship rooms between chapters | `stowaway-polka.mp3` | No. This is its own track |
+| `title` | The title screen | `title.mp3` | No. This is its own track |
+| `main` | From the hallway wake on: ship rooms between chapters | `stowaway-polka.mp3` | No. This is its own track |
 | `chefs` | Galley cooking, and every meal | `chefs.mp3` | No. This is its own track |
 | `fightA` | The fights of the odd chapters: 1, 3, 5 and 7 | `monster-1.mp3` | No. This is its own track |
 | `fightB` | The fights of the even chapters: 2, 4 and 6 | `monster-2.mp3` | No. This is its own track |
@@ -40,7 +41,8 @@ Silence (`none`) is not a slot. It is still asked for in a few places on purpose
 
 | Slot | Asked for by |
 |---|---|
-| `main` | `M-credits`, `M-title`, `M-room-ch1_hall`, `M-ch1_wake`, `M-room-ch1_gp`, `M-room-ch1_cabin`, `M-room-ch1_kitchen`, `M-room-ch1_deck`, `M-room-ch2_lower`, `M-room-ch3_lower`, `M-room-ch6_lower`, `M-room-ch7_lower` |
+| `title` | `M-title` |
+| `main` | `M-credits`, `M-room-ch1_hall`, `M-ch1_wake`, `M-room-ch1_gp`, `M-room-ch1_cabin`, `M-room-ch1_kitchen`, `M-room-ch1_deck`, `M-room-ch2_lower`, `M-room-ch3_lower`, `M-room-ch6_lower`, `M-room-ch7_lower` |
 | `chefs` | `M-room-ch1_kitchen`, `M-ch1_meal`, `M-room-ch2_cottage`, `M-ch2_meal`, `M-room-ch3_kitchen`, `M-ch3_cook`, `M-room-ch4_kitchen`, `M-ch4_cook`, `M-room-ch4_galley`, `M-room-ch5_courtyard`, `M-ch5_cook`, `M-room-ch5_galley`, `M-room-ch6_warung`, `M-ch6_cook`, `M-room-ch6_galley`, `M-room-ch7_house`, `M-ch7_cook`, `M-room-ch8_kitchen`, `M-ch8_cook` |
 | `fightA` | `M-fight-start`, `M-fight-spider`, `M-fight-shuck`, `M-fight-mamlambo`, `M-fight-boitata` |
 | `fightB` | `M-fight-start`, `M-fight-haldjas`, `M-fight-kara`, `M-fight-pocong` |
@@ -71,7 +73,7 @@ Five files, all music, in `game/assets/audio/`. Every sound effect, the ship's h
 | `chefs.mp3` | `chefs`. Stand-in for `memory`, at half volume |
 | `monster-1.mp3` | `fightA` |
 | `monster-2.mp3` | `fightB`. Stand-in for `shadow` |
-| `title.mp3` | **Nothing plays it now.** The title plays the main theme, as the map says. The file is left where it is |
+| `title.mp3` | The title screen, in its own slot, `title` (Julia, Sprint 57). It is her track |
 
 ## 2. How music moves
 
@@ -103,7 +105,7 @@ A piece that plays once (`ending`, and `seal` and `resolved` when they have file
 | Screen | Cue | What plays |
 |---|---|---|
 | "Press any key to begin" | none | Silence |
-| Title | `M-title` | `main`, faded in. (Opened with `?horn` on the address, the title stays silent so the horn can be heard alone) |
+| Title | `M-title` | `title`, faded in: `title.mp3`. It fades out when Play is chosen; the polka (`main`) comes in when Pip wakes in the hallway. (Opened with `?horn` on the address, the title stays silent so the horn can be heard alone) |
 | Chapter card and Henrik's hand-off | `M-card` | Fade to silence. Every chapter begins in silence |
 | "To be continued" card (not reachable now that all eight chapters exist) | `M-end` | Fade to silence |
 | Credits | `M-credits` | The `ending` piece is left to finish. Arriving any other way, `main` |
@@ -585,9 +587,9 @@ Brought up to date for Sprint 56. Struck-through rows were closed by the music m
 | T4 | Where the cooks' piece begins | Not the same point in each chapter: at the meal in Chapters 1 and 2 (`M-ch1_meal`, `M-ch2_meal`), at the start of the cooking in Chapters 3 to 8 (`M-ch3_cook` and so on). In Chapter 1 Henrik's kitchen now plays it from the moment Pip walks in, until his story |
 | T5 | Where the cooks' piece ends | Chapter 1: stopped by Henrik's story (`M-ch1_henrik`). Chapter 2: it plays to the end of the chapter and fades under the next card. Chapters 3 and 7: it crosses to the port's piece when Pip leaves the kitchen. Chapters 4, 5 and 6: it carries on into Henrik's galley. Chapter 8: it starts with the pierogi, crosses to the street's piece when Pip goes out to Babcia and Dziadek's, comes back when he comes home, and gives way to `ending` at the last bite |
 | T6 | Rooms whose music depends on a flag | The room is asked only when Pip walks in. If the flag changes while he stands there, nothing happens until a scene sets the music itself or he leaves and returns |
-| T7 | The ending and the credits | `ending` plays once, from the last bite. The stand-in is the whole polka (3 minutes 21 seconds), so it normally runs through the epilogue and into the credits; a player who lingers will hear it stop. Back at the title the main theme starts again |
+| T7 | The ending and the credits | `ending` plays once, from the last bite. The stand-in is the whole polka (3 minutes 21 seconds), so it normally runs through the epilogue and into the credits; a player who lingers will hear it stop. Back at the title, the title's own piece starts |
 | ~~T8~~ | Coming back to a hidden tab | ~~The track starts again from the top, at full volume.~~ It carries on from where it was, with a fade in |
 | T9 | iPhone and iPad | A page cannot set volume there. A change of piece is now a clean cut (it used to be 1.2 seconds of both at full volume), the Music row can only switch music off, and `memory` cannot be played quieter than `chefs`. Untested on a device |
-| T10 | Title to Chapter I | The main theme fades to silence under the first chapter card. Then the cold open (`intro`: no music), and the theme returns when Pip has appeared in the hallway |
+| T10 | Title to Chapter I | The title's piece fades to silence under the first chapter card. Then the cold open (`intro`: no music), and the theme returns when Pip has appeared in the hallway |
 | T11 | One piece in three slots | `main`, `ashore` and `ending` are all the polka today, so stepping ashore does not change the music, and most of the game is that one piece until the new tracks arrive |
 | T12 | The second horn blast | It begins while the ship is still in the picture and finishes after the cut to the hallway, with its echo under Pip appearing. The cold open's picture holds about three seconds longer than it did, to give the first blast room |

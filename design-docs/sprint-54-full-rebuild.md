@@ -24,7 +24,7 @@ Write the whole redesigned game, from title screen to credits, as a new single-f
 
 ### Decisions made by Julia, 28 Nov 2026 (these override older locked entries)
 - **Combat.** Pip fights the creatures: one real-time, side-scrolling boss fight per chapter. This replaces "no combat, no fail states."
-- **Losing.** Pip fades and re-forms at the fight's start. No lives, no lost progress.
+- **Losing.** Pip fades and re-forms at the fight's start. No lives, no lost progress. **(Addendum 3, Sprint 57: at the start of the phase he was in.)**
 - **The midpoint.** At the end of Ch4, Henrik teaches Pip the sealing chant. From Ch5, Pip weakens a creature, possesses it, chants, and seals it in a container.
 - **Meals stay.** After each fight the cook feeds Pip and he gains the memory. The ending and the locked final line are kept: "Mmmm. That was a perfect last bite."
 - **The Shadow (Ch8)** is a real-time fight where Pip's attacks are the joyful meal memories. It ends in reintegration, not sealing ("answered, not killed").
@@ -51,7 +51,7 @@ Creature visuals and colours: `08-character-reference-sheets.md` and `character-
 ### Fight rules (from the Sprint 53 slice; tune with Julia's slice notes if `demos/proof-slice-v2-NOTES.md` or the issue thread has them)
 - Every attack has a visible and audible wind-up (≥0.5 s). Phases change form and pattern as the fight goes. If the player fails, they should know why.
 - 2–3 phases per creature, plus a possession phase from Ch5.
-- Pip's meter: a hit takes 25, so 4 hits lose. Brief invulnerability after a hit.
+- Pip's meter: a hit takes 25, so 4 hits lose. Brief invulnerability after a hit. **(Replaced by Addendum 3, Sprint 57: hits by chapter, 1.2 s safe after a hit.)**
 - Floating is never a safe hiding place.
 - Gentle mode: drops the last phase and lengthens tells by 50%. It's a setting in the pause menu, not a key that collides with movement.
 - Target: 60–150 s for a first win, most players winning within 3 tries. Fights get longer and richer chapter by chapter.
@@ -105,7 +105,7 @@ Rooms storing one entry point while the code reads a left/right pair; Ch2 and Ch
 **Engine (stage 1) needs:**
 - A room table with explicit left/right entries and exits.
 - A scene system that marks a scene done only when it ends.
-- Save at room entry and at fight start (key `tlb-save-v3`). A reload mid-fight resumes at the fight's start.
+- Save at room entry and at fight start (key `tlb-save-v3`). A reload mid-fight resumes at the fight's start. **(Addendum 3, Sprint 57: at the start of the phase reached.)**
 - A pause menu with Gentle mode, volume, and Restart Chapter (in place, no page reload).
 - Pause when the tab is hidden.
 - Mobile controls.
@@ -223,3 +223,15 @@ Verbatim. These override the spec above where they differ.
 3. Keep the epilogue after the final line (Henrik alone, then Babcia's "Filipek."). Close that ruling.
 
 Run the headless walk and check.py, commit, push.
+
+## Addendum 3 — fights made fair (Julia, 29 Nov 2026), Sprint 57
+
+Julia played Chapter 1 on Normal and lost repeatedly. Her request is saved verbatim in `design-docs/sprint-57-title-music-and-fair-fights.md`. These override the fight rules above where they differ.
+
+a. **Checkpoints.** Losing restarts the current phase, not the whole fight. The retry is still under 2 s, with Pip's hits refilled.
+b. **A difficulty table by chapter**, in one place in the code (`const DIFF`): hits allowed, minimum tell length, attack speed. Chapter 1: 8 hits, tells at least 0.9 s, attacks about 25% slower. The values ramp to Chapter 7, which is about where every fight was before. Chapter 8 sits near Chapter 2: it is a story fight, not a skill test. Gentle mode still applies on top.
+c. **Invulnerability.** About 1.2 s after each hit, with Pip flickering.
+d. **Teaching the fight.** A one-line hint on the first attempt of each phase (DRAFT, in `RULINGS.md`). After about 10 s without progress, the prop or target that advances the phase pulses brighter. No arrows, no new UI.
+e. **The Gentle offer.** After 2 losses in the same fight, offered once, in Pip's gentle register. If the answer is no, it is not asked again in that fight.
+
+Also in Sprint 57: `title.mp3` plays on the title screen in its own `title` slot; the polka starts when Pip wakes in the hallway.

@@ -23,7 +23,8 @@ TAG = re.compile(r'\s*/\* ── (?:archive/game-v1/index\.html|art/galleries/ch
 FILES = {'none': 'silence'}                                # slot -> words for a table cell; filled from the game's MUSIC table
 # What each slot is for (Julia's map of 29 Nov 2026) and, for a slot still waiting for its own track, what that track wants to be.
 SLOTS = {
-    'main':     ('The title, the hallway wake, ship rooms between chapters', ''),
+    'title':    ('The title screen', ''),
+    'main':     ('From the hallway wake on: ship rooms between chapters', ''),
     'chefs':    ('Galley cooking, and every meal', ''),
     'fightA':   ('The fights of the odd chapters: 1, 3, 5 and 7', ''),
     'fightB':   ('The fights of the even chapters: 2, 4 and 6', ''),

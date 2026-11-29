@@ -8,7 +8,7 @@ Pip is an 11-year-old from Greenpoint who dies in his sleep on the first night o
 
 ## Where things stand (29 Nov 2026)
 
-The whole game was rebuilt in Sprint 54 (issue #148): title → eight chapters → credits, all in `game/index.html`. Sprint 55 (issue #150) applied Julia's notes from the proof slice to every chapter: denser rooms, more to look at, toys, and the cinematics restaged. Sprint 56 (issue #151) wired the music map and gave the departure a ship's horn. It passes the headless walk in Normal and Gentle mode. **Nobody has played the rebuilt game in a browser yet.**
+The whole game was rebuilt in Sprint 54 (issue #148): title → eight chapters → credits, all in `game/index.html`. Sprint 55 (issue #150) applied Julia's notes from the proof slice to every chapter: denser rooms, more to look at, toys, and the cinematics restaged. Sprint 56 (issue #151) wired the music map and gave the departure a ship's horn. Sprint 57 (issue #152) put Julia's title track back on the title and made the fights fairer after her first playthrough. It passes the headless walk in Normal and Gentle mode. **Nobody has played the rebuilt game in a browser yet.**
 
 Next, in this order:
 1. Julia plays it, on desktop and phone, with `design-docs/PLAYTEST.md`.
@@ -19,14 +19,15 @@ Next, in this order:
 
 - **One file.** `game/index.html` is the whole game: no build step, no frameworks, no installs. The game before the rebuild is kept at `archive/game-v1/index.html`; nothing links to it.
 - **Each chapter runs:** Henrik's hand-off → a wordless walk → the creature (seen once before the fight) → the cook → the meal and its memory → back to Henrik.
-- **A fight in every chapter.** Real time, side-scrolling, two or three phases. Every attack has a tell. A hit costs 25 of 100; at 0 Pip fades and re-forms at the start of the fight in under two seconds, with nothing lost. **Gentle mode** (pause menu) drops the last phase and makes every tell half as long again.
+- **A fight in every chapter.** Real time, side-scrolling, two or three phases. Every attack has a tell. When the meter is empty Pip fades and re-forms in under two seconds at the start of the phase he was in, at full strength. **Gentle mode** (pause menu) drops the last phase and makes every tell half as long again; after two losses in one fight the game offers it once.
+- **How hard each fight is comes from one table** (Sprint 57), `const DIFF` in `game/index.html`: for each chapter, how many hits empty the meter, the shortest tell, and the creature's speed. Chapter 1 allows 8 hits, tells of at least 0.9 s, and runs a quarter slower; it ramps to Chapter 7 (4 hits, 0.5 s, full speed); the Shadow sits near Chapter 2. The first time each phase is met, one line says what to do; after ten seconds without progress, the thing that wins the phase pulses.
 - **Pip's one power is possession.** He never punches, shoots or hurts anything directly.
   - Chapters 1–4: he slips into objects that glow cold (↑), does their one trick (Space), slips out (↓).
   - End of Chapter 4: Henrik teaches the sealing chant.
   - Chapters 5–7: he wears the creature down with object tricks, possesses it for a few seconds and sees through its eyes, says the chant, and seals it in a container from Henrik's galley. The three containers sit on the shelf in Cabin 646.
   - Chapter 8: he answers the Shadow with the memories of the meals.
 - **Treats** (three per chapter, four in Chapter 1). In every room, at least five things to look at and two things to slip into just for fun, each with one small harmless trick (Sprint 55). Never more than four lines of text before the player does something.
-- **Music follows one table.** `const MUSIC` in `game/index.html` maps twelve slots (main, chefs, the two fight pieces, memory, shadow, ending, seal, resolved, ashore, dark, intro) to files. Six are stand-ins waiting for their own tracks: change the file name on a slot's line to give it one. `design-docs/AUDIO-CUES.md` opens with the map (Sprint 56, issue #151).
+- **Music follows one table.** `const MUSIC` in `game/index.html` maps thirteen slots (title, main, chefs, the two fight pieces, memory, shadow, ending, seal, resolved, ashore, dark, intro) to files. Six are stand-ins waiting for their own tracks: change the file name on a slot's line to give it one. `design-docs/AUDIO-CUES.md` opens with the map (Sprint 56, issue #151).
 - **The ship's horn** in the cold open is made in the browser, with no audio file. To hear it alone, open `game/index.html?horn`, press a key at the gate, then press H.
 - **The cinematics are played in the rooms themselves** with a close camera, and each memory is a place built like a room (Sprint 55, issue #150). Before-and-after pictures of every room and scene are in `tools/shots/review-ch1/` to `review-ch8/`; open `contact-sheet.png` in each.
 

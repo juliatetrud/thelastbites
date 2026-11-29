@@ -1,3 +1,5 @@
+> **SUPERSEDED — kept for history (marked 29 Nov 2026).** This file describes The Last Bites before the Sprint 54 rebuild of 28 Nov 2026: a game with no combat and no fail states, built a different way. It does not describe the game as it is now. Current truth: `README.md` at the repo root, `design-docs/sprint-54-full-rebuild.md` (with its two addenda), `design-docs/RULINGS.md` and `game/REBUILD-PROGRESS.md`. Where this file disagrees with those, they win.
+
 # GitHub Epics & Issues for The Last Bites
 
 Paste-ready structure for the project's GitHub. Five epics, one per stage from `06-roadmap-and-open-questions.md`. Each epic contains a set of issues; each issue corresponds to one sprint spec.

@@ -1,3 +1,5 @@
+> **PARTLY SUPERSEDED (marked 29 Nov 2026).** The story, people and tone in this outline still stand where the rebuilt game kept them. How the chapter *plays* does not: since the Sprint 54 rebuild of 28 Nov 2026 every chapter has a creature fight, and the puzzle encounter described here is gone. For what the game does now see `README.md` at the repo root, `design-docs/sprint-54-full-rebuild.md` (with its two addenda), `design-docs/RULINGS.md` and `game/REBUILD-PROGRESS.md` (this chapter's section). Where they disagree with this file, they win.
+
 # Chapter 7 Outline — A Stew for the Smoke-Child
 
 The second-to-last port. Brazil. The chapter where another spirit looks at Pip and sees the darkness inside him — first hostilely (the Boitatá), then compassionately (the chef-household of Joana and Beatriz). Pip is diagnosed; Pip is fed; Pip carries the lesson back to the ship and, in the kitchen the same night, uses it for the first time. He meets Erik. He becomes the conduit between Henrik and the son Henrik has been mourning for years.

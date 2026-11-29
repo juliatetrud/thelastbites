@@ -1,3 +1,5 @@
+> **SUPERSEDED — kept for history (marked 29 Nov 2026).** This file describes The Last Bites before the Sprint 54 rebuild of 28 Nov 2026: a game with no combat and no fail states, built a different way. It does not describe the game as it is now. The three-doors test described here was cut in the rebuild; that cut is still open for Julia's ruling (`RULINGS.md` C2.5). Current truth: `README.md` at the repo root, `design-docs/sprint-54-full-rebuild.md` (with its two addenda), `design-docs/RULINGS.md` and `game/REBUILD-PROGRESS.md`. Where this file disagrees with those, they win.
+
 # Chapter 2 Sincerity Puzzle — The Three Doors
 
 The closing puzzle of Chapter 2. The Haldjas's spell. Three offers, three doors, one right choice. Cleverness puzzle and sincerity test in one.

@@ -1,3 +1,5 @@
+> **PARTLY SUPERSEDED (marked 29 Nov 2026).** The story, people and tone in this outline still stand where the rebuilt game kept them. How the chapter *plays* does not: since the Sprint 54 rebuild of 28 Nov 2026 every chapter has a creature fight, and the puzzle encounter described here is gone. For what the game does now see `README.md` at the repo root, `design-docs/sprint-54-full-rebuild.md` (with its two addenda), `design-docs/RULINGS.md` and `game/REBUILD-PROGRESS.md` (this chapter's section). Where they disagree with this file, they win.
+
 # Chapter 2 Outline — A Cat, a Pan, a Promise
 
 The first chapter of the rising action. Pip's first solo port. Establishes the chapter rhythm (wordless traversal → monster cleverness puzzle → chef encounter), introduces Pätu, plants the foreshadow that *not all ghosts are good*. The chapter rhythm has flex here — the monster encounter is a frame structure rather than a single beat.

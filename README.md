@@ -1,14 +1,84 @@
 # The Last Bites
 
-A narrative side-scrolling adventure game for the recipe site. Pip, a young ghost-boy on a haunted cruise ship, tastes his way through regional cuisines and folklore so he can move on.
+A side-scrolling ghost story for the recipe site, in one HTML file.
 
-## Project structure
+Pip is an 11-year-old from Greenpoint who dies in his sleep on the first night of a world cruise and wakes as a ghost on the ship. Henrik, the ship's cook and the only one who can see him, gives him the rule: taste the world properly, and stand up to what stands between you and each cook. At each port a creature blocks the way. Pip gets past it, the cook feeds him, and the meal leaves him a memory. In the last chapter he spends those memories to answer his own grief, takes the last bite, and moves on.
 
-- `design-docs/` — canonical design package (story bible, game design, art, UI spec, tech architecture, roadmap). Read these first.
-- `chapter-specs/` — per-chapter outlines and detail specs.
-- `sprints/` — sprint specs for Claude Code to execute against.
-- `prototype/` — reference-only original prototype.
-- `game/` — production game (built sprint by sprint).
-- `bootstrap-prompt.md` — paste this as the first message to Claude Code.
-- `github-structure.md` — epic and issue organization for tracking work.
+**Play it:** https://juliatetrud.github.io/thelastbites/ (the `main` branch is the live site)
 
+## Where things stand (29 Nov 2026)
+
+The whole game was rebuilt in Sprint 54 (issue #148): title → eight chapters → credits, all in `game/index.html`. It passes the headless walk in Normal and Gentle mode. **Nobody has played it in a browser yet.**
+
+Next, in this order:
+1. Julia plays it, on desktop and phone, with `design-docs/PLAYTEST.md`.
+2. Julia rules on the open questions at the top of `design-docs/RULINGS.md`.
+3. The eight recipe links go in (they are placeholders today).
+
+## The game as it is now
+
+- **One file.** `game/index.html` is the whole game: no build step, no frameworks, no installs. The game before the rebuild is kept at `archive/game-v1/index.html`; nothing links to it.
+- **Each chapter runs:** Henrik's hand-off → a wordless walk → the creature (seen once before the fight) → the cook → the meal and its memory → back to Henrik.
+- **A fight in every chapter.** Real time, side-scrolling, two or three phases. Every attack has a tell. A hit costs 25 of 100; at 0 Pip fades and re-forms at the start of the fight in under two seconds, with nothing lost. **Gentle mode** (pause menu) drops the last phase and makes every tell half as long again.
+- **Pip's one power is possession.** He never punches, shoots or hurts anything directly.
+  - Chapters 1–4: he slips into objects that glow cold (↑), does their one trick (Space), slips out (↓).
+  - End of Chapter 4: Henrik teaches the sealing chant.
+  - Chapters 5–7: he wears the creature down with object tricks, possesses it for a few seconds and sees through its eyes, says the chant, and seals it in a container from Henrik's galley. The three containers sit on the shelf in Cabin 646.
+  - Chapter 8: he answers the Shadow with the memories of the meals.
+- **Treats** (three per chapter, four in Chapter 1) and at least three things to look at in every room. Never more than four lines of text before the player does something.
+
+### The creatures, and how each fight ends
+
+| Ch | Port | Creature | Kind | What Pip does | How it ends | Cook · dish |
+|---|---|---|---|---|---|---|
+| 1 | Bergen (aboard the ship) | Mother echo-spider | Mischievous | Swings the hanging lamps so her own silk lines knot | Tangled in her silk, she scuttles off | Henrik · lefse and gravlaks |
+| 2 | Käsmu | The Haldjas | Misguided | Looks after the house: lights the lanterns, stokes the hearth, rings the family pan | She sees he is no threat, softens to gold and stays with Leida | Leida · kotletid |
+| 3 | Southampton | The Black Shuck | Mischievous | Gives him something better to chase: a buoy, a barrel, a stick | He bounds off, pleased with himself | Sandy Duncan · red curry |
+| 4 | Istanbul | The Karakoncolos | Misguided | Keeps Henrik's candle lit while he blows, then flares it | Pätu thaws, charges and routs him | Muhittin · muhammara |
+| 5 | Saldanha Bay | The Mamlambo | Evil | Slams the iron deadlights on its eye | The first seal: the jam jar, which stays dark | Johannes · potjiekos |
+| 6 | Kolonodale | The Pocong | Misguided | Soothes him with the chimes, answers his riddles, cuts his knots | Sealed as rest in the pickle jar, which glows; let out at peace in Chapter 8 | Tirta · lemper |
+| 7 | Alter do Chão | The Boitatá | Evil | Tips river water on its fires, then on its head | Sealed for good in the oil bottle; dark | Joana and Beatriz · moqueca |
+| 8 | Greenpoint | The Shadow | Pip himself | Answers three dark memories with meal memories, then seven things it says about him | Not killed, not sealed: it comes back into Pip | Babcia's pierogi, cooked with Henrik |
+
+**The finale.** After the Shadow, Pip lets the Pocong out, teaches Henrik the pierogi fold, sees his parents through the veil, gives Babcia his earliest memory, and takes the last bite. The last line is locked: "Mmmm. That was a perfect last bite." A short epilogue follows it (Henrik alone, then Babcia's "Filipek."), then the credits with the eight recipe links.
+
+### Names that are settled
+
+- The Chapter 3 cook is **Sandy Duncan** (never "Dundee"). The chapter is dedicated to him and his family.
+- Pip's grandparents are **Babcia** and **Dziadek** only. Their first names are retired and appear nowhere in the game.
+- Pip is 11. The Chapter 2 port is Käsmu. Henrik's wife and son, Henrietta and Erik, drowned.
+
+`python3 tools/check.py` fails if a retired name or spelling comes back into the game.
+
+## What to read, in order
+
+1. `CLAUDE.md`: the standing rules for any Claude Code session.
+2. `design-docs/sprint-54-full-rebuild.md`: the spec the game was built to, with its two addenda (how Pip fights; Julia's rulings of 29 Nov 2026). **This is the source of truth.**
+3. `design-docs/RULINGS.md`: every question still open for Julia, and every ruling she has made.
+4. `game/REBUILD-PROGRESS.md`: what was built stage by stage, engine notes, how to check, what has not been checked.
+5. `design-docs/PLAYTEST.md`: the playtest sheet.
+6. `design-docs/01-story-bible.md` and `02-game-design.md`: each opens with a "Redesign of 28 November 2026" section that overrides the older text below it.
+
+Docs that open with a **SUPERSEDED** or **PARTLY SUPERSEDED** banner describe the game before the rebuild (no combat, no fail states). They are kept for history. Do not build from them.
+
+## Checking it
+
+From the repo root, with nothing installed:
+
+```
+python3 tools/check.py
+```
+
+It runs the static checks and then plays the whole game headlessly, title to credits, in both modes. It must end with `WALK OK`. It cannot judge how anything looks, sounds or feels: that is the playtest.
+
+## Folders
+
+- `game/`: the game (`index.html`), its audio and images (`assets/`), and `REBUILD-PROGRESS.md`.
+- `tools/`: the checker, the headless walk, the picture renderer, and the helpers that carry code in from the archive and the galleries. `tools/README.md` says what each is.
+- `design-docs/`: the spec, the rulings, the playtest sheet, the story bible, and the older design package.
+- `chapter-specs/`: the chapter outlines from before the rebuild (story still useful, gameplay superseded).
+- `art/galleries/`: the art galleries. Their draw functions are the source of truth for character art.
+- `archive/game-v1/`: the game before the rebuild. Never edited.
+- `demos/`: the Sprint 52 and 53 proof slices the rebuild grew from.
+- `sprints/`: sprint specs up to Sprint 53. History. (`build.js`, `prototype/` and the loose files at the repo root also belong to the old game.)
+- `recipes.md`: the eight recipe links, mirrored in `game/index.html`.

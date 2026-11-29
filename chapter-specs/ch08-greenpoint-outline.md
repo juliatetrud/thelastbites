@@ -1,3 +1,5 @@
+> **PARTLY SUPERSEDED (marked 29 Nov 2026).** The story, people and tone in this outline still stand where the rebuilt game kept them. How the chapter *plays* does not: since the Sprint 54 rebuild of 28 Nov 2026 every chapter has a creature fight, and the puzzle encounter described here is gone. For what the game does now see `README.md` at the repo root, `design-docs/sprint-54-full-rebuild.md` (with its two addenda), `design-docs/RULINGS.md` and `game/REBUILD-PROGRESS.md` (this chapter's section). Where they disagree with this file, they win.
+
 # Chapter 8 Outline — A Perfect Last Bite
 
 The final chapter. Pip goes home. The grief he has been outrunning catches him in his own childhood kitchen. The shadow rises. The override begins. Pip answers his own darkness with everything he has collected across seven ports, and at the bottom of the well finds the memory that holds all the others. He moves on. His parents come to escort him. His grandparents — alive in Greenpoint — feel his presence without seeing him, receive a final memory through him, and are left peacefully held. The chain Pip became part of in Ch7 carries him across.

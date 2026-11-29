@@ -1,3 +1,5 @@
+> **PARTLY SUPERSEDED (marked 29 Nov 2026).** This index was written for the game before the Sprint 54 rebuild of 28 Nov 2026. Start instead from `README.md` at the repo root, `design-docs/sprint-54-full-rebuild.md` (with its two addenda), `design-docs/RULINGS.md` and `game/REBUILD-PROGRESS.md`. The document table below is still a fair map of the folder; the facts under it are not all current (see `RULINGS.md` section E).
+
 # The Last Bites
 
 *A haunted appetite. A play on "last rites."*

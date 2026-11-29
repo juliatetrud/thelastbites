@@ -4,7 +4,22 @@ What we know we want to build, and what we still need to decide.
 
 ---
 
-> **2026-11-28 — full rebuild built, awaiting Julia's playthrough (Sprint 54).** The game has been rewritten from title to credits with a creature fight in every chapter; all eight chapters are in `game/index.html` and pass the headless walk. It has not yet been played in a browser. Progress: `game/REBUILD-PROGRESS.md`. Open rulings: `design-docs/RULINGS.md`. The decisions are the last rows of the Decisions Log below. Roadmap text older than this date describes the retired design.
+## Where the game is now (29 Nov 2026)
+
+**Built, not yet played.** The whole game was rewritten in Sprint 54 (28 Nov 2026, issue #148): title → eight chapters → credits, one file, `game/index.html`. Every chapter has a creature fight; Pip's one power is possession; Chapters 5 to 7 end in a seal; Chapter 8 is the Shadow, answered with the meals' memories. The short description, with the table of creatures and how each fight ends, is `README.md` at the repo root. The spec is `sprint-54-full-rebuild.md` with its two addenda.
+
+It passes `python3 tools/check.py` (static checks and a headless walk of the whole game in both modes). Nobody has played it in a browser.
+
+**What happens next, in order**
+
+1. **Julia's playtest**, desktop and phone, with `PLAYTEST.md`. Look, pacing, difficulty, sound and the touch buttons have never been seen or heard by a person.
+2. **Julia's rulings** on the open questions at the top of `RULINGS.md`. Three are ruled (29 Nov 2026: Sandy Duncan; the grandparents' names; the epilogue).
+3. **The eight recipe links** (placeholders today; `recipes.md` and `RECIPE_URLS` in the game).
+4. Fixes from the playtest, each as its own issue.
+
+**Settled names:** Sandy Duncan (never "Dundee"). Babcia and Dziadek only. Pip is 11. The Chapter 2 port is Käsmu.
+
+> **SUPERSEDED from here down to "Sprint Queue" (marked 29 Nov 2026).** The Status, Near-term Roadmap, Long-term Roadmap and Open Questions sections below were written for the game before the rebuild (no combat, no fail states). They are kept for history. The Sprint History and the Decisions Log further down are records and stay as they are; the decisions of 28 and 29 Nov 2026 are their last rows.
 
 ## Status as of Latest Design Session
 
@@ -198,6 +213,8 @@ These are unresolved decisions. They don't need to be answered now, but they wil
 ## Sprint Queue
 
 Sprints planned but not yet started, in order. Updated as sprints ship or are resequenced.
+
+> **Superseded (marked 29 Nov 2026).** Nothing in this queue is planned any more: the Sprint 54 rebuild replaced the game these sprints were for. The live plan is "Where the game is now" at the top of this file.
 
 > **Superseded by the R-series (annotated R02, 2026-07-10).** The numbered rows below are
 > the pre-GOAL-1 queue; most shipped under later names (see Sprint History). The live queue

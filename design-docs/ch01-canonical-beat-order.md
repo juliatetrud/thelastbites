@@ -1,3 +1,5 @@
+> **PARTLY SUPERSEDED (marked 29 Nov 2026).** The rebuilt Chapter 1 follows `design-docs/ch01-playscript.docx` word for word and adds the spider fight in the stair junction. Where this beat order differs from the playscript or from `design-docs/sprint-54-full-rebuild.md` (with its two addenda), they win. The "AUTHORITATIVE" status below belongs to the game before the Sprint 54 rebuild.
+
 # Chapter 1 — Canonical Beat Order (LOCKED)
 
 **Status: AUTHORITATIVE. This document supersedes any conflicting beat ordering

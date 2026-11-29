@@ -1,5 +1,16 @@
 # Standing rules for Claude Code on this project
 
+## The game as it is now (read this first; written 29 Nov 2026)
+
+- **The game is `game/index.html`**, one hand-edited file: the Sprint 54 rebuild of 28 Nov 2026 (issue #148), title → eight chapters → credits. The game before the rebuild is `archive/game-v1/index.html`. Never edit the archive and never link to it.
+- **Source of truth, in this order:** `design-docs/sprint-54-full-rebuild.md` with its two addenda (how Pip fights; Julia's rulings of 29 Nov 2026) → `design-docs/RULINGS.md` (what is still open, what Julia has ruled) → `game/REBUILD-PROGRESS.md` (what was built, engine notes, how to check). `README.md` at the repo root is the short version.
+- **Docs that open with a SUPERSEDED or PARTLY SUPERSEDED banner describe the old no-combat game.** Do not build from them. If one of them contradicts the spec, the spec wins.
+- **What the game is:** every chapter has one real-time creature fight, with a retry in under two seconds and a Gentle mode. Pip's one power is possession: objects in Chapters 1–4, then creatures, sealed with the chant, in Chapters 5–7. He never hurts anything directly. Chapter 8 is the Shadow: Pip answers it with the meals' memories and it comes back into him. Pip takes the last bite. The last line is locked: "Mmmm. That was a perfect last bite." An epilogue follows it (Julia's ruling).
+- **The creatures and how each fight ends** are in the table in `README.md` (spider, Haldjas, Black Shuck, Karakoncolos, Mamlambo, Pocong, Boitatá, the Shadow). Keep that table, the spec and the game in step.
+- **Names:** the Chapter 3 cook is **Sandy Duncan**, never "Dundee". The grandparents are **Babcia** and **Dziadek** only; their first names (Marta, Jan) are retired and must not appear in the game or the docs. Pip is 11. The Chapter 2 port is Käsmu.
+- **New text in the game** goes in `DRAFT_TEXT`, tagged `DRAFT`, and gets a row in `RULINGS.md`. Chapter 1's dialogue follows `design-docs/ch01-playscript.docx` word for word.
+- **Before any commit that touches the game:** `python3 tools/check.py` from the repo root. It must end with `WALK OK`. It needs nothing installed.
+
 ## Do not install packages
 
 Do NOT install npm packages, pip packages, brew packages, gem packages, or any other third-party software, ever. This includes:
@@ -22,7 +33,9 @@ Claude Code does not run `npm install`, `pip install`, `gh extension install`, `
 
 ## Use only what's already on the system
 
-The system has: `git`, `python3`, `node`, `gh`, `open`, standard Unix tools. Use these.
+The system has: `git`, `python3`, `gh`, `open`, standard Unix tools. Use these.
+
+**Node is not on this Mac** (checked 27 Nov 2026; this line used to list it). Do not install it. For JavaScript checks use the Mac's built-in shell, `jsc`, which `tools/check.py` already does; its path is in `game/REBUILD-PROGRESS.md`. `build.js` at the repo root needs Node and belongs to the old game: do not run it.
 
 If you need to verify something in the browser, ask Julia to open the page and report what she sees. Do NOT automate browser inspection.
 

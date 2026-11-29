@@ -4,7 +4,7 @@ The game links each completed chapter's recipe out to Julia's recipe site. **The
 only thing that needs to change to point at real pages.** Two mirrors kept in sync:
 
 1. **This file** — the human-readable source of truth (fill in the real URLs below).
-2. **`game/index.html` → the `RECIPE_URLS` map** (search for `@@RECIPE-URLS@@`) — the values the
+2. **`game/index.html` → the `RECIPE_URLS` map** (search for `const RECIPE_URLS`) — the values the
    game actually uses. Keep the two identical.
 
 ## How to point at the real site

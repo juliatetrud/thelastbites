@@ -1,3 +1,5 @@
+> **PARTLY SUPERSEDED (marked 29 Nov 2026).** The story, people and tone in this outline still stand where the rebuilt game kept them. How the chapter *plays* does not: since the Sprint 54 rebuild of 28 Nov 2026 every chapter has a creature fight, and the puzzle encounter described here is gone. For what the game does now see `README.md` at the repo root, `design-docs/sprint-54-full-rebuild.md` (with its two addenda), `design-docs/RULINGS.md` and `game/REBUILD-PROGRESS.md` (this chapter's section). Where they disagree with this file, they win.
+
 # Chapter 1 Outline — Cabin 646
 
 The opening chapter. Pip wakes, learns he's dead, meets Henrik, earns the journal, watches his grandparents leave.

@@ -1,3 +1,5 @@
+> **SUPERSEDED — kept for history (marked 29 Nov 2026).** This file describes The Last Bites before the Sprint 54 rebuild of 28 Nov 2026: a game with no combat and no fail states, built a different way. It does not describe the game as it is now. Current truth: `README.md` at the repo root, `design-docs/sprint-54-full-rebuild.md` (with its two addenda), `design-docs/RULINGS.md` and `game/REBUILD-PROGRESS.md`. Where this file disagrees with those, they win.
+
 # The Kitchen — Room Spec and Open Questions
 
 The kitchen is the chapter's emotional destination. It is where Henrik lives; where Pip's taste-memory ability emerges; where the Nøkken story is told; and where the notebook handoff that begins the game's mission is prepared.

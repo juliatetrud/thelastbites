@@ -1,3 +1,5 @@
+> **PARTLY SUPERSEDED (marked 29 Nov 2026).** The story, people and tone in this outline still stand where the rebuilt game kept them. How the chapter *plays* does not: since the Sprint 54 rebuild of 28 Nov 2026 every chapter has a creature fight, and the puzzle encounter described here is gone. For what the game does now see `README.md` at the repo root, `design-docs/sprint-54-full-rebuild.md` (with its two addenda), `design-docs/RULINGS.md` and `game/REBUILD-PROGRESS.md` (this chapter's section). Where they disagree with this file, they win.
+
 # Chapter 4 Outline — Muhittin's Muhammara
 
 The first chapter where the Henrik subplot becomes *visible*. Pip's first port in Türkiye, his first chef who's young, his first taste-memory that lands warmth and quiet inferred grief at once. The chapter where Henrietta's name becomes a person Pip knows a little about — and where Henrik stops himself before he says everything.

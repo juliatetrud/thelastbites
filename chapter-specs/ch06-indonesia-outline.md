@@ -1,3 +1,5 @@
+> **PARTLY SUPERSEDED (marked 29 Nov 2026).** The story, people and tone in this outline still stand where the rebuilt game kept them. How the chapter *plays* does not: since the Sprint 54 rebuild of 28 Nov 2026 every chapter has a creature fight, and the puzzle encounter described here is gone. For what the game does now see `README.md` at the repo root, `design-docs/sprint-54-full-rebuild.md` (with its two addenda), `design-docs/RULINGS.md` and `game/REBUILD-PROGRESS.md` (this chapter's section). Where they disagree with this file, they win.
+
 # Chapter 6 Outline — A Knot of Banana Leaves
 
 The chapter where mercy costs something. Pip frees a bound soul and is, in gratitude, "infected" with painful memories that will haunt him for the rest of the game and catalyze his shadow at the climax. Indonesia is the port; the Pocong is the monster; a fast-talking young chef named Tirta is the warmth; the Henrietta thread continues, and the photograph of Erik appears for the first time.

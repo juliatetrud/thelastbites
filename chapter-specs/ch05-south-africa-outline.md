@@ -1,3 +1,5 @@
+> **PARTLY SUPERSEDED (marked 29 Nov 2026).** The story, people and tone in this outline still stand where the rebuilt game kept them. How the chapter *plays* does not: since the Sprint 54 rebuild of 28 Nov 2026 every chapter has a creature fight, and the puzzle encounter described here is gone. For what the game does now see `README.md` at the repo root, `design-docs/sprint-54-full-rebuild.md` (with its two addenda), `design-docs/RULINGS.md` and `game/REBUILD-PROGRESS.md` (this chapter's section). Where they disagree with this file, they win.
+
 # Chapter 5 Outline — A Stew for the Crew
 
 The midpoint chapter. Pip meets Iris, earns memory-gifting, and uses it for the first time as a chosen weapon. South Africa is the port; the Mamlambo is the monster; a chaotic uncle-chef and his potjie are the warmth. The chapter that pivots Pip's mission from *tasting* to *understanding why food matters to the living*.

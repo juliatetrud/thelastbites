@@ -333,6 +333,14 @@ New text is in `DRAFT_TEXT.ch2`. Lines from the old game's Chapter 2 are kept wo
 | C2.15 | Notebook and hint | `dish` "Kodused kotletid"; `memory` "A winter schoolyard. A girl with a tin pail gives a thin boy one of her two meatballs."; `hintGo` "← go with her" | |
 | C2.16 | The meal | Kotletid on a wooden plate with potatoes, sour cream and pickle. The old lunchbox-memory cinematic is carried over unchanged, with its six lines split by one more bite | "Wooden plate. Sour cream. Potatoes." |
 
+**Sprint 55 (Julia's proof-slice notes, 29 Nov 2026)**
+
+| # | What | Built as (DRAFT) | Why |
+|---|---|---|---|
+| C2.17 | **Eight more things to look at** | Lower deck: `ldCrates` "Herring, by the smell. Somebody has opened this one and shut it again very quickly." · `ldDoor` "Evening comes in through the gangway door. It smells of pine, and of cold stones." Village: `ksHouse` "Behind the curtain somebody is listening to the shipping forecast with the sound turned low." · `ksBirch` "They stand close together, like people waiting for news." Yard: `ydHearth` "Built of stones nobody had to carry very far." · `ydCabbage` "She counts them every morning. So do the slugs." Cottage: `ctHerbs` "Hung to dry in the order she will want them." · `ctJars` "Lingonberry, lingonberry, lingonberry, and one with no label that nobody has been brave enough to open." | Five or more per room |
+| C2.18 | **Toys** | Lower deck: a valve (turn), a crate (thump; two small eyes look out). Village: a lantern on the signpost (light), the weathervane on the captain's house (spin). Yard, once the Haldjas has gone gold: the gate bell (ring), the washing on the line (flap). Cottage: the wall clock (wind), the kettle (boil) | Two or more per room, outside the fight |
+| C2.19 | **The two memories are places now** | The pan's memory is Leida's own kitchen, years ago: her at the stove, the pan on the hob, a cat on the windowsill among the geraniums; the camera goes from her hands to the cat. The lunchbox memory is a red wooden schoolhouse in the snow: a boy on the step, a girl with a tin pail who walks across to him and sits, and the meatball goes from her mitten to his. The children are new small figures, never a face in full. Every line is the old game's, in its order; the plate picture is unchanged | Julia's note 8 |
+
 ### C3. Chapter 3, Southampton (stage 4)
 
 New text is in `DRAFT_TEXT.ch3`. Old Chapter 3 lines are kept word for word wherever their scene survives.

@@ -147,11 +147,11 @@ A scene with "no change" plays under whatever the room or an earlier scene set. 
 | Scene | Where | Music | Pictures held over the room | Sounds |
 |---|---|---|---|---|
 | `ch2_opening` | `ch2_lower` | no change | — | — |
-| `ch2_pan` | `ch2_lower` | no change | drawObjectMemoryPanCinematic | — |
+| `ch2_pan` | `ch2_lower` | no change | — | — |
 | `ch2_patu` | `ch2_lower` | no change | — | — |
 | `ch2_leida_meets` | `ch2_yard` | no change | — | — |
 | `ch2_cook` | `ch2_cottage` | no change | — | — |
-| `ch2_meal` | `ch2_cottage` | → chefs.mp3 (`M-ch2_meal`) | dishView foodKotletid; drawLunchboxTasteCinematic | `S-eat` |
+| `ch2_meal` | `ch2_cottage` | → chefs.mp3 (`M-ch2_meal`) | dishView foodKotletid | `S-eat` |
 | `ch2_he_liked` | `ch2_cottage` | no change | — | — |
 | `ch2_promise` | `ch2_cottage` | no change | — | — |
 | `ch2_altar` | `ch2_cottage` | no change | — | — |

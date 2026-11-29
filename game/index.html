@@ -920,6 +920,14 @@ const DRAFT_TEXT = {
     /* DRAFT */ deckChart:      ['The whole voyage on one sheet. The pin at Bergen has been pushed in so hard the cork has cracked.'],
   },
   ch2: {
+    /* DRAFT */ ldCrates:       ['Herring, by the smell. Somebody has opened this one and shut it again very quickly.'],
+    /* DRAFT */ ldDoor:         ['Evening comes in through the gangway door. It smells of pine, and of cold stones.'],
+    /* DRAFT */ ksHouse:        ['Behind the curtain somebody is listening to the shipping forecast with the sound turned low.'],
+    /* DRAFT */ ksBirch:        ['They stand close together, like people waiting for news.'],
+    /* DRAFT */ ydHearth:       ['Built of stones nobody had to carry very far.'],
+    /* DRAFT */ ydCabbage:      ['She counts them every morning. So do the slugs.'],
+    /* DRAFT */ ctHerbs:        ['Hung to dry in the order she will want them.'],
+    /* DRAFT */ ctJars:         ['Lingonberry, lingonberry, lingonberry, and one with no label that nobody has been brave enough to open.'],
     /* DRAFT */ handoff:        ['HENRIK| “Käsmu, Pip. The captains’ village. Leida’s cottage is the one with the geraniums.”', 'HENRIK| “Her old pan is somewhere below decks. I borrowed it nine winters ago. Take it home to her.”', 'HENRIK| “One taste of eight. Go and find the second.”'],
     /* DRAFT */ dish:           'Kodused kotletid',
     /* DRAFT */ memory:         'A winter schoolyard. A girl with a tin pail gives a thin boy one of her two meatballs.',
@@ -3036,6 +3044,8 @@ const TOY = {                                              // kind: what the hin
   bell:    { verb: TV.ring,   sec: 1.4, w: 12, h: 14, sound: sfxDing },
   lantern: { verb: TV.light,  sec: 0.3, w: 10, h: 16, sound: sfxMatch, start(p) { p.lit = !p.lit; } },
   crate:   { verb: TV.thump,  sec: 1.1, w: 22, h: 16, sound: sfxLand },
+  vane:    { verb: TV.spin,   sec: 1.6, w: 16, h: 16, sound: sfxSqueak },
+  cloth:   { verb: TV.flap,   sec: 1.6, w: 18, h: 16, sound: sfxFlutter },
 };
 function toy(kind, id, x, y, o) {
   const T = TOY[kind];
@@ -3160,9 +3170,9 @@ function fightWin() {
   F.on = false; fightSet('off'); F.hurtT = 0; F.slowT = 0;
   F.B.vis = false;
   possLeave(true);
-  PROPS = (ROOM.possess || []).filter(p => !p.when || p.when()).map(makeProp);
-  camRelease();
   G.fightAt = null; G.done['fight-' + def.id] = true;
+  PROPS = (ROOM.possess || []).filter(p => !p.when || p.when()).map(makeProp);   // after the win is recorded: some of a room's toys only appear once its creature has gone
+  camRelease();
   setMusic('none');   // AUDIO: M-fight-win
   pip.stomach.value = pip.stomach.max;
   saveGame();
@@ -4464,6 +4474,21 @@ const PROP_ART = {
     rect(ctx, sx - 2 + s, y - 5, 5, 2, C.brassBell); rect(ctx, sx - 3 + s, y - 3, 7, 4, C.brassBell); rect(ctx, sx - 4 + s, y + 1, 9, 2, C.frameGild); rect(ctx, sx - 3 + s, y - 3, 1, 4, C.frameCorner);
     px(ctx, sx - s, y + 4, C.kRail); px(ctx, sx - s, y + 3, C.kRail);
     if (p.busy > 0 && p.k < 0.8) { const side = Math.sin(p.k * Math.PI * 6) > 0 ? 1 : -1, a = ca(C.dcWax, 0.7 * (1 - p.k)); px(ctx, sx + side * 8, y - 2, a); px(ctx, sx + side * 9, y, a); px(ctx, sx + side * 8, y + 2, a); px(ctx, sx + side * 11, y - 3, a); px(ctx, sx + side * 12, y, a); px(ctx, sx + side * 11, y + 3, a); }
+  },
+  vane(p, sx, t) {                                       // a weathervane: it spins, and comes to rest pointing somewhere new
+    const y = Math.round(p.y) + 8, f = p.busy > 0 ? Math.floor(p.k * 14) % 4 : (p.n % 2) * 2, dir = f === 0 ? 1 : f === 2 ? -1 : 0;
+    rect(ctx, sx, y - 16, 1, 16, C.kRail); rect(ctx, sx - 3, y - 6, 7, 1, C.kRail); px(ctx, sx - 4, y - 6, C.brassBell); px(ctx, sx + 4, y - 6, C.brassBell);
+    if (dir) { rect(ctx, sx - 7, y - 13, 15, 1, C.brassBell); rect(ctx, sx + dir * 7 - 1, y - 14, 3, 3, C.frameCorner); rect(ctx, sx - dir * 8 - 1, y - 15, 3, 5, C.brassBell); }
+    else { rect(ctx, sx - 1, y - 15, 3, 5, C.brassBell); px(ctx, sx, y - 13, C.frameCorner); }
+    px(ctx, sx, y - 17, C.frameCorner);
+  },
+  cloth(p, sx, t) {                                      // something hung up: a towel, a sheet, a flag. It billows
+    const x0 = sx - Math.round(p.w / 2), y0 = Math.round(p.y - p.h / 2), amp = p.busy > 0 ? Math.sin(p.k * Math.PI) * 5 : 0.8, col = p.body || C.paper;
+    for (let i = 0; i < p.w; i++) {
+      const u = i / p.w, d = Math.round(Math.sin(t * (p.busy > 0 ? 16 : 1.6) + i * 0.55) * amp * (0.3 + u));
+      rect(ctx, x0 + i, y0, 1, p.h + d, col); if (i % 5 === 2) rect(ctx, x0 + i, y0 + 1, 1, p.h + d - 1, ca(C.m0, 0.18)); px(ctx, x0 + i, y0 + p.h + d - 1, ca(C.m0, 0.3));
+    }
+    px(ctx, x0 + 2, y0 - 1, C.shelfWood); px(ctx, x0 + p.w - 3, y0 - 1, C.shelfWood);
   },
   /* @@PROP-ART@@ — chapters add kinds above this line */
 };
@@ -7140,6 +7165,21 @@ function nearShape(g, x, kind) {
   else if (kind === 'pot') { rect(g, x, 244, 30, 26, D); rect(g, x - 3, 240, 36, 5, D); rect(g, x - 3, 240, 36, 1, E); rect(g, x + 33, 246, 9, 3, D); }
   else { rect(g, x, 246, 46, 24, D); rect(g, x, 246, 46, 1, E); rect(g, x + 10, 236, 20, 10, D); rect(g, x + 10, 236, 20, 1, E); rect(g, x + 30, 252, 24, 18, D); rect(g, x + 30, 252, 24, 1, E); }
 }
+
+/* ---- more small things (Sprint 55, from Chapter 2 on): decks, yards and quays ---- */
+function kitBarrel(g, x, y) { rect(g, x - 7, y - 18, 14, 18, C.crate); rect(g, x - 7, y - 18, 2, 18, C.crateHi); rect(g, x + 5, y - 18, 2, 18, C.shelfDark); rect(g, x - 8, y - 15, 16, 2, C.dcIron3); rect(g, x - 8, y - 6, 16, 2, C.dcIron3); rect(g, x - 6, y - 19, 12, 1, C.crateHi); }
+function kitCoil(g, x, y) { for (let i = 0; i < 4; i++) rect(g, x - 9 + i, y - 3 - i * 3, 18 - i * 2, 3, i % 2 ? C.twine : C.rope); rect(g, x - 4, y - 14, 8, 2, C.shelfDark); }
+function kitLadder(g, x, y0, y1) { rect(g, x, y0, 2, y1 - y0, C.dcIron3); rect(g, x + 12, y0, 2, y1 - y0, C.dcIron3); for (let y = y0 + 6; y < y1; y += 10) { rect(g, x, y, 14, 2, C.dcIron4); px(g, x + 1, y, C.dcIronHi); } }
+function kitBucket(g, x, y) { rect(g, x - 5, y - 9, 10, 9, C.tin); rect(g, x - 6, y - 10, 12, 2, C.tinHi); rect(g, x - 5, y - 1, 10, 1, C.neutralDeep); for (let i = 0; i < 9; i++) px(g, x - 4 + i, y - 11 - Math.round(Math.sin(i / 8 * Math.PI) * 4), C.kRail); }
+function kitSack(g, x, y) { rect(g, x - 8, y - 14, 16, 14, C.sack); rect(g, x - 8, y - 14, 16, 2, C.sackHi); rect(g, x - 3, y - 17, 6, 3, C.twine); rect(g, x - 8, y - 1, 16, 1, C.shelfDark); }
+function kitCreel(g, x, y) { rect(g, x - 9, y - 12, 18, 12, C.twine); for (let i = -8; i < 9; i += 3) rect(g, x + i, y - 11, 1, 10, C.shelfDark); rect(g, x - 9, y - 12, 18, 1, C.sackHi); rect(g, x - 9, y - 6, 18, 1, C.sackHi); rect(g, x - 3, y - 9, 6, 5, C.m0); }   // a wicker pot for crabs
+function kitAnchor(g, x, y) { rect(g, x, y - 34, 3, 32, C.dcIron3); rect(g, x, y - 34, 1, 32, C.dcIronHi); rect(g, x - 7, y - 29, 17, 2, C.dcIron3); kitRing(g, x + 1, y - 38, 3, C.dcIron4, C.dcIron3, C.dcIron2); rect(g, x - 10, y - 5, 23, 3, C.dcIron3); rect(g, x - 12, y - 12, 3, 9, C.dcIron3); rect(g, x + 12, y - 12, 3, 9, C.dcIron3); px(g, x - 13, y - 13, C.dcIron4); px(g, x + 15, y - 13, C.dcIron4); }
+function kitWheelbarrow(g, x, y) { rect(g, x - 12, y - 14, 24, 8, C.shelfWood); rect(g, x - 12, y - 14, 24, 1, C.shelfHi); rect(g, x - 9, y - 6, 16, 2, C.shelfDark); kitDisc(g, x - 12, y - 4, 4, C.dcIron3); px(g, x - 12, y - 4, C.dcIronHi); rect(g, x + 10, y - 12, 12, 2, C.shelfWood); rect(g, x + 6, y - 6, 2, 6, C.shelfWood); }
+function kitCabbages(g, x0, x1, y) { rect(g, x0, y - 2, x1 - x0, 2, C.gnd0); for (let x = x0 + 5; x < x1; x += 11) { kitDisc(g, x, y - 5, 4, C.herbDark); kitDisc(g, x, y - 6, 3, C.herb); px(g, x - 1, y - 7, C.dill); } }
+function kitChopBlock(g, x, y) { rect(g, x - 8, y - 10, 16, 10, C.shelfWood); rect(g, x - 8, y - 11, 16, 2, C.shelfHi); rect(g, x - 8, y - 1, 16, 1, C.shelfDark); rect(g, x + 2, y - 27, 2, 17, C.shelfDark); rect(g, x - 2, y - 29, 8, 5, C.tin); rect(g, x - 2, y - 29, 8, 1, C.tinHi); }   // with the axe left in it
+function kitPlateRack(g, x, y, n) { kitShelf(g, x, y, n * 9 + 6); for (let i = 0; i < n; i++) { kitDisc(g, x + 7 + i * 9, y - 5, 4, C.paper); kitDisc(g, x + 7 + i * 9, y - 5, 2, i % 2 ? C.printSky : C.ringWhite); } }
+function kitLoaf(g, x, y) { rect(g, x - 7, y - 5, 14, 5, C.sackHi); rect(g, x - 6, y - 6, 12, 1, C.sack); rect(g, x - 7, y - 1, 14, 1, C.twine); px(g, x - 3, y - 4, C.twine); px(g, x + 1, y - 4, C.twine); }
+function kitBoots(g, x, y, col) { const c = col || C.herbDark; rect(g, x - 6, y - 12, 5, 12, c); rect(g, x - 6, y - 3, 7, 3, c); rect(g, x + 2, y - 11, 5, 11, c); rect(g, x + 2, y - 3, 7, 3, c); rect(g, x - 6, y - 12, 5, 1, C.mHi); rect(g, x + 2, y - 11, 5, 1, C.mHi); }
 
 /* ---------------------------------------------------------------------
    CHAPTER 1 — Bergen / the ship
@@ -10670,13 +10710,17 @@ room({
     for (const yy of [107, 111, 115]) rect(g, 329, yy, 24 - (yy % 5), 1, C.frameOuter);
     rect(g, 324, 118, 12, 4, C.verdigris); px(g, 350, 104, C.verdigris); px(g, 338, 121, C.verdigris);
     rect(g, 704, 140, 34, 34, C.dcIron4); rect(g, 706, 142, 30, 30, C.dcIron0);                                                                      // the locker behind the pipe (its door is drawn live)
-    kitCrate(g, 380, FLOOR_Y, 30, 24); kitCrate(g, 386, FLOOR_Y - 24, 22, 16); kitCrate(g, 800, FLOOR_Y, 26, 20);
+    kitCrate(g, 380, FLOOR_Y, 30, 24); kitCrate(g, 386, FLOOR_Y - 24, 22, 16);
+    // Sprint 55: a deck people work on
+    kitLadder(g, 36, 36, FLOOR_Y); kitBarrel(g, 222, FLOOR_Y); kitBarrel(g, 240, FLOOR_Y); kitHoseReel(g, 470, 100); kitCoil(g, 566, FLOOR_Y); kitBucket(g, 646, FLOOR_Y);
+    kitSack(g, 766, FLOOR_Y); kitSack(g, 782, FLOOR_Y); kitSack(g, 774, FLOOR_Y - 14);
+    kitVent(g, 196, 58, 22, 9); kitVent(g, 560, 58, 22, 9); kitHooks(g, 744, 96, [[C.dcWarm, 16], [C.dcWarm, 16], [C.cloth, 22]]);   // life jackets and an oilskin
     rect(g, 876, 56, 68, 124, C.dcIron4); rect(g, 880, 60, 60, 120, C.m2);                                                                           // the gangway door stands open on the evening
     for (let y = 60; y < 180; y++) rect(g, 880, y, 60, 1, ca(C.dcMoon, 0.06 + 0.24 * (y - 60) / 120));
     rect(g, 876, 56, 68, 1, C.dcIronHi);
     kitWeb(g, 4, 24, 26, 1, 0.2); kitFloorFade(g, 0, 960);
     for (const x of [200, 640, 1010]) { for (let y = 0; y < 34; y += 3) rect(L.fore, x + (y % 6 ? 0 : 1), y, 1, 2, C.dcIron0); rect(L.fore, x - 1, 34, 4, 2, C.dcIron0); }
-    for (let x = 120; x < L.near.canvas.width; x += 460) { rect(L.near, x, 246, 60, 24, C.dcDark); rect(L.near, x, 246, 60, 1, C.dcIron1); }
+    ['crate', 'post', 'luggage', 'crate', 'pot'].forEach((k, i) => nearShape(L.near, 90 + i * 330, k));
   },
   onEnter() { actor('patu').hidden = actor('haldjas').hidden = !!G.done.ch2_patu; },
   light: { dark: 0.55, aura: 72, lights: (camX, t) => [90, 520, 860].map(x => [x - camX, 110, 30, 0.62 * flick(t, x), 0.15]).concat([[910 - camX, 130, 80, 0.7, 0.3]], [150, 420, 610].map(x => [x - camX, 78, 18, 0.5, 0.3])) },
@@ -10695,12 +10739,15 @@ room({
     { id: 'haldjas', name: 'HALDJAS', x: 850, glow: true, draw: (g, cx, fl, t) => drawHaldjas(g, cx, fl + 38, t) },
   ],
   possess: [{ id: 'locker', kind: 'hatch', x: 720, y: 157, w: 30, h: 30, reach: 30, trick: 'open', when: () => !G.flags.hatch, draw() {},
-    onTrick(p) { G.flags.hatch = true; p.locked = true; sfxClank(); saveGame(); } }],   // AUDIO: S-clank
+    onTrick(p) { G.flags.hatch = true; p.locked = true; sfxClank(); saveGame(); } },   // AUDIO: S-clank
+    toy('valve', 'ld-valve', 250, 47, { reach: 26 }), toy('crate', 'ld-crate', 813, FLOOR_Y - 10, { w: 26, h: 20, reach: 22 })],
   props: [
     { id: 'ld-mice', x: 300, y: 168, text: D2.ldMice },
     { id: 'ld-plate', x: 341, y: 94, text: D2.ldPlate },
     { id: 'ld-porthole', x: 610, y: 62, text: D2.ldPorthole },
     { id: 'ld-pan', x: 720, y: 150, when: () => !!G.flags.hatch && !G.flags.pan, scene: 'ch2_pan' },
+    { id: 'ld-crates', x: 372, y: 150, text: D2.ldCrates },
+    { id: 'ld-door', x: 906, y: 104, text: D2.ldDoor },
   ],
   treats: [{ id: 'kohuke', x: 396, y: FLOOR_Y - 45, name: 'Kohuke', note: D2.treatKohuke, kind: 'bar', a: C.bBrown, b: C.pipBody }],
   triggers: [{ scene: 'ch2_opening', x0: 0, x1: 960 }, { scene: 'ch2_patu', x0: 742, x1: 960 }],
@@ -10709,11 +10756,72 @@ scene('ch2_opening', function* () {
   yield S.wait(0.8);
   yield S.say(['Below decks. The brass fittings are going green in the damp. Echo-mice scurry along the baseboards.', 'Something warm and amber flickers at the far end of the corridor.']);
 });
+/* Chapter 2's two memories (Sprint 55). Both are stages; the lines are the old game's, in their order. */
+const MEM2 = { sit: 0, pass: 0 };
+function drawMemChild(g, cx, fl, t, o) {                   // a child in a memory, in winter clothes. o: { coat, hi, hat, hair, sit (0 to 1), pail, thin }
+  const sit = o.sit || 0, y = fl - Math.round(sit * 7), leg = Math.round(11 - sit * 7), w = o.thin ? 10 : 12, h2 = Math.round(w / 2);
+  rect(g, cx - 4, y - 2 + Math.round(sit * 7), 4, 2, C.frameOuter); rect(g, cx + 1, y - 2 + Math.round(sit * 7), 4, 2, C.frameOuter);
+  rect(g, cx - 4, y - 2 - leg + Math.round(sit * 7), 3, leg, C.bCoat); rect(g, cx + 1, y - 2 - leg + Math.round(sit * 7), 3, leg, C.bCoat);
+  if (sit > 0.5) { rect(g, cx - 4, y - 4, 9, 3, C.bCoat); }                                                              // knees, when sitting
+  rect(g, cx - h2, y - 28, w, 16, o.coat); rect(g, cx - h2, y - 28, w, 1, o.hi); rect(g, cx - h2 - 2, y - 27, 3, 11, o.coat); rect(g, cx + h2 - 1, y - 27, 3, 11, o.coat);
+  rect(g, cx - 4, y - 37, 8, 9, C.boySkin); rect(g, cx - 4, y - 37, 1, 9, C.boySkinSh); px(g, cx + 1, y - 33, C.boyHairSh); px(g, cx + 2, y - 31, C.pipBlush);
+  rect(g, cx - 5, y - 40, 10, 4, o.hat); rect(g, cx - 5, y - 37, 10, 1, C.paper); px(g, cx, y - 41, o.hat);
+  if (o.hair) { rect(g, cx - 6, y - 35, 2, 9, o.hair); rect(g, cx + 4, y - 35, 2, 9, o.hair); px(g, cx - 6, y - 26, C.ringRed); px(g, cx + 5, y - 26, C.ringRed); }   // two plaits, tied
+  rect(g, cx - 4, y - 29, 8, 2, o.hi);                                                                                   // a scarf
+  if (o.pail) { rect(g, cx + h2 + 1, y - 15, 6, 6, C.tin); rect(g, cx + h2 + 1, y - 15, 6, 1, C.tinHi); for (let i = 0; i < 6; i++) px(g, cx + h2 + 1 + i, y - 17 - (i === 0 || i === 5 ? 0 : 1), C.kRail); }
+}
+stage({ id: 'mem2_kitchen',                                // the pan's own memory: this same kitchen, years of it
+  paint(L) { ROOMS.ch2_cottage.paint(L); },
+  light: { dark: 0.16, aura: 0, lights: (camX, t) => [[82, FLOOR_Y - 18, 130, 0.9 * flick(t, 2), 0.2], [369, 74, 90, 0.7, 0.3]] },
+  live(camX, t) {
+    drawPanAt(82, FLOOR_Y - 81);
+    for (let i = 0; i < 5; i++) { const u = (t * 1.3 + i * 0.2) % 1; px(ctx, 76 + i * 3, FLOOR_Y - 83 - Math.round(u * 12), ca(C.paper, 0.6 * (1 - u))); }   // butter, talking
+    drawPatuAt(369, 104, t, -1);                            // and on the windowsill, a small cat
+  },
+  glow(camX, t) { softGlow(82, FLOOR_Y - 16, 46, C.dcWarm, 0.34 * flick(t, 2)); const a = ctx.globalAlpha; ctx.globalAlpha = a * 0.3; drawMemoryMist(t * 1000); ctx.globalAlpha = a; },
+  actors: [{ id: 'leida', name: 'LEIDA', draw: drawLeida, x: 118, face: -1 }],
+});
+stage({ id: 'mem2_school',                                 // winter, a wooden schoolhouse, a step
+  paint(L) {
+    const g = L.wall, r = mulberry(1931);
+    for (let y = 0; y < 120; y += 6) rect(L.far, 0, y, L.far.canvas.width, 6, y < 48 ? C.m3 : y < 84 ? C.m4 : C.mHi);
+    let h = 14; for (let x = 0; x < L.far.canvas.width; x += 4) { h = clamp(h + Math.round((r() - 0.5) * 6), 8, 26); rect(L.far, x, 118 - h, 4, h, C.m2); px(L.far, x + 1, 118 - h, C.paper); }
+    rect(L.far, 0, 118, L.far.canvas.width, 160, C.cloth);
+    for (const x of [30, 86, 392, 446, 520]) outBirch(L.deep, x, 100 + (x % 36), r);
+    rect(L.deep, 0, FLOOR_Y - 14, L.deep.canvas.width, 14, C.ringWhite);
+    rect(g, 0, FLOOR_Y, 480, 90, C.ringWhite); rect(g, 0, FLOOR_Y, 480, 2, C.paper);                                                        // snow
+    for (let i = 0; i < 70; i++) rect(g, Math.floor(r() * 480), FLOOR_Y + 4 + Math.floor(r() * 70), 3 + Math.floor(r() * 8), 1, C.cloth);
+    outHouse(g, 120, 220, 96, { wall: C.salmonDeep, board: C.gpBrick, trim: C.paper, roof: C.m1, roofHi: C.paper, windows: [[18, 26, 20, 24, true], [54, 26, 20, 24, true], [168, 26, 20, 24, false]], door: 104 });
+    rect(g, 114, FLOOR_Y - 100, 232, 4, C.paper); for (let x = 118; x < 344; x += 9) rect(g, x, FLOOR_Y - 96, 3, 2 + (x % 4), C.paper);       // snow along the eaves, and icicles
+    rect(g, 210, FLOOR_Y - 12, 62, 12, C.shelfWood); rect(g, 210, FLOOR_Y - 12, 62, 2, C.paper); rect(g, 204, FLOOR_Y - 6, 74, 6, C.shelfDark); rect(g, 204, FLOOR_Y - 6, 74, 2, C.paper);   // the steps
+    rect(g, 228, FLOOR_Y - 126, 14, 26, C.salmonDeep); rect(g, 226, FLOOR_Y - 130, 18, 5, C.paper); rect(g, 233, FLOOR_Y - 120, 4, 6, C.m0); px(g, 234, FLOOR_Y - 116, C.brassBell);   // a little bell tower
+    outFence(g, 0, 110, C.shelfWood, C.paper); outFence(g, 350, 480, C.shelfWood, C.paper);
+    for (let i = 0; i < 5; i++) { rect(g, 372 + i * 9, FLOOR_Y - 8, 8, 8, C.shelfWood); kitDisc(g, 376 + i * 9, FLOOR_Y - 4, 3, C.shelfHi); rect(g, 372 + i * 9, FLOOR_Y - 10, 8, 2, C.paper); }
+    rect(g, 64, FLOOR_Y - 5, 30, 2, C.shelfWood); rect(g, 60, FLOOR_Y - 3, 38, 2, C.shelfDark); rect(g, 92, FLOOR_Y - 10, 2, 6, C.shelfWood);     // a sledge
+    for (let i = 0; i < 9; i++) { rect(g, 300 + i * 13, FLOOR_Y + 5 + (i % 2) * 3, 3, 1, C.cloth); }                                        // her footprints, coming
+    kitFloorFade(g, 0, 480);
+    outBirch(L.fore, 20, 190, r);
+  },
+  light: { dark: 0.2, aura: 0, lights: () => [[240, 100, 260, 0.6, 0.2], [158, FLOOR_Y - 60, 50, 0.6, 0.2], [194, FLOOR_Y - 60, 50, 0.6, 0.2]] },
+  live(camX, t) {                                          // the meatball, on its way from her mitten to his
+    if (MEM2.pass > 0) { const k = easeIO(MEM2.pass), x = Math.round(281 - k * 14), y = FLOOR_Y - 22 - Math.round(Math.sin(k * Math.PI) * 3); kitDisc(ctx, x, y, 2, C.kotlet); px(ctx, x - 1, y - 1, C.kCopperHi); if (MEM2.pass < 1) for (let i = 0; i < 3; i++) px(ctx, x + i, y - 4 - i * 2 - Math.round((t * 6) % 3), ca(C.paper, 0.5)); }
+  },
+  glow(camX, t) { snowOver(camX, t, 46); const a = ctx.globalAlpha; ctx.globalAlpha = a * 0.26; drawMemoryMist(t * 1000); ctx.globalAlpha = a; },
+  actors: [
+    { id: 'boy', x: 258, draw: (g, cx, fl, t) => drawMemChild(g, cx, fl, t, { coat: C.cloth, hi: C.paper, hat: C.m3, sit: 1, thin: true }) },
+    { id: 'girl', name: 'LEIDA', x: 440, face: -1, draw: (g, cx, fl, t) => drawMemChild(g, cx, fl, t, { coat: C.printSea, hi: C.printSky, hat: C.ringRed, hair: C.dcWax, sit: MEM2.sit, pail: MEM2.pass < 0.2 }) },
+  ],
+});
 scene('ch2_pan', function* () {                            // the old game's object-memory, then the pan itself
-  cine(drawObjectMemoryPanCinematic);
-  yield S.wait(0.8);
-  yield S.say(['*The pan is cold. Then: heat. A kitchen somewhere. A woman’s hands. A small cat watching from the window.', '*Someone has cooked love into this pan for a long time.', '*Pip knows, suddenly, where this pan belongs. And to whom.']);
-  yield S.fade(1, 0.3); vigHide(); yield S.fade(0, 0.4);
+  yield S.view({ z: 3, x: 720, y: 154, bars: 16 }, 1.0);    // the pan, in the locker
+  yield S.wait(0.4);
+  yield S.fade(1, 0.35); viewTo({ z: 2, x: 104, y: 112, bars: 16 }, 0); cutTo('mem2_kitchen'); yield S.fade(0, 0.6);
+  yield S.say(['*The pan is cold. Then: heat. A kitchen somewhere. A woman’s hands. A small cat watching from the window.']);
+  yield S.view({ x: 344, y: 100 }, 2.2);                     // across the kitchen to the window
+  yield S.say(['*Someone has cooked love into this pan for a long time.']);
+  yield S.fade(1, 0.35); cutBack(); viewTo({ z: 2, x: 712, y: 142, bars: 16 }, 0); yield S.fade(0, 0.5);
+  yield S.say(['*Pip knows, suddenly, where this pan belongs. And to whom.']);
+  yield S.view({ z: 1, bars: 0 }, 0.8);
   yield S.say(['Pip lifts the pan from behind the pipe. It is heavier than it looks. It is clearly loved.']);
   G.flags.pan = true;
 });
@@ -10758,6 +10866,12 @@ room({
     outFence(g, 780, 1010, C.m3, C.mHi);
     for (const x of [820, 905, 960]) outBirch(g, x, 96 + ((x * 3) % 30), r);
     outBoulder(g, 1040, 60, 40);
+    // Sprint 55: a working shore
+    kitWheelbarrow(g, 268, FLOOR_Y); kitCreel(g, 420, FLOOR_Y); kitCreel(g, 440, FLOOR_Y); kitCreel(g, 430, FLOOR_Y - 12); kitBarrel(g, 600, FLOOR_Y); kitBench(g, 826, FLOOR_Y); kitAnchor(g, 1004, FLOOR_Y);
+    rect(g, 119, FLOOR_Y - 44, 24, 2, C.shelfWood); rect(g, 141, FLOOR_Y - 44, 2, 4, C.kRail);                                                         // an arm on the signpost, for a lantern
+    kitCoil(g, 76, FLOOR_Y); kitChopBlock(g, 1090, FLOOR_Y);
+    for (let i = 0; i < 6; i++) { rect(g, 574 + i * 8, FLOOR_Y - 70, 1, 10 + (i % 2) * 4, C.twine); rect(g, 572 + i * 8, FLOOR_Y - 60 + (i % 2) * 4, 5, 11, i % 2 ? C.cloth : C.m4); }   // fish hung to dry under the eave
+    rect(g, 570, FLOOR_Y - 71, 52, 1, C.twine);
     rect(g, 1140, FLOOR_Y - 34, 4, 34, C.m4); rect(g, 1180, FLOOR_Y - 34, 4, 34, C.m4); rect(g, 1138, FLOOR_Y - 38, 48, 4, C.m3);                      // Leida's gate
     for (const x of [60, 500, 900, 1300]) outBirch(L.fore, x, 180, r);
     for (let x = 0; x < L.near.canvas.width; x += 380) { outBoulder(L.near, x + 40, 90, 20); }
@@ -10773,7 +10887,10 @@ room({
     { id: 'ks-boat', x: 346, y: 150, text: D2.ksBoat },
     { id: 'ks-nets', x: 517, y: 116, text: D2.ksNets },
     { id: 'ks-patu', x: 1120, y: 150, when: () => !G.flags.patu && !G.done['fight-haldjas'], text: D2.ksPatu },
+    { id: 'ks-house', x: 700, y: 126, text: D2.ksHouse },
+    { id: 'ks-birch', x: 905, y: 100, text: D2.ksBirch },
   ],
+  possess: [toy('lantern', 'ks-lantern', 142, FLOOR_Y - 34, { reach: 22 }), toy('vane', 'ks-vane', 700, 76, { reach: 30 })],
   treats: [{ id: 'piparkook', x: 372, y: FLOOR_Y - 20, name: 'Piparkook', note: D2.treatPiparkook, kind: 'bun', a: C.kCopperRim, b: C.pipBody }],
 });
 
@@ -10806,6 +10923,10 @@ room({
     rect(g, YARD.altarX - 6, FLOOR_Y - 14, 12, 4, C.kCopperRim); rect(g, YARD.altarX - 6, FLOOR_Y - 14, 12, 1, C.kCopperHi);                              // and its bowl
     for (let i = 0; i < 5; i++) { rect(g, 268 + i * 9, FLOOR_Y - 8, 8, 8, C.shelfWood); kitDisc(g, 272 + i * 9, FLOOR_Y - 4, 3, C.shelfHi); }           // the woodpile
     for (let i = 0; i < 4; i++) { rect(g, 273 + i * 9, FLOOR_Y - 16, 8, 8, C.shelfWood); kitDisc(g, 277 + i * 9, FLOOR_Y - 12, 3, C.shelfHi); }
+    // Sprint 55: a kept yard
+    kitCabbages(g, 214, 262, FLOOR_Y); kitChopBlock(g, 328, FLOOR_Y); kitBarrel(g, 460, FLOOR_Y); kitBucket(g, 84, FLOOR_Y);
+    rect(g, 232, FLOOR_Y - 66, 2, 66, C.shelfWood); rect(g, 232, FLOOR_Y - 64, 120, 1, C.twine); rect(g, 26, FLOOR_Y - 52, 2, 52, C.m4); rect(g, 24, FLOOR_Y - 54, 12, 2, C.m4);   // a clothes line to the house; a post for the gate bell
+    rect(g, 404, FLOOR_Y - 12, 30, 3, C.shelfHi); rect(g, 406, FLOOR_Y - 9, 2, 9, C.shelfWood); rect(g, 430, FLOOR_Y - 9, 2, 9, C.shelfWood);                                    // a bench by the door
     outBirch(L.fore, 470, 190, r);
     for (let x = 0; x < L.near.canvas.width; x += 7) rect(L.near, x, 262 - ((x * 13) % 9), 1, 8 + ((x * 13) % 9), C.dcDark);
   },
@@ -10814,6 +10935,7 @@ room({
   live(camX, t) {
     const won = !!G.done['fight-haldjas'];
     if (!F.on) { for (const x of YARD.lamps) PROP_ART.lantern({ x, y: YARD.lampY, lit: won }, Math.round(x - camX), t); drawYardHearth(Math.round(YARD.hearthX - camX), won ? 3 : 0, t); }
+    if (F.on || !won) { PROP_ART.cloth({ w: 20, h: 18, y: FLOOR_Y - 54, body: C.paper, busy: 0 }, Math.round(300 - camX), t); PROP_ART.bell({ y: FLOOR_Y - 42, busy: 0 }, Math.round(31 - camX), t); }   // the washing and the gate bell: toys once she has gone gold, and here before that
   },
   glow(camX, t) {
     softGlow(373 - camX, FLOOR_Y - 48, 30, C.dcWarm, 0.22);
@@ -10827,7 +10949,10 @@ room({
     { id: 'yd-stone', x: YARD.altarX, y: 158, text: () => (G.done['fight-haldjas'] ? D2.ydStoneAfter : D2.ydStone) },
     { id: 'yd-wood', x: 290, y: 156, text: D2.ydWood },
     { id: 'yd-geraniums', x: 376, y: 128, text: D2.ydGeraniums },
+    { id: 'yd-hearth', x: 60, y: 150, text: D2.ydHearth },
+    { id: 'yd-cabbage', x: 238, y: 168, text: D2.ydCabbage },
   ],
+  possess: [toy('bell', 'yd-bell', 31, FLOOR_Y - 42, { reach: 24, when: () => !!G.done['fight-haldjas'] }), toy('cloth', 'yd-linen', 300, FLOOR_Y - 54, { w: 20, h: 18, body: C.paper, reach: 24, when: () => !!G.done['fight-haldjas'] })],
   triggers: [{ fight: 'haldjas', x0: 64, x1: 480 }],
 });
 
@@ -11162,9 +11287,14 @@ room({
     for (let i = 0; i < 5; i++) { rect(g, 126 + i * 4, 22, 1, 10, C.twine); rect(g, 124 + i * 4, 32, 5, 12 + (i % 2) * 4, i % 2 ? C.herb : C.herbDark); }   // herbs, drying
     kitFrame(g, 204, 58, 30, 24, (gg, x, y, w, h) => { rect(gg, x, y, w, h, C.paper); rect(gg, x + 6, y + 6, 7, 12, C.bCoat); rect(gg, x + 16, y + 8, 7, 10, C.printSky); px(gg, x + 9, y + 4, C.jSkin); px(gg, x + 19, y + 6, C.jSkin); });   // a wedding photograph
     kitShelf(g, 420, 96, 44); kitJarRow(g, 424, 96, 5, r);
+    // Sprint 55: a kitchen somebody has cooked in for sixty years
+    kitCurtains(g, 330, 46, 78, 56, C.runner, C.runnerEdge); kitRug(g, 206, 384, C.ringRed, C.salmonDeep, C.dcWax);
+    kitPlateRack(g, 244, 76, 5); kitLoaf(g, 246, FLOOR_Y - 30); kitCup(g, 322, FLOOR_Y - 30);
+    kitBasket(g, 38, FLOOR_Y, C.shelfWood); kitHooks(g, 16, 92, [[C.ringRed, 24], [C.bCoat, 30]]); kitBoots(g, 448, FLOOR_Y, C.herbDark);
+    kitVent(g, 440, 30, 18, 8);
     softGlowOn(g, 82, FLOOR_Y - 14, 90, C.dcWarm, 0.14);
     kitFloorFade(g, 0, 480);
-    rect(L.near, 0, 250, 90, 20, C.dcDark); rect(L.near, 0, 250, 90, 1, C.m1);
+    rect(L.near, 0, 250, 90, 20, C.dcDark); rect(L.near, 0, 250, 90, 1, C.m1); nearShape(L.near, 330, 'chair'); nearShape(L.near, 150, 'pot');
   },
   onEnter() {
     const le = actor('leida');
@@ -11179,6 +11309,8 @@ room({
   glow(camX, t) { softGlow(82 - camX, FLOOR_Y - 16, 36, C.dcWarm, 0.3 * flick(t, 2)); },
   actors: [{ id: 'leida', name: 'LEIDA', draw: drawLeida, x: 124, face: -1 }],
   props: [
+    { id: 'ct-herbs', x: 134, y: 28, text: D2.ctHerbs },
+    { id: 'ct-jars', x: 446, y: 84, text: D2.ctJars },
     { id: 'ct-stove', x: 96, y: 96, when: () => !G.flags.cooked, scene: 'ch2_cook' },
     { id: 'ct-plate', x: 292, y: 136, down: true, when: () => !!G.flags.cooked && !G.flags.meal2, scene: 'ch2_meal' },
     { id: 'ct-leida', x: 262, y: 112, when: () => !!G.flags.meal2, again: () => !G.flags.heLiked, scene: () => (G.flags.heLiked ? null : 'ch2_he_liked'), text: D2.ctLeida },
@@ -11187,6 +11319,7 @@ room({
     { id: 'ct-window', x: 369, y: 42, text: D2.ctWindow },
     { id: 'ct-photo', x: 219, y: 52, text: D2.ctPhoto },
   ],
+  possess: [toy('clock', 'ct-clock', 312, 60, { reach: 34 }), toy('kettle', 'ct-kettle', 356, FLOOR_Y - 35, { reach: 20 })],
   treats: [{ id: 'kringel', x: 442, y: 90, name: 'Kringel', note: D2.treatKringel, kind: 'bun', a: C.kCopper, b: C.pipBody }],
   triggers: [{ scene: 'ch2_altar', x0: 0, x1: 150, when: () => !!G.flags.promise && !G.flags.patu }],
 });
@@ -11210,22 +11343,29 @@ scene('ch2_cook', function* () {                           // two questions at t
 });
 scene('ch2_meal', function* () {
   setMusic('chefs');   // AUDIO: M-ch2_meal
+  yield S.view({ z: 2, x: 292, y: 126, bars: 16 }, 0.9);
   yield S.say(['LEIDA| "Sit, Pip. Eat."', 'Wooden plate. Sour cream. Potatoes. The table is long. The window full of geraniums.']);
   vigTo((g, t) => dishView(g, t, foodKotletid, true));
   yield S.wait(0.9);
   yield S.press('ArrowDown', D1.hintBite);
   playEatSfx();   // AUDIO: S-eat
   yield S.say(['Pip takes a bite.']);
-  yield S.fade(1, 0.4);
-  lunchboxCin.phase = 'A';
-  cine(drawLunchboxTasteCinematic);
-  yield S.fade(0, 0.6);
-  yield S.say(['*The cottage falls away.', 'Winter. A wooden schoolhouse. A thin boy in a too-light jacket, sitting alone on a step.', 'The girl with the tin pail walks to him and sits down without asking.']);
+  MEM2.sit = 0; MEM2.pass = 0;
+  yield S.fade(1, 0.4); vigHide(); viewTo({ z: 1, bars: 16 }, 0); cutTo('mem2_school'); yield S.fade(0, 0.7);
+  yield S.say(['*The cottage falls away.']);
+  yield S.view({ z: 2, x: 280, y: 128 }, 2.4);               // in, slowly, on the boy on the step
+  yield S.say(['Winter. A wooden schoolhouse. A thin boy in a too-light jacket, sitting alone on a step.']);
+  const girl = actor('girl');
+  yield S.move(girl, 284, 40);                               // she comes across the snow
+  yield S.tween(MEM2, 'sit', 1, 0.6);
+  yield S.say(['The girl with the tin pail walks to him and sits down without asking.']);
   yield S.press('ArrowDown', D1.hintBite);
   playEatSfx();   // AUDIO: S-eat
-  yield S.say(['LEIDA| “My mother always packs two. Take it.”', 'He takes it carefully, the way someone eats who has learned not to rush food.', '*They sit on the step. The wind moves in the birches. No words. Just the warmth of a meatball passed between cold hands.']);
+  yield S.say(['LEIDA| “My mother always packs two. Take it.”']);
+  yield S.tween(MEM2, 'pass', 1, 1.3);
+  yield S.say(['He takes it carefully, the way someone eats who has learned not to rush food.', '*They sit on the step. The wind moves in the birches. No words. Just the warmth of a meatball passed between cold hands.']);
   yield S.fade(1, 0.5);
-  vigHide();
+  cutBack(); viewReset();
   G.flags.meal2 = true;
   if (G.meals.indexOf(2) < 0) G.meals.push(2);
   gainStrength(100);

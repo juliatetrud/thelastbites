@@ -13,7 +13,7 @@
    meal is not in the notebook; a retry slower than two seconds; a save that does not resume. */
 
 const DT = 1 / 30;
-const WALK_DENSE = 1;                                      // Sprint 55: the chapters whose rooms have had the denser pass. Raise it as each chapter is done
+const WALK_DENSE = 2;                                      // Sprint 55: the chapters whose rooms have had the denser pass. Raise it as each chapter is done
 const WALK = { frames: 0, edges: {}, rooms: {}, epoch: {}, doors: {}, looked: 0, taken: 0, wayOut: 0, held: 0, requit: {}, toyed: {}, possessed: 0, retries: 0, seals: 0, saves: 0, notes: [], gentle: false, sinceProgress: 0, sig: '' };
 
 function tick(n) {
@@ -159,8 +159,29 @@ function crossEdge(room, side) {                           // walk off one side 
 function progressSig() {
   return Object.keys(G.done).length + '/' + JSON.stringify(G.flags) + '/' + G.meals.length + '/' + G.treats.length + '/' + G.jars.length + '/' + G.chapter + '/' + Object.keys(G.seen).length;
 }
+function tryProps(room, toysOnly) {                         // each thing that can be slipped into, once: in, its trick, out. false if the room was left
+  for (const p of PROPS.slice()) {
+      if (ROOM !== room || UI.mode !== 'play' || !isFree() || F.on) return false;
+      if (p.locked || p.spent > 0 || WALK.toyed[p.id] || (toysOnly && !p.toy)) continue;
+      WALK.toyed[p.id] = true;
+      for (let k = 0; k < 4 && Math.abs(pip.x - p.x) > 4; k++) { walkTo(p.x); settle(); if (ROOM !== room || !isFree()) return false; }
+      if (Math.abs(pip.x - p.x) > 4) { delete WALK.toyed[p.id]; continue; }   // something stands in the way for now (a gate, the dark): come back to it
+      POSS.cool = 0;
+      pip.float.altitude = clamp(FLOOR_Y - p.y - 18, 0, floatCap());
+      onKey('ArrowUp');
+      if (POSS.prop !== p) throw new Error('In ' + room.id + ', prop ' + p.id + ' could not be possessed from the floor below it (' + where() + ')');
+      tick(3); onKey('Space'); tick(20);
+      if (p.toy && !(p.n > 0)) throw new Error('The toy ' + p.id + ' in ' + room.id + ' did nothing when tricked');
+      if (POSS.prop) onKey('ArrowDown');
+      WALK.possessed++;
+      tick(5); settle();
+    }
+
+  return true;
+}
 function chores() {                                        // look at everything, take every treat, try every prop
   const room = ROOM;
+  if (!tryProps(room, true)) return;                       // toys first: they change nothing, and a scene may end the chapter before there is another chance
   for (const tr of treatsHere().slice()) {
     if (ROOM !== room || UI.mode !== 'play') return;
     for (let k = 0; k < 4 && Math.abs(pip.x - tr.x) > 16; k++) { walkTo(tr.x); settle(); if (ROOM !== room || UI.mode !== 'play') return; }
@@ -190,23 +211,7 @@ function chores() {                                        // look at everything
     WALK.looked++;
     settle();
   }
-  {
-    for (const p of PROPS.slice()) {                       // each thing that can be slipped into, once: in, its trick, out
-      if (ROOM !== room || UI.mode !== 'play' || !isFree() || F.on) return;
-      if (p.locked || p.spent > 0 || WALK.toyed[p.id]) continue;
-      WALK.toyed[p.id] = true;
-      for (let k = 0; k < 4 && Math.abs(pip.x - p.x) > 4; k++) { walkTo(p.x); settle(); if (ROOM !== room || !isFree()) return; }
-      POSS.cool = 0;
-      pip.float.altitude = clamp(FLOOR_Y - p.y - 18, 0, floatCap());
-      onKey('ArrowUp');
-      if (POSS.prop !== p) throw new Error('In ' + room.id + ', prop ' + p.id + ' could not be possessed from the floor below it (' + where() + ')');
-      tick(3); onKey('Space'); tick(20);
-      if (p.toy && !(p.n > 0)) throw new Error('The toy ' + p.id + ' in ' + room.id + ' did nothing when tricked');
-      if (POSS.prop) onKey('ArrowDown');
-      WALK.possessed++;
-      tick(5); settle();
-    }
-  }
+  tryProps(room, false);
 }
 function playThrough() {
   const tries = {};

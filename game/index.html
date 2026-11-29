@@ -958,6 +958,40 @@ const DRAFT_TEXT = {
     /* DRAFT */ treatRock:      'A stick of rock — pink, with SOUTHAMPTON written all the way through it.',
     /* DRAFT */ treatFlapjack:  'Flapjack — oats and syrup in waxed paper, on a doorstep in Bevois Valley.',
   },
+  ch4: {
+    /* DRAFT */ handoff:        ['HENRIK| “Istanbul. The longest night of the year, and the streets go up like stairs.”', 'HENRIK| “A young man called Muhittin makes his grandmother’s muhammara there. Bring me some, if he can spare it.”', 'HENRIK| “Three tastes of eight. You have my candle, and the cat’s matches. Light it if the cold comes close.”'],
+    /* DRAFT */ dish:           'Muhittin’s grandmother’s muhammara',
+    /* DRAFT */ memory:         'An autumn orchard. A grandmother cracks a walnut for the smaller of two boys.',
+    /* DRAFT */ hintStep:       '→ step into the light',
+    /* DRAFT */ hintJar:        '↓ take the jar',
+    /* DRAFT */ hintGiveJar:    '↓ give him the jar',
+    /* DRAFT */ gateHarbour:    '*The ship is that way. The cat went the other way.',
+    /* DRAFT */ gateSquare:     '*Not without Pätu.',
+    /* DRAFT */ gateKitchen4:   '*It is warm in here, and Pätu is asleep. I’m not going anywhere.',
+    /* DRAFT */ gateGalley:     '*Henrik has something on his mind. I’ll stay.',
+    /* DRAFT */ henriettaYears: 'HENRIK| "She was my wife. She died — thirty-one years now, more or less. One forgets the counting."',
+    /* DRAFT */ henriettaAfter: 'HENRIK| "After she was gone, I had a—"',
+    /* DRAFT */ chantWhy:       ['PIP| “Henrik. The thing in the square froze her. All I had was a candle.”', 'HENRIK| “And the next one will not be a fool with a bag of walnuts. Some of them mean it.”', 'He takes an empty jam jar down from the shelf and sets it on the counter between them.'],
+    /* DRAFT */ chantHow:       ['HENRIK| “You have been slipping into lamps and barrels. Yes, I noticed. A creature is only a bigger barrel, once it is worn out.”', 'HENRIK| “You go in. You look out through its eyes, so you know what it is. Then four old words, in order, and a jar with a good lid.”', 'HENRIK| “My grandmother’s grandmother had the words. Your hands will know them before your mouth does.”', 'HENRIK| “Try it on the jar. Press each arrow as it lights.”'],
+    /* DRAFT */ chantAfter:     ['HENRIK| “Good. It only works on a thing that has been worn down first. Not before.”', 'HENRIK| “Some you will seal because they are wicked, and some because they are lost. Keep the jars on the shelf in your cabin, and remember which is which.”', 'HENRIK| “Now go to bed, both of you. Africa in the morning.”'],
+    /* DRAFT */ alCats:         ['A ghost-cat sleeps on the stoop, glowing like a lamp turned low. It opens one eye, decides Pip is furniture, and shuts it.'],
+    /* DRAFT */ alFountain:     ['A wall fountain in blue-and-white tile. The water has frozen on its way down, mid-sentence.'],
+    /* DRAFT */ alCart:         ['A simit cart, shut for the night. One ring of bread has been left on top, as rent for the cats.'],
+    /* DRAFT */ alLantern:      ['A lantern with red glass. It is the only thing in the street that is trying.'],
+    /* DRAFT */ sqFountain:     ['The fountain has stopped. Every drop that was falling is still there, waiting.'],
+    /* DRAFT */ sqBrazier:      ['A brazier with three embers left in it, arguing about who goes out first.'],
+    /* DRAFT */ sqWindow:       ['One lit window up the slope. Somebody in there is roasting peppers.'],
+    /* DRAFT */ k4Muhittin:     ['Muhittin tastes, frowns, adds nothing, and nods as if he had.'],
+    /* DRAFT */ k4Oven:         ['A bread oven older than the house. The loaf inside is rising as if it has somewhere to be.'],
+    /* DRAFT */ k4Photo:        ['A photograph: a grandmother kneeling between two boys under a walnut tree. All three are squinting at the same sun.'],
+    /* DRAFT */ k4Mortar:       ['A stone mortar, worn into a bowl by a hundred years of walnuts.'],
+    /* DRAFT */ g4Stove:        ['The stockpot is still muttering. It has been at it since Bergen.'],
+    /* DRAFT */ g4Chalk:        ['The chalkboard has changed: “Today — whatever Istanbul allows.”'],
+    /* DRAFT */ g4Dill:         ['The dill has grown toward the lamp. It is nearly there.'],
+    /* DRAFT */ treatSimit:     'Simit — a ring of sesame bread, left on the cart for the cats.',
+    /* DRAFT */ treatLokum:     'Lokum — one cube of rose Turkish delight, dusted white, on a stoop in the cat alley.',
+    /* DRAFT */ treatBaklava:   'Baklava — one sticky diamond with a pistachio on top, from Muhittin’s table.',
+  },
   /* @@DRAFT-TEXT@@ — chapter text is added above this line, one block per chapter */
 };
 
@@ -2160,6 +2194,11 @@ Object.assign(C, {
   foam: '#7fd8c0', foamDeep: '#2e7a6c', brick: '#3e2a30', brickHi: '#5a3e44', brickDeep: '#2a1c22',
   // in the bowl: red curry, rice, tofu, lime
   curryRed: '#c84a28', curryHi: '#e8783c', curryDeep: '#8a2c18', rice: '#f0ead8', riceShade: '#c8c0a8', tofu: '#e8d8a8', lime: '#9ac83c',
+  // Chapter 4, Istanbul. Deep İznik blue, its tile, snow and frost; the warm pools are ember red
+  iz0: '#0a1030', iz1: '#101a48', iz2: '#182660', iz3: '#24387c', iz4: '#3854a0', izHi: '#6a86c8', izTile: '#2a7ab8', izTileHi: '#5ab0d8',
+  ember: '#c8442c', emberHi: '#f07840', snow: '#c8d4f0', snowShade: '#8a9ac8', frost: '#a8d8f0',
+  // in the bowl: muhammara and walnut
+  muha: '#b83a20', muhaHi: '#d86038', muhaDeep: '#7a2414', walnut: '#8a6238', walnutHi: '#b08850',
   /* @@TOKENS@@ — chapter palettes are added above this line */
 });
 
@@ -3586,6 +3625,7 @@ const PAL = {
   galley: { w0: C.gal0, w1: C.gal1, w2: C.gal2, w3: C.shelfWood, w4: C.shelfHi, hi: C.kCopperHi, p0: C.gal1, p1: C.gal2, p2: C.gal3, pm: C.shelfWood, pp: C.kCopper, f0: C.gal0, f1: C.gal1, f2: C.gal2, fh: C.shelfWood },
   shore:  { w0: C.m0, w1: C.m1, w2: C.m2, w3: C.m3, w4: C.m4, hi: C.mHi, p0: C.m1, p1: C.m2, p2: C.m3, pm: C.m4, pp: C.mHi, f0: C.gnd0, f1: C.gnd1, f2: C.gnd2, fh: C.gnd3 },
   dock:   { w0: C.sl0, w1: C.sl1, w2: C.sl2, w3: C.sl3, w4: C.sl4, hi: C.slHi, p0: C.sl1, p1: C.sl2, p2: C.sl3, pm: C.sl4, pp: C.slHi, f0: C.sl0, f1: C.sl1, f2: C.sl2, fh: C.sl4 },
+  iznik:  { w0: C.iz0, w1: C.iz1, w2: C.iz2, w3: C.iz3, w4: C.iz4, hi: C.izHi, p0: C.iz1, p1: C.iz2, p2: C.iz3, pm: C.iz4, pp: C.izHi, f0: C.iz0, f1: C.iz1, f2: C.iz2, fh: C.iz4 },
   /* @@PALETTES@@ — chapter palettes are added above this line */
 };
 
@@ -5115,6 +5155,241 @@ function drawEchoFishPlaice(ctx, cx, floor, t, speaking) {
   // tail
   ctx.fillStyle = 'rgba(255,200,120,0.34)';
   ctx.beginPath(); ctx.moveTo(20, 0); ctx.lineTo(30, -7); ctx.lineTo(27, 0); ctx.lineTo(30, 7); ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+/* ── art/galleries/character-gallery.html:1985-2032 ── */
+function drawMuhittin(ctx, _CX, _FLOOR, _T, _SP) {
+  const sx = _CX, sy = _FLOOR, groundY = _FLOOR, now = _T * 1000, speaking = _SP, looking = _SP, idx = 0;
+  const t   = now / 1000;
+  const bob = speaking ? Math.round(Math.sin(t * 2.8) * 0.6) : 0;
+  const cx  = Math.round(sx);
+  const cy  = Math.round(groundY);
+  ctx.save();
+  ctx.translate(cx, cy);
+
+  ctx.fillStyle = '#281810';
+  ctx.fillRect(-5, -26, 5, 26);
+  ctx.fillRect(0,  -26, 5, 26);
+
+  // Apron / shirt
+  ctx.fillStyle = '#e0c880';
+  ctx.fillRect(-2, -50, 4, 30);
+  ctx.fillStyle = '#2a3828';
+  ctx.fillRect(-8, -52, 16, 28);
+  ctx.fillRect(-2, -52, 4, 28);   // apron tie
+
+  // Arms
+  ctx.fillStyle = '#c8a060';
+  ctx.fillRect(-11, -50, 4, 14);
+  ctx.fillRect(7,   -50, 4, 14);
+
+  // Neck
+  ctx.fillStyle = '#c8a060';
+  ctx.fillRect(-3, -56, 6, 4);
+
+  const ht = -66 + bob;
+  ctx.fillRect(-7, ht, 14, 10);
+  ctx.fillStyle = '#e0c890';
+  ctx.fillRect(-5, ht + 3, 2, 2);
+  ctx.fillRect(3,  ht + 3, 2, 2);
+  ctx.fillStyle = '#2a1808';
+  ctx.fillRect(-4, ht + 4, 1, 1);
+  ctx.fillRect(4,  ht + 4, 1, 1);
+  ctx.fillStyle = speaking ? '#7a2810' : '#6a4030';
+  ctx.fillRect(-2, ht + 7, 4, 1);
+  // Dark curly hair
+  ctx.fillStyle = '#1a1008';
+  ctx.fillRect(-8, ht - 3, 16, 5);
+  ctx.fillRect(-9, ht, 3, 4);
+  ctx.fillRect(6,  ht, 3, 4);
+  ctx.fillRect(-6, ht - 5, 12, 3);
+
+  ctx.restore();
+}
+
+/* ── art/galleries/character-gallery.html:2034-2065 ── */
+function drawOmer(ctx, _CX, _FLOOR, _T, _SP) {
+  const sx = _CX, sy = _FLOOR, groundY = _FLOOR, now = _T * 1000, speaking = _SP, looking = _SP, idx = 0;
+  const cx = Math.round(sx);
+  const cy = Math.round(groundY);
+  ctx.save();
+  ctx.translate(cx, cy);
+
+  ctx.fillStyle = '#201808';
+  ctx.fillRect(-5, -24, 5, 24);
+  ctx.fillRect(0,  -24, 5, 24);
+
+  ctx.fillStyle = '#2a4060';
+  ctx.fillRect(-8, -50, 16, 28);
+  ctx.fillStyle = '#c8a060';
+  ctx.fillRect(-10, -48, 4, 12);
+  ctx.fillRect(6,   -48, 4, 12);
+  ctx.fillStyle = '#c8a060';
+  ctx.fillRect(-3, -54, 6, 4);
+
+  const ht = -64;
+  ctx.fillRect(-7, ht, 14, 10);
+  ctx.fillStyle = '#e0c890';
+  ctx.fillRect(-5, ht + 3, 2, 2);
+  ctx.fillRect(3,  ht + 3, 2, 2);
+  ctx.fillStyle = '#2a1808';
+  ctx.fillRect(-4, ht + 4, 1, 1);
+  ctx.fillRect(4,  ht + 4, 1, 1);
+  ctx.fillStyle = '#1a1008';
+  ctx.fillRect(-8, ht - 3, 16, 5);
+
+  ctx.restore();
+}
+
+/* ── art/galleries/character-gallery.html:2067-2101 ── */
+function drawBrian(ctx, _CX, _FLOOR, _T, _SP) {
+  const sx = _CX, sy = _FLOOR, groundY = _FLOOR, now = _T * 1000, speaking = _SP, looking = _SP, idx = 0;
+  const cx = Math.round(sx);
+  const cy = Math.round(groundY);
+  ctx.save();
+  ctx.translate(cx, cy);
+
+  ctx.fillStyle = '#281810';
+  ctx.fillRect(-5, -26, 5, 26);
+  ctx.fillRect(0,  -26, 5, 26);
+
+  ctx.fillStyle = '#4a3828';
+  ctx.fillRect(-8, -52, 16, 28);
+  ctx.fillStyle = '#d0a870';
+  ctx.fillRect(-10, -50, 4, 14);
+  ctx.fillRect(6,   -50, 4, 14);
+  ctx.fillStyle = '#d0a870';
+  ctx.fillRect(-3, -56, 6, 4);
+
+  const ht = -66;
+  ctx.fillRect(-7, ht, 14, 10);
+  ctx.fillStyle = '#e8d8b0';
+  ctx.fillRect(-5, ht + 3, 2, 2);
+  ctx.fillRect(3,  ht + 3, 2, 2);
+  ctx.fillStyle = '#2a1808';
+  ctx.fillRect(-4, ht + 4, 1, 1);
+  ctx.fillRect(4,  ht + 4, 1, 1);
+  // Sandy-blond hair
+  ctx.fillStyle = '#a07830';
+  ctx.fillRect(-8, ht - 3, 16, 5);
+  ctx.fillRect(-9, ht, 3, 4);
+  ctx.fillRect(6,  ht, 3, 4);
+
+  ctx.restore();
+}
+
+/* ── art/galleries/character-gallery.html:2103-2148 ── */
+function drawKarakoncolos(ctx, _CX, _FLOOR, _T, _SP) {
+  const sx = _CX, sy = _FLOOR, groundY = _FLOOR, now = _T * 1000, speaking = _SP, looking = _SP, idx = 0;
+  const t  = now / 1000;
+  const cx = Math.round(sx);
+  const cy = Math.round(groundY);
+  ctx.save();
+  ctx.translate(cx, cy);
+
+  // Shadow aura
+  const aura = ctx.createRadialGradient(0, -50, 0, 0, -50, 65);
+  aura.addColorStop(0, 'rgba(0,20,40,0.30)');
+  aura.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = aura;
+  ctx.fillRect(-65, -115, 130, 115);
+
+  ctx.globalAlpha = 0.80;
+
+  // Cloak body — wide, flowing
+  ctx.fillStyle = '#080c10';
+  ctx.fillRect(-20, -80, 40, 80);
+  ctx.fillRect(-28, -66, 56, 50);
+  ctx.fillRect(-14, -96, 28, 18);
+
+  // Cloak taper at bottom
+  ctx.fillStyle = '#060a0e';
+  ctx.fillRect(-32, -40, 4, 28);
+  ctx.fillRect(28, -40, 4, 28);
+
+  // Face — hollow (no eyes or nose, just darkness)
+  ctx.fillStyle = '#040608';
+  ctx.fillRect(-10, -104, 20, 18);
+  // Hollow eye sockets (very subtle blue-grey)
+  ctx.fillStyle = 'rgba(80,120,160,0.25)';
+  ctx.fillRect(-7, -102, 5, 4);
+  ctx.fillRect(2,  -102, 5, 4);
+
+  // Breath (icy blue, pulse)
+  const breathA = 0.15 + Math.sin(t * 2.2) * 0.10;
+  ctx.fillStyle = `rgba(140,200,255,${breathA.toFixed(2)})`;
+  ctx.fillRect(-4, -88, 8, 12);
+  ctx.fillRect(-8, -82, 16, 8);
+  ctx.fillRect(-12, -78, 24, 6);
+
+  ctx.globalAlpha = 1.0;
+  ctx.restore();
+}
+
+/* ── art/galleries/character-gallery.html:2156-2195 ── */
+function drawFrozenPatuCh4(ctx, cx, floor, t) {
+  const cxr = Math.round(cx);
+  const fy  = Math.round(floor);
+
+  // 1) Pätu — verbatim anatomy / pose / palette, frozen to a still neutral pose.
+  //    t = 1.7 → no tail-flick and no ear-twitch ((1.7 % 3.5) >= 0.25, (1.7 % 4) >= 0.15).
+  ctx.save(); ctx.translate(cxr, fy); drawPatu(ctx, 1.7); ctx.restore();
+
+  // 2) Ice encasement layered ON TOP (cold palette on the ice only — Pätu shows through).
+  ctx.save();
+  const bx = cxr - 17, by = fy - 30, bw = 34, bh = 30;   // covers Pätu's bounds with a margin
+
+  // translucent ice body — cools Pätu without recolouring the cat itself
+  ctx.globalAlpha = 0.28;
+  ctx.fillStyle = '#9cc4e4';
+  ctx.fillRect(bx + 2, by,     bw - 4, bh);
+  ctx.fillRect(bx,     by + 4, bw,     bh - 8);
+
+  // frosted sheen (lighter, along the top and left edge)
+  ctx.globalAlpha = 0.20;
+  ctx.fillStyle = '#d8ecff';
+  ctx.fillRect(bx + 3, by + 1, bw - 8, 3);
+  ctx.fillRect(bx + 2, by + 5, 3, bh - 12);
+
+  // 3) frost glints — slow cold twinkle on top of the ice, opaque
+  const glints = [
+    { x: -11, y: -25, p: 0.0 }, { x:  7, y: -19, p: 1.4 }, { x: -3, y: -11, p: 2.6 },
+    { x:  12, y: -27, p: 0.7 }, { x: -14, y: -15, p: 2.0 }, { x:  3, y: -4,  p: 1.1 },
+  ];
+  for (const g of glints) {
+    const a = 0.30 + Math.sin(t * 1.3 + g.p) * 0.35;
+    if (a <= 0.05) continue;
+    ctx.globalAlpha = Math.max(0, a);
+    ctx.fillStyle = '#eaf6ff';
+    ctx.fillRect(cxr + g.x, fy + g.y, 1, 1);
+  }
+
+  ctx.globalAlpha = 1;
+  ctx.restore();
+}
+
+/* ── art/galleries/character-gallery.html:2197-2219 ── */
+function drawEchoCat(ctx, _CX, _FLOOR, _T, _SP) {
+  const sx = _CX, sy = _FLOOR, groundY = _FLOOR, now = _T * 1000, speaking = _SP, looking = _SP, idx = 0;
+  const t     = now / 1000;
+  const alpha = 0.35 + Math.sin(t * 1.2 + idx * 1.8) * 0.15;
+  const cx    = Math.round(sx + Math.sin(t * 0.5 + idx) * 1.5);
+  const cy    = Math.round(groundY);
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.globalAlpha = Math.max(0.1, alpha);
+  ctx.fillStyle = '#c07030';
+
+  // Tiny cat silhouette (12px)
+  ctx.fillRect(-6, -12, 12, 12);
+  ctx.fillRect(-8, -8, 16, 8);
+  ctx.fillRect(-5, -15, 4, 4);
+  ctx.fillRect(1,  -15, 4, 4);
+  // Tail
+  ctx.fillRect(6, -16, 2, 8);
+  ctx.fillRect(7, -19, 2, 5);
+
+  ctx.globalAlpha = 1.0;
   ctx.restore();
 }
 /* @@CHARACTERS@@ — each chapter adds the drawings it needs above this line */
@@ -9617,6 +9892,576 @@ scene('ch3_farewell', function* () {
 });
 
 chapter({ n: 3, num: 'III', place: 'SOUTHAMPTON', sub: 'the omen at the threshold', room: 'ch3_lower', entry: 'start', handoff: D3.handoff, dish: D3.dish, recipe: 'recipe-red-curry', memory: D3.memory });
+
+/* ---------------------------------------------------------------------
+   CHAPTER 4 — Istanbul, the longest night of winter
+   Old lines are kept word for word wherever their scene survives. New text is DRAFT_TEXT.ch4 (RULINGS C4).
+   --------------------------------------------------------------------- */
+const D4 = DRAFT_TEXT.ch4;
+function ch4Far(g, w) {                                    // the city going up the hill in the dark: domes, minarets, a few lit windows, snow in the air
+  outSky(g, w, [C.iz0, C.iz0, C.iz1, C.iz1, C.iz2], 60);
+  const r = mulberry(44);
+  for (let x = 0; x < w; x += 22) { const h = 20 + Math.floor(r() * 40); rect(g, x, 120 - h, 22, h + 60, C.iz1); rect(g, x, 120 - h, 22, 1, C.iz2); if (r() < 0.4) px(g, x + 6 + Math.floor(r() * 10), 124 - h + Math.floor(r() * 10), C.dcWarm); }
+  for (const x of [Math.round(w * 0.3), Math.round(w * 0.72)]) { kitEllipse(g, x, 70, 26, 14, C.iz2); rect(g, x - 26, 70, 52, 50, C.iz2); rect(g, x - 1, 50, 2, 8, C.iz3); rect(g, x - 40, 34, 3, 86, C.iz2); rect(g, x + 38, 40, 3, 80, C.iz2); px(g, x - 39, 32, C.iz4); px(g, x + 39, 38, C.iz4); }
+}
+function snowOver(camX, t, n) {                            // snow, slow and slanting, over everything
+  for (let i = 0; i < (n || 50); i++) {
+    const x = ((i * 97 + t * (10 + i % 7) + Math.sin(t + i) * 8) % (W + 40)) - 20, y = ((i * 53 + t * (26 + (i % 5) * 6)) % 200);
+    px(ctx, Math.round(x - (camX * 0.4) % 20), Math.round(y), ca(C.snow, 0.3 + (i % 3) * 0.2));
+  }
+}
+function outStoneHouse(g, x, w, h, lit, door) {            // an Ottoman town house: stone below, a timber upper floor that leans out over the street
+  const y = FLOOR_Y - h, mid = FLOOR_Y - Math.round(h * 0.45);
+  rect(g, x, mid, w, FLOOR_Y - mid, C.iz2); for (let yy = mid + 4; yy < FLOOR_Y; yy += 7) for (let xx = x + ((yy >> 2) % 2) * 6; xx < x + w; xx += 12) rect(g, xx, yy, 1, 4, C.iz1);
+  rect(g, x - 5, y, w + 10, mid - y, C.iz3); rect(g, x - 5, y, w + 10, 1, C.izHi); rect(g, x - 5, mid - 2, w + 10, 2, C.iz1);
+  for (let xx = x - 2; xx < x + w + 5; xx += 6) rect(g, xx, y + 2, 1, mid - y - 4, C.iz2);
+  rect(g, x - 9, y - 5, w + 18, 5, C.iz1); rect(g, x - 9, y - 5, w + 18, 1, C.iz3);
+  let i = 0;
+  for (let xx = x + 6; xx + 16 < x + w; xx += 26) { const on = lit && lit[i++]; rect(g, xx - 2, y + 8, 20, 24, C.iz1); rect(g, xx, y + 10, 16, 20, on ? C.dcWarm : C.iz0); if (on) rect(g, xx, y + 10, 16, 2, C.dcFlameTip); for (let k = 0; k < 4; k++) rect(g, xx + k * 4, y + 10, 1, 20, C.iz1); rect(g, xx, y + 19, 16, 1, C.iz1); }
+  if (door !== undefined) { const dx = x + door; rect(g, dx - 3, FLOOR_Y - 58, 32, 58, C.iz1); kitEllipse(g, dx + 13, FLOOR_Y - 56, 16, 8, C.iz1); rect(g, dx, FLOOR_Y - 54, 26, 54, C.shelfDark); rect(g, dx, FLOOR_Y - 54, 1, 54, C.shelfHi); rect(g, dx + 12, FLOOR_Y - 54, 1, 54, C.gal0); px(g, dx + 9, FLOOR_Y - 26, C.brassBell); px(g, dx + 15, FLOOR_Y - 26, C.brassBell); }
+}
+function iznikTiles(g, x, y, cols, rows) {                 // a panel of blue-and-white tiles
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { const tx = x + c * 8, ty = y + r * 8; rect(g, tx, ty, 7, 7, C.pipBody); rect(g, tx + 1, ty + 1, 5, 5, C.izTile); px(g, tx + 3, ty + 3, C.pipBody); px(g, tx + 1, ty + 1, C.izTileHi); px(g, tx + 5, ty + 5, C.iz3); }
+}
+
+/* ---- THE CAT ALLEY: up from the harbour ---- */
+const FORE4 = { t0: -1, dur: 3.0 };
+const patuAway4 = () => !!G.flags.patuAway4;
+const ALLEY_CATS = [150, 300, 470, 640, 790, 960];
+room({
+  id: 'ch4_alley', ch: 4, w: 1200, minX: 30, maxX: 1170, entry: { left: 60, right: 1140, start: 70 },
+  noPatu: patuAway4,
+  exits: { right: { to: 'ch4_square', entry: 'left' } },
+  blocked: { left: () => D4.gateHarbour },
+  paint(L) {
+    const r = mulberry(707), g = L.wall, d = L.deep;
+    ch4Far(L.far, L.far.canvas.width);
+    for (let x = 0; x < d.canvas.width; x += 130) { outStoneHouse(d, x + 10, 96, 130 + (x % 3) * 12, [r() < 0.3, r() < 0.3, false]); }
+    rect(d, 0, FLOOR_Y - 4, d.canvas.width, 4, C.iz0);
+    outGround(g, 0, 1200, PAL.iznik, 31);
+    for (let x = 0; x < 1200; x += 10) for (let y = FLOOR_Y + 5; y < FLOOR_Y + 60; y += 8) rect(g, x + ((y >> 1) % 2) * 5, y, 8, 1, C.iz0);     // cobbles
+    for (let x = 0; x < 1200; x += 5) px(g, x + (x % 3), FLOOR_Y + 2 + (x % 4), C.snow);                                                       // snow in the cracks
+    rect(g, 0, FLOOR_Y - 60, 26, 60, C.iz1); rect(g, 0, FLOOR_Y - 60, 26, 1, C.iz3);                                                           // the harbour wall behind him
+    outStoneHouse(g, 90, 110, 124, [false, true, false], 40);
+    for (const x of ALLEY_CATS) { rect(g, x - 14, FLOOR_Y - 6, 28, 6, C.iz3); rect(g, x - 14, FLOOR_Y - 6, 28, 1, C.izHi); }                     // stoops
+    outStoneHouse(g, 250, 120, 130, [false, false, false], 46);
+    iznikTiles(g, 394, FLOOR_Y - 96, 6, 9);                                                                                                    // a tiled wall fountain
+    rect(g, 392, FLOOR_Y - 100, 52, 4, C.iz3); rect(g, 392, FLOOR_Y - 100, 52, 1, C.izHi); rect(g, 404, FLOOR_Y - 24, 28, 6, C.iz3); rect(g, 404, FLOOR_Y - 24, 28, 1, C.izHi); rect(g, 417, FLOOR_Y - 44, 2, 6, C.brassBell);
+    for (let y = FLOOR_Y - 38; y < FLOOR_Y - 24; y += 2) px(g, 418, y, C.frost);                                                               // its water, frozen mid-fall
+    outStoneHouse(g, 470, 130, 136, [true, false, false, false], 52);
+    rect(g, 626, FLOOR_Y - 36, 50, 30, C.shelfWood); rect(g, 626, FLOOR_Y - 36, 50, 2, C.shelfHi); rect(g, 620, FLOOR_Y - 62, 62, 4, C.geranium); rect(g, 624, FLOOR_Y - 58, 2, 24, C.shelfWood); rect(g, 676, FLOOR_Y - 58, 2, 24, C.shelfWood);   // a simit cart, shut for the night
+    kitDisc(g, 632, FLOOR_Y - 3, 5, C.iz3); kitDisc(g, 670, FLOOR_Y - 3, 5, C.iz3); for (let i = 0; i < 4; i++) kitRing(g, 636 + i * 10, FLOOR_Y - 42, 4, C.kCopperHi, C.kCopper, C.kCopperRim);
+    outStoneHouse(g, 710, 120, 128, [false, false, true], 44);
+    rect(g, 852, FLOOR_Y - 84, 3, 84, C.iz4); rect(g, 846, FLOOR_Y - 94, 15, 12, C.iz3); rect(g, 848, FLOOR_Y - 92, 11, 8, C.ember); rect(g, 848, FLOOR_Y - 92, 11, 1, C.emberHi);   // a street lantern, ember red
+    outStoneHouse(g, 880, 130, 140, [false, false, false, false], 50);
+    for (let i = 0; i < 9; i++) { rect(g, 1040 + i * 16, FLOOR_Y - 4 - i * 4, 160 - i * 16, 4, C.iz3); rect(g, 1040 + i * 16, FLOOR_Y - 4 - i * 4, 160 - i * 16, 1, C.izHi); }   // steps, going up to the square
+    for (let x = 0; x < L.fore.canvas.width; x += 320) { rect(L.fore, x + 60, 30, 200, 1, C.iz0); for (let k = 0; k < 6; k++) { rect(L.fore, x + 80 + k * 30, 31, 9, 12 + (k % 3) * 4, k % 2 ? C.iz3 : C.iz4); } }   // washing lines across the alley
+    for (let x = 0; x < L.near.canvas.width; x += 460) { rect(L.near, x + 20, 232, 60, 38, C.dcDark); rect(L.near, x + 20, 232, 60, 1, C.iz2); }
+  },
+  light: { dark: 0.44, aura: 72, lights: (camX, t) => ALLEY_CATS.map(x => [x - camX, FLOOR_Y - 14, 26, 0.5, 0.2]).concat([[853 - camX, FLOOR_Y - 88, 80, 0.75 * flick(t, 4), 0.2], [130 - camX, 80, 50, 0.5, 0.2], [484 - camX, 70, 50, 0.5, 0.2]]) },
+  live(camX) {
+    if (FORE4.t0 < 0) return;                              // the foreshadow: far up the alley a tall cloaked shape crosses, and his breath hangs behind him. No sound
+    const t = UI.clock - FORE4.t0;
+    if (t > FORE4.dur) return;
+    const sx = Math.round(1150 - t * 30 - camX), a = t < 0.4 ? t / 0.4 : t > 2.4 ? Math.max(0, 1 - (t - 2.4) / 0.6) : 1;
+    rect(ctx, sx - 7, FLOOR_Y - 106, 14, 70, ca(C.iz0, a)); rect(ctx, sx - 5, FLOOR_Y - 116, 10, 12, ca(C.iz0, a)); rect(ctx, sx - 10, FLOOR_Y - 60, 20, 24, ca(C.iz0, a));
+    rect(ctx, sx - 3, FLOOR_Y - 112, 2, 2, ca(C.frost, a)); rect(ctx, sx + 1, FLOOR_Y - 112, 2, 2, ca(C.frost, a));
+    for (let i = 0; i < 6; i++) px(ctx, sx + 12 + i * 5 + Math.round(Math.sin(t * 3 + i) * 2), FLOOR_Y - 108 - i, ca(C.frost, a * (0.7 - i * 0.1)));
+  },
+  glow(camX, t) { softGlow(853 - camX, FLOOR_Y - 88, 36, C.ember, 0.3 * flick(t, 4)); snowOver(camX, t); },
+  tick() { if (FORE4.t0 < 0 && !G.flags.fore4 && pip.x >= 820) { FORE4.t0 = UI.clock; G.flags.fore4 = true; } },
+  actors: ALLEY_CATS.map((x, i) => ({ id: 'cat' + i, draw: drawEchoCat, x, y: FLOOR_Y - 6, glow: true, face: i % 2 ? -1 : 1 })),
+  props: [
+    { id: 'al-cats', x: 300, y: 150, text: D4.alCats },
+    { id: 'al-fountain', x: 418, y: 78, text: D4.alFountain },
+    { id: 'al-cart', x: 651, y: 112, text: D4.alCart },
+    { id: 'al-lantern', x: 853, y: 78, text: D4.alLantern },
+  ],
+  treats: [{ id: 'simit', x: 680, y: FLOOR_Y - 40, name: 'Simit', note: D4.treatSimit, kind: 'bun', a: C.kCopper, b: C.paper }, { id: 'lokum', x: 150, y: FLOOR_Y - 14, name: 'Lokum', note: D4.treatLokum, kind: 'twist', a: C.geraniumHi, b: C.pipBody }],
+  triggers: [{ scene: 'ch4_opening', x0: 0, x1: 1200 }, { scene: 'ch4_bolt', x0: 200, x1: 1200 }],
+});
+scene('ch4_opening', function* () {
+  yield S.wait(0.8);
+  yield S.say(['Istanbul. The streets narrow and climb from the harbor. Stone and plaster and lit windows.', 'The alley ahead is full of cats. Translucent, amber-warm, sleeping on every stoop. Pätu’s family, if she’d stayed.']);
+});
+scene('ch4_bolt', function* () {                           // Pätu sees them, and is gone up the hill
+  yield S.say(['Pätu sees them. Her ears flatten. She bolts ahead — low, fast, through every ghost-cat without touching one.', 'PIP| \'Pätu!\'', 'She doesn’t stop. She knows where she’s going.']);
+  G.flags.patuAway4 = true;
+});
+
+/* ---- THE FROZEN SQUARE: the Karakoncolos ---- */
+const KK = { L: 40, R: 440, candleX: 196, candleY: FLOOR_Y - 34, patuX: 290, homeX: 392, tellGust: 0.7, tellSweep: 0.6, tellLurk: 0.8, rest: 1.1, waveV: 420, spots: [84, 250, 404] };
+function drawSquarePatu(sx, t, stage) {                    // Pätu in the ice: held whole, then held by the paws, then free
+  if (stage <= 0) { drawFrozenPatuCh4(ctx, sx, FLOOR_Y, t); return; }
+  drawPatuAt(sx, FLOOR_Y, t, 1);
+  if (stage === 1) { rect(ctx, sx - 14, FLOOR_Y - 7, 28, 7, ca(C.frost, 0.7)); rect(ctx, sx - 14, FLOOR_Y - 7, 28, 1, C.pipBody); px(ctx, sx - 9, FLOOR_Y - 9, C.frost); px(ctx, sx + 6, FLOOR_Y - 10, C.frost); }
+}
+room({
+  id: 'ch4_square', ch: 4, w: 480, minX: 24, maxX: 452, entry: { left: 46, right: 430 },
+  noPatu: () => !G.done['fight-kara'],
+  exits: { left: { to: 'ch4_alley', entry: 'right' } },
+  blocked: { right: () => (G.done.ch4_kara_after ? null : D4.gateSquare) },
+  paint(L) {
+    const g = L.wall, d = L.deep;
+    ch4Far(L.far, L.far.canvas.width);
+    outStoneHouse(d, 20, 120, 150, [false, false, false, false]); outStoneHouse(d, 180, 130, 140, [false, false, false, false]);
+    rect(d, 0, FLOOR_Y - 4, 480, 4, C.iz0);
+    outGround(g, 0, 480, PAL.iznik, 37);
+    for (let x = 0; x < 480; x += 10) for (let y = FLOOR_Y + 5; y < FLOOR_Y + 60; y += 8) rect(g, x + ((y >> 1) % 2) * 5, y, 8, 1, C.iz0);
+    for (let x = 0; x < 480; x += 2) { const h = 1 + ((x * 7) % 3); rect(g, x, FLOOR_Y - h + 1, 2, h + 1, (x * 3) % 7 ? C.snow : C.snowShade); }   // snow on the cobbles
+    kitEllipse(g, 240, FLOOR_Y - 6, 62, 8, C.iz3); rect(g, 178, FLOOR_Y - 6, 124, 6, C.iz3); rect(g, 178, FLOOR_Y - 14, 124, 2, C.izHi); rect(g, 180, FLOOR_Y - 12, 120, 6, C.iz4);   // the fountain's basin
+    rect(g, 184, FLOOR_Y - 13, 112, 2, C.frost); for (let x = 186; x < 294; x += 9) px(g, x, FLOOR_Y - 14, C.pipBody);                                                                // ice at its edges
+    rect(g, 234, FLOOR_Y - 60, 12, 48, C.iz4); rect(g, 234, FLOOR_Y - 60, 1, 48, C.izHi); kitEllipse(g, 240, FLOOR_Y - 62, 16, 4, C.iz4); for (let k = 0; k < 6; k++) rect(g, 226 + k * 5, FLOOR_Y - 58, 1, 6 + (k % 3) * 4, C.frost);   // its column, hung with icicles
+    rect(g, 76, FLOOR_Y - 22, 28, 4, C.iz4); rect(g, 80, FLOOR_Y - 18, 3, 18, C.iz4); rect(g, 97, FLOOR_Y - 18, 3, 18, C.iz4); rect(g, 78, FLOOR_Y - 28, 24, 6, C.neutralBase); rect(g, 78, FLOOR_Y - 28, 24, 1, C.tin);   // the brazier
+    outStoneHouse(g, 380, 120, 128, [true, true, false], 36);                                                                                       // the house up the slope, one window lit
+    rect(g, 404, FLOOR_Y - 150, 12, 20, C.iz2); rect(g, 404, FLOOR_Y - 150, 12, 1, C.izHi);                                                         // its chimney
+    for (let x = 0; x < L.near.canvas.width; x += 6) rect(L.near, x, 264 - ((x * 13) % 4), 6, 6 + ((x * 13) % 4), C.snowShade);
+  },
+  onEnter() { actor('kk').hidden = !!G.done['fight-kara']; actor('muhittin').hidden = true; },
+  light: { dark: 0.52, aura: 72, lights: (camX, t) => [[90 - camX, FLOOR_Y - 26, 44, 0.6 * flick(t, 5), 0.2], [400 - camX, FLOOR_Y - 106, 60, 0.7, 0.2]].concat(G.done['fight-kara'] ? [[KK.candleX - camX, KK.candleY, 60, 0.8 * flick(t, 9), 0.2]] : []) },
+  live(camX, t) {
+    for (let i = 0; i < 3; i++) rect(ctx, 82 + i * 6 - camX, FLOOR_Y - 30, 4, 2, i === Math.floor(t * 2) % 3 ? C.emberHi : C.ember);                 // the brazier's last embers
+    if (!F.on && !G.done['fight-kara']) drawSquarePatu(Math.round(KK.patuX - camX), t, G.done.ch4_square_in ? 0 : 2);
+    if (!F.on && G.done['fight-kara']) PROP_ART.candle({ x: KK.candleX, y: KK.candleY, lit: true }, Math.round(KK.candleX - camX), t);
+    if (G.done['fight-kara'] && !G.done.ch4_kara_after) { const sx = Math.round(340 - camX); rect(ctx, sx - 5, FLOOR_Y - 6, 10, 6, C.shelfWood); rect(ctx, sx - 3, FLOOR_Y - 8, 6, 2, C.twine); for (const ox of [-9, 8, 12]) kitDisc(ctx, sx + ox, FLOOR_Y - 2, 2, C.walnut); }   // the pouch he dropped
+  },
+  glow(camX, t) { softGlow(90 - camX, FLOOR_Y - 28, 26, C.ember, 0.3 * flick(t, 5)); softGlow(400 - camX, FLOOR_Y - 106, 34, C.dcWarm, 0.22); snowOver(camX, t, 70); },
+  actors: [{ id: 'kk', name: 'KARAKONCOLOS', draw: drawKarakoncolos, x: KK.homeX }, { id: 'muhittin', name: 'MUHITTIN', draw: drawMuhittin, x: 430, face: -1, hidden: true }],
+  props: [
+    { id: 'sq-fountain', x: 240, y: 110, text: D4.sqFountain },
+    { id: 'sq-brazier', x: 90, y: 142, text: D4.sqBrazier },
+    { id: 'sq-window', x: 364, y: 56, text: D4.sqWindow },
+  ],
+  triggers: [
+    { scene: 'ch4_square_in', x0: 0, x1: 480 },
+    { fight: 'kara', x0: 86, x1: 480 },
+    { scene: 'ch4_door', x0: 394, x1: 480, when: () => !!G.done.ch4_kara_after },
+  ],
+});
+scene('ch4_square_in', function* () {                      // he freezes her before Pip can take another step
+  yield S.say(['Pip emerges into a small open square. Snow on the cobblestones. A fountain with ice at its edges. A single dying brazier.', 'Pätu is there — planted, fur bristled, hissing fiercely. At a shadow.', 'Tall. Cloaked. Hollow-faced. Breath visible in the cold air. The Karakoncolos.', 'He blows. Pätu seizes mid-hiss. Frost spreads up her fur. She’s frozen — not gone, just held.']);
+});
+
+/* The Karakoncolos: a winter bogey, cloaked, hollow-faced, who has forgotten what he is for. He blows the cold; that is
+   all he does. Pip has Henrik's candle and Pätu's matches. The candle stands on the fountain's rim, beside the frozen cat,
+   and it is the one thing in the square that glows cold: Pip slips into it.
+     Phase 1  cup the flame as he blows at it (Space, while he is breathing in). Three gusts survived and her ice cracks
+     Phase 2  the same, but he makes a false start first: a small puff, then the real breath
+     Phase 3  Pätu is free. He hides in the dark; a breath-cloud and two pale eyes show where he will step out. Flare the
+              candle while they show (Space) and she is on him
+   If the flame goes out, Space strikes a match. After every gust or flare the candle will not hold Pip for a moment, and
+   then he sends the cold along the ground at Pip himself: float over it. */
+function sfxMatch()  { fxNoise(0.12, 0.2, 3000, 2); fxTone('sine', 500, 900, 0.1, 0.06, 0.05); }
+function sfxCup()    { fxTone('sine', 300, 260, 0.2, 0.08); }
+function sfxBreath() { fxNoise(0.6, 0.18, 700, 0.6); }
+function sfxSnuff()  { fxNoise(0.15, 0.14, 1500, 1.5); fxTone('sine', 400, 150, 0.2, 0.05); }
+function sfxShriek() { fxTone('sawtooth', 1400, 500, 0.5, 0.14); fxNoise(0.4, 0.12, 2400, 2); }
+function kkMark() { if (fightMark()) { F.v.blow = null; fightSet('crack'); return true; } return false; }
+function kkGustLands() {                                   // his breath reaches the candle: cupped, the flame holds; not cupped, it goes out
+  const c = PROPS[0], held = c.lit && c.cupT > 0;
+  c.spent = 1.7;                                           // either way the candle lets Pip go
+  if (held) { puff(c.x, c.y - 6, 6, C.dcFlameTip, 40); kkMark(); return true; }
+  if (c.lit) { c.lit = false; sfxSnuff(); puff(c.x, c.y - 6, 5, C.frost, 40); }
+  if (POSS.prop === c) possEject();
+  return false;
+}
+function kkReveal() {                                      // the flare shows him where he stands, and Pätu does the rest
+  const V = F.v, B = F.B;
+  B.x = KK.spots[V.spot]; B.alpha = 1; V.pounce = { x0: V.patuX, x1: B.x - 14, t: 0 };
+  sfxShriek();
+  if (!kkMark()) fightSet('reveal');
+}
+fight({
+  id: 'kara', ch: 4, phases: 3, need: 3, music: 'monsterB', after: 'ch4_kara_after',
+  arena: { camX: 0, minX: 24, maxX: 440, start: 46 },
+  boss: () => ({ x: KK.homeX, y: FLOOR_Y, face: -1, swell: 0, alpha: 1 }),
+  props: () => [{ id: 'candle', kind: 'candle', x: KK.candleX, y: KK.candleY, w: 10, h: 16, reach: 30, lit: true, cupT: 0, flareT: 0, trick: 'cup',
+    tick(p, dt) { if (p.cupT > 0) p.cupT -= dt; if (p.flareT > 0) p.flareT -= dt; p.trick = !p.lit ? 'strike a match' : F.phase === 3 ? 'flare' : 'cup the flame'; },
+    onTrick(p) {
+      if (!p.lit) { p.lit = true; p.busy = 0.3; sfxMatch(); return; }
+      if (F.phase === 3) { p.flareT = 0.7; p.busy = 0.7; p.spent = 1.2; sfxMatch(); }
+      else { p.cupT = 0.8; p.busy = 0.8; sfxCup(); }
+    } }],
+  begin(resume) {
+    const B = F.B;
+    actor('kk').hidden = true;
+    Object.assign(F.v, { n: 0, thaw: 0, blow: null, wave: null, spot: 1, feint: false, patuX: KK.patuX, pounce: null, pouch: false });
+    B.vis = true;
+    if (resume) { F.v.showMarks = true; fightSet('p0_idle'); }
+    else { FREEZE.on = true; fightSet('intro_turn'); say('karakoncolos-appear', ['PIP| \'Pätu!\'', 'Pip reaches into his pocket. The candle Henrik gave him. The matches Pätu found. He lights it.', 'The Karakoncolos turns toward him. Fills his lungs.']); }
+  },
+  phaseStart(n) { F.v.thaw = n - 1; F.B.alpha = 1; F.B.x = KK.homeX; fightSet('p0_idle'); },
+  finish() { F.v.showMarks = false; F.v.thaw = 2; F.B.alpha = 1; fightSet('rout_wait'); say('karakoncolos-resolved', ['She blinks. Then turns and charges the Karakoncolos — fierce, fast, all four paws.', 'The monster shrieks. He drops a leather pouch — walnuts spill across the cobblestones.']); },
+  cheat() {                                                // the walk makes the right move with the candle, then lets his own code answer it
+    if (F.state !== 'p0_idle') return false;
+    const c = PROPS[0];
+    c.lit = true; c.spent = 0; c.busy = 0;
+    c.onTrick(c);
+    if (F.phase < 3) return kkGustLands();
+    F.v.spot = (F.v.spot + 1) % 3; kkReveal();
+    return true;
+  },
+  tick(dt) {
+    const V = F.v;
+    if (V.wave) {                                          // the cold, running along the cobbles
+      V.wave.x += V.wave.dir * KK.waveV * dt;
+      if (Math.abs(V.wave.x - pip.x) < 14 && pip.float.altitude < 20) fightHurt();
+      if (V.wave.x < 0 || V.wave.x > 480) V.wave = null;
+    }
+    if (V.pounce) { V.pounce.t += dt; const k = Math.min(1, V.pounce.t / 0.35); V.patuX = V.pounce.x0 + (V.pounce.x1 - V.pounce.x0) * k; if (V.pounce.t > 1.0) { V.patuX += (KK.patuX - V.patuX) * Math.min(1, dt * 4); if (V.pounce.t > 1.8) V.pounce = null; } }
+  },
+  states: {
+    intro_turn(dt, t) { F.B.swell = Math.min(1, t / 0.8); if (t >= 0.8) { FREEZE.on = false; F.v.showMarks = true; F.v.n = 0; fightSet('p0_idle'); } },
+    p0_idle(dt, t) {                                       // he sways where he stands, breath smoking
+      const B = F.B, V = F.v;
+      B.swell = Math.max(0, B.swell - dt * 2); B.face = -1;
+      if (F.phase < 3) B.x += (KK.homeX - B.x) * Math.min(1, dt * 3);
+      if (t < KK.rest) return;
+      if (F.phase === 3) { V.spot = (V.spot + 1 + Math.floor(Math.random() * 2)) % 3; fightSet('p0_hide'); return; }
+      V.n++;
+      if (V.n % 2 === 0 && !POSS.prop) { V.dir = pip.x < B.x ? -1 : 1; sfxGrowl(); fightSet('p0_tell_sweep'); return; }   // at Pip himself, when Pip is out in the open
+      V.feint = F.phase === 2; sfxBreath(); fightSet('p0_tell_gust');
+    },
+    p0_tell_gust(dt, t) {                                  // TELL: he fills his lungs, and the cold gathers in a line toward the flame
+      const B = F.B, V = F.v, T = KK.tellGust * tellK() * (F.phase === 2 ? 1.5 : 1);
+      B.swell = Math.min(1, t / T);
+      if (V.feint && t >= T * 0.4) { V.feint = false; V.blow = { t: 0, small: true }; sfxSnuff(); }      // phase 2: a false start, half a breath
+      if (V.blow && V.blow.small) { V.blow.t += dt; if (V.blow.t > 0.2) V.blow = null; }
+      if (t >= T) { V.blow = { t: 0 }; sfxBreath(); kkGustLands(); if (F.state === 'p0_tell_gust') fightSet('p0_gust'); }
+    },
+    p0_gust(dt, t) {                                       // the breath itself: anything standing in it is hit
+      const B = F.B, V = F.v;
+      B.swell = Math.max(0, 1 - t / 0.5);
+      if (V.blow) V.blow.t += dt;
+      if (!POSS.prop && pip.x > KK.candleX && pip.x < B.x && pip.float.altitude < 46) fightHurt();
+      if (t >= 0.5) { V.blow = null; fightSet('p0_idle'); }
+    },
+    p0_tell_sweep(dt, t) {                                 // TELL: he stoops, and a dotted line runs along the ground
+      F.B.swell = Math.min(1, t / (KK.tellSweep * tellK()));
+      if (t >= KK.tellSweep * tellK()) { F.v.wave = { x: F.B.x, dir: F.v.dir }; sfxBreath(); fightSet('p0_sweep'); }
+    },
+    p0_sweep(dt, t) { F.B.swell = Math.max(0, 1 - t / 0.4); if (!F.v.wave || t > 1.4) fightSet('p0_idle'); },      // COUNTER: float over it
+    p0_hide(dt, t) { F.B.alpha = Math.max(0, 1 - t / 0.5); if (t >= 0.6) { F.B.x = KK.spots[F.v.spot]; fightSet('p0_tell_lurk'); sfxBreath(); } },
+    p0_tell_lurk(dt, t) {                                  // TELL: a cloud of breath and two pale eyes, where he will step out
+      if (PROPS[0].flareT > 0) { kkReveal(); return; }
+      if (t >= KK.tellLurk * tellK()) { F.B.alpha = 1; F.B.swell = 1; F.v.dir = pip.x < F.B.x ? -1 : 1; F.B.face = F.v.dir; fightSet('p0_lurk_blow'); sfxBreath(); }
+    },
+    p0_lurk_blow(dt, t) {                                  // not flared in time: he steps out and blows at Pip, and at the flame if it is near
+      const B = F.B, c = PROPS[0], reach = (x) => (x - B.x) * F.v.dir > 0 && Math.abs(x - B.x) < 120;
+      B.swell = Math.max(0, 1 - t / 0.5);
+      if (t < 0.3 && !POSS.prop && reach(pip.x) && pip.float.altitude < 46) fightHurt();
+      if (t < 0.05 && reach(c.x)) { if (c.lit) { c.lit = false; sfxSnuff(); } if (POSS.prop === c) possEject(); }
+      if (t >= 0.7) fightSet('p0_idle');
+    },
+    reveal(dt, t) { const B = F.B; B.swell = 0; B.x += Math.sin(t * 40) * 0.8; if (t >= 1.3) { B.alpha = 1; fightSet('p0_idle'); F.t = KK.rest * 0.5; } },
+    crack(dt, t) { if (t >= 1.2) fightNextPhase(); },      // her ice gives a little more
+    rout_wait(dt, t) { if (t > 0.2) { const V = F.v, B = F.B; V.pounce = { x0: V.patuX, x1: B.x - 12, t: 0 }; sfxShriek(); fightSet('rout'); } },
+    rout(dt, t) {                                          // Pätu, all four paws; the pouch; the line he keeps
+      const B = F.B;
+      B.x += Math.sin(t * 40) * 1.2; F.v.pouch = t > 0.5;
+      if (t >= 1.3) { fightSet('rout_say'); say('karakoncolos-line', ['KARAKONCOLOS| "I don’t remember the words. I don’t remember the cold. I don’t remember—"', 'He vanishes into the dark.']); }
+    },
+    rout_say(dt, t) { F.B.alpha = Math.max(0, 1 - t / 0.8); if (t >= 0.9) { F.B.vis = false; fightWin(); } },
+  },
+  lights(camX, L) { const c = PROPS[0], B = F.B; if (c.lit) L.push([c.x - camX, c.y, c.flareT > 0 ? 200 : 60, c.flareT > 0 ? 0.95 : 0.8, 0.2]); if (B.vis && B.alpha > 0.3) L.push([B.x - camX, B.y - 40, 30, 0.3, 0.2]); },
+  drawBack(camX, t) {
+    const B = F.B, V = F.v, s = F.state, c = PROPS[0], bx = Math.round(B.x - camX), cx = Math.round(c.x - camX);
+    drawSquarePatu(Math.round(V.patuX - camX), t, V.thaw);
+    if (V.pouch) { const sx = Math.round(340 - camX); rect(ctx, sx - 5, FLOOR_Y - 6, 10, 6, C.shelfWood); rect(ctx, sx - 3, FLOOR_Y - 8, 6, 2, C.twine); for (const ox of [-9, 8, 12]) kitDisc(ctx, sx + ox, FLOOR_Y - 2, 2, C.walnut); }
+    if (s === 'p0_tell_gust') { const on = Math.floor(t * 14) % 2; for (let x = cx + 10; x < bx - 14; x += 8) rect(ctx, x, c.y - 4, 3, 1, ca(C.frost, on ? 0.7 : 0.3)); }   // the line of his breath, drawn before it comes
+    if (V.blow) { const len = V.blow.small ? 40 : bx - cx - 14, k = Math.min(1, V.blow.t / 0.15); for (let i = 0; i < 26; i++) { const u = ((i * 0.13 + t * 3) % 1) * k; rect(ctx, Math.round(bx - 14 - u * len), c.y - 8 + ((i * 7) % 12), 4, 1, ca(i % 3 ? C.frost : C.pipBody, 0.8 * (1 - u * 0.5))); } }
+    if (s === 'p0_tell_sweep') { const on = Math.floor(t * 14) % 2; for (let x = KK.L; x < KK.R; x += 8) rect(ctx, Math.round(x - camX), FLOOR_Y - 6, 3, 1, ca(C.frost, on ? 0.7 : 0.3)); glyph(Math.round((V.dir > 0 ? KK.R - 8 : KK.L + 8) - camX), FLOOR_Y - 6, V.dir > 0 ? 'right' : 'left', ca(C.frost, 0.8)); }
+    if (V.wave) { const wx = Math.round(V.wave.x - camX); for (let i = 0; i < 9; i++) rect(ctx, wx - V.wave.dir * i * 4, FLOOR_Y - 3 - (i % 3) * 4, 3, 4 + (i % 3) * 4, ca(i < 3 ? C.pipBody : C.frost, 0.9 - i * 0.08)); }
+    if (s === 'p0_tell_lurk' || s === 'p0_hide') {         // where he will step out
+      const sx = Math.round(KK.spots[V.spot] - camX), a = s === 'p0_hide' ? 0.3 : 0.5 + 0.4 * Math.abs(Math.sin(t * 8));
+      rect(ctx, sx - 4, FLOOR_Y - 92, 2, 2, ca(C.frost, a)); rect(ctx, sx + 2, FLOOR_Y - 92, 2, 2, ca(C.frost, a));
+      for (let i = 0; i < 8; i++) px(ctx, sx + Math.round(Math.sin(t * 2 + i) * 9), FLOOR_Y - 84 + i * 3, ca(C.frost, a * 0.7));
+    }
+    if (c.cupT > 0) { softGlow(cx, Math.round(c.y), 16, C.uiPossess, 0.4); rect(ctx, cx - 6, Math.round(c.y) - 12, 1, 8, C.uiPossess); rect(ctx, cx + 6, Math.round(c.y) - 12, 1, 8, C.uiPossess); }   // cupped
+    if (c.flareT > 0) softGlow(cx, Math.round(c.y) - 6, 90, C.dcFlameTip, 0.35);
+    const ready = !(c.spent > 0) && (F.phase === 3 ? s === 'p0_tell_lurk' : s === 'p0_tell_gust');     // the candle hums when its trick will count
+    if (ready) softGlow(cx, Math.round(c.y), 24, C.uiPossess, 0.22 + 0.14 * Math.sin(t * 9));
+  },
+  drawBoss(camX, t) {                                      // the gallery's Karakoncolos; he swells as he breathes in
+    const B = F.B;
+    ctx.save(); ctx.globalAlpha = B.alpha; ctx.translate(Math.round(B.x - camX), B.y); if (B.face > 0) ctx.scale(-1, 1); ctx.scale(1 + B.swell * 0.1, 1 + B.swell * 0.04);
+    drawKarakoncolos(ctx, 0, 0, t, false);
+    ctx.restore();
+  },
+});
+scene('ch4_kara_after', function* () {
+  yield S.wait(0.3);
+  yield S.say(['Pätu trots back to Pip, pleased. She head-butts his hand.', 'PIP| \'Are you all right?\'', 'She spots the walnuts. Sniffs them. Then notices a house up the slope — chimney smoking, warm-amber light.', 'Pip gathers the walnuts into the leather pouch. Pätu is already walking toward the warm light.']);
+  G.flags.walnuts = true; G.flags.patuAway4 = false;
+});
+scene('ch4_door', function* () {                           // Muhittin's door
+  yield S.say(['Pätu reaches the door first. She sits, meows once, twice, three times.']);
+  actor('muhittin').hidden = false;
+  yield S.say(['The door opens. A young man stands in the doorway. He looks down.', 'MUHITTIN| "Hello, little one."', 'He kneels to pet Pätu. She purrs immediately. He looks up. Pip is right there.']);
+  yield S.press('ArrowRight', D4.hintStep);
+  yield S.say(['MUHITTIN| "Oh. Hello. Are you... new? Did something happen tonight, near here?"', 'PIP| "I died. I’m traveling. I collect recipes. The monster in the square froze my cat."', 'MUHITTIN| "Come in, ghost-boy. Both of you. It’s cold out there."']);
+  goRoom('ch4_kitchen', 'left');
+});
+
+/* ---- MUHITTIN'S KITCHEN ---- */
+/* ── archive/game-v1/index.html:18220-18304 ── */
+function drawMuhamamaraOrchardCinematic(now) {
+  const t = now / 1000;
+
+  ctx.fillStyle = '#080c08';
+  ctx.fillRect(0, 0, W, H);
+
+  // Autumn warmth — golden light through bare branches
+  const glow = ctx.createRadialGradient(W / 2, 60, 0, W / 2, 60, 220);
+  glow.addColorStop(0,   'rgba(220,180,60,0.30)');
+  glow.addColorStop(0.5, 'rgba(160,110,30,0.12)');
+  glow.addColorStop(1,   'rgba(0,0,0,0)');
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, W, H);
+
+  // Ground (orchard)
+  ctx.fillStyle = '#1a1608';
+  ctx.fillRect(0, 148, W, H - 148);
+  ctx.fillStyle = '#221e08';
+  ctx.fillRect(0, 146, W, 4);
+
+  // Bare walnut tree branches
+  ctx.fillStyle = '#2a2010';
+  for (let tx2 = 0; tx2 < 5; tx2++) {
+    const treeX = 40 + tx2 * 90;
+    ctx.fillRect(treeX - 2, 20, 4, 130);
+    // Branches
+    for (let b = 0; b < 5; b++) {
+      const angle = (b / 5) * Math.PI * 2;
+      const bLen  = 20 + b * 8;
+      ctx.fillRect(
+        Math.round(treeX + Math.cos(angle) * 4), Math.round(40 + b * 20),
+        Math.round(Math.cos(angle + 0.3) * bLen), 2
+      );
+    }
+  }
+
+  // Grandmother (center, slightly raised)
+  ctx.fillStyle = '#3a2818';
+  ctx.fillRect(214, 88, 28, 62);
+  ctx.fillStyle = '#c0a868';
+  ctx.fillRect(218, 70, 20, 20);
+  // Headscarf
+  ctx.fillStyle = '#1a2840';
+  ctx.fillRect(215, 64, 22, 10);
+  ctx.fillStyle = '#1a3060';
+  ctx.fillRect(212, 72, 6, 18);
+  ctx.fillRect(228, 72, 6, 18);
+  // Arms embracing two boys
+  ctx.fillStyle = '#3a2818';
+  ctx.fillRect(185, 96, 32, 10);
+  ctx.fillRect(240, 96, 32, 10);
+
+  // Muhittin (boy, left)
+  ctx.fillStyle = '#2a2428';
+  ctx.fillRect(178, 100, 16, 50);
+  ctx.fillStyle = '#c0a060';
+  ctx.fillRect(181, 82, 12, 20);
+  ctx.fillStyle = '#3a2810';
+  ctx.fillRect(180, 76, 14, 8);
+
+  // Omer (boy, right)
+  ctx.fillStyle = '#2a2428';
+  ctx.fillRect(260, 102, 14, 48);
+  ctx.fillStyle = '#c0a060';
+  ctx.fillRect(263, 84, 10, 20);
+  ctx.fillStyle = '#3a2810';
+  ctx.fillRect(262, 78, 12, 8);
+
+  // Walnuts on ground
+  ctx.fillStyle = '#4a3018';
+  for (let w = 0; w < 8; w++) {
+    ctx.beginPath();
+    ctx.arc(100 + w * 37, 155, 4, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Warm text
+  ctx.fillStyle = 'rgba(220,190,100,0.88)';
+  ctx.font = 'italic 11px "Special Elite", monospace';
+  ctx.textAlign = 'center';
+  const line = t < 5 ? 'They smell like walnut hulls and grandmother.'
+                     : 'The dead are alive in the food their grandchildren still cook.';
+  ctx.fillText(line, W / 2, H - 28);
+  ctx.textAlign = 'left';
+}
+
+/* Chapter 4 in its bowl: muhammara, brick red and rough with walnut, oil pooled on top, warm flatbread beside it. */
+function foodMuhammara(g, cx, cy) {
+  kitEllipse(g, cx - 24, cy + 6, 78, 30, ca(C.gal0, 0.4));
+  kitEllipse(g, cx - 26, cy + 2, 76, 30, C.izTile); kitEllipse(g, cx - 26, cy, 76, 29, C.pipBody); kitEllipse(g, cx - 26, cy + 1, 68, 25, C.izTileHi); kitEllipse(g, cx - 26, cy + 1, 66, 24, C.pipBody);   // a blue-rimmed bowl
+  kitEllipse(g, cx - 26, cy + 3, 60, 21, C.muhaDeep); kitEllipse(g, cx - 26, cy + 1, 60, 20, C.muha);
+  for (let i = 0; i < 70; i++) px(g, cx - 80 + ((i * 37) % 108), cy - 14 + ((i * 11) % 30), i % 3 ? C.muhaHi : C.muhaDeep);                                // rough, not smooth
+  for (let k = 0; k < 3; k++) for (let i = 0; i < 30; i++) { const a = i / 30 * Math.PI * 2; px(g, Math.round(cx - 26 + Math.cos(a) * (14 + k * 13)), Math.round(cy + 1 + Math.sin(a) * (5 + k * 4.5)), C.muhaDeep); }   // the spoon's swirl
+  kitEllipse(g, cx - 40, cy - 2, 16, 5, C.dcFlame); kitEllipse(g, cx - 42, cy - 3, 9, 2, C.dcFlameTip);                                                 // olive oil, pooled
+  for (const [ox, oy] of [[-10, -6], [4, 4], [-30, 10], [-56, 2], [-18, 12]]) { kitEllipse(g, cx + ox, cy + oy, 6, 4, C.walnut); kitEllipse(g, cx + ox - 1, cy + oy - 1, 4, 2, C.walnutHi); px(g, cx + ox, cy + oy, C.kotletDeep); }   // walnut halves
+  for (let i = 0; i < 9; i++) { px(g, cx - 66 + i * 11, cy - 8 + (i * 5) % 16, C.leaf); px(g, cx - 65 + i * 11, cy - 7 + (i * 5) % 16, C.leafDark); }             // parsley
+  for (let i = 0; i < 8; i++) px(g, cx - 4 + i * 3, cy - 12 + (i % 3), C.geranium);                                                                    // a pinch of pepper flakes
+  for (const [ox, oy, w] of [[62, -24, 46], [70, -6, 48], [58, 12, 44]]) {                                                                           // torn flatbread, still warm
+    const x = cx + ox, y = cy + oy;
+    rect(g, x + 2, y + 13, w, 2, ca(C.gal0, 0.35));
+    rect(g, x, y + 2, w, 11, C.bCream); rect(g, x + 2, y, w - 6, 2, C.ringWhite); rect(g, x + 2, y + 13, w - 4, 2, C.sackHi);
+    for (let i = 0; i < 8; i++) kitEllipse(g, x + 6 + ((i * 13) % (w - 12)), y + 4 + (i * 5) % 7, 2, 1, i % 2 ? C.kCopper : C.kCopperHi);              // blisters from the oven
+    for (let yy = 0; yy < 13; yy += 2) px(g, x + w - 1 + (yy % 4 ? 0 : 1), y + 1 + yy, C.sackHi);                                                        // the torn edge
+  }
+}
+const K4_TALK = [                                          // after the taste: the old game's lines, a few to each ↑ at Muhittin
+  ['PIP| \'...your grandmother. She made this.\'', 'MUHITTIN| "She did. She used to."', 'A small pause. He smiles — settled, not sad.', 'MUHITTIN| "I’m making it for Omer because he hasn’t been home in a while. He needs to eat it again."'],
+];
+room({
+  id: 'ch4_kitchen', ch: 4, w: 480, minX: 24, maxX: 456, entry: { left: 50, right: 430 },
+  noPatu: true,
+  music: () => (G.flags.meal4 ? 'chefs' : 'none'),
+  exits: {},
+  blocked: { left: () => D4.gateKitchen4 },
+  paint(L) {
+    const r = mulberry(808), g = L.wall;
+    rect(L.far, 0, 0, L.far.canvas.width, H, C.iz1);
+    kitInterior(g, 0, 480, PAL.galley, { seed: 44, cover: 'paper', floor: 'tiles', wear: 0.05 });
+    iznikTiles(g, 150, 100, 22, 3);                                                                                                               // tiles behind the counter
+    rect(g, 60, FLOOR_Y - 78, 62, 78, C.gal2); rect(g, 60, FLOOR_Y - 78, 62, 2, C.kCopperHi); kitEllipse(g, 91, FLOOR_Y - 34, 20, 16, C.gal0); kitEllipse(g, 91, FLOOR_Y - 32, 17, 12, C.warmBgDeep);   // the bread oven
+    rect(g, 78, FLOOR_Y - 26, 26, 4, C.dcWarm); rect(g, 82, FLOOR_Y - 29, 6, 3, C.dcFlame); rect(g, 94, FLOOR_Y - 30, 5, 4, C.dcFlame);
+    rect(g, 84, 20, 12, FLOOR_Y - 98, C.gal2); rect(g, 84, 20, 1, FLOOR_Y - 98, C.shelfHi);
+    kitCounter(g, 146, 330, FLOOR_Y);
+    rect(g, 170, FLOOR_Y - 44, 18, 10, C.cloth); rect(g, 168, FLOOR_Y - 46, 22, 3, C.clothHi); rect(g, 184, FLOOR_Y - 56, 3, 14, C.cloth);                // the mortar, and its pestle
+    for (let i = 0; i < 5; i++) { rect(g, 214 + i * 9, FLOOR_Y - 40, 7, 6, C.geranium); px(g, 215 + i * 9, FLOOR_Y - 40, C.geraniumHi); px(g, 217 + i * 9, FLOOR_Y - 42, C.leafDark); rect(g, 215 + i * 9, FLOOR_Y - 36, 3, 2, C.gal0); }   // peppers, charred
+    rect(g, 272, FLOOR_Y - 46, 6, 12, C.kotletDeep); rect(g, 273, FLOOR_Y - 50, 4, 4, C.kotletDeep); px(g, 273, FLOOR_Y - 44, C.geraniumHi);              // the molasses
+    kitHangingPots(g, 150, 250, 40);
+    kitShelf(g, 250, 78, 78); kitJarRow(g, 254, 78, 9, r);
+    kitTable(g, 392, FLOOR_Y, 96); kitStool(g, 364, FLOOR_Y); kitStool(g, 420, FLOOR_Y);
+    kitFrame(g, 372, 58, 34, 26, (gg, x, y, w, h) => { rect(gg, x, y, w, h, C.paper); rect(gg, x + 14, y + 6, 7, 14, C.bCoat); px(gg, x + 17, y + 4, C.jSkin); rect(gg, x + 5, y + 12, 5, 8, C.printSky); rect(gg, x + 24, y + 13, 5, 7, C.geranium); });   // a grandmother between two boys
+    kitWindow(g, 420, 50, 40, 44, PAL.galley);
+    kitPendantLamp(g, 240, 18); kitPendantLamp(g, 392, 24);
+    rect(g, 6, FLOOR_Y - 104, 34, 104, C.gal0); rect(g, 8, FLOOR_Y - 102, 30, 102, C.shelfDark); px(g, 34, FLOOR_Y - 50, C.brassBell);                    // the street door
+    softGlowOn(g, 91, FLOOR_Y - 30, 90, C.dcWarm, 0.14); softGlowOn(g, 240, 110, 120, C.dcWarm, 0.08);
+    kitFloorFade(g, 0, 480);
+    rect(L.near, 380, 246, 100, 24, C.gal0); rect(L.near, 380, 246, 100, 1, C.gal3);
+  },
+  onEnter() { actor('omer').hidden = actor('brian').hidden = !G.done.ch4_omer; },
+  light: { dark: 0.24, aura: 72, lights: (camX, t) => [[91 - camX, FLOOR_Y - 30, 100, 0.85 * flick(t, 6), 0.2], [240 - camX, 70, 130, 0.85, 0.3], [392 - camX, 80, 100, 0.8, 0.3]] },
+  live(camX, t) {
+    drawPatuAt(118 - camX, FLOOR_Y, t, 1);                                                                                                         // Pätu, curled by the oven
+    if (G.flags.cooked4 && !G.flags.meal4) { const sx = Math.round(300 - camX); kitEllipse(ctx, sx, FLOOR_Y - 37, 9, 3, C.pipBody); kitEllipse(ctx, sx, FLOOR_Y - 38, 7, 2, C.muha); rect(ctx, sx + 10, FLOOR_Y - 38, 8, 3, C.bCream); }   // the small bowl
+  },
+  glow(camX, t) { softGlow(91 - camX, FLOOR_Y - 30, 34, C.dcWarm, 0.3 * flick(t, 6)); softGlow(240 - camX, 46, 40, C.dcWarm, 0.26); },
+  actors: [
+    { id: 'muhittin', name: 'MUHITTIN', draw: drawMuhittin, x: 208 },
+    { id: 'omer', draw: drawOmer, x: 380, hidden: true }, { id: 'brian', draw: drawBrian, x: 420, hidden: true },
+  ],
+  props: [
+    { id: 'k4-muhittin', x: 208, y: 106, again: () => !G.flags.cooked4 || (!!G.flags.meal4 && !G.done.ch4_omer), scene: () => (!G.flags.cooked4 ? 'ch4_cook' : G.flags.meal4 && !G.flags.talk4 ? 'ch4_after_taste' : G.flags.meal4 && !G.done.ch4_omer ? 'ch4_omer' : null), text: D4.k4Muhittin },
+    { id: 'k4-bowl', x: 300, y: 128, down: true, when: () => !!G.flags.cooked4 && !G.flags.meal4, scene: 'ch4_meal' },
+    { id: 'k4-oven', x: 91, y: 96, text: D4.k4Oven },
+    { id: 'k4-photo', x: 389, y: 52, text: D4.k4Photo },
+    { id: 'k4-mortar', x: 160, y: 122, text: D4.k4Mortar },
+  ],
+  treats: [{ id: 'baklava', x: 440, y: FLOOR_Y - 36, name: 'Baklava', note: D4.treatBaklava, kind: 'bun', a: C.kCopperHi, b: C.leaf }],
+  triggers: [{ scene: 'ch4_walnuts', x0: 0, x1: 480 }],
+});
+scene('ch4_walnuts', function* () {
+  yield S.say(['Inside. Warmth, woodsmoke, charred peppers. Pätu curls in front of the oven.', 'MUHITTIN| "The peppers are roasted. The bread is rising. The walnuts — ah. I forgot the walnuts at the market."', 'PIP| "I have walnuts. The monster dropped them."', 'MUHITTIN| "That monster owes me a tip, then. Come, ghost-boy. I’ll show you how my grandmother made this."']);
+});
+scene('ch4_cook', function* () {                           // four questions, as the old game asked them
+  yield* askUntil('MUHITTIN| "The peppers first. They go in the bowl — but tell me: how dark should the char be?"', ['"Almost burnt. That’s where the sweetness comes from."', '"Just a light char — you don’t want it too dark."'], 'MUHITTIN| "No no — you go almost burnt. That’s the sweetness. Try again."');
+  yield S.say(['MUHITTIN| "Yes. Exactly. My grandmother always said the same."']);
+  yield* askUntil('MUHITTIN| "Now the walnuts. They go in the mortar. Grind them. What texture?"', ['Coarse — some texture remaining, not a powder.', 'Fine — grind them to a smooth paste.'], 'MUHITTIN| "Too fine — you lose the texture. Coarse. Some walnut in every bite."');
+  yield S.say(['MUHITTIN| "Good. This is how she showed me. The mortar was her mother’s. She used it every day."', 'He says \'was\' without a pause. Pip notices. He doesn’t ask.']);
+  yield* askUntil('MUHITTIN| "The secret ingredient. Not sumac, not tarragon — what is it?"', ['Pomegranate molasses.', 'Lemon juice.'], 'MUHITTIN| "Lemon comes later. The secret is pomegranate molasses."');
+  yield S.say(['MUHITTIN| "Yes. You can find it in any Turkish market. Don’t use too much — it should hum, not sing."']);
+  yield* askUntil('MUHITTIN| "Last — breadcrumbs, cumin, paprika, lemon, olive oil. You select and push them to me. Which goes first?"', ['Cumin.', 'Paprika.'], 'MUHITTIN| "No no, that’s sumac — save that for kebab. Cumin first."');
+  yield S.say(['MUHITTIN| "Cumin first. Good. Then paprika. Then breadcrumbs. Then lemon and olive oil last."', 'MUHITTIN| "The dip needs to rest a few minutes. The flavors need to find each other."', 'He slides the bread into the oven. Pätu sleeps. The kitchen smells of cumin, char, and yeast.']);
+  G.flags.cooked4 = true;
+  setMusic('chefs');
+});
+scene('ch4_meal', function* () {
+  yield S.say(['MUHITTIN| "Tell me what you think, ghost-boy."', 'He scoops muhammara into a small bowl, tears off bread, holds it out.']);
+  vigTo((g, t) => dishView(g, t, foodMuhammara, true));
+  yield S.wait(0.9);
+  yield S.press('ArrowDown', D1.hintBite);
+  playEatSfx();
+  yield S.say(['Pip takes a bite.']);
+  yield S.fade(1, 0.4);
+  cine(drawMuhamamaraOrchardCinematic);
+  yield S.fade(0, 0.6);
+  yield S.say(['*An autumn orchard. Walnut trees, leaves coming down.', '*A grandmother kneels between two boys. She cracks a walnut. Hands it over.']);
+  yield S.press('ArrowDown', D1.hintBite);
+  playEatSfx();
+  yield S.say(['*The younger boy eats it without chewing properly. She doesn’t scold him.', '*Something about the taste. Something about the light. Something about being small and looked after.']);
+  yield S.fade(1, 0.5);
+  vigHide();
+  G.flags.meal4 = true;
+  if (G.meals.indexOf(4) < 0) G.meals.push(4);
+  gainStrength(100);
+  yield S.fade(0, 0.6);
+});
+scene('ch4_after_taste', function* () {
+  yield S.say(K4_TALK[0]);
+  G.flags.talk4 = true;
+});
+scene('ch4_omer', function* () {                           // the doorbell; a jar for the friend on the boat
+  const o = actor('omer'), b = actor('brian'), m = actor('muhittin');
+  o.hidden = b.hidden = false; o.x = 30; b.x = 10;
+  yield S.say(['The doorbell. Voices. Omer and Brian come in, flushed from tennis, coats off.']);
+  yield S.move(o, 380, 90);
+  yield S.move(b, 420, 110);
+  yield S.say(['Pip stands by the oven, near Pätu. He takes a step toward the door.', 'Muhittin crosses to Pip quickly. He produces a small jar, spoons in a generous portion of muhammara, seals it, holds it out.', 'MUHITTIN| "Take this with you. For your friend on the boat. The one who feeds you."']);
+  yield S.press('ArrowDown', D4.hintJar);
+  G.flags.jar4 = true;
+  yield S.say(['Pip takes the jar. He hadn’t mentioned Henrik. Muhittin guessed.', 'Pätu walks to the door, looks back at Pip, meows. Time to go.', 'MUHITTIN| "Come back if you’re ever in Istanbul again, ghost-boy. Bring the cat."']);
+  G.flags.patuAway4 = false;
+  goRoom('ch4_galley', 'left');
+});
+
+/* ---- HENRIK'S KITCHEN AGAIN: the photograph, Henrietta, and the chant ---- */
+const G4_TALK = [
+  ['HENRIK| "Pomegranate molasses. The secret was always pomegranate molasses."', 'HENRIK| "Henrietta loved pomegranate molasses. She put it on everything. Even things that shouldn’t have it."', D4.henriettaYears, 'HENRIK| "She laughed at her own jokes before she finished telling them. She couldn’t help it. You couldn’t stay cross."'],
+  ['HENRIK| "She put pomegranate molasses in the beet salad, which is wrong, but she was right about it."', D4.henriettaAfter, 'The service bell rings. The steward calls down. Dinner service.', 'HENRIK| "...I should get back. Thank you for this, Pip. It was kind of you to bring it."'],
+  ['He tosses Pätu a piece of salmon. She catches it cleanly.'].concat(D4.chantWhy),
+  D4.chantHow,
+];
+room({
+  id: 'ch4_galley', ch: 4, w: 720, minX: 30, maxX: 690, entry: { left: 56, right: 664 },
+  music: 'chefs',
+  exits: {},
+  blocked: { left: () => D4.gateGalley, right: () => D4.gateGalley },
+  paint(L) { ROOMS.ch1_kitchen.paint(L); },                // the same kitchen, the same painter
+  light: ROOMS.ch1_kitchen.light,
+  live(camX, t) { drawSmallPlate(Math.round(KIT.plate - camX), 144, false, t); if (G.flags.chantJar) drawJar(ctx, Math.round(300 - camX), 146, { dark: false }, 0, t); },
+  glow(camX, t) { ROOMS.ch1_kitchen.glow(camX, t); },
+  actors: [{ id: 'henrik', name: 'HENRIK', draw: drawHenrik, x: 330, face: -1 }],
+  props: [
+    { id: 'g4-henrik', x: 330, y: 112, when: () => !!G.done.ch4_photo, again: () => true, scene: 'ch4_henrik' },
+    { id: 'g4-stove', x: 105, y: 124, text: D4.g4Stove },
+    { id: 'g4-chalk', x: 585, y: 48, text: D4.g4Chalk },
+    { id: 'g4-dill', x: 200, y: 118, text: D4.g4Dill },
+  ],
+  triggers: [{ scene: 'ch4_photo', x0: 0, x1: 720 }],
+});
+scene('ch4_photo', function* () {
+  yield S.wait(0.6);
+  yield S.say(['Henrik is alone at the counter. His back to the door. He is holding a photograph.', 'He tucks it into his apron pocket — quick, almost guilty — when he registers Pip.', 'HENRIK| "You’re back."', 'He turns. The smile takes a beat to arrive.']);
+  actor('henrik').face = -1;
+  yield S.press('ArrowDown', D4.hintGiveJar);
+  yield S.say(['PIP| "I brought you something."', 'Pip floats the jar across the kitchen. Henrik opens it. Smells it. His face changes.', 'HENRIK| "Muhammara. I haven’t eaten this in..."', 'He gets out bread, dips it, tastes. Closes his eyes.']);
+});
+scene('ch4_henrik', function* () {                         // Henrietta, a run at a time; then the midpoint: Henrik teaches the chant
+  const n = G.flags.talkH || 0;
+  yield S.say(G4_TALK[n]);
+  if (n < G4_TALK.length - 1) { G.flags.talkH = n + 1; if (n === 2) G.flags.chantJar = true; return; }
+  sealStart({ practice: true, count: 4, onDone: null });
+  yield S.until(() => !SEAL.on);
+  UI.textRun = 0;                                          // the chant is something the player did
+  yield S.say(D4.chantAfter);
+  yield S.fade(1, 0.8);
+  endChapter();
+});
+
+chapter({ n: 4, num: 'IV', place: 'ISTANBUL', sub: 'the longest night of winter', room: 'ch4_alley', entry: 'start', handoff: D4.handoff, dish: D4.dish, recipe: 'recipe-muhammara', memory: D4.memory });
 /* @@CHAPTERS@@ — each chapter is added above this line */
 
 /* =====================================================================

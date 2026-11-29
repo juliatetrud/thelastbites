@@ -12,12 +12,22 @@ addendum at its end), not from memory. Update this file after every stage.
 | 2 | Chapter 1, Bergen / the ship | **Done** 2026-11-28 |
 | 3 | Chapter 2, Käsmu | **Done** 2026-11-28 |
 | 4 | Chapter 3, Southampton | **Done** 2026-11-28 |
-| 5 | Chapter 4, Istanbul, and the chant | Next |
-| 6 | Chapter 5, Saldanha Bay | — |
+| 5 | Chapter 4, Istanbul, and the chant | **Done** 2026-11-28 |
+| 6 | Chapter 5, Saldanha Bay | Next |
 | 7 | Chapter 6, Kolonodale | — |
 | 8 | Chapter 7, Alter do Chão | — |
 | 9 | Chapter 8, Greenpoint | — |
 | 10 | Whole-game pass | — |
+
+## Stage 5: what was done
+- Chapter 4: rooms `ch4_alley`, `ch4_square` (the fight), `ch4_kitchen`, `ch4_galley` (Henrik's kitchen again: it reuses
+  `ROOMS.ch1_kitchen.paint/light/glow`); fight `kara`; 3 treats. The chant is taught with `sealStart({ practice: true, count: 4 })`.
+  Rulings: C4 (C4.1: two of Henrik's lines changed for the dates).
+- New for later chapters: `outStoneHouse`, `iznikTiles`, `snowOver(camX, t, n)`, palette `PAL.iznik`.
+- From Chapter 5 on, fights end with possess → eyes → chant → seal: call `sealStart({ x, y, eyes: {tint, lines}, count, jar:
+  Object.assign({ id }, JARS[id]), drawCreature, onDone: fightWin })` from the fight's `finish()`, and define `JARS[id]` first
+  (RULINGS A11: Ch5 chutney jar, Ch6 sambal jar, Ch7 dendê oil bottle). Sealed jars show on the shelf in `ch1_cabin`.
+- Still owed by a later chapter: the one mid-game mention of Pip's parents (the spec asks for it before Chapter 8).
 
 ## Stage 4: what was done
 - Chapter 3: rooms `ch3_lower`, `ch3_dock`, `ch3_gate` (the fight), `ch3_bevois`, `ch3_kitchen`; fight `shuck`; 3 treats. Rulings: C3

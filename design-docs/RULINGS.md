@@ -7,7 +7,7 @@ moving, is tagged `DRAFT` in `game/index.html`, and stays a draft until Julia ru
 Every DRAFT line of text in the game lives in one table, `DRAFT_TEXT`, near the top of the script, keyed by
 the ids used below, so a ruling is a one-line edit.
 
-Sprint 54 (issue #148). Last updated: stage 4 (Chapter 3), 2026-11-28.
+Sprint 54 (issue #148). Last updated: stage 5 (Chapter 4), 2026-11-28.
 
 ## A. Whole game
 
@@ -146,4 +146,26 @@ New text is in `DRAFT_TEXT.ch3`. Old Chapter 3 lines are kept word for word wher
 | C3.13 | Things to look at | Lower deck: `l3Fish`, `l3Board`, `l3Painting`, `l3Porthole`. Docks: `dkBollard`, `dkCrates`, `dkBoard`, `dkLamp`. Gate: `gtPoster`, `gtLamp`, `gtArch`, `gtArchAfter`. Street: `bvEdie`, `bvNews`, `bvPostbox`. Kitchen: `k3Photo`, `k3Fish`, `k3Chair`, `k3Window` | Three or more per room |
 | C3.14 | Notebook | `dish` "Sandy’s red curry"; `memory` "The kitchen through Sandy’s eyes: an earlier dinner, the family already gathered, and him the one who feeds them." | |
 | C3.15 | Who sees Pip | Sandy and Edie are ghosts themselves, so "Oh hello, mate. You’re new." already does the job of the half-line. The living family never see him | "Each cook gets half a line when first noticing Pip" |
+
+### C4. Chapter 4, Istanbul (stage 5)
+
+New text is in `DRAFT_TEXT.ch4`. Old Chapter 4 lines are kept word for word wherever their scene survives.
+
+| # | What | Built as (DRAFT) | Why it needed a ruling |
+|---|---|---|---|
+| C4.1 | **Two of Henrik's lines changed, for the dates** | `henriettaYears`: "She was my wife. She died — **thirty-one** years now, more or less. One forgets the counting." (was "eleven"). `henriettaAfter`: "After she was gone, **I** had a—" (was "we had a—") | Ruling A4: Henrietta and Erik drowned together, 31 years ago. "We" would mean Erik outlived her |
+| C4.2 | The Karakoncolos's trick: the candle | The candle stands on the fountain's rim beside frozen Pätu and is the one thing that glows cold. Phase 1: Pip slips into it and cups the flame (Space) while he breathes in; three gusts survived and her ice cracks. Phase 2: the same, but he makes a false start first. Phase 3: Pätu is free; he hides in the dark, a breath-cloud and two pale eyes show where he will step out, and if Pip flares the candle while they show, she is on him. If the flame goes out, Space strikes a match. Gentle mode plays 1 and 2 | The spec: "keep a candle lit while he blows, and Pätu charging to rout him" |
+| C4.3 | His moves | The gust at the candle (tell: he fills his lungs and a dotted line of frost runs to the flame). The cold along the ground at Pip himself, whenever Pip is out in the open (tell: he stoops, a dotted line on the cobbles): float over it. In phase 3, if he is not flared in time, he steps out and blows at Pip and at the flame. After every gust or flare the candle lets Pip go for a moment, so it is never a place to hide | Tells of 0.6 to 0.8 s |
+| C4.4 | The old three-prompt candle puzzle is gone | Its on-screen prompts ("Breath from the LEFT — shelter the candle at the BRAZIER." and the rest) are not used | Replaced by the fight |
+| C4.5 | His line stays | "I don’t remember the words. I don’t remember the cold. I don’t remember—" then "He vanishes into the dark." | The spec: it returns in the Shadow's voice |
+| C4.6 | Old lines enacted instead of said | "Pip reaches Pätu. The candle touches her fur. The frost melts. She unfreezes mid-hiss." is what the three phases show. Dropped from two lines as instructions: "Walk right." and "Walk left to return to the docks." | The thaw is now played |
+| C4.7 | He is shown before the fight | Far up the cat alley a tall cloaked shape crosses, and his breath hangs behind him | "Show each creature once" |
+| C4.8 | The chapter starts in the alley, not on the ship | As the old game did. There is no lower-deck walk in this chapter | The alley is the wordless walk |
+| C4.9 | **The midpoint: Henrik teaches the chant** (all new) | After Henrietta and the salmon. `chantWhy`: Pip: "Henrik. The thing in the square froze her. All I had was a candle." Henrik: "And the next one will not be a fool with a bag of walnuts. Some of them mean it." He sets an empty jam jar on the counter. `chantHow`: "You have been slipping into lamps and barrels. Yes, I noticed. A creature is only a bigger barrel, once it is worn out." / "You go in. You look out through its eyes, so you know what it is. Then four old words, in order, and a jar with a good lid." / "My grandmother’s grandmother had the words. Your hands will know them before your mouth does." / "Try it on the jar. Press each arrow as it lights." Then the player does the chant once (four arrows; a miss starts it again). `chantAfter`: "Good. It only works on a thing that has been worn down first. Not before." / "Some you will seal because they are wicked, and some because they are lost. Keep the jars on the shelf in your cabin, and remember which is which." / "Now go to bed, both of you. Africa in the morning." | The spec: "then the midpoint: Henrik teaches the chant" |
+| C4.10 | Henrik's hand-off | "Istanbul. The longest night of the year, and the streets go up like stairs." / "A young man called Muhittin makes his grandmother’s muhammara there. Bring me some, if he can spare it." / "Three tastes of eight. You have my candle, and the cat’s matches. Light it if the cold comes close." | New. It sets up the candle |
+| C4.11 | Who sees Pip | Muhittin's own old line does it: "Oh. Hello. Are you... new? Did something happen tonight, near here?" No line added | |
+| C4.12 | Treats (three, all new) | Simit (on the cart) · Lokum (on a stoop) · Baklava (Muhittin's table) | Ordinary Turkish sweets, not brands |
+| C4.13 | Keys the game asks for | **→ step into the light** (at Muhittin's door), **↓ take a bite** (twice), **↓ take the jar**, **↓ give him the jar** | `hintStep`, `hintJar`, `hintGiveJar` |
+| C4.14 | Gate lines and things to look at | Gates: `gateHarbour`, `gateSquare`, `gateKitchen4`, `gateGalley`. Alley: `alCats`, `alFountain`, `alCart`, `alLantern`. Square: `sqFountain`, `sqBrazier`, `sqWindow`. Muhittin's kitchen: `k4Muhittin`, `k4Oven`, `k4Photo`, `k4Mortar`. Henrik's kitchen: `g4Stove`, `g4Chalk`, `g4Dill` | |
+| C4.15 | Notebook | `dish` "Muhittin’s grandmother’s muhammara" (the old name); `memory` "An autumn orchard. A grandmother cracks a walnut for the smaller of two boys." | |
 

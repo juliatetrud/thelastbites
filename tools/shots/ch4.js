@@ -1,0 +1,12 @@
+const F4 = { float: 2, patu: true, matches: true, meal: true };
+place('ch4_alley', 'start', { done: { ch4_opening: true }, flags: F4, x: 330 }); snap('401-alley-a');
+place('ch4_alley', 'start', { done: { ch4_opening: true, ch4_bolt: true }, flags: Object.assign({ patuAway4: true }, F4), x: 760 }); snap('402-alley-b');
+place('ch4_square', 'left', { flags: Object.assign({ patuAway4: true }, F4), done: { ch4_square_in: true }, ticks: 2 }); snap('403-square-before');
+pip.x = 100; tick(4); runOn(8); tick(40); snap('404-kara-idle');
+pip.x = KK.candleX; onKey('ArrowUp'); fightSet('p0_idle'); F.t = 5; F.v.n = 0; tick(12); snap('405-kara-gust-tell');
+onKey('Space'); tick(14); snap('406-kara-gust');
+F.phase = 3; FIGHTS.kara.phaseStart(3); F.t = 5; tick(30); snap('407-kara-lurk');
+place('ch4_kitchen', 'left', { flags: F4, done: { ch4_walnuts: true }, x: 280 }); snap('408-kitchen');
+place('ch4_galley', 'left', { flags: Object.assign({ chantJar: true }, F4), done: { ch4_photo: true, ch1_meal: true }, x: 280 }); snap('409-galley');
+paint('410-dish-muhammara', (g) => dishView(g, 2.0, foodMuhammara, true));
+paint('411-cine-orchard', () => drawMuhamamaraOrchardCinematic(2500));

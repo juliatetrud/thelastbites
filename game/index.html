@@ -2483,7 +2483,9 @@ let G = freshGame();
 let CH_START = null;                                   // G as it was when this chapter began, for Restart Chapter
 const SET = { gentle: false, music: 0.4, sfx: 1 };     // settings, kept apart from the story save
 function saveGame() {
-  try { localStorage.setItem(SAVE_KEY, JSON.stringify({ v: 3, g: G, start: CH_START })); } catch (e) { /* storage blocked: play on */ }
+  if (UI.mode === 'credits') return;                      // the story is told: there is nothing to come back to
+  const g = TRANS.on && !TRANS.swapped ? Object.assign({}, G, { room: TRANS.to, entry: TRANS.entry }) : G;   // on the way out of a room: the save is already where he is going
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify({ v: 3, g, start: CH_START })); } catch (e) { /* storage blocked: play on */ }
 }
 function readSave() {                                  // never trusts the shape of what it finds
   try {
@@ -2604,6 +2606,7 @@ function transTick() {
 /* Walking off an edge. A shut gate always says why, in Pip's voice. */
 const EDGE = { latch: false, saidAt: -9 };
 function edgeTick() {
+  if (F.on || afterOwed()) return;                        // nobody walks out of a fight, or out from under the scene that follows one
   const l = movingLeft(), r = movingRight();
   if (EDGE.latch) { if ((!l && !r) || (pip.x > ROOM.minX + 12 && pip.x < ROOM.maxX - 12)) EDGE.latch = false; return; }
   const side = l && !r && pip.x <= ROOM.minX + 0.5 ? 'left' : r && !l && pip.x >= ROOM.maxX - 0.5 ? 'right' : null;
@@ -2749,7 +2752,7 @@ function nearestProp(list, reach) {
   }
   return best;
 }
-function lookables(down) { return F.on ? [] : (ROOM.props || []).filter(p => !!p.down === down); }   // nothing is looked at in the middle of a fight
+function lookables(down) { return F.on || afterOwed() ? [] : (ROOM.props || []).filter(p => !!p.down === down); }   // nothing is looked at in the middle of a fight, or in the beat after one
 function useProp(p) {
   playInspectSfx();
   if (p.go) {                                            // a door: it leads somewhere, or says why not
@@ -3016,6 +3019,7 @@ function fightStart(id, resume) {
   F.v = {};
   PROPS = def.props().map(makeProp);
   POSS.cool = 0;
+  UI.wantKey = null;                                     // a key the last attempt was waiting for
   G.fightAt = id;
   pip.stomach.value = pip.stomach.max;                   // every attempt starts at full strength
   if (resume) { pip.x = def.arena.start; pip.body.facing = 'right'; pip.float.altitude = 0; pip.float.vy = 0; }
@@ -3067,7 +3071,7 @@ function fightRetryTick(dt) {
 }
 function fightWin() {
   const def = F.def;
-  F.on = false; fightSet('off');
+  F.on = false; fightSet('off'); F.hurtT = 0; F.slowT = 0;
   F.B.vis = false;
   possLeave(true);
   PROPS = (ROOM.possess || []).filter(p => !p.when || p.when()).map(makeProp);
@@ -3076,7 +3080,24 @@ function fightWin() {
   setMusic('none');
   pip.stomach.value = pip.stomach.max;
   saveGame();
-  if (def.after) later(0.8, function go() { if (isFree()) playScene(def.after); else later(0.2, go); });   // after a beat, and never on top of something the player has just started
+}
+/* A won fight's after-scene belongs to the room the fight was in. It plays a beat after the win, or the next time the
+   player stands free in that room: leaving, quitting or reloading cannot lose it, and it never starts on top of
+   something the player has just begun. */
+const AFTER = { t: 0 };
+function afterOwed() {                                   // the after-scene of a fight won in this room, if it has not played yet
+  for (const tr of ROOM.triggers || []) {
+    const def = tr.fight && FIGHTS[tr.fight];
+    if (def && def.after && G.done['fight-' + tr.fight] && !G.done[def.after]) return def.after;
+  }
+  return null;
+}
+function afterFightTick(dt) {
+  const id = F.on ? null : afterOwed();
+  if (!id) { AFTER.t = 0; return; }
+  if (!isFree()) return;
+  AFTER.t += dt;
+  if (AFTER.t >= 0.8) { AFTER.t = 0; playScene(id); }
 }
 function fightTick(dt) {
   if (!F.on) return;
@@ -3332,17 +3353,21 @@ function drawDark(camX, t) {
 MUSIC_TRACKS.title = 'assets/audio/title.mp3';
 MUSIC_TRACKS.monsterA = MONSTER_TRACKS[0];
 MUSIC_TRACKS.monsterB = MONSTER_TRACKS[1];
-const MUS = { want: 'none' };
+const MUS = { want: 'none', out: 0 };
 function setMusic(id) { MUS.want = id; }
 function musicTick(dt) {
   if (!music.audioA || music.crossfading) return;
   const el = music.current === 'a' ? music.audioA : music.audioB;
   if (MUS.want === 'none' || SET.music <= 0) {
-    if (music.trackId !== null) {                          // fade out over about half a second, then stop
+    if (music.trackId !== null) {                          // fade out, then stop. The stop is on a count of its own: iOS ignores an audio element's volume
+      MUS.out += dt;
       el.volume = Math.max(0, el.volume - dt * 0.8);
-      if (el.volume <= 0.01) { music.audioA.pause(); music.audioB.pause(); music.trackId = null; }
+      if (el.volume <= 0.01 || MUS.out >= 1.3) { music.audioA.pause(); music.audioB.pause(); music.trackId = null; MUS.out = 0; }
     }
-  } else if (music.trackId !== MUS.want) {
+    return;
+  }
+  MUS.out = 0;
+  if (music.trackId !== MUS.want) {
     music.baseVolume = SET.music;
     if (music.trackId === null) el.volume = SET.music;
     playMusic(MUS.want);
@@ -3423,6 +3448,7 @@ function cardTick(dt) {
     CARD.said = true;
     if (def.handoff) say('handoff-' + def.n, def.handoff, cardDone);
   }
+  if (!def.handoff && CARD.t >= 4) cardDone();            // a card with nothing to say goes on by itself
 }
 function cardDone() {
   if (UI.mode !== 'card') return;
@@ -3554,7 +3580,7 @@ function pausePaint() {
     [DRAFT_TEXT.pauseMusic, bars(SET.music / 0.8), null, (d) => { SET.music = clamp(Math.round((SET.music / 0.8 + d * 0.25) * 4) / 4, 0, 1) * 0.8; saveSettings(); }],
     [DRAFT_TEXT.pauseSound, bars(SET.sfx), null, (d) => { SET.sfx = clamp(Math.round((SET.sfx + d * 0.25) * 4) / 4, 0, 1); applySfxVolume(); saveSettings(); }],
     [DRAFT_TEXT.pauseRestart, '', () => restartChapter(), null],
-    [DRAFT_TEXT.pauseTitleBack, '', () => { pauseClose(); saveGame(); showTitle(); }, null],
+    [DRAFT_TEXT.pauseTitleBack, '', () => { pauseClose(); if (!RUN.it) saveGame(); showTitle(); }, null],
   ];
   const box = document.getElementById('pause-box');
   box.textContent = '';
@@ -3587,7 +3613,7 @@ function sceneStop() {                                    // leaving for the tit
   document.getElementById('dialogue-box').classList.remove('active');
   document.body.classList.remove('dialogue-atmospheric', 'dialogue-choice');
   dialogue.active = false; dialogue.closing = false; dialogue.node = null;
-  RUN.it = null; RUN.id = null; RUN.cur = null; F.on = false; F.retry = null; SEAL.on = false; FREEZE.on = false; TRANS.on = false;
+  RUN.it = null; RUN.id = null; RUN.cur = null; F.on = false; F.retry = null; F.hurtT = 0; F.slowT = 0; SEAL.on = false; FREEZE.on = false; TRANS.on = false;
   LATER.length = 0; TREATFX.t = -1; POSS.prop = null; VIG.paint = null; UI.wantKey = null; UI.textRun = 0;
 }
 function restartChapter() {
@@ -3663,7 +3689,7 @@ function hintTick() {
       else if (nearestProp(treatsHere(), 18)) h = DRAFT_TEXT.hintTake;
       else h = G.flags.float ? DRAFT_TEXT.hintMove : DRAFT_TEXT.hintMove.split(' · ')[0];
     }
-  } else if (UI.mode === 'card' && dialogue.active) h = DRAFT_TEXT.hintTalk;
+  } else if (UI.mode === 'card' && (dialogue.active || CARD.said)) h = DRAFT_TEXT.hintTalk;
   if (h !== UI.hint) { UI.hint = h; document.getElementById('controls-strip').textContent = h; }
 }
 
@@ -3714,6 +3740,7 @@ function onKey(code) {
     return;
   }
   if (!isFree()) return;
+  UI.textRun = 0;                                        // the player has the controls (update() says so too, but a key can land before the next frame)
   if (POSS.prop) {
     if (code === 'Space') possTrick();
     else if (code === 'ArrowDown' || code === 'KeyS') possLeave(false);
@@ -3744,6 +3771,7 @@ document.getElementById('game').addEventListener('click', (e) => {
     if (NOTE.open) { noteClose(); return; }
     if (PAUSE.open) return;
     if (UI.mode === 'play' && !dialogue.active) return;         // in play a tap on the picture does nothing; the buttons do
+    if (UI.mode === 'title' && !TITLE.about) return;            // on the title only the items answer: a stray click must not start the game over
     onKey('Space');
   } catch (err) { showError(err); }
 });
@@ -3770,6 +3798,7 @@ function update(dt) {
   if (TREATFX.t >= 0) { TREATFX.t += dt; if (TREATFX.t > 1.4) TREATFX.t = -1; }
   fightTick(dt);
   sealTick(dt);
+  afterFightTick(dt);
   if (ROOM.tick) ROOM.tick(dt);
   patuTick(dt);
   camTick(dt);
@@ -7300,7 +7329,7 @@ room({
         say('dc-cart-push-fail', ['The cart is too heavy, and Pip’s hands pass through it.', '*Dziadek’s radio could call whoever left it.']);
       }
     }
-    if (FORE1.t0 < 0 && !G.flags.foreseen && pip.x >= 700) { FORE1.t0 = UI.clock; G.flags.foreseen = true; }   // she is seen once, well before the fight
+    if (!G.flags.foreseen && pip.x >= 700) { FORE1.t0 = UI.clock; G.flags.foreseen = true; }   // she is seen once, well before the fight
   },
   actors: [{ id: 'janitor', name: 'JANITOR', draw: drawJanitor, x: -30, hidden: true }],
   possess: [{ id: 'wire', kind: 'wire', x: 420, y: 172, w: 18, h: 10, reach: 26, trick: 'spark', when: () => !G.flags.sconce, onTrick() { playScene('ch1_wire_shock'); } }],
@@ -10531,7 +10560,7 @@ room({
     for (const x of [230, 430, 630]) { const f = flick(t, x); softGlow(x - camX, 71, 30, C.dcWarm, 0.26 * f); drawFlame(x - camX, 73, f); }
     for (const x of [130, 330, 530, 730]) softGlow(x - camX, 76, 18, C.foam, 0.12);
   },
-  tick() { if (FORE3.t0 < 0 && !G.flags.fore3 && pip.x >= 640) { FORE3.t0 = UI.clock; G.flags.fore3 = true; } },
+  tick() { if (!G.flags.fore3 && pip.x >= 640) { FORE3.t0 = UI.clock; G.flags.fore3 = true; } },
   actors: [
     { id: 'fish1', draw: drawEchoFishHaddock, x: 300, glow: true }, { id: 'fish2', draw: drawEchoFishPlaice, x: 520, glow: true }, { id: 'fish3', draw: drawEchoFishHaddock, x: 720, glow: true, face: -1 },
   ],
@@ -10746,7 +10775,7 @@ fight({
       else if (t < 1.5) { B.y = Math.min(FLOOR_Y, B.y + 220 * dt); B.rot = Math.sin(t * 22) * 0.1; if (B.y >= FLOOR_Y && !V.mark) { V.mark = true; sfxLand(); puff(B.x, FLOOR_Y - 2, 5, C.sl4); } }
       else { B.rot = 0; B.y = FLOOR_Y; fightSet(V.done ? 'happy' : 'p0_idle'); }
     },
-    happy(dt, t) { const B = F.B; B.y = FLOOR_Y - Math.abs(Math.sin(t * 9)) * 8; if (t > 0.1 && t < 0.14) sfxBark(); if (t >= 1.3) { B.y = FLOOR_Y; fightNextPhase(); } },
+    happy(dt, t) { const B = F.B; B.y = FLOOR_Y - Math.abs(Math.sin(t * 9)) * 8; if (t >= 0.1 && t - dt < 0.1) sfxBark(); if (t >= 1.3) { B.y = FLOOR_Y; fightNextPhase(); } },
     exit_bound(dt, t) {                                    // pleased with himself, he goes: through the gate, which was never really shut to him
       const B = F.B;
       if (t < 0.7) { B.y = FLOOR_Y - Math.abs(Math.sin(t * 9)) * 8; return; }
@@ -11139,7 +11168,7 @@ room({
     for (let i = 0; i < 6; i++) px(ctx, sx + 12 + i * 5 + Math.round(Math.sin(t * 3 + i) * 2), FLOOR_Y - 108 - i, ca(C.frost, a * (0.7 - i * 0.1)));
   },
   glow(camX, t) { softGlow(853 - camX, FLOOR_Y - 88, 36, C.ember, 0.3 * flick(t, 4)); snowOver(camX, t); },
-  tick() { if (FORE4.t0 < 0 && !G.flags.fore4 && pip.x >= 820) { FORE4.t0 = UI.clock; G.flags.fore4 = true; } },
+  tick() { if (!G.flags.fore4 && pip.x >= 820) { FORE4.t0 = UI.clock; G.flags.fore4 = true; } },
   actors: ALLEY_CATS.map((x, i) => ({ id: 'cat' + i, draw: drawEchoCat, x, y: FLOOR_Y - 6, glow: true, face: i % 2 ? -1 : 1 })),
   props: [
     { id: 'al-cats', x: 300, y: 150, text: D4.alCats },
@@ -11320,7 +11349,7 @@ fight({
       const B = F.B, c = PROPS[0], reach = (x) => (x - B.x) * F.v.dir > 0 && Math.abs(x - B.x) < 120;
       B.swell = Math.max(0, 1 - t / 0.5);
       if (t < 0.3 && !POSS.prop && reach(pip.x) && pip.float.altitude < 46) fightHurt();
-      if (t < 0.05 && reach(c.x)) { if (c.lit) { c.lit = false; sfxSnuff(); } if (POSS.prop === c) possEject(); }
+      if (t <= dt && reach(c.x)) { if (c.lit) { c.lit = false; sfxSnuff(); } if (POSS.prop === c) possEject(); }
       if (t >= 0.7) fightSet('p0_idle');
     },
     reveal(dt, t) { const B = F.B; B.swell = 0; B.x += Math.sin(t * 40) * 0.8; if (t >= 1.3) { B.alpha = 1; fightSet('p0_idle'); F.t = KK.rest * 0.5; } },
@@ -11687,7 +11716,7 @@ room({
     for (let dy = -8; dy <= 8; dy++) for (let dx = -8; dx <= 8; dx++) if (dx * dx + dy * dy < 68) { const u = (dx + t * 60 + 400) % 14; px(ctx, sx + dx, 80 + dy, u < 9 ? C.bloodIron : C.uiInk); }
   },
   glow(camX, t) { for (const x of [110, 360, 610]) { const f = flick(t, x); softGlow(x - camX, 108, 22, C.dcWarm, 0.34 * f); drawFlame(x - camX, 110, f); } },
-  tick() { if (FORE5.t0 < 0 && !G.flags.fore5 && pip.x >= 400) { FORE5.t0 = UI.clock; G.flags.fore5 = true; shake(1, 0.3); sfxLand(); } },
+  tick() { if (!G.flags.fore5 && pip.x >= 400) { FORE5.t0 = UI.clock; G.flags.fore5 = true; shake(1, 0.3); sfxLand(); } },
   actors: [{ id: 'rat1', draw: drawEchoRat, x: 180, glow: true }, { id: 'rat2', draw: drawEchoRat, x: 470, glow: true, face: -1 }],
   props: [
     { id: 'h5-rats', x: 180, y: 160, text: D5.h5Rats },
@@ -11732,19 +11761,13 @@ room({
     kitFloorFade(g, 0, 480);
     rect(L.near, 0, 248, 96, 22, C.dcDark); rect(L.near, 0, 248, 96, 1, C.dcIron1);
   },
-  onEnter() { const ir = actor('iris'); ir.hidden = !G.done.ch5_iris || !!G.flags.irisGone; ir.alpha = (G.flags.iris || 0) > 4 ? 1 : 0.7; ROOMS.ch5_storage.goneAt = -1; },
+  onEnter() { const ir = actor('iris'); ir.hidden = !G.done.ch5_iris || !!G.flags.irisGone; ir.alpha = (G.flags.iris || 0) > 4 ? 1 : 0.7; },
   light: { dark: 0.5, aura: 72, lights: (camX, t) => ML.ports.map(x => [x - camX, ML.py, 30, 0.6, 0.3]).concat([[240 - camX, 56, 70, 0.6 * flick(t, 7), 0.2], [240 - camX, 150, 120, 0.4, 0.3]]) },
   live(camX, t) {
     if (!F.on) for (const x of ML.ports) drawLid(Math.round(x - camX), 0);                                                               // the deadlights, hooked up out of the way
     if (G.flags.irisGone && !G.done['fight-mamlambo'] && !F.on) { const sx = Math.round(ML.gapX + 30 - camX); kitEllipse(ctx, sx, FLOOR_Y - 2, 8, 2, C.ringWhite); }   // the empty plate
   },
   glow(camX, t) { softGlow(240 - camX, 54, 26, C.dcWarm, 0.24 * flick(t, 7)); },
-  tick(dt) {                                               // a few breaths after Iris has gone, the hull takes a blow
-    const R = ROOMS.ch5_storage;
-    if (!G.flags.irisGone || G.done.ch5_thud || !isFree()) return;
-    if (R.goneAt < 0) R.goneAt = UI.clock;
-    if (UI.clock - R.goneAt > 2.4) playScene('ch5_thud');
-  },
   actors: [{ id: 'iris', name: 'IRIS', draw: drawIris, x: ML.gapX, hidden: true, alpha: 0.7 }],
   props: [
     { id: 's5-iris', x: ML.gapX, y: 118, when: () => !!G.done.ch5_iris && !G.flags.irisGone, again: () => true, scene: () => ((G.flags.iris || 0) === 4 ? 'ch5_hold' : (G.flags.iris || 0) === 7 ? 'ch5_send' : 'ch5_iris_talk') },
@@ -11753,7 +11776,9 @@ room({
     { id: 's5-gap', x: 286, y: 170, when: () => !!G.flags.irisGone, text: D5.s5Gap },
     { id: 's5-door', x: 440, y: 100, text: D5.s5Door },
   ],
-  triggers: [{ scene: 'ch5_iris', x0: 150, x1: 480 }, { fight: 'mamlambo', x0: 0, x1: 480, when: () => !!G.done.ch5_thud }],
+  triggers: [{ scene: 'ch5_iris', x0: 150, x1: 480 },
+    { scene: 'ch5_thud', x0: 0, x1: 190, when: () => !!G.flags.irisGone }, { scene: 'ch5_thud', x0: 310, x1: 480, when: () => !!G.flags.irisGone },   // a few steps after Iris has gone, the hull takes a blow
+    { fight: 'mamlambo', x0: 0, x1: 480, when: () => !!G.done.ch5_thud }],
 });
 function drawLid(sx, shut) {                               // an iron deadlight on its hinge: hooked up (0) or slammed down over the glass (1)
   const y = ML.py - 27 + Math.round(shut * 27);
@@ -12415,7 +12440,7 @@ room({
     rect(ctx, sx, 80 - hop, 2, 6, C.pShroud); px(ctx, sx, 79 - hop, C.pShroud); px(ctx, sx + 1, 81 - hop, C.pocongGlow);
   },
   glow(camX, t) { for (const x of [60, 250, 450, 650]) { const f = flick(t, x) * (0.6 + 0.4 * Math.sin(t * 0.7 + x)); softGlow(x - camX, 108, 20, C.dcWarm, 0.3 * f); drawFlame(x - camX, 110, f); } },
-  tick() { if (FORE6.t0 < 0 && !G.flags.fore6 && pip.x >= 500) { FORE6.t0 = UI.clock; G.flags.fore6 = true; } },
+  tick() { if (!G.flags.fore6 && pip.x >= 500) { FORE6.t0 = UI.clock; G.flags.fore6 = true; } },
   actors: [{ id: 'tars1', draw: drawEchoTarsier, x: 200, y: 44, glow: true }, { id: 'tars2', draw: drawEchoTarsier, x: 420, y: 62, glow: true, face: -1 }, { id: 'tars3', draw: drawEchoTarsier, x: 610, y: 44, glow: true }],
   props: [
     { id: 'l6-tarsier', x: 200, y: 60, text: D6.l6Tarsier },
@@ -12579,7 +12604,7 @@ fight({
       const B = F.B;
       fightSet('sealing');
       sealStart({ x: B.x, y: B.y - 30, count: 5, jar: Object.assign({ id: 'pocong' }, JARS.pocong), onDone: fightWin,
-        eyes: { tint: C.pShroud, lines: ['The screen darkens at the edges. Brief flashing fragments: a figure looking out from inside cloth, hands tied, watching a family through a window who cannot hear him calling.', 'Running shapes in the dark, fleeing. A long stretch of being alone in a clearing at night while the world moved on.', 'The infection lands.', 'POCONG| "I’m sorry. I’m sorry. I didn’t know it would do that. I’m sorry."'] },
+        eyes: { tint: C.pShroud, lines: ['Everything darkens at the edges. Brief flashing fragments: a figure looking out from inside cloth, hands tied, watching a family through a window who cannot hear him calling.', 'Running shapes in the dark, fleeing. A long stretch of being alone in a clearing at night while the world moved on.', 'The infection lands.', 'POCONG| "I’m sorry. I’m sorry. I didn’t know it would do that. I’m sorry."'] },
         drawCreature(sx, sy, k, a, t) { ctx.save(); ctx.globalAlpha = a; ctx.translate(sx, sy + 30 * k); ctx.scale(k, k); drawPocong(ctx, 0, 0, t, false); ctx.restore(); } });
     },
     sealing() { F.B.vis = false; },
@@ -12962,7 +12987,7 @@ room({
     rect(ctx, sx, 80, 3, 3, ca(C.dcWarm, a)); px(ctx, sx + 1, 81, ca(C.dcFlameTip, a)); if (t > 1.4) rect(ctx, sx - 6, 81, 6, 1, ca(C.dcWarm, a * 0.5));
   },
   glow(camX, t) { for (const x of [70, 270, 490]) { const f = flick(t, x); softGlow(x - camX, 71, 28, C.dcWarm, 0.24 * f); drawFlame(x - camX, 73, f); } },
-  tick() { if (FORE7.t0 < 0 && !G.flags.fore7 && pip.x >= 540) { FORE7.t0 = UI.clock; G.flags.fore7 = true; } },
+  tick() { if (!G.flags.fore7 && pip.x >= 540) { FORE7.t0 = UI.clock; G.flags.fore7 = true; } },
   actors: [{ id: 'mosq1', draw: drawEchoMosquitoes, x: 240, glow: true }, { id: 'mosq2', draw: drawEchoMosquitoes, x: 520, glow: true }],
   props: [
     { id: 'l7-mosq', x: 240, y: 110, text: D7.l7Mosq },
@@ -13136,7 +13161,7 @@ fight({
     if (V.wave) { const wx = Math.round(V.wave.x - camX); for (let i = 0; i < 7; i++) drawFlame(wx + i * 5, FLOOR_Y - 3 - (i % 2) * 3, flick(t, i) * (1.2 - i * 0.12)); }
     if (s === 'p0_tell_lunge') { const on = Math.floor(t * 14) % 2; for (let x = 20; x < 460; x += 8) { const k = (470 - x) / 460; rect(ctx, Math.round(x - camX), Math.round(BT.lungeY - Math.sin(k * Math.PI) * 14), 3, 1, ca(C.dcFlame, on ? 0.8 : 0.35)); } glyph(Math.round(28 - camX), BT.lungeY, 'left', ca(C.dcFlame, 0.9)); }
     for (const p of PROPS) {                               // a bucket hums when tipping it would count
-      const hot = F.phase === 1 ? V.burn[p.i] > 0 : (s === 'p0_tell_lunge' || (s === 'p0_lunge' && V.hx > p.x && V.hx - p.x < 150));
+      const hot = F.phase === 1 ? V.burn[p.i] > 0 : (s === 'p0_lunge' && V.hx > p.x && V.hx - p.x < 150);   // the water falls for 0.7 s; his head covers 150 px in half a second
       if (hot && !(p.spent > 0) && !p.locked) softGlow(Math.round(p.x - camX), BT.bucketY, 22, C.uiPossess, 0.2 + 0.14 * Math.sin(t * 9));
     }
   },
@@ -13707,6 +13732,7 @@ room({
   onEnter() {
     const a = (id, on, x) => { const o = actor(id); o.hidden = !on; if (x !== undefined) o.x = x; };
     a('henrik', !!G.done.ch8_henrik, 250); a('parents', !!G.flags.veil, 410); a('erik', !!G.flags.veil, 346); a('pocong', false);
+    ROOMS.ch8_kitchen.gone = 0;
   },
   light: { dark: () => (G.flags.veil ? 0.08 : G.flags.whole ? 0.3 : 0.46), aura: 72, lights: (camX, t) => [[200 - camX, 66, 110, 0.7, 0.3]].concat(G.flags.veil ? [[KT.pantryX - camX, FLOOR_Y - 50, 200, 0.95, 0.3]] : []) },
   live(camX, t) {
@@ -14150,7 +14176,7 @@ room({
     { id: 'bb-window', x: 100, y: 42, text: D8.bbWindow },
     { id: 'bb-babcia', x: 276, y: 104, when: () => !!G.done.ch8_babcia_in, again: () => !G.flags.gifted, scene: () => (G.flags.gifted ? null : 'ch8_gift'), text: D8.bbAfter },
   ],
-  triggers: [{ scene: 'ch8_babcia_in', x0: 0, x1: 480 }, { scene: 'ch8_babcia_look', x0: 150, x1: 480, when: () => !!G.done.ch8_babcia_in }],
+  triggers: [{ scene: 'ch8_epilogue', x0: 0, x1: 480, when: () => !!G.flags.epilogue }, { scene: 'ch8_babcia_in', x0: 0, x1: 480 }, { scene: 'ch8_babcia_look', x0: 150, x1: 480, when: () => !!G.done.ch8_babcia_in }],
 });
 scene('ch8_babcia_in', function* () {
   yield S.say(['He floats through the door.', 'Babcia and Dziadek are at the kitchen table. They are not eating. A pot of water on the stove that they have not gotten around to boiling. They have been sitting like this for a while. The television in the corner is on but neither is watching it.', 'Babcia’s hand is on the table near Dziadek’s. Not holding — but very close.']);
@@ -14201,8 +14227,11 @@ scene('ch8_last_bite', function* () {                      // Henrik tries one. 
   yield S.fade(1, 1.0);
   yield S.wait(0.6);
   ROOMS.ch8_kitchen.gone = 0;
-  enterRoom('ch8_babcia', 'right');
-  yield S.fade(0, 1.0);
+  G.flags.epilogue = true;
+  goRoom('ch8_babcia', 'right');
+});
+scene('ch8_epilogue', function* () {                       // two blocks away, afterwards
+  yield S.wait(1.2);
   yield S.press('ArrowDown', D5.hintStayKitchen);
   yield S.say(['Two blocks away, Babcia is at her own kitchen table. Dziadek beside her. The pot of water has been turned off. They have not made pierogi yet, but they will. Soon.', 'Babcia’s eyes are closed. She is tasting something on the air.', 'BABCIA| "Filipek."', 'Dziadek’s hand tightens on hers.']);
   yield S.wait(1.5);

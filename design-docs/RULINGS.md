@@ -7,7 +7,26 @@ moving, is tagged `DRAFT` in `game/index.html`, and stays a draft until Julia ru
 Every DRAFT line of text in the game lives in one table, `DRAFT_TEXT`, near the top of the script, keyed by
 the ids used below, so a ruling is a one-line edit.
 
-Sprint 54 (issue #148). Last updated: stage 9 (Chapter 8), 2026-11-28.
+Sprint 54 (issue #148). Last updated: stage 10 (whole-game pass), 2026-11-28.
+
+## Start here: the twelve that matter most
+
+Everything below this list is detail. If you rule on nothing else, rule on these.
+
+| # | Row | The question |
+|---|---|---|
+| 1 | A12 | **The eight recipe links are placeholders.** The credits and the notebook link to `https://REPLACE-WITH-RECIPE-SITE-HOME/#…`. I need your eight real addresses (one string each, in `RECIPE_URLS`) |
+| 2 | C3.1 | **The Chapter 3 dedication** now reads "Sandy Dundee". The old line said "Sandy Duncan". It names a real family, so please confirm the spelling you want there |
+| 3 | C8.16 | **What follows the last line.** "Mmmm. That was a perfect last bite." is said exactly; then, as in the old game, Pip steps through, Henrik eats another pierogi, and Babcia says "Filipek." If the line must be the very last words on screen, I move those passages |
+| 4 | C8.7 | **What Babcia and Dziadek call each other** in the last chapter, now that "Jan" and "Marta" are retired: I used "Dziadku" and "Babciu" |
+| 5 | C7.1 | **Why Henrik can see the dead** (he searched for Henrietta and Erik so long that "something in me stayed open… every one of them but mine"). My invention; the spec asked for an answer in Chapter 7 |
+| 6 | C6.1, C8.14 | **The Pocong is sealed in Chapter 6** (as rest, in a jar that glows) and **let out in Chapter 8**, where the old game freed him at once and had him walk away |
+| 7 | C2.5 | **The three-doors sincerity test in Chapter 2 is cut.** The Haldjas fight is now her test of Pip |
+| 8 | C2.1, A11 | **Henrik borrowed Leida's pan** (that is why it is on the ship), and **all three seal containers are from Henrik's galley**: jam jar, pickle jar, oil bottle |
+| 9 | C7.2, C7.7 | **What was cut in Chapter 7** so the finale's answer is only hinted, and whether the card should still say "the fire that guards the forest" now that the Boitatá is evil |
+| 10 | C1.15, C1.16, C1.17, C5.8 | **The new story lines:** Henrik's rule and goal, how Pip died, the parents' photograph, and the mid-game mention of his parents |
+| 11 | C4.1, C4.9 | **Two of Henrik's Chapter 4 lines changed for the dates** ("thirty-one years", "I had a—"), and **the lines with which he teaches the chant** |
+| 12 | C2.12 … C8.19 | **Twenty-one new treats** (three per chapter from Chapter 2 on), each an ordinary sweet of its port |
 
 ## A. Whole game
 
@@ -211,6 +230,7 @@ New text is in `DRAFT_TEXT.ch6`. Old Chapter 6 lines are kept word for word wher
 | C6.13 | Treats (three, all new) | Klepon (lower deck) · Kue lapis (the bench outside the warung) · Pisang goreng (Tirta's table) | Ordinary Indonesian sweets |
 | C6.14 | Gate lines and things to look at | Gates: `gateUp6`, `gateGrove`, `gateWarung`, `gateWarungAfter`. Lower deck: `l6Tarsier`, `l6Porthole`, `l6Valve`, `l6Crate`. Grove: `gvGraves`, `gvChime`, `gvLeaves`. Town: `knBecak`, `knSign`, `knBoat`. Warung: `w6Tirta`, `w6Leaves`, `w6Photo`, `w6Calendar`, `w6Baskets`. Kitchen: `g6Jar`, `g6Drawer`, `g6Chalk` | |
 | C6.15 | Notebook | `dish` "Tirta’s lemper ayam" (the old name); `memory` "A courtyard under hanging lamps. A family of eight wrapping hundreds of lemper for an orphanage." | |
+| C6.16 | One more line reworded (stage 10) | The first line Pip sees through the Pocong's eyes began "The screen darkens at the edges." It now begins "Everything darkens at the edges." | A stage direction inside narration, as C8.3 |
 
 ### C7. Chapter 7, Alter do Chão (stage 8)
 
@@ -270,3 +290,21 @@ New text is in `DRAFT_TEXT.ch8`. Old Chapter 8 lines are kept word for word wher
 | C8.21 | Gate lines and things to look at | Gates: `gatePier`, `gateStreetEnd`, `gateHomeFirst`, `gateBabciaEarly`, `gateBabciaAfter`, `gateBabciaRoom`, `gateDoor2B`, `gateKitchen8`. Street: `stDeli`, `stLaundry`, `stGargoyle`. Hallway: `hlStairs`, `hlNeighbour`, `hlMat`. Kitchen: `ktFridge`, `ktWindow`, `ktPhoto`. Babcia's: `bbPhoto`, `bbTv`, `bbWindow`, `bbAfter` | |
 | C8.22 | Notebook | `dish` "Babcia’s pierogi"; `memory` "A kitchen table with every chair filled. Babcia’s hands over small hands, showing the fold." | |
 
+## D. Whole-game pass (stage 10)
+
+| # | What | Built as | Why |
+|---|---|---|---|
+| D1 | After a fight is won | The scene that follows it now belongs to the fight's room and plays a beat after the win, or the next time the player stands free in that room. Leaving the room, quitting or reloading cannot lose it | It used to be a timer; a reload in that second would have left a chapter unable to go on |
+| D2 | The very end | The last passage (Babcia, two blocks away) is its own scene in her kitchen, so a reload after the last line picks up there | Same reason |
+| D3 | Chapter 5, the first thud | It comes when Pip takes a few steps after Iris has gone, not on a clock | A clock that restarted each time the room was entered could be dodged for ever |
+| D4 | Finishing the game | The save is cleared when the credits open; the title then offers Play, from the beginning | There is nowhere to continue to |
+| D5 | Debug switches | None. The old game's `?dev=1`, `?debug=`, `DEBUG_WARP` and Shift+Minus were not carried over; `tools/check.py` fails if one appears | The spec's checklist |
+| D6 | The archive | `archive/game-v1/index.html` is in the repo and nothing on the site links to it | The spec's checklist |
+| D7 | In a fight | Pip cannot walk out of the room while a fight is on, nor in the beat before the scene that follows it. Nothing can be looked at in that beat either | The review found six fights (Chapters 2 to 7) whose left edge led out of the room in the middle of the fight |
+| D8 | Saves | A save made as Pip leaves a room is already in the room he is going to. "Back to the title" in the middle of a scene keeps the last save, not half a scene | Either could strand a player after Continue |
+| D9 | The title | Only the menu's items answer to a click. A click elsewhere on the picture does nothing | A stray click could pick the highlighted item, and that item could be "Start over" |
+| D10 | The Chapter I card | It goes on by itself after four seconds, and the hint line says what skips it | It has no hand-off to read, so nothing said what to press |
+| D11 | Music on iPhone and iPad | The music now stops on a timer of its own | Silence relied on the volume, which iOS ignores. **Not tested on a device** |
+| D12 | The Boitatá's buckets | A bucket hums only while tipping it would really count (his head is close), not through the whole tell | Tipping at the start of the hum always missed |
+| D13 | Small ones | The Shadow's ↑ prompt no longer sticks after a retry. The hurt flicker and the web's slowness cannot outlive a fight. Each foreshadow shows again after Restart Chapter. The Shuck barks once whatever the frame rate | |
+| D14 | The independent review | A second reader went through the engine and all eight chapters for things the walk cannot see and reported 14. All 14 are fixed (D1 to D13). The walk now also leans on the edge of every fight, checks every save made on the way out of a room, and checks that no save is left after the credits | The spec's "correctness review of the full file" |

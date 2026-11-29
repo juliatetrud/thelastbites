@@ -17,7 +17,25 @@ addendum at its end), not from memory. Update this file after every stage.
 | 7 | Chapter 6, Kolonodale | **Done** 2026-11-28 |
 | 8 | Chapter 7, Alter do Chão | **Done** 2026-11-28 |
 | 9 | Chapter 8, Greenpoint | **Done** 2026-11-28 |
-| 10 | Whole-game pass | Next |
+| 10 | Whole-game pass | **Done** 2026-11-28 |
+
+**The build is finished and waiting for Julia's playthrough in a browser.** Nothing here has been seen on a real screen or a phone.
+
+## Stage 10: what was done
+- Walked title → credits in both modes; no debug switch exists; the archive is not linked; the locked last line is exact.
+- An independent review of the engine and all chapters found 14 defects the walk could not see; all are fixed (RULINGS D1 to D14):
+  no leaving a room in a fight or in the beat after one (`afterOwed()`), after-fight scenes and the epilogue survive a reload,
+  `saveGame()` saves the room Pip is on his way to and nothing once the credits are up, Back to the title mid-scene does not save,
+  the title ignores stray clicks, music stops on its own timer (iOS), the Chapter I card goes on by itself.
+- The walk bot now also: leans on the left edge in every fight, checks each save made on the way out of a room, checks no save is
+  left after the credits, quits and continues in the beat after a fight. Removing either of the first two fixes makes it fail.
+- RULINGS.md opens with "Start here: the twelve that matter most".
+
+### Not checked (needs Julia, in a browser)
+- How anything looks or feels on a real screen: pacing, fight difficulty, whether tells read, text size, the touch buttons.
+- Sound and music, on any device. The iOS music fix (D11) is untested.
+- A true page reload in the middle of things (the walk tests quit-and-Continue, which shares the save but not a fresh page).
+- The eight recipe links are placeholders (A12).
 
 ## Stage 9: what was done
 - Chapter 8: rooms `ch8_street`, `ch8_hall`, `ch8_kitchen` (the fight and everything after), `ch8_babcia`; fight `shadow` (answers
@@ -190,6 +208,12 @@ A part file may hold `@@GALLERY drawHenrik drawLeida@@` (gallery drawings, with 
 - **Art kit (section 4):** `PAL.ship`, `kitInterior(g, x0, x1, PAL, {cover: paper|panel|plate, floor: boards|plates|tiles, seed, wear})`,
   `kitPipe, kitDownpipe, kitValve, kitPorthole, kitSconce, kitNiche, kitCrate, kitDoor, kitFrame, kitShelf, kitRunner, kitWeb,
   kitDrape, kitRing, kitDisc, kitFloorFade, drawFlame, flick, softGlow, glyph, drawTreat, drawJar`.
+
+## Added in stage 10
+- `afterOwed()`: the after-scene of a fight won in this room that has not played yet. While it is owed, `edgeTick` and
+  `lookables` hold still, and `afterFightTick` plays it once the player is free.
+- `saveGame()` writes `TRANS.to` as the room while a fade-out is under way, and does nothing in the credits.
+- A chapter card without a `handoff` closes itself after 4 s.
 
 ## Open DRAFT items
 All in `design-docs/RULINGS.md`.

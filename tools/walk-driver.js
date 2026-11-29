@@ -13,14 +13,20 @@
    meal is not in the notebook; a retry slower than two seconds; a save that does not resume. */
 
 const DT = 1 / 30;
-const WALK = { frames: 0, edges: {}, rooms: {}, epoch: {}, doors: {}, looked: 0, taken: 0, possessed: 0, retries: 0, seals: 0, saves: 0, notes: [], gentle: false, sinceProgress: 0, sig: '' };
+const WALK = { frames: 0, edges: {}, rooms: {}, epoch: {}, doors: {}, looked: 0, taken: 0, wayOut: 0, held: 0, requit: {}, possessed: 0, retries: 0, seals: 0, saves: 0, notes: [], gentle: false, sinceProgress: 0, sig: '' };
 
 function tick(n) {
   for (let i = 0; i < (n || 1); i++) {
     advanceTimers(DT * 1000);
+    const inScene = UI.mode === 'play' && !!RUN.it;
     update(DT);
     render(NOW);
     WALK.frames++;
+    if (inScene && !RUN.it && UI.mode === 'play' && TRANS.on && !TRANS.swapped) {   // a scene has just ended by sending Pip elsewhere
+      const d = readSave();
+      if (!d || d.g.room !== TRANS.to) throw new Error('A scene ended on the way to ' + TRANS.to + ', but the save is in ' + (d ? d.g.room : 'no room'));
+      WALK.wayOut++;
+    }
     if (UI.mode === 'play' && ROOM) {
       if (!isFinite(pip.x) || pip.x < ROOM.minX - 60 || pip.x > ROOM.maxX + 60) throw new Error('Pip is lost: x = ' + pip.x + ' in room ' + ROOM.id);
       if (!isFinite(pip.float.altitude) || pip.float.altitude < 0 || pip.float.altitude > FLOAT_MAX_ALT + 1) throw new Error('Pip’s altitude is ' + pip.float.altitude + ' in room ' + ROOM.id);
@@ -37,12 +43,20 @@ function where() {
 /* ---- fights ---- */
 const FOUGHT = {};
 function driveFight() {
-  const id = F.def.id, st = FOUGHT[id] || (FOUGHT[id] = { t: 0, retried: false, resumed: false, props: false, cheats: 0, sinceCheat: 0 });
+  const id = F.def.id, st = FOUGHT[id] || (FOUGHT[id] = { t: 0, retried: false, resumed: false, props: false, edge: false, cheats: 0, sinceCheat: 0 });
   if (typeof F.def.cheat !== 'function') throw new Error('Fight ' + id + ' has no cheat() for the walk to win it with');
   st.t += DT;
   if (st.t > 400) throw new Error('Fight ' + id + ' ran for 400 seconds without ending (' + where() + ')');
   if (F.retry) return;
   if (!/^p\d/.test(F.state)) return;                       // entrances, tangles and exits play themselves
+  if (!st.edge) {                                          // once: lean on the arena's left end. Nobody walks out of a fight
+    st.edge = true;
+    const room = ROOM.id;
+    pip.x = F.def.arena.minX; keysHeld.ArrowLeft = true; tick(20); keysHeld.ArrowLeft = false;
+    if (ROOM.id !== room || TRANS.on) throw new Error('Pip walked out of fight ' + id + ' through the left of ' + room);
+    WALK.held++;
+    return;
+  }
   if (!WALK.gentle && !st.props) {                         // once: slip into every prop in the arena, trick it, slip out
     st.props = true;
     for (const p of PROPS.slice()) {
@@ -156,7 +170,7 @@ function chores() {                                        // look at everything
     tick(50); settle();
   }
   for (const p of (room.props || []).slice()) {
-    if (ROOM !== room || UI.mode !== 'play') return;
+    if (ROOM !== room || UI.mode !== 'play' || afterOwed()) return;   // in the beat after a fight nothing answers; the main loop waits it out
     if (p.when && !p.when()) continue;
     const more = p.again && p.again();
     if (G.seen[p.id] && !more && !p.go) continue;
@@ -164,13 +178,13 @@ function chores() {                                        // look at everything
     WALK.epoch[room.id + p.id] = WALK.sig;
     for (let k = 0; k < 4 && Math.abs(pip.x - p.x) > 20; k++) {   // a scene on the way stops Pip short; he carries on after it
       walkTo(p.x); settle();
-      if (ROOM !== room || UI.mode !== 'play' || !isFree()) return;
+      if (ROOM !== room || UI.mode !== 'play' || !isFree() || afterOwed()) return;   // a fight on the way, and won: the main loop waits out the beat after it
     }
     if (Math.abs(pip.x - p.x) > 20) continue;              // something still stands in the way; he will be back
     onKey(p.down ? 'ArrowDown' : 'ArrowUp');
     if (p.go) { settle(); if (ROOM !== room) { WALK.doors[room.id + ':' + p.id] = true; return; } continue; }
     if (POSS.prop) { onKey('Space'); tick(10); if (POSS.prop) onKey('ArrowDown'); settle(); WALK.notes.push('In ' + room.id + ', looking at ' + p.id + ' slipped into a prop first'); continue; }
-    if (!dialogue.active && !RUN.it) throw new Error('Looking at ' + p.id + ' in ' + room.id + ' did nothing (' + where() + '; free ' + isFree() + ', gentle ' + WALK.gentle + ')');
+    if (!dialogue.active && !RUN.it) throw new Error('Looking at ' + p.id + ' in ' + room.id + ' did nothing (' + where() + '; free ' + isFree() + ', gentle ' + WALK.gentle + ', fight on ' + F.on + ' ' + F.state + ', after owed ' + afterOwed() + ', seen ' + !!G.seen[p.id] + ')');
     WALK.looked++;
     settle();
   }
@@ -198,9 +212,22 @@ function playThrough() {
     if (UI.mode !== 'play') return;
     const sig = progressSig();
     if (sig !== WALK.sig) { WALK.sig = sig; WALK.sinceProgress = 0; for (const k in tries) delete tries[k]; }
-    if (++WALK.sinceProgress > 60) throw new Error('No progress after 60 moves (' + where() + '; flags ' + JSON.stringify(G.flags) + ')');
+    if (++WALK.sinceProgress > 60) throw new Error('No progress after 60 moves (' + where() + '; done ' + Object.keys(G.done).filter(k => k.indexOf('ch' + G.chapter) === 0 || k.indexOf('fight') === 0).join(',') + '; free ' + isFree() + '; flags ' + JSON.stringify(G.flags).slice(-260) + ')');
     const room = ROOM;
     WALK.rooms[room.id] = (WALK.rooms[room.id] || 0) + 1;
+    if (afterOwed()) {                                     // a won fight's after-scene is about to play here: stand still for it
+      const sc = afterOwed();
+      if (!WALK.gentle && !WALK.requit[sc]) {              // once per fight: quit to the title in that beat and come back. The scene must still be owed, and play
+        WALK.requit[sc] = true;
+        showTitle(); titleContinue();
+        if (UI.mode !== 'play' || ROOM !== room || afterOwed() !== sc) throw new Error('Quitting in the beat after a fight lost its scene ' + sc + ' (' + where() + ')');
+        tick(60); settle();
+        if (!G.done[sc]) throw new Error('After a quit and Continue, ' + sc + ' did not play (' + where() + ')');
+        WALK.saves++;
+        continue;
+      }
+      tick(40); continue;
+    }
     chores();
     settle();
     if (UI.mode !== 'play' || ROOM !== room) continue;
@@ -293,6 +320,7 @@ function fullRun(gentle) {
   }
   onKey('Space');                                          // back to the title from the last card
   if (UI.mode !== 'title') throw new Error('The last card did not return to the title');
+  if (built >= 8 && readSave()) throw new Error('Finishing the game left a save behind: Continue would lead nowhere');
 }
 
 if (CHAPTERS.length === 1) throw new Error('No chapter is built');
@@ -302,5 +330,6 @@ fullRun(true);
 print('WALK OK');
 print('  chapters built: ' + (CHAPTERS.length - 1) + ' · rooms: ' + first.rooms + ' · scenes: ' + Object.keys(SCENES).length + ' · fights: ' + Object.keys(FIGHTS).length);
 print('  looked at ' + WALK.looked + ' things · took ' + WALK.taken + ' treats · possessed ' + WALK.possessed + ' props · ' + WALK.retries + ' retries timed · ' + WALK.saves + ' save resumes');
+print('  ' + WALK.held + ' fights leaned on at the edge · ' + WALK.wayOut + ' saves checked on the way out of a room');
 print('  normal run: ' + (first.frames * DT / 60).toFixed(1) + ' game-minutes at the bot’s pace · gentle run: ' + ((WALK.frames - first.frames) * DT / 60).toFixed(1) + ' · ' + DRAW_CALLS + ' draw calls checked');
 for (const n of WALK.notes) print('  note: ' + n);

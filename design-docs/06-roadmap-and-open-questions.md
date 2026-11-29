@@ -4,7 +4,7 @@ What we know we want to build, and what we still need to decide.
 
 ---
 
-> **2026-11-28 — full rebuild under way (Sprint 54).** The game is being rewritten from title to credits with a creature fight in every chapter. Progress: `game/REBUILD-PROGRESS.md`. Open rulings: `design-docs/RULINGS.md`. The decisions are the last rows of the Decisions Log below. Roadmap text older than this date describes the retired design.
+> **2026-11-28 — full rebuild built, awaiting Julia's playthrough (Sprint 54).** The game has been rewritten from title to credits with a creature fight in every chapter; all eight chapters are in `game/index.html` and pass the headless walk. It has not yet been played in a browser. Progress: `game/REBUILD-PROGRESS.md`. Open rulings: `design-docs/RULINGS.md`. The decisions are the last rows of the Decisions Log below. Roadmap text older than this date describes the retired design.
 
 ## Status as of Latest Design Session
 

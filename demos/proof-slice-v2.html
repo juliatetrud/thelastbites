@@ -408,6 +408,13 @@
 <audio id="bg-music-b" loop preload="auto"></audio>
 
 <div id="slice-bar">
+  <span class="slice-group">
+    <button type="button" id="btn-restart">Restart · R</button>
+  </span>
+  <span class="slice-group">
+    <button type="button" id="btn-light"></button>
+  </span>
+  <span id="slice-fps" aria-live="off"></span>
 </div>
 <div id="slice-error" role="alert" hidden></div>
 
@@ -434,7 +441,7 @@
   </div>
 </div>
 
-<div id="slice-hint">← → move · hold Space to float</div>
+<div id="slice-hint">← → move · hold Space to float · L: lighting · R: restart</div>
 
 <!-- game/index.html:1246-1253 and :1256 — the game's touch controls, verbatim. The notebook and
      pause buttons (:1254-1255) are left out: the slice has neither. -->
@@ -1650,23 +1657,711 @@ function initTouchControls() {
 }
 
 
+
 /* =====================================================================
-   STAGE 1 SCAFFOLD — the copied Pip in an empty stand-in room.
-   He walks and floats and the strength meter shows. No art, no spider, no fight yet.
+   4. NEW TOKENS — proposals
+   Colours the slice needs that the game's C table does not have. They are added to the
+   copied table here, so the draw code below names tokens and never a raw colour.
+   Each is a proposal for the Decisions Log, not yet canon (design-docs/13, rule 4).
+   Shadows lean blue-violet, highlights lean yellow; warm is kept for flame, the stairwell
+   up from the kitchen, and the echo register.
    ===================================================================== */
-function sliceResize() {                         // the largest whole multiple of 480×270 that fits, in device pixels
-  const wrap = document.getElementById('game-wrap'), dpr = window.devicePixelRatio || 1;
-  const n = Math.max(1, Math.floor(Math.min(wrap.clientWidth * dpr / W, wrap.clientHeight * dpr / H)));
-  const g = document.getElementById('game');
-  g.style.width = (W * n / dpr) + 'px';
-  g.style.height = (H * n / dpr) + 'px';
+Object.assign(C, {
+  // painted iron: five steps and a rim light
+  dcIron0: '#0c1020', dcIron1: '#141a30', dcIron2: '#1e2540', dcIron3: '#2a3352', dcIron4: '#3a4568', dcIronHi: '#56648a',
+  // faded wallpaper: three steps, a motif and the pale back of a curled strip
+  dcPaper0: '#1a1c36', dcPaper1: '#24274a', dcPaper2: '#2e325c', dcPaperMotif: '#3a3f70', dcPaperPeel: '#565c8c',
+  // floor boards
+  dcBoard0: '#0a0c18', dcBoard1: '#12162a', dcBoard2: '#1a1f38', dcBoardHi: '#262c4a',
+  // the runner's shadow side (the game's runner tokens do the rest)
+  dcRunnerShade: '#3a1a2c',
+  // pipework extras
+  dcPipeDark: '#1c2436', dcRivet: '#6a7896',
+  // night sea through the portholes
+  dcSea0: '#0c1830', dcSea1: '#16284a', dcSeaGlint: '#6a8ab8',
+  // light: moon, flame, silk, glass, and the dark itself
+  dcMoon: '#9cb4e8', dcWarm: '#ffb450', dcFlame: '#ffc030', dcFlameTip: '#ffffa0', dcWax: '#ddd8c0',
+  dcSilk: '#c8d7eb', dcGlass: '#c8dcff', dcDark: '#04060c',
+  // the echo register (docs 08: "warm-amber translucent #ffc868 at low alpha")
+  echoAmber: '#ffc868', echoDeep: '#e89a30', echoCore: '#ffd65c', echoHi: '#fff0b0', echoEye: '#fffabe',
+});
+
+/* A token at an alpha. Draw code asks for colour through this or through C directly. */
+const _caCache = new Map();
+function ca(hex, a) {
+  a = Math.max(0, Math.min(1, Math.round(a * 50) / 50));
+  const key = hex + a;
+  let v = _caCache.get(key);
+  if (!v) {
+    const n = parseInt(hex.slice(1), 16);
+    v = 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
+    _caCache.set(key, v);
+  }
+  return v;
 }
-function sliceLoop(timestamp) {
-  requestAnimationFrame(sliceLoop);
-  if (lastTimestamp === null) lastTimestamp = timestamp;
-  const dt = Math.min((timestamp - lastTimestamp) / 1000, 0.1);
-  lastTimestamp = timestamp;
-  {
+/* A repeatable random stream, so the corridor's wear is the same on every load. */
+function mulberry(seed) {
+  let a = seed >>> 0;
+  return function () {
+    a = (a + 0x6D2B79F5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/* =====================================================================
+   5. ART — CORRIDOR v2
+   The dark corridor with the same layout and beats as the game's (working sconce at 240,
+   fallen sconce and glass at 420, candles at 148 / 510 / 802, service portholes at 310 and
+   660, stairwell glow at 880), redrawn at high detail, with a pipe junction beyond it for the
+   fight. Everything that does not move is painted once into four layers that scroll at
+   different speeds; flame, dust, drips and the darkness are drawn every frame.
+
+     far   0.35×  night sea, seen only through the portholes
+     deep  0.75×  the junction's back wall and her great web
+     wall  1×     the plane Pip walks on
+     fore  1.25×  cobweb and chains hanging near the camera
+     near  1.6×   dark shapes along the bottom edge
+   ===================================================================== */
+const V2_ROOM_W = 1440, ARENA_X = 960;
+const V2_PIP_MIN = 30, V2_PIP_MAX = 1396;
+/* Three lightings to judge the art under (L key). The first is the spec's, and the default. */
+const V2_LIGHTS = [
+  { dark: 0.80, aura: 55, label: 'DARK 80% (spec)' },       // the spec's figures: 80% black, 55 px aura
+  { dark: 0.65, aura: 72, label: 'DARK 65% (game now)' },   // where the game has been since Sprint 50 (:10930, :1296)
+  { dark: 0,    aura: 55, label: 'LIT' },                   // no darkness, as after the game's lights-on puzzle: the art itself
+];
+const FAR_F = 0.35, DEEP_F = 0.75, FORE_F = 1.25, NEAR_F = 1.6;
+const SCONCE_X = 240, GLASS_X = 420, STAIR_X = 880;
+const CANDLES = [148, 510, 802];
+const PORTHOLES = [{ x: 310, y: 72, r: 9 }, { x: 660, y: 72, r: 9 }];
+const VENT = { x: 1410, y: 150, w: 26, h: 28 };
+const ART = { deep: null, wall: null, fore: null, near: null, sea: null, dark: null, darkCtx: null };
+
+function artLayer(w, h) {
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  return c;
+}
+
+/* One faded wallpaper flower, 5×7. */
+function artMotif(g, x, y, col) {
+  rect(g, x + 2, y, 1, 1, col);     rect(g, x + 1, y + 1, 3, 1, col);
+  rect(g, x, y + 2, 2, 1, col);     rect(g, x + 3, y + 2, 2, 1, col);
+  rect(g, x + 1, y + 3, 3, 1, col); rect(g, x + 2, y + 4, 1, 2, col);
+  rect(g, x + 1, y + 6, 1, 1, col); rect(g, x + 3, y + 6, 1, 1, col);
+}
+
+/* A corner cobweb: spokes from (x, y) and three sagging rings. dir is 1 (opens right) or -1. */
+function artWeb(g, x, y, s, dir, a) {
+  g.strokeStyle = ca(C.dcSilk, a); g.lineWidth = 1;
+  for (let i = 0; i <= 4; i++) {
+    const ang = (i / 4) * (Math.PI / 2);
+    g.beginPath(); g.moveTo(x + 0.5, y + 0.5);
+    g.lineTo(x + 0.5 + Math.cos(ang) * s * dir, y + 0.5 + Math.sin(ang) * s);
+    g.stroke();
+  }
+  for (let k = 1; k <= 3; k++) {
+    const rr = s * k / 3.4;
+    g.beginPath();
+    for (let i = 0; i <= 4; i++) {
+      const ang = (i / 4) * (Math.PI / 2), sag = i % 4 ? 0.9 : 1;
+      const xx = x + 0.5 + Math.cos(ang) * rr * sag * dir, yy = y + 0.5 + Math.sin(ang) * rr * sag;
+      if (i) g.lineTo(xx, yy); else g.moveTo(xx, yy);
+    }
+    g.stroke();
+  }
+}
+
+/* A hanging sheet of old web: sagging strands and the tatters below them. */
+function artDrape(g, x, y, w, h, a) {
+  g.strokeStyle = ca(C.dcSilk, a); g.lineWidth = 1;
+  for (let k = 0; k < 3; k++) {
+    g.beginPath(); g.moveTo(x, y + 0.5);
+    g.quadraticCurveTo(x + w / 2, y + h * (0.6 + k * 0.35), x + w, y + 0.5);
+    g.stroke();
+  }
+  for (let i = 1; i < 6; i++) {
+    const xx = Math.round(x + w * i / 6) + 0.5, u = i / 6, dip = 4 * u * (1 - u) * h;
+    g.beginPath(); g.moveTo(xx, y); g.lineTo(xx, y + dip * 0.9); g.stroke();
+  }
+}
+
+/* A riveted ring, shaded from the top left: brass for the portholes, iron for the hatch. */
+function artRing(g, cx, cy, r, hi, mid, lo) {
+  for (let dy = -r - 2; dy <= r + 2; dy++) for (let dx = -r - 2; dx <= r + 2; dx++) {
+    const d = Math.sqrt(dx * dx + dy * dy);
+    if (d >= r - 2.5 && d < r + 0.5) px(g, cx + dx, cy + dy, dx + dy < -r / 3 ? hi : dx + dy > r / 2 ? lo : mid);
+    else if (d >= r + 0.5 && d < r + 1.5) px(g, cx + dx, cy + dy, C.dcIron0);
+  }
+}
+
+/* The far layer: a strip of night sea, shown through each porthole. */
+function artSea(g) {
+  rect(g, 0, 0, 64, 6, C.dcSea0); rect(g, 0, 6, 64, 8, C.dcSea1);
+  for (let i = 0; i < 9; i++) px(g, (i * 23) % 64, (i * 3) % 5, C.dcSeaGlint);                           // stars
+  for (let i = 0; i < 14; i++) rect(g, (i * 17) % 60, 7 + (i * 3) % 6, 2 + i % 3, 1, C.dcSeaGlint);      // the moon on the water
+}
+
+/* The deep layer: the junction's back wall, far pipes, a round hatch, and her great web. */
+function artDeep(g) {
+  rect(g, 0, 0, 1210, 270, C.dcIron0);
+  for (let x = 640; x < 1210; x += 70) {                                    // bulkhead plates
+    rect(g, x, 0, 70, 180, C.dcIron1); rect(g, x, 0, 1, 180, C.dcIron0); rect(g, x + 1, 0, 1, 180, C.dcIron2);
+    for (let y = 8; y < 180; y += 14) px(g, x + 4, y, C.dcIron3);
+  }
+  for (const y of [56, 118]) { rect(g, 640, y, 570, 1, C.dcIron0); rect(g, 640, y + 1, 570, 1, C.dcIron2); }
+  for (let dy = -27; dy <= 27; dy++) for (let dx = -27; dx <= 27; dx++) {   // the hatch door
+    if (dx * dx + dy * dy < 27 * 27) px(g, 1090 + dx, 104 + dy, C.dcIron1);
+  }
+  artRing(g, 1090, 104, 29, C.dcIron3, C.dcIron2, C.dcIron0);
+  rect(g, 1076, 103, 28, 2, C.dcIron3); rect(g, 1089, 90, 2, 28, C.dcIron3);    // its wheel
+  for (const [y, h] of [[34, 5], [70, 3], [142, 6]]) {                      // far pipes
+    rect(g, 640, y, 570, h, C.dcPipeDark); rect(g, 640, y, 570, 1, C.pipeJoint);
+  }
+  for (const x of [700, 838, 1150]) { rect(g, x, 0, 4, 180, C.dcPipeDark); rect(g, x, 0, 1, 180, C.pipeJoint); }
+  g.strokeStyle = ca(C.dcSilk, 0.13); g.lineWidth = 1;                      // her great web, hung across the back
+  const wx = 960.5, wy = 92.5;
+  for (let i = 0; i < 14; i++) {
+    const a = i * Math.PI * 2 / 14 + 0.1;
+    g.beginPath(); g.moveTo(wx, wy); g.lineTo(wx + Math.cos(a) * 150, wy + Math.sin(a) * 110); g.stroke();
+  }
+  for (let k = 1; k <= 8; k++) {
+    g.beginPath();
+    for (let i = 0; i <= 14; i++) {
+      const a = i * Math.PI * 2 / 14 + 0.1, rr = k * 13 * (i % 2 ? 0.93 : 1);
+      const xx = wx + Math.cos(a) * rr * 1.25, yy = wy + Math.sin(a) * rr * 0.95;
+      if (i) g.lineTo(xx, yy); else g.moveTo(xx, yy);
+    }
+    g.stroke();
+  }
+}
+
+/* The wall layer: everything on the plane Pip walks on. */
+function artWall(g) {
+  const r = mulberry(646);
+  const X1 = ARENA_X - 8;                       // 952: the corridor wall ends at the bulkhead rib
+
+  // ---- ceiling and cornice ----
+  rect(g, 0, 0, X1, 20, C.dcIron0);
+  for (let x = 0; x < X1; x += 96) { rect(g, x, 0, 6, 20, C.dcIron1); rect(g, x, 0, 1, 20, C.dcIron2); }
+  rect(g, 0, 15, X1, 2, C.dcIron1);
+  for (let x = 24; x < X1; x += 48) rect(g, x, 12, 2, 5, C.dcIron2);
+  rect(g, 0, 20, X1, 1, C.dcIron4); rect(g, 0, 21, X1, 2, C.dcIron2); rect(g, 0, 23, X1, 1, C.dcIron0);
+  for (let x = 6; x < X1; x += 12) { px(g, x, 21, C.dcIronHi); px(g, x + 1, 22, C.dcIron0); }
+
+  // ---- wallpaper, in 48 px strips ----
+  for (let sx = 0; sx < X1; sx += 48) {
+    const w = Math.min(48, X1 - sx), strip = sx / 48;
+    rect(g, sx, 24, w, 96, C.dcPaper1);
+    rect(g, sx, 24, 2, 96, C.dcPaper0);
+    rect(g, sx + w - 1, 24, 1, 96, C.dcPaper2);
+    for (let row = 0; row < 6; row++) {
+      for (const mx of (row + strip) % 2 ? [10, 34] : [22]) {
+        if (r() < 0.16) continue;                                            // some flowers have faded away
+        artMotif(g, sx + mx, 28 + row * 16, r() < 0.3 ? C.dcPaper2 : C.dcPaperMotif);
+      }
+    }
+  }
+  for (let i = 0; i < 26; i++) {                                             // water stains under the pipe
+    const x = Math.floor(r() * X1), len = 14 + Math.floor(r() * 56), w = 1 + Math.floor(r() * 2);
+    rect(g, x, 36, w, len, ca(C.dcIron0, 0.3));
+    rect(g, x, 36 + len, 1, 3, ca(C.dcIron0, 0.18));
+  }
+  for (let sx = 48; sx < X1; sx += 48) {                                     // seams that have let go, more of them further in
+    if (r() > 0.25 + sx / 1400) continue;
+    const top = r() < 0.5, h = 18 + Math.floor(r() * 26), w = 7 + Math.floor(r() * 7);
+    const y0 = top ? 24 : 120 - h;
+    for (let j = 0; j < h; j++) {
+      const u = top ? 1 - j / h : j / h;
+      const ww = Math.max(1, Math.round(w * u + (r() - 0.5) * 2));
+      rect(g, sx - ww, y0 + j, ww * 2, 1, C.dcIron2);                        // bare plate
+      px(g, sx - ww, y0 + j, C.dcIron0);                                     // shadow under the lifted edge
+      px(g, sx + ww - 1, y0 + j, C.dcPaperPeel);                             // the curl, catching light
+      if (j % 3 === 0) px(g, sx + ww, y0 + j, C.dcPaperPeel);
+    }
+    px(g, sx - 2, y0 + (top ? 4 : h - 5), C.dcIronHi);
+    px(g, sx + 2, y0 + (top ? 10 : h - 11), C.dcIronHi);
+  }
+
+  // ---- dado rail, boarded wainscot, baseboard ----
+  rect(g, 0, 120, X1, 1, C.dcIron4); rect(g, 0, 121, X1, 2, C.dcIron3); rect(g, 0, 123, X1, 1, C.dcIron0);
+  rect(g, 0, 124, X1, 44, C.dcIron2);
+  for (let x = 0; x < X1; x += 12) { rect(g, x, 124, 1, 44, C.dcIron1); rect(g, x + 1, 124, 1, 44, C.dcIron3); }
+  for (let i = 0; i < 70; i++) {
+    const x = Math.floor(r() * X1), y = 128 + Math.floor(r() * 38);
+    rect(g, x, y, 2 + Math.floor(r() * 5), 1, r() < 0.5 ? C.dcIron3 : C.dcIron1);
+  }
+  rect(g, 0, 158, X1, 10, ca(C.dcIron0, 0.35));                              // years of boots
+  rect(g, 0, 168, X1, 12, C.dcIron1);
+  rect(g, 0, 168, X1, 1, C.dcIron4); rect(g, 0, 169, X1, 1, C.dcIron3); rect(g, 0, 178, X1, 2, C.dcIron0);
+
+  // ---- floor boards ----
+  rect(g, 0, 180, X1 + 16, 90, C.dcBoard1);
+  for (let row = 0; row < 10; row++) {
+    const y = 180 + row * 9;
+    rect(g, 0, y + 8, X1 + 16, 1, C.dcBoard0);
+    for (let x = (row * 37) % 64; x < X1 + 16; x += 64) {
+      rect(g, x, y, 1, 8, C.dcBoard0);
+      px(g, x + 2, y + 2, C.dcBoardHi); px(g, x - 2, y + 5, C.dcBoardHi);    // nail heads
+    }
+    for (let i = 0; i < 30; i++) {
+      const x = Math.floor(r() * (X1 + 16));
+      rect(g, x, y + 1 + Math.floor(r() * 6), 3 + Math.floor(r() * 9), 1, r() < 0.5 ? C.dcBoard2 : C.dcBoard0);
+    }
+  }
+  rect(g, 0, 180, X1 + 16, 1, C.dcBoardHi);                                  // the floor line, where light catches
+
+  // ---- the worn runner ----
+  const RX0 = 30, RX1 = 930, RY = 188, RH = 28;
+  rect(g, RX0, RY, RX1 - RX0, RH, C.runner);
+  rect(g, RX0, RY, RX1 - RX0, 2, C.runnerEdge); rect(g, RX0, RY + RH - 2, RX1 - RX0, 2, C.runnerEdge);
+  rect(g, RX0, RY + 3, RX1 - RX0, 1, C.dcRunnerShade); rect(g, RX0, RY + RH - 4, RX1 - RX0, 1, C.dcRunnerShade);
+  for (let x = RX0 + 12; x < RX1 - 8; x += 32) {                             // woven diamonds
+    rect(g, x + 3, RY + 11, 1, 1, C.runnerMotif); rect(g, x + 2, RY + 12, 3, 1, C.runnerMotif);
+    rect(g, x + 1, RY + 13, 5, 1, C.runnerMotif); rect(g, x, RY + 14, 7, 1, C.runnerMotif);
+    rect(g, x + 1, RY + 15, 5, 1, C.runnerMotif); rect(g, x + 2, RY + 16, 3, 1, C.runnerMotif);
+    rect(g, x + 3, RY + 17, 1, 1, C.runnerMotif);
+    px(g, x + 3, RY + 14, C.runner);
+    px(g, x + 19, RY + 8, C.dcRunnerShade); px(g, x + 19, RY + 20, C.dcRunnerShade);
+  }
+  for (let i = 0; i < 520; i++) {                                            // threadbare along the walking line
+    const x = RX0 + Math.floor(r() * (RX1 - RX0)), y = RY + 6 + Math.floor((r() + r()) * 8);
+    rect(g, x, y, 1 + Math.floor(r() * 3), 1, r() < 0.7 ? C.dcRunnerShade : C.dcBoard2);
+  }
+  for (let y = RY; y < RY + RH; y += 2) rect(g, RX1, y, 2 + Math.floor(r() * 4), 1, C.runnerEdge);   // frayed end
+
+  // ---- overhead pipes: a main run with flanges and rivets, a thinner one, two downpipes ----
+  rect(g, 0, 28, X1, 7, C.pipe); rect(g, 0, 28, X1, 1, C.pipeHi); rect(g, 0, 33, X1, 1, C.pipeJoint); rect(g, 0, 34, X1, 1, C.dcPipeDark);
+  for (let x = 60; x < X1; x += 150) {
+    rect(g, x - 3, 26, 7, 11, C.pipeJoint); rect(g, x - 3, 26, 7, 1, C.pipeHi);
+    px(g, x - 2, 28, C.dcRivet); px(g, x + 2, 28, C.dcRivet); px(g, x - 2, 34, C.dcRivet); px(g, x + 2, 34, C.dcRivet);
+    rect(g, x + 74, 20, 2, 8, C.dcIron3);                                    // hanger
+  }
+  for (let i = 0; i < 40; i++) px(g, Math.floor(r() * X1), 35, ca(C.dcMoon, 0.55));   // condensation
+  rect(g, 200, 40, 560, 3, C.pipe); rect(g, 200, 40, 560, 1, C.pipeHi); rect(g, 200, 42, 560, 1, C.dcPipeDark);
+  rect(g, 200, 24, 3, 17, C.pipe); rect(g, 757, 24, 3, 17, C.pipe);
+  for (let x = 260; x < 760; x += 100) rect(g, x, 39, 3, 5, C.pipeJoint);
+  rect(g, 299, 35, 3, 6, C.pipeJoint);                                       // valve wheel
+  rect(g, 296, 41, 9, 1, C.valve); rect(g, 294, 42, 2, 5, C.valve); rect(g, 305, 42, 2, 5, C.valve); rect(g, 296, 47, 9, 1, C.valve);
+  rect(g, 300, 42, 1, 5, C.valve); rect(g, 296, 44, 9, 1, C.valve); px(g, 300, 44, C.frameCorner);
+  for (const x of [96, 560]) {
+    rect(g, x, 35, 5, 133, C.pipe); rect(g, x, 35, 1, 133, C.pipeHi); rect(g, x + 4, 35, 1, 133, C.dcPipeDark);
+    for (let y = 56; y < 168; y += 40) { rect(g, x - 1, y, 7, 3, C.pipeJoint); px(g, x - 1, y, C.dcRivet); px(g, x + 5, y, C.dcRivet); }
+  }
+
+  // ---- the one working sconce (its flame is drawn live) ----
+  rect(g, 236, 60, 9, 22, C.kRail); rect(g, 237, 61, 7, 1, C.frameGild);
+  rect(g, 238, 76, 5, 2, C.frameGild);
+  rect(g, 236, 66, 9, 9, C.brassBell); rect(g, 236, 66, 9, 1, C.frameCorner); rect(g, 236, 74, 9, 1, C.kRail);
+  rect(g, 238, 68, 5, 5, C.dcIron0);
+
+  // ---- service portholes: brass ring, bolts, and a hole the far layer shows through ----
+  for (const p of PORTHOLES) {
+    for (let dy = -p.r; dy <= p.r; dy++) for (let dx = -p.r; dx <= p.r; dx++) {
+      if (dx * dx + dy * dy < (p.r - 2.5) * (p.r - 2.5)) g.clearRect(p.x + dx, p.y + dy, 1, 1);
+    }
+    artRing(g, p.x, p.y, p.r, C.frameCorner, C.brassBell, C.kRail);
+    for (let a = 0; a < 8; a++) {
+      px(g, p.x + Math.round(Math.cos(a * Math.PI / 4) * (p.r - 1)), p.y + Math.round(Math.sin(a * Math.PI / 4) * (p.r - 1)), C.kRail);
+    }
+    px(g, p.x - 3, p.y - 4, C.dcIronHi); px(g, p.x - 4, p.y - 3, C.dcIronHi);   // a glint on the glass
+  }
+
+  // ---- the fallen sconce and its glass ----
+  rect(g, 416, 62, 9, 14, C.dcIron2); rect(g, 416, 62, 9, 1, C.dcIron4);       // the bare mounting plate
+  px(g, 417, 64, C.dcIronHi); px(g, 423, 64, C.dcIronHi); px(g, 417, 73, C.dcIronHi); px(g, 423, 73, C.dcIronHi);
+  for (let j = 0; j < 10; j++) rect(g, 409 + Math.floor(r() * 3), 58 + j * 2, 3 + Math.floor(r() * 3), 1, C.dcPaperPeel);   // paper it tore away
+  for (let y = 76; y < 170; y++) px(g, 419 + Math.round(Math.sin(y * 0.11) * 1.5), y, C.twine);                              // the wire it hangs by
+  rect(g, 412, 172, 15, 6, C.frameGild); rect(g, 412, 172, 15, 1, C.brassBell); rect(g, 412, 177, 15, 1, C.kRail);
+  rect(g, 424, 170, 4, 3, C.brassBell);
+  for (let i = 0; i < 26; i++) px(g, 400 + Math.floor(r() * 42), 176 + Math.floor(r() * 4) + (r() < 0.3 ? 12 : 0), C.dcGlass);
+
+  // ---- candle niches (flames are drawn live) ----
+  for (const x of CANDLES) {
+    rect(g, x - 7, 98, 15, 25, C.dcIron0);
+    px(g, x - 7, 98, C.dcPaper1); px(g, x + 7, 98, C.dcPaper1);              // rounded top corners
+    rect(g, x + 6, 100, 1, 22, C.dcIron1);
+    rect(g, x - 8, 123, 17, 1, C.dcIron4); rect(g, x - 8, 124, 17, 1, C.dcIron1);
+    rect(g, x - 2, 111, 4, 12, C.dcWax); rect(g, x - 2, 111, 1, 12, C.paper);
+    px(g, x + 1, 114, C.paper); px(g, x + 2, 116, C.dcWax); rect(g, x - 4, 122, 8, 1, C.dcWax);
+  }
+
+  // ---- set dressing kept from the game's corridor (#144): rope, crates, notice board ----
+  rect(g, 169, 175, 22, 4, C.rope); rect(g, 171, 172, 18, 3, C.rope); rect(g, 174, 169, 12, 3, C.rope);
+  rect(g, 169, 178, 22, 1, C.dcIron0); rect(g, 171, 174, 18, 1, C.kRail); rect(g, 174, 171, 12, 1, C.kRail);
+  for (let x = 170; x < 190; x += 3) px(g, x, 176, C.twine);
+  rect(g, 620, 156, 28, 24, C.crateCool); rect(g, 620, 156, 28, 2, C.crateCoolHi); rect(g, 620, 167, 28, 1, C.crateCoolHi);
+  rect(g, 620, 156, 2, 24, C.crateCoolHi); rect(g, 646, 156, 2, 24, C.dcIron1); rect(g, 620, 178, 28, 2, C.dcIron0);
+  for (let x = 626; x < 646; x += 6) rect(g, x, 158, 1, 20, C.dcIron1);
+  px(g, 622, 158, C.dcRivet); px(g, 645, 158, C.dcRivet); px(g, 622, 176, C.dcRivet); px(g, 645, 176, C.dcRivet);
+  rect(g, 650, 164, 20, 16, C.crateCool); rect(g, 650, 164, 20, 2, C.crateCoolHi); rect(g, 668, 164, 2, 16, C.dcIron1);
+  rect(g, 655, 170, 10, 1, C.paperInk); rect(g, 655, 173, 7, 1, C.paperInk);
+  rect(g, 729, 68, 44, 33, C.frameOuter); rect(g, 731, 70, 40, 29, C.cork);
+  for (let i = 0; i < 30; i++) px(g, 731 + Math.floor(r() * 40), 70 + Math.floor(r() * 29), C.shelfWood);
+  for (const [ox, oy, w, h] of [[3, 3, 14, 10], [20, 5, 15, 12], [6, 16, 12, 9], [24, 19, 11, 8]]) {
+    rect(g, 731 + ox, 70 + oy, w, h, C.paper);
+    rect(g, 731 + ox + 2, 70 + oy + 2, w - 4, 1, C.paperInk); rect(g, 731 + ox + 2, 70 + oy + 5, w - 6, 1, C.paperInk);
+    px(g, 731 + ox + (w >> 1), 70 + oy, C.ringRed);                          // pin
+    px(g, 731 + ox + w - 1, 70 + oy + h - 1, C.cork);                        // curled corner
+  }
+
+  // ---- the stairwell down to the kitchen (its warm glow is drawn live) ----
+  rect(g, 856, 94, 48, 86, C.dcIron4);
+  rect(g, 858, 96, 44, 84, C.dcIron0);
+  rect(g, 856, 94, 48, 1, C.dcIronHi); rect(g, 902, 96, 2, 84, C.dcIron1);
+  for (let x = 860; x < 902; x += 8) px(g, x, 95, C.dcIron0);
+  for (let i = 0; i < 6; i++) {
+    rect(g, 860 + i * 6, 152 + i * 5, 42 - i * 6, 2, C.dcIron2);
+    rect(g, 860 + i * 6, 154 + i * 5, 42 - i * 6, 3, C.dcIron1);
+  }
+  for (let i = 0; i < 40; i++) px(g, 861 + i, 128 + Math.round(i * 0.8), C.dcIron4);   // handrail
+  rect(g, 872, 84, 16, 7, C.kRail); rect(g, 873, 85, 14, 1, C.frameGild);
+
+  // ---- cobwebs, thickening toward the junction ----
+  for (let x = 384; x < X1; x += 96) {
+    const s = 8 + (x - 384) / 30;
+    artWeb(g, x + 6, 24, s, 1, 0.22); artWeb(g, x, 24, s * 0.8, -1, 0.18);
+  }
+  for (let x = 520; x < X1 - 40; x += 64) artDrape(g, x, 35, 30 + ((x * 7) % 22), 6 + (x - 500) / 20, 0.2);
+  artWeb(g, 858, 96, 20, 1, 0.25);
+
+  // ---- the bulkhead rib where the corridor ends ----
+  rect(g, X1, 0, 16, 180, C.dcIron3); rect(g, X1, 0, 2, 180, C.dcIron4); rect(g, X1 + 13, 0, 3, 180, C.dcIron1);
+  for (let y = 6; y < 180; y += 10) {
+    px(g, X1 + 4, y, C.dcIronHi); px(g, X1 + 5, y + 1, C.dcIron0); px(g, X1 + 10, y, C.dcIronHi); px(g, X1 + 11, y + 1, C.dcIron0);
+  }
+
+  // ---- THE JUNCTION (the arena): only what stands on Pip's plane. Its back wall is the deep layer. ----
+  const AX = ARENA_X + 8, AW = V2_ROOM_W - AX;
+  rect(g, AX, 180, AW, 90, C.dcIron1);                                       // riveted deck plates
+  rect(g, AX, 180, AW, 1, C.dcIron4); rect(g, AX, 181, AW, 1, C.dcIron2);
+  for (let x = AX + 20; x < V2_ROOM_W; x += 60) {
+    rect(g, x, 182, 1, 88, C.dcIron0);
+    for (let y = 186; y < 270; y += 9) { px(g, x - 2, y, C.dcIron3); px(g, x + 2, y, C.dcIron3); }
+  }
+  for (const y of [204, 236]) { rect(g, AX, y, AW, 1, C.dcIron0); rect(g, AX, y + 1, AW, 1, C.dcIron2); }
+  for (let i = 0; i < 90; i++) {
+    const x = AX + Math.floor(r() * AW);
+    rect(g, x, 184 + Math.floor(r() * 80), 2 + Math.floor(r() * 8), 1, r() < 0.5 ? C.dcIron2 : C.dcIron0);
+  }
+  rect(g, 1188, 192, 24, 7, C.dcIron0);                                      // drain
+  for (let x = 1190; x < 1212; x += 3) rect(g, x, 193, 1, 5, C.dcIron3);
+  rect(g, AX, 0, AW, 5, C.dcIron0);                                          // the big pipe she walks under
+  rect(g, AX, 8, AW, 13, C.pipe); rect(g, AX, 8, AW, 2, C.pipeHi); rect(g, AX, 18, AW, 2, C.pipeJoint); rect(g, AX, 20, AW, 1, C.dcPipeDark);
+  for (let x = AX + 30; x < V2_ROOM_W; x += 80) {
+    rect(g, x - 4, 5, 9, 19, C.pipeJoint); rect(g, x - 4, 5, 9, 1, C.pipeHi);
+    for (const yy of [8, 13, 18]) { px(g, x - 3, yy, C.dcRivet); px(g, x + 3, yy, C.dcRivet); }
+  }
+  for (const x of [1000, 1388]) {                                            // standing pipes
+    rect(g, x, 21, 6, 159, C.pipe); rect(g, x, 21, 1, 159, C.pipeHi); rect(g, x + 5, 21, 1, 159, C.dcPipeDark);
+    for (let y = 44; y < 180; y += 34) { rect(g, x - 1, y, 8, 4, C.pipeJoint); px(g, x, y + 1, C.dcRivet); px(g, x + 5, y + 1, C.dcRivet); }
+  }
+  rect(g, 1404, 0, 36, 180, C.dcIron2); rect(g, 1404, 0, 2, 180, C.dcIron4);   // the end wall
+  for (let y = 10; y < 146; y += 12) { px(g, 1409, y, C.dcIronHi); px(g, 1410, y + 1, C.dcIron0); px(g, 1434, y, C.dcIronHi); }
+  for (let y = 30; y < 140; y += 36) rect(g, 1406, y, 34, 1, C.dcIron1);
+  rect(g, VENT.x - 2, VENT.y - 2, VENT.w + 4, VENT.h + 4, C.dcIron4);          // the vent she leaves by
+  rect(g, VENT.x, VENT.y, VENT.w, VENT.h, C.dcIron0);
+  for (let y = VENT.y + 2; y < VENT.y + VENT.h; y += 4) rect(g, VENT.x + 1, y, VENT.w - 2, 2, C.dcIron2);
+  for (const [vx, vy] of [[-1, -1], [VENT.w, -1], [-1, VENT.h], [VENT.w, VENT.h]]) px(g, VENT.x + vx, VENT.y + vy, C.dcIronHi);
+  artWeb(g, AX, 22, 44, 1, 0.26); artWeb(g, 1403, 22, 40, -1, 0.26);          // webs strung across the junction
+  artWeb(g, 1006, 44, 26, 1, 0.2); artWeb(g, 1388, 78, 24, -1, 0.2);
+  for (let x = 1020; x < 1360; x += 72) artDrape(g, x, 21, 56, 10 + ((x * 13) % 9), 0.22);
+
+  // ---- the bottom of the frame falls away into dark (the game keeps this zone for text) ----
+  for (let y = 226; y < 270; y++) rect(g, 0, y, V2_ROOM_W, 1, ca(C.dcDark, (y - 226) / 44 * 0.7));
+}
+
+/* The fore layer: old web and chains hanging near the camera, heavier toward the junction. */
+function artFore(g) {
+  const r = mulberry(53);
+  for (let x = 420; x < 1680; x += 150 + Math.floor(r() * 90)) {
+    const grow = Math.min(1, (x - 400) / 900);
+    const w = 40 + Math.floor(r() * 50), h = 14 + grow * 34;
+    if (x > 1260 && x + w < 1620) continue;                                  // keep the middle of the arena clear
+    artDrape(g, x, 0, w, h, 0.1 + grow * 0.1);
+    for (let k = 0; k < 3; k++) rect(g, x + Math.floor(r() * w), 0, 1, Math.floor(h * (0.5 + r())), ca(C.dcSilk, 0.14));
+  }
+  for (const x of [130, 700, 1105]) {                                        // a chain and hook
+    for (let y = 0; y < 40; y += 3) rect(g, x + (y % 6 ? 0 : 1), y, 1, 2, C.dcIron0);
+    rect(g, x - 1, 40, 4, 2, C.dcIron0); rect(g, x + 2, 42, 1, 4, C.dcIron0); rect(g, x, 46, 3, 1, C.dcIron0);
+  }
+}
+
+/* The near layer: dark shapes along the bottom edge, close to the camera. */
+function artNear(g) {
+  const r = mulberry(7);
+  for (let x = 60; x < 2016; x += 170 + Math.floor(r() * 140)) {
+    const kind = Math.floor(r() * 3), w = 30 + Math.floor(r() * 40), h = 10 + Math.floor(r() * 18);
+    if (kind === 0) {                                                        // a crate corner
+      rect(g, x, 270 - h, w, h, C.dcDark); rect(g, x, 270 - h, w, 1, C.dcIron1);
+    } else if (kind === 1) {                                                 // a conduit box
+      rect(g, x, 276 - h, w, h, C.dcDark); rect(g, x + 4, 270 - h, 10, 6, C.dcDark); rect(g, x, 276 - h, w, 1, C.dcIron1);
+    } else {                                                                 // a coiled hose
+      for (let k = 0; k < 3; k++) rect(g, x + k * 3, 270 - h + k * 4, w - k * 6, 3, C.dcDark);
+      rect(g, x, 270 - h, w, 1, C.dcIron1);
+    }
+  }
+}
+
+function artBuild() {
+  ART.sea  = artLayer(64, 14);         artSea(ART.sea.getContext('2d'));
+  ART.deep = artLayer(1210, H);        artDeep(ART.deep.getContext('2d'));
+  ART.wall = artLayer(V2_ROOM_W, H);   artWall(ART.wall.getContext('2d'));
+  ART.fore = artLayer(1680, 110);      artFore(ART.fore.getContext('2d'));
+  ART.near = artLayer(2016, H);        artNear(ART.near.getContext('2d'));
+  ART.dark = artLayer(W, H);           ART.darkCtx = ART.dark.getContext('2d');
+}
+
+/* ---- flicker ---- */
+function artFlick(t, seed) { return 0.60 + Math.sin(t * 4.2 + seed) * 0.20 + Math.sin(t * 7.1 + seed) * 0.12; }   // the game's candle flicker (:10720)
+function artSconce(t) {                                                      // erratic: mostly lit, sometimes nearly out
+  return Math.sin(t * 1.3) * Math.sin(t * 0.37 + 1) > 0.72 ? 0.1 : 0.55 + 0.3 * Math.sin(t * 13.7) * Math.sin(t * 3.1);
+}
+function artSpark(t) { return Math.sin(t * 31) * Math.sin(t * 7.3) > 0.55; }  // the broken sconce's wire
+
+/* A soft pool of one colour. */
+function artGlow(x, y, r, col, a) {
+  if (x < -r || x > W + r || a <= 0) return;
+  const gr = ctx.createRadialGradient(x, y, 0, x, y, r);
+  gr.addColorStop(0, ca(col, a)); gr.addColorStop(1, ca(col, 0));
+  ctx.fillStyle = gr;
+  ctx.fillRect(x - r, y - r, r * 2, r * 2);
+}
+
+/* The painted layers, back to front, and the few things on the wall plane that move. */
+function artDrawWorld(camX, t) {
+  ctx.drawImage(ART.deep, -Math.round(camX * DEEP_F), 0);
+  for (const p of PORTHOLES) {
+    const sx = p.x - camX;
+    if (sx < -12 || sx > W + 12) continue;
+    ctx.drawImage(ART.sea, Math.round(camX * FAR_F + p.x * 0.3) % 50, 0, 14, 14, sx - 7, p.y - 7, 14, 14);
+  }
+  ctx.drawImage(ART.wall, -camX, 0);
+  const dsx = 470 - camX;                                                    // a slow drip from the pipe (as the game's, :12133)
+  if (dsx > -4 && dsx < W + 4) {
+    const d = t % 2.4;
+    if (d < 1.6) rect(ctx, dsx, 36 + Math.round(d * d * 55), 1, 3, C.drip);
+    else rect(ctx, dsx - 3, FLOOR_Y - 1, 7, 1, C.dripPool);
+  }
+}
+
+/* Where there is light: [screen x, y, radius, strength 0..1, inner fraction]. */
+function artLights(camX, t) {
+  const L = [];
+  const pipSX = Math.round(pip.x - camX), pipY = Math.round(pip.y - pip.float.altitude - PIP_H / 2);   // centred as the game centres Pip's aura (:10926)
+  L.push([pipSX, pipY, V2_LIGHTS[V2.light].aura + 8, 0.98, 0.35]);
+  const sf = artSconce(t);
+  L.push([SCONCE_X - camX, 72, 26 + sf * 22, 0.1 + 0.7 * sf, 0.2]);
+  for (const x of CANDLES) L.push([x - camX, 110, 27, 0.62 * artFlick(t, x), 0.15]);
+  L.push([STAIR_X - camX, 150, 62, 0.8, 0.25]);
+  for (const p of PORTHOLES) { L.push([p.x - camX, p.y, 15, 0.5, 0.3]); L.push([p.x - camX + 14, p.y + 46, 34, 0.32, 0.1]); }
+  if (artSpark(t)) L.push([GLASS_X - camX, 166, 14, 0.5, 0.1]);
+  L.push([1200 - camX, 70, 120, 0.5, 0.2]); L.push([1200 - camX, 160, 190, 0.55, 0.3]);   // moonlight falling into the junction
+  return L;
+}
+
+/* The dark: one flat black over everything, cut away where there is light. Built on its own
+   layer, so the wall under a light is revealed, not erased (the game's overlay punches through
+   its own wall: see NOTES). */
+function artDrawDarkness(camX, t) {
+  const d = ART.darkCtx, dark = V2_LIGHTS[V2.light].dark;
+  if (dark <= 0) return;
+  d.globalCompositeOperation = 'source-over';
+  d.clearRect(0, 0, W, H);
+  d.fillStyle = ca(C.dcDark, dark);
+  d.fillRect(0, 0, W, H);
+  d.globalCompositeOperation = 'destination-out';
+  const L = artLights(camX, t);
+  for (const l of L) {
+    if (l[0] < -l[2] || l[0] > W + l[2]) continue;
+    const gr = d.createRadialGradient(l[0], l[1], l[2] * l[4], l[0], l[1], l[2]);
+    gr.addColorStop(0, ca(C.dcDark, l[3])); gr.addColorStop(1, ca(C.dcDark, 0));
+    d.fillStyle = gr;
+    d.fillRect(l[0] - l[2], l[1] - l[2], l[2] * 2, l[2] * 2);
+  }
+  ctx.drawImage(ART.dark, 0, 0);
+}
+
+/* Things that give light, drawn over the dark: flame, sparks, glints, dust in moonlight. */
+function artDrawLights(camX, t) {
+  const sf = artSconce(t), sx = SCONCE_X - camX;                             // the one working sconce
+  artGlow(sx, 71, 34, C.dcWarm, 0.3 * sf);
+  if (sf > 0.2) { rect(ctx, sx - 1, 69, 3, 3, C.dcFlame); px(ctx, sx, 68, C.dcFlameTip); }
+  for (const x of CANDLES) {                                                 // candles
+    const f = artFlick(t, x), cx = x - camX;
+    if (cx < -30 || cx > W + 30) continue;
+    artGlow(cx, 108, 22, C.dcWarm, 0.34 * f);
+    const h = 3 + Math.round(f * 2);
+    rect(ctx, cx - 1, 110 - h, 2, h, C.dcFlame); rect(ctx, cx, 110 - h, 1, Math.max(1, h - 2), C.dcFlameTip);
+  }
+  artGlow(STAIR_X - camX, 160, 60, C.dcWarm, 0.26 + 0.04 * Math.sin(t * 1.3));   // warm light coming up the stairwell
+  const gx = GLASS_X - camX;
+  if (artSpark(t)) {                                                         // the broken sconce still spits now and then
+    px(ctx, gx - 1, 167, C.dcGlass); px(ctx, gx, 168, C.dcFlameTip); px(ctx, gx + 1, 166, C.dcGlass);
+    artGlow(gx, 167, 10, C.dcGlass, 0.3);
+  }
+  for (let k = 0; k < 3; k++) {                                              // glass on the floor, catching what light there is
+    if ((t * 0.9 + k * 0.37) % 1 < 0.14) {
+      const x = gx - 12 + k * 11, y = 177 + (k % 2);
+      px(ctx, x, y, C.dcFlameTip); px(ctx, x - 1, y, C.dcGlass); px(ctx, x + 1, y, C.dcGlass); px(ctx, x, y - 1, C.dcGlass);
+    }
+  }
+  for (const p of PORTHOLES) {                                               // moonlight through the portholes, and the dust in it
+    const px0 = p.x - camX;
+    if (px0 < -60 || px0 > W + 60) continue;
+    ctx.fillStyle = ca(C.dcMoon, 0.05);
+    ctx.beginPath(); ctx.moveTo(px0 - 5, p.y + 4); ctx.lineTo(px0 + 5, p.y - 4); ctx.lineTo(px0 + 46, p.y + 92); ctx.lineTo(px0 + 14, p.y + 100);
+    ctx.closePath(); ctx.fill();
+    for (let i = 0; i < 9; i++) {
+      const u = (i * 0.137 + t * (0.02 + (i % 3) * 0.008)) % 1, v = (i * 0.61) % 1;
+      px(ctx, px0 + u * 30 + v * 12, p.y + 6 + u * 88 + Math.sin(t * 0.7 + i) * 2, ca(C.dcMoon, 0.25 + 0.35 * Math.abs(Math.sin(t * 1.1 + i * 2.3))));
+    }
+  }
+  const ax = 1200 - camX;                                                    // the junction's shaft of moonlight
+  if (ax > -180 && ax < W + 180) {
+    ctx.fillStyle = ca(C.dcMoon, 0.06);
+    ctx.beginPath(); ctx.moveTo(ax - 26, 0); ctx.lineTo(ax + 26, 0); ctx.lineTo(ax + 120, FLOOR_Y); ctx.lineTo(ax - 120, FLOOR_Y); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = ca(C.dcMoon, 0.04);
+    ctx.beginPath(); ctx.moveTo(ax - 10, 0); ctx.lineTo(ax + 10, 0); ctx.lineTo(ax + 60, FLOOR_Y); ctx.lineTo(ax - 60, FLOOR_Y); ctx.closePath(); ctx.fill();
+    for (let i = 0; i < 16; i++) {
+      const v = (i * 0.19 + t * (0.015 + (i % 4) * 0.006)) % 1, spread = 26 + v * 94;
+      px(ctx, ax + (((i * 0.37) % 1) * 2 - 1) * spread, v * FLOOR_Y, ca(C.dcMoon, 0.2 + 0.4 * Math.abs(Math.sin(t * 0.9 + i * 1.7))));
+    }
+  }
+}
+
+/* The two layers nearer than Pip. */
+function artDrawFront(camX) {
+  ctx.drawImage(ART.fore, -Math.round(camX * FORE_F), 0);
+  ctx.drawImage(ART.near, -Math.round(camX * NEAR_F), 0);
+}
+
+
+
+/* =====================================================================
+   9. SLICE HARNESS — the page: state, loop, input, layout, cards
+   ===================================================================== */
+const V2 = {
+  started: false,          // false until the gate is dismissed (a first gesture is needed for sound)
+  panelOpen: false, errored: false,
+  mode: 'walk',            // 'walk' | 'fight' | 'won'
+  freeze: false,           // Pip holds still (her entrance)
+  camX: 0, clock: 0,
+  shakeT: 0, shakeMag: 0, shakeX: 0, shakeY: 0,
+  gentle: false, track: 0, wantTrack: 'none', light: 0,
+  timers: [], scaleN: 1, frames: 0, fpsT: 0,
+};
+
+/* A problem Julia should see is shown on the page, not left in a console she may not open. */
+function sliceFlag(msg) {
+  const el = document.getElementById('slice-error');
+  el.hidden = false;
+  el.textContent = msg + '  (Please copy this line into your notes.)';
+}
+function sliceShowError(err) {
+  sliceFlag('Slice error: ' + (err && err.message ? err.message : err));
+  if (!V2.errored) { V2.errored = true; console.error(err); }
+}
+window.addEventListener('error', (e) => sliceShowError(e.error || e.message));
+
+/* ---- gate and end cards ---- */
+function showSliceCard(title, body, buttons) {
+  const el = document.getElementById('slice-card');
+  el.textContent = '';
+  const h = document.createElement('div');
+  h.className = 'slice-card-title'; h.textContent = title;
+  el.appendChild(h);
+  if (body) {
+    const p = document.createElement('div');
+    p.className = 'slice-card-body'; p.textContent = body;
+    el.appendChild(p);
+  }
+  if (buttons && buttons.length) {
+    const row = document.createElement('div');
+    row.className = 'slice-card-buttons';
+    for (const [label, fn] of buttons) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = label;
+      b.addEventListener('click', fn);
+      row.appendChild(b);
+    }
+    el.appendChild(row);
+  }
+  el.classList.add('visible');
+}
+function hideSliceCard() { document.getElementById('slice-card').classList.remove('visible'); }
+function v2Later(fn, ms) { V2.timers.push(setTimeout(fn, ms)); }
+
+/* ---- whole-multiple scaling: the largest whole multiple of 480×270 that fits, counted in
+   device pixels so it is exact on phone screens too (docs 13, rule 3) ---- */
+function sliceResize() {
+  const wrap = document.getElementById('game-wrap'), dpr = window.devicePixelRatio || 1;
+  V2.scaleN = Math.max(1, Math.floor(Math.min(wrap.clientWidth * dpr / W, wrap.clientHeight * dpr / H)));
+  const g = document.getElementById('game');
+  g.style.width  = (W * V2.scaleN / dpr) + 'px';
+  g.style.height = (H * V2.scaleN / dpr) + 'px';
+}
+/* Body classes as the game's applyMobileLayout() sets them (:14964-14968). The game's version
+   also moves the dialogue box and resizes #game for its own page; this page sizes itself. */
+function v2Layout() {
+  document.body.classList.remove('mobile-landscape', 'mobile-portrait');
+  if (isMobile()) document.body.classList.add(window.innerWidth > window.innerHeight ? 'mobile-landscape' : 'mobile-portrait');
+  sliceResize();
+}
+
+
+/* ---- lighting: the spec's dark, the game's present dark, or lit, so the art can be judged under each ---- */
+function v2PaintLight() {
+  document.getElementById('btn-light').textContent = 'Light: ' + V2_LIGHTS[V2.light].label + ' · L';
+}
+function v2ToggleLight() {
+  V2.light = (V2.light + 1) % V2_LIGHTS.length;
+  v2PaintLight();
+}
+
+/* ---- start, and start again ---- */
+function v2Start(atFight) {
+  V2.timers.forEach(clearTimeout); V2.timers.length = 0;
+  // dialogue teardown, as the game's skipCinematic() does it (:8299-8309)
+  if (dialogue._closeTimer !== null) { clearTimeout(dialogue._closeTimer); dialogue._closeTimer = null; }
+  document.getElementById('dialogue-box').classList.remove('active');
+  document.body.classList.remove('dialogue-atmospheric', 'dialogue-choice');
+  dialogue.active = false; dialogue.closing = false; dialogue.node = null;
+  for (const k in keysHeld) keysHeld[k] = false;
+  if (_sfxWasMoving) { _sfxWasMoving = false; stopMoveSfx(); }
+  hideSliceCard();
+  V2.mode = 'walk'; V2.freeze = false; V2.wantTrack = 'none'; V2.shakeT = 0; V2.shakeX = 0; V2.shakeY = 0; V2.camX = 0;
+  rooms.darkCorridor.pipMinX = V2_PIP_MIN; rooms.darkCorridor.pipMaxX = V2_PIP_MAX;
+  pip.x = 60; pip.body.facing = 'right'; pip.float.altitude = 0; pip.float.vy = 0;
+  pip.stomach.value = pip.stomach.max;
+  echoSpiders.ceiling.length = 0; echoSpiders.floor.length = 0;   // the game's four corridor spiders are not placed (see NOTES)
+  document.getElementById('stomach-indicator').classList.add('visible');
+  renderStomachIndicator();
+  const fade = document.getElementById('room-transition');
+  fade.style.transition = 'none';
+  fade.style.opacity = '1';
+  v2Later(() => { fade.style.transition = 'opacity 0.8s ease'; fade.style.opacity = '0'; }, 60);
+}
+
+/* ---- camera: follows Pip as the game's getCameraX() does (:5252), rounded to whole pixels;
+   in the fight it pans to the junction and holds there, so the whole arena is on screen ---- */
+function v2Camera(dt) {
+  const follow = Math.max(0, Math.min(pip.x - W / 2, V2_ROOM_W - W));
+  if (V2.mode === 'walk') { V2.camX = follow; return; }
+  const step = 420 * dt, d = ARENA_X - V2.camX;
+  V2.camX += Math.max(-step, Math.min(step, d));
+}
+
+/* ---- update — the parts of the game's update() (:3734) this slice needs, in the same order ---- */
+function v2Update(dt) {
+  V2.clock += dt;
+  if (dialogue.active && !dialogue.closing) updateDialogue(dt);                        // game :3748
+  const free = V2.started && V2.mode !== 'won' && !V2.freeze && !dialogue.active;
+  if (!free && _sfxWasMoving) { _sfxWasMoving = false; stopMoveSfx(); }               // game :3777-3780
+  if (free) {
     /* ── game/index.html:3782-3804 ── */
     const left  = movingLeft();
     const right = movingRight();
@@ -1692,31 +2387,107 @@ function sliceLoop(timestamp) {
     const roomMin = rooms[currentRoom].pipMinX !== undefined ? rooms[currentRoom].pipMinX : PIP_HALF_W;
     pip.x = Math.max(roomMin, Math.min(rooms[currentRoom].pipMaxX, pip.x));
   }
-  updateFloat(dt);                                                                  // game :4519
-  const camX = Math.round(Math.max(0, Math.min(pip.x - W / 2, rooms[currentRoom].width - W)));   // game :5252, rounded
+  pip.float.unlocked = free;             // Pip only rises while he is free to move; gravity still brings him down
+  updateFloat(dt);                       // game :4519
+  v2Camera(dt);
+  if (V2.shakeT > 0) {                   // 1-2 px, whole pixels, a fifth of a second
+    V2.shakeT -= dt;
+    V2.shakeX = V2.shakeT > 0 ? Math.round((Math.random() * 2 - 1) * V2.shakeMag) : 0;
+    V2.shakeY = V2.shakeT > 0 ? Math.round((Math.random() * 2 - 1) * V2.shakeMag) : 0;
+  }
+}
+
+/* ---- render ---- */
+function v2Render(now) {
+  const t = now / 1000, camX = Math.round(V2.camX);
   ctx.clearRect(0, 0, W, H);
-  ctx.fillStyle = C.bgDeep;    ctx.fillRect(0, 0, W, FLOOR_Y);
-  ctx.fillStyle = C.floorEdge; ctx.fillRect(0, FLOOR_Y, W, H - FLOOR_Y);
-  ctx.fillStyle = C.bgBase;
-  for (let x = -(camX % 60); x < W; x += 60) ctx.fillRect(x, 20, 1, FLOOR_Y - 20);
-  renderPip(pip.x - camX, pip.y - pip.float.altitude, timestamp);                  // game :5317
-  renderStomachIndicator();                                                         // game :5379
+  if (!V2.started) return;
+  ctx.save();
+  ctx.translate(V2.shakeX, V2.shakeY);
+  artDrawWorld(camX, t);
+  artDrawDarkness(camX, t);
+  artDrawLights(camX, t);
+  let pipAlpha = 1;
+  ctx.save();
+  ctx.globalAlpha = pipAlpha;
+  renderPip(pip.x - camX, pip.y - pip.float.altitude, now);            // game :5317 — Pip, unchanged
+  ctx.restore();
+  artDrawFront(camX);
+  ctx.restore();
+  renderStomachIndicator();                                            // game :5379
+}
+
+/* ---- loop — as the game's loop() (:3718), plus the pause, the error catch and the FPS readout ---- */
+function v2Loop(timestamp) {
+  requestAnimationFrame(v2Loop);
+  if (V2.panelOpen) return;
+  if (lastTimestamp === null) lastTimestamp = timestamp;
+  const dt = Math.min((timestamp - lastTimestamp) / 1000, 0.1);
+  lastTimestamp = timestamp;
+  try {
+    v2Update(dt);
+    v2Render(timestamp);
+  } catch (err) {
+    sliceShowError(err);
+  }
+  V2.frames++;
+  if (!V2.fpsT) V2.fpsT = timestamp;
+  if (timestamp - V2.fpsT >= 500) {
+    const fps = Math.round(V2.frames * 1000 / (timestamp - V2.fpsT));
+    V2.frames = 0; V2.fpsT = timestamp;
+    document.getElementById('slice-fps').textContent = fps + ' fps · ' + V2.scaleN + '×';
+  }
+}
+
+/* ---- input ---- */
+function v2Begin() {
+  V2.started = true;
+  unlockMusic();                 // game :13183 — also unlocks the sound-effects context
+  v2Start(false);
+}
+/* Space, Enter, click and tap all advance narration. (Space also floats while it is held.) */
+function v2Advance() {
+  if (!V2.started) { v2Begin(); return; }
+  if (dialogue.active && !dialogue.closing && !dialogue.showingChoices) {
+    if (!dialogue.lineComplete) skipTypewriter(); else advanceDialogue();
+  }
+}
+function v2KeyAction(code) {
+  if (code === 'Space' || code === 'Enter') { v2Advance(); return; }
+  if (!V2.started) { v2Begin(); return; }
+  if (code === 'KeyL') { v2ToggleLight(); return; }
+  if (code === 'KeyR') { v2Start(false); return; }
 }
 document.addEventListener('keydown', (e) => {
-  if (/^(Arrow|Space)/.test(e.code)) e.preventDefault();
-  keysHeld[e.code] = true;
-  unlockMusic();                                 // game :13183 — also unlocks the sound-effects context
+  const typing = /^(INPUT|TEXTAREA)$/.test((e.target && e.target.tagName) || '');
+  if (V2.panelOpen || typing) return;
+  if (e.metaKey || e.ctrlKey || e.altKey) return;            // leave browser shortcuts alone
+  if (/^(Arrow|Space)/.test(e.code)) e.preventDefault();     // no page scroll
+  const firstPress = !e.repeat;
+  if (e.code !== 'KeyA' && e.code !== 'KeyD') keysHeld[e.code] = true;   // D is the difficulty key (spec), so A and D do not move Pip here
+  if (firstPress) v2KeyAction(e.code);
 });
 document.addEventListener('keyup', (e) => { keysHeld[e.code] = false; });
 window.addEventListener('blur', () => { for (const k in keysHeld) keysHeld[k] = false; });
-window.addEventListener('resize', sliceResize);
-initTouchControls();                             // game :15010
-if (isMobile()) document.body.classList.add(window.innerWidth > window.innerHeight ? 'mobile-landscape' : 'mobile-portrait');   // as game :14964-14968
-pip.x = 60;
-pip.float.unlocked = true;
-document.getElementById('stomach-indicator').classList.add('visible');
-sliceResize();
-requestAnimationFrame(sliceLoop);
+
+document.getElementById('game').addEventListener('click', (e) => {
+  if (e.target.closest('button')) return;                    // end-card buttons do their own thing
+  v2Advance();
+});
+
+/* ---- wire up and start ---- */
+initTouchControls();                                         // game :15010 — the D-pad and the round action button send key events
+document.getElementById('btn-restart').addEventListener('click', () => { if (V2.started) v2Start(false); else v2Begin(); });
+document.getElementById('btn-light').addEventListener('click', v2ToggleLight);
+// A clicked bar button would keep keyboard focus and swallow the next Space; hand focus back to the game.
+for (const b of document.querySelectorAll('#slice-bar button')) b.addEventListener('click', () => { if (!V2.panelOpen) b.blur(); });
+window.addEventListener('resize', v2Layout);
+
+v2PaintLight();
+try { artBuild(); } catch (err) { sliceShowError(err); }
+v2Layout();
+showSliceCard(DRAFT_TEXT.gate, DRAFT_TEXT.gateBegin, []);    // a first key, click or tap is needed before a browser will play sound; the game gates the same way (:1238)
+requestAnimationFrame(v2Loop);
 </script>
 </body>
 </html>

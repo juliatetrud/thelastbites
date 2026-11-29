@@ -11,7 +11,7 @@ Julia's music map of 29 Nov 2026, as it is wired. The whole map is one table in 
 | Slot | Plays | File now | Stand-in? |
 |---|---|---|---|
 | `title` | The title screen | `title.mp3` | No. This is its own track |
-| `main` | From the hallway wake on: ship rooms between chapters | `stowaway-polka.mp3` | No. This is its own track |
+| `main` | The main theme, Julia's "Stowaway Polka". From the hallway wake on: ship rooms between chapters | `stowaway-polka.mp3` | No. This is its own track |
 | `chefs` | Galley cooking, and every meal | `chefs.mp3` | No. This is its own track |
 | `fightA` | The fights of the odd chapters: 1, 3, 5 and 7 | `monster-1.mp3` | No. This is its own track |
 | `fightB` | The fights of the even chapters: 2, 4 and 6 | `monster-2.mp3` | No. This is its own track |
@@ -26,10 +26,11 @@ Julia's music map of 29 Nov 2026, as it is wired. The whole map is one table in 
 
 Silence (`none`) is not a slot. It is still asked for in a few places on purpose; they are listed in section 3.
 
-### What each new track wants to be
+### Style notes: the main theme, and what each new track wants to be
 
 | Slot | Style note | Length and shape |
 |---|---|---|
+| `main` | Playful | Loops |
 | `memory` | Slow waltz, music box or solo accordion, the polka melody softened | Loops |
 | `shadow` | The main theme in a minor key, fractured, coming back together | Loops |
 | `ending` | The main theme warm and complete; it ends | Plays once |

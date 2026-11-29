@@ -21,10 +21,10 @@ GAME = os.path.join(ROOT, 'game', 'index.html')
 SHEET = os.path.join(ROOT, 'design-docs', 'AUDIO-CUES.md')
 TAG = re.compile(r'\s*/\* ── (?:archive/game-v1/index\.html|art/galleries/character-gallery\.html):(\d+)(?:-(\d+))? ── \*/')
 FILES = {'none': 'silence'}                                # slot -> words for a table cell; filled from the game's MUSIC table
-# What each slot is for (Julia's map of 29 Nov 2026) and, for a slot still waiting for its own track, what that track wants to be.
+# What each slot is for (Julia's map of 29 Nov 2026) and its style note: for the main theme, how it should feel; for a slot still waiting for its own track, what that track wants to be.
 SLOTS = {
     'title':    ('The title screen', ''),
-    'main':     ('From the hallway wake on: ship rooms between chapters', ''),
+    'main':     ('The main theme, Julia\'s "Stowaway Polka". From the hallway wake on: ship rooms between chapters', 'Playful'),
     'chefs':    ('Galley cooking, and every meal', ''),
     'fightA':   ('The fights of the odd chapters: 1, 3, 5 and 7', ''),
     'fightB':   ('The fights of the even chapters: 2, 4 and 6', ''),
@@ -253,10 +253,10 @@ def music_section(lines):
         stand = '**STAND-IN.** Waiting for its own track' if d['standIn'] else 'No. This is its own track' if d['file'] else 'No. Nothing is waiting'
         out.append('| `%s` | %s | %s | %s |' % (name, SLOTS[name][0], slot_file(d), stand))
     out.append('\nSilence (`none`) is not a slot. It is still asked for in a few places on purpose; they are listed in section 3.\n')
-    out.append('### What each new track wants to be\n')
+    out.append('### Style notes: the main theme, and what each new track wants to be\n')
     out.append('| Slot | Style note | Length and shape |\n|---|---|---|')
     for name, d in table:
-        if not d['standIn']: continue
+        if not SLOTS[name][1]: continue
         shape = 'Plays once' if not d['loop'] else 'Loops'
         if d['then']: shape += '; when it ends the room\'s music returns (after %s s while the slot is silent)' % d['sec']
         out.append('| `%s` | %s | %s |' % (name, SLOTS[name][1], shape))

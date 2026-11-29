@@ -271,14 +271,14 @@ A scene with "no change" plays under whatever the room or an earlier scene set. 
 | `ch5_opening` | `ch5_lower` | no change | — | — |
 | `ch5_iris` | `ch5_storage` | no change | — | `S-inline-ch5_iris-1` |
 | `ch5_iris_talk` | `ch5_storage` | no change | — | — |
-| `ch5_hold` | `ch5_storage` | no change | drawSwitchbladeMemoryCinematic | — |
-| `ch5_send` | `ch5_storage` | no change | drawIrisDiningRoomCinematic | `S-eat` |
+| `ch5_hold` | `ch5_storage` | no change | — | — |
+| `ch5_send` | `ch5_storage` | no change | — | `S-eat` |
 | `ch5_thud` | `ch5_storage` | no change | — | `S-land` |
 | `ch5_mam_after` | `ch5_storage` | no change | — | — |
 | `ch5_courtyard_in` | `ch5_courtyard` | no change | — | — |
 | `ch5_messenger` | `ch5_courtyard` | no change | — | — |
 | `ch5_cook` | `ch5_courtyard` | → chefs.mp3 (`M-ch5_cook`) | — | — |
-| `ch5_meal` | `ch5_courtyard` | no change | dishView foodPotjie; drawPotjieChildFireCinematic | `S-eat` |
+| `ch5_meal` | `ch5_courtyard` | no change | dishView foodPotjie | `S-eat` |
 | `ch5_farewell` | `ch5_courtyard` | no change | — | — |
 | `ch5_henrik` | `ch5_galley` | no change | — | — |
 | `ch5_henrik_talk` | `ch5_galley` | no change | — | — |

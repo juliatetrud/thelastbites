@@ -1047,6 +1047,15 @@ const DRAFT_TEXT = {
     /* DRAFT */ treatBaklava:   'Baklava — one sticky diamond with a pistachio on top, from Muhittin’s table.',
   },
   ch5: {
+    /* DRAFT */ h5Sacks:        ['Mealie meal. One sack has a hole, and the hole has regulars.'],
+    /* DRAFT */ h5Coil:         ['Coiled by someone who was taught to, a long time ago.'],
+    /* DRAFT */ s5Ring:         ['It has never once been thrown. It would like to keep it that way.'],
+    /* DRAFT */ sbNets:         ['Mended more often than replaced.'],
+    /* DRAFT */ sbBike:         ['Left unlocked. It is that sort of street.'],
+    /* DRAFT */ y5Wood:         ['Split small. The pot likes a slow fire.'],
+    /* DRAFT */ y5Window:       ['A lamp left on. The moths have been told.'],
+    /* DRAFT */ g5Radio:        ['It gets one station at sea. The station is the sea.'],
+    /* DRAFT */ g5Ladles:       ['Hung in order of size. Nobody else is allowed to do it.'],
     /* DRAFT */ handoff:        ['HENRIK| “We are stopped off Saldanha Bay. The engines have gone quiet and nobody will tell me why.”', 'HENRIK| “There is a man ashore, Johannes Delport, who cooks his parents’ potjiekos over an open fire. He cannot see your kind. The cat will have to introduce you.”', 'HENRIK| “Four tastes of eight. Take the jar. And Pip: stay away from the hull tonight.”'],
     /* DRAFT */ dish:           'Johannes Delport’s parents’ potjiekos',
     /* DRAFT */ memory:         'A clearing in the veld. A young couple at a black iron pot, and a small boy on a blanket, watching.',
@@ -7260,6 +7269,17 @@ function drawMemAdult(g, cx, fl, t, o) {                   // a grown-up in a me
   if (o.reach !== undefined) { rect(g, cx + 6, by + 8, 7, 3, o.top); rect(g, cx + 12 + r, by + 9, 4, 3, skin); }
 }
 
+/* ---- more (Sprint 55, Chapter 5): the veld, a liner's saloon ---- */
+function outThorn(g, x, h, trunk, leaf) {                  // a thorn tree: a leaning trunk, a flat crown
+  for (let i = 0; i < h; i++) rect(g, x + Math.round(Math.sin(i * 0.05) * 4), FLOOR_Y - i, i < h * 0.5 ? 4 : 3, 1, trunk);
+  const ty = FLOOR_Y - h, tx = x + Math.round(Math.sin(h * 0.05) * 4);
+  for (const [len, s] of [[22, -1], [26, 1], [12, -1]]) for (let i = 0; i < len; i++) px(g, tx + s * i, ty + 8 - Math.round(i * 0.5), trunk);
+  const k = h / 100;
+  kitEllipse(g, tx, ty - 6, Math.round(44 * k), Math.round(6 * k) + 1, leaf); kitEllipse(g, tx - Math.round(22 * k), ty - 1, Math.round(20 * k), Math.round(4 * k) + 1, leaf); kitEllipse(g, tx + Math.round(26 * k), ty, Math.round(18 * k), Math.round(3 * k) + 1, leaf); kitEllipse(g, tx + Math.round(5 * k), ty - 11, Math.round(26 * k), Math.round(4 * k) + 1, leaf);
+}
+function kitDecanter(g, x, y, col) { rect(g, x - 3, y - 9, 6, 9, ca(C.dcGlass, 0.6)); rect(g, x - 3, y - 5, 6, 5, col); rect(g, x - 1, y - 13, 2, 4, ca(C.dcGlass, 0.6)); px(g, x - 1, y - 14, C.paper); }
+function memAt(sx, flip, fn) { ctx.save(); ctx.translate(sx, 0); if (flip) ctx.scale(-1, 1); fn(); ctx.restore(); }   // draw a memory figure at sx, facing left if flip
+
 /* ---------------------------------------------------------------------
    CHAPTER 1 — Bergen / the ship
    Dialogue follows design-docs/ch01-playscript.docx line for line. What is new (the fight, the
@@ -10838,10 +10858,13 @@ scene('ch2_opening', function* () {
 /* Chapter 2's two memories (Sprint 55). Both are stages; the lines are the old game's, in their order. */
 const MEM2 = { sit: 0, pass: 0 };
 function drawMemChild(g, cx, fl, t, o) {                   // a child in a memory, in winter clothes. o: { coat, hi, hat, hair, sit (0 to 1), pail, thin }
-  const sit = o.sit || 0, y = fl - Math.round(sit * 7), leg = Math.round(11 - sit * 7), w = o.thin ? 10 : 12, h2 = Math.round(w / 2);
-  rect(g, cx - 4, y - 2 + Math.round(sit * 7), 4, 2, C.frameOuter); rect(g, cx + 1, y - 2 + Math.round(sit * 7), 4, 2, C.frameOuter);
-  rect(g, cx - 4, y - 2 - leg + Math.round(sit * 7), 3, leg, C.bCoat); rect(g, cx + 1, y - 2 - leg + Math.round(sit * 7), 3, leg, C.bCoat);
-  if (sit > 0.5) { rect(g, cx - 4, y - 4, 9, 3, C.bCoat); }                                                              // knees, when sitting
+  const sit = o.sit || 0, y = o.ground ? fl + 9 : fl - Math.round(sit * 7), leg = Math.round(11 - sit * 7), w = o.thin ? 10 : 12, h2 = Math.round(w / 2);
+  if (o.ground) { rect(g, cx - 2, fl - 6, 16, 4, C.bCoat); rect(g, cx - 2, fl - 6, 16, 1, C.m3); rect(g, cx + 13, fl - 8, 3, 6, C.frameOuter); }   // (ground) sitting on the ground, legs out in front
+  else {
+    rect(g, cx - 4, y - 2 + Math.round(sit * 7), 4, 2, C.frameOuter); rect(g, cx + 1, y - 2 + Math.round(sit * 7), 4, 2, C.frameOuter);
+    rect(g, cx - 4, y - 2 - leg + Math.round(sit * 7), 3, leg, C.bCoat); rect(g, cx + 1, y - 2 - leg + Math.round(sit * 7), 3, leg, C.bCoat);
+    if (sit > 0.5) { rect(g, cx - 4, y - 4, 9, 3, C.bCoat); }                                                            // knees, when sitting
+  }
   rect(g, cx - h2, y - 28, w, 16, o.coat); rect(g, cx - h2, y - 28, w, 1, o.hi); rect(g, cx - h2 - 2, y - 27, 3, 11, o.coat); rect(g, cx + h2 - 1, y - 27, 3, 11, o.coat);
   rect(g, cx - 4, y - 37, 8, 9, C.boySkin); rect(g, cx - 4, y - 37, 1, 9, C.boySkinSh); px(g, cx + 1, y - 33, C.boyHairSh); px(g, cx + 2, y - 31, C.pipBlush);
   rect(g, cx - 5, y - 40, 10, 4, o.hat); if (!o.bare) { rect(g, cx - 5, y - 37, 10, 1, C.paper); px(g, cx, y - 41, o.hat); } else rect(g, cx - 5, y - 37, 2, 3, o.hat);   // a knitted hat, or (bare) just his hair
@@ -12828,6 +12851,15 @@ room({
     for (const [x, w, h] of [[20, 34, 28], [54, 26, 20], [250, 36, 30], [286, 28, 22], [256, 26, 18], [430, 32, 26], [640, 36, 30]]) kitCrate(g, x, FLOOR_Y - (x === 256 ? 30 : 0), w, h);
     for (let i = 0; i < 40; i++) px(g, Math.floor(r() * 720), 150 + Math.floor(r() * 28), ca(C.verdigris, 0.5));                                 // damp, getting into everything
     kitWeb(g, 4, 30, 24, 1, 0.2); kitWeb(g, 716, 30, 24, -1, 0.2);
+    // Sprint 55: a hold that has been carrying things for a long time
+    kitSack(g, 140, FLOOR_Y); kitSack(g, 156, FLOOR_Y); kitSack(g, 148, FLOOR_Y - 14); px(g, 151, FLOOR_Y - 5, C.paper); px(g, 152, FLOOR_Y - 3, C.paper); rect(g, 151, FLOOR_Y - 1, 4, 1, C.paper);   // one of them is leaking
+    kitBarrel(g, 326, FLOOR_Y); kitBarrel(g, 342, FLOOR_Y); kitNetPile(g, 500, FLOOR_Y); kitCoil(g, 540, FLOOR_Y);
+    rect(g, 399, 39, 3, 16, C.dcIron3); rect(g, 399, 39, 1, 16, C.dcIronHi);                                                                         // a drop pipe, with a valve on the end of it
+    kitHooks(g, 560, 70, [[C.rope, 22], [C.tin, 0], [C.sack, 14]]);
+    kitPaper(g, 300, 84, 14, 18, (gg, x, y) => { for (let i = 0; i < 5; i++) rect(gg, x + 2, y + 3 + i * 3, 10 - (i % 3) * 2, 1, C.paperInk); });     // the manifest
+    for (const x of [80, 310, 470, 680]) for (let i = 0; i < 9; i++) px(g, x + (i % 2), 30 + i * 3, C.dcIron4);                                       // chains from the deckhead
+    for (const [x, y] of [[26, FLOOR_Y - 16], [256, FLOOR_Y - 18], [436, FLOOR_Y - 14], [646, FLOOR_Y - 18]]) { rect(g, x, y, 12, 1, C.dcIron4); rect(g, x, y + 3, 8, 1, C.dcIron4); }   // stencilled marks
+    ['crate', 'post', 'crate'].forEach((k, i) => nearShape(L.near, 200 + i * 330, k));
     kitFloorFade(g, 0, 720);
     for (let x = 100; x < L.fore.canvas.width; x += 300) { rect(L.fore, x, 0, 3, 46, C.dcIron0); rect(L.fore, x - 3, 44, 9, 5, C.dcIron0); }
     for (let x = 60; x < L.near.canvas.width; x += 420) { rect(L.near, x, 238, 70, 32, C.dcDark); rect(L.near, x, 238, 70, 1, C.dcIron1); }
@@ -12848,7 +12880,10 @@ room({
     { id: 'h5-crates', x: 270, y: 124, text: D5.h5Crates },
     { id: 'h5-porthole', x: 200, y: 64, text: D5.h5Porthole },
     { id: 'h5-engine', x: 430, y: 140, text: D5.h5Engine },
+    { id: 'h5-sacks', x: 148, y: 156, text: D5.h5Sacks },
+    { id: 'h5-coil', x: 540, y: 166, text: D5.h5Coil },
   ],
+  possess: [toy('valve', 'h5-valve', 400, 58, { reach: 26 }), toy('keg', 'h5-keg', 590, FLOOR_Y - 9, { reach: 20 })],
   treats: [{ id: 'koeksister', x: 446, y: FLOOR_Y - 31, name: 'Koeksister', note: D5.treatKoek, kind: 'bun', a: C.kCopperHi, b: C.paper }],
   triggers: [{ scene: 'ch5_opening', x0: 0, x1: 720 }],
 });
@@ -12880,7 +12915,12 @@ room({
     for (const x of ML.ports) { kitPorthole(g, x, ML.py, ML.pr + 3); rect(g, x - 14, ML.py - 29, 28, 4, C.dcIron4); px(g, x - 12, ML.py - 28, C.dcRivet); px(g, x + 11, ML.py - 28, C.dcRivet); }   // three cargo ports, each under its hinge
     kitCrate(g, 24, FLOOR_Y, 34, 30); kitCrate(g, 30, FLOOR_Y - 30, 24, 20); kitCrate(g, 420, FLOOR_Y, 36, 32); kitCrate(g, 426, FLOOR_Y - 32, 24, 18);
     rect(g, ML.gapX - 9, FLOOR_Y, 18, 2, C.dcDark); rect(g, ML.gapX - 6, FLOOR_Y + 2, 12, 1, C.dcDark);                                     // the gap between two boards
-    rect(g, 239, 20, 2, 26, C.dcIron4); rect(g, 234, 46, 12, 3, C.kRail); rect(g, 235, 49, 10, 9, ca(C.dcGlass, 0.35)); rect(g, 234, 58, 12, 2, C.kRail);   // a hanging lantern
+    // Sprint 55: the hanging lantern and the bottles are drawn live. They are toys while Iris is here: Pip leaves the ship the moment the Mamlambo is sealed, so this room's quiet time is before its fight
+    kitShelf(g, 296, FLOOR_Y - 58, 50); rect(g, 300, FLOOR_Y - 66, 6, 8, C.tin); rect(g, 300, FLOOR_Y - 66, 6, 1, C.tinHi); rect(g, 336, FLOOR_Y - 64, 7, 6, C.kCopperRim); rect(g, 336, FLOOR_Y - 64, 7, 1, C.kCopperHi);
+    kitRing(g, 170, 118, 9, C.ringWhite, C.paper, C.cloth); rect(g, 169, 108, 3, 4, C.geranium); rect(g, 169, 125, 3, 4, C.geranium); rect(g, 160, 117, 4, 3, C.geranium); rect(g, 177, 117, 4, 3, C.geranium);   // a life ring
+    kitPaper(g, 194, 98, 12, 16, (gg, x, y) => { for (let i = 0; i < 4; i++) rect(gg, x + 2, y + 3 + i * 3, 8 - (i % 2) * 3, 1, C.paperInk); });
+    for (const x of [140, 330]) for (let i = 0; i < 7; i++) px(g, x + (i % 2), 22 + i * 3, C.dcIron4);                                       // chains from the deckhead
+    for (const [x, y] of [[30, FLOOR_Y - 18], [426, FLOOR_Y - 20]]) { rect(g, x, y, 12, 1, C.dcIron4); rect(g, x, y + 3, 8, 1, C.dcIron4); }
     rect(g, 456, 66, 24, 114, C.dcIron4); rect(g, 458, 68, 22, 112, C.dcIron2); rect(g, 460, 110, 4, 14, C.dcIronHi);                         // the hull door
     softGlowOn(g, 240, 150, 110, C.dcMoon, 0.07);
     kitFloorFade(g, 0, 480);
@@ -12889,6 +12929,7 @@ room({
   onEnter() { const ir = actor('iris'); ir.hidden = !G.done.ch5_iris || !!G.flags.irisGone; ir.alpha = (G.flags.iris || 0) > 4 ? 1 : 0.7; },
   light: { dark: 0.5, aura: 72, lights: (camX, t) => ML.ports.map(x => [x - camX, ML.py, 30, 0.6, 0.3]).concat([[240 - camX, 56, 70, 0.6 * flick(t, 7), 0.2], [240 - camX, 150, 120, 0.4, 0.3]]) },
   live(camX, t) {
+    if (F.on) { PROP_ART.lamp({ y: 53, hookY: 20, ang: 0, lit: true }, Math.round(240 - camX)); PROP_ART.bottles({ y: FLOOR_Y - 65, busy: 0, k: 0 }, Math.round(322 - camX), t); }   // in the fight they are only furniture
     if (!F.on) for (const x of ML.ports) drawLid(Math.round(x - camX), 0);                                                               // the deadlights, hooked up out of the way
     if (G.flags.irisGone && !G.done['fight-mamlambo'] && !F.on) { const sx = Math.round(ML.gapX + 30 - camX); kitEllipse(ctx, sx, FLOOR_Y - 2, 8, 2, C.ringWhite); }   // the empty plate
   },
@@ -12900,7 +12941,9 @@ room({
     { id: 's5-crates', x: 40, y: 122, text: D5.s5Crates },
     { id: 's5-gap', x: 286, y: 170, when: () => !!G.flags.irisGone, text: D5.s5Gap },
     { id: 's5-door', x: 440, y: 100, text: D5.s5Door },
+    { id: 's5-ring', x: 170, y: 118, text: D5.s5Ring },
   ],
+  possess: [toy('lamp', 's5-lamp', 240, 53, { hookY: 20, lit: true, reach: 30 }), toy('bottles', 's5-bottles', 322, FLOOR_Y - 65, { reach: 24 })],
   triggers: [{ scene: 'ch5_iris', x0: 150, x1: 480 },
     { scene: 'ch5_thud', x0: 0, x1: 190, when: () => !!G.flags.irisGone }, { scene: 'ch5_thud', x0: 310, x1: 480, when: () => !!G.flags.irisGone },   // a few steps after Iris has gone, the hull takes a blow
     { fight: 'mamlambo', x0: 0, x1: 480, when: () => !!G.done.ch5_thud }],
@@ -12923,35 +12966,120 @@ scene('ch5_iris_talk', function* () {
   yield S.say(IRIS_TALK[n]);
   G.flags.iris = n + 1;
 });
+/* Chapter 5's first memory (Sprint 55): the Lethe's dining saloon. A stage, used twice: as what the switchblade
+   remembers (ch5_hold), and as the place Iris goes home to (ch5_send: MEM5.real, with Iris and Pip standing in it). */
+const MEM5 = { real: false, seat: true, ix: 404, down: 10, plate: 0, arm: false };
+const SALOON = { tx: 350, tw: 320, ty: FLOOR_Y - 34, sconces: [220, 350, 490, 620] };
+stage({ id: 'mem5_dining', w: 720, pip: true, pipAlpha: () => (MEM5.real ? 1 : 0),
+  paint(L) {
+    const g = L.wall;
+    ch5Far(L.far, L.far.canvas.width);
+    kitInterior(g, 0, 720, PAL.ship, { seed: 77, cover: 'paper', floor: 'boards', wear: 0 });
+    rect(g, 0, 118, 720, 62, C.shelfDark); rect(g, 0, 118, 720, 2, C.shelfHi);                                                                       // panelling up to the dado
+    for (let x = 4; x < 720; x += 44) { rect(g, x, 126, 38, 46, C.shelfWood); rect(g, x, 126, 38, 1, C.shelfHi); rect(g, x, 126, 1, 46, C.shelfHi); rect(g, x + 4, 131, 30, 36, C.shelfDark); rect(g, x + 5, 132, 28, 34, C.shelfWood); }
+    for (const x of [130, 400, 544]) { kitWindow(g, x, 44, 44, 56, PAL.ship); kitCurtains(g, x, 44, 44, 56, C.geranium, C.geraniumHi); }
+    for (const [x, c] of [[262, C.printSea], [660, C.tw2]]) { rect(g, x, 56, 34, 26, C.kCopperHi); rect(g, x + 1, 57, 32, 24, C.kCopperRim); rect(g, x + 3, 59, 28, 20, c); rect(g, x + 3, 71, 28, 8, C.printSky); rect(g, x + 11, 67, 13, 4, C.frameOuter); rect(g, x + 17, 61, 1, 6, C.frameOuter); rect(g, x + 13, 63, 9, 1, C.paper); }   // two ships, in gilt
+    for (const x of SALOON.sconces) { rect(g, x - 1, 88, 3, 10, C.kCopperRim); rect(g, x - 4, 97, 9, 2, C.kCopper); rect(g, x - 1, 84, 2, 5, C.dcWax); softGlowOn(g, x, 84, 26, C.dcWarm, 0.16); }
+    rect(g, 509, 20, 2, 14, C.kCopperRim); rect(g, 484, 34, 52, 2, C.kCopper); rect(g, 484, 34, 52, 1, C.kCopperHi); for (const x of [486, 498, 520, 532]) rect(g, x, 28, 2, 6, C.dcWax); for (let i = 0; i < 9; i++) px(g, 488 + i * 6, 37 + (i % 2), C.dcGlass);   // the chandelier
+    rect(g, 0, 66, 24, 114, C.shelfDark); rect(g, 2, 68, 20, 112, C.shelfWood); rect(g, 5, 74, 14, 40, C.shelfDark); rect(g, 5, 120, 14, 52, C.shelfDark); px(g, 19, 122, C.kCopperHi);                              // the door to the deck
+    rect(g, 40, FLOOR_Y - 38, 84, 38, C.shelfWood); rect(g, 38, FLOOR_Y - 40, 88, 3, C.shelfHi); rect(g, 40, FLOOR_Y - 2, 84, 2, C.shelfDark);                                                                   // a sideboard
+    for (const x of [44, 84]) { rect(g, x, FLOOR_Y - 33, 36, 28, C.shelfDark); rect(g, x + 1, FLOOR_Y - 32, 34, 26, C.shelfWood); px(g, x + (x === 44 ? 32 : 3), FLOOR_Y - 20, C.kCopperHi); }
+    kitDecanter(g, 54, FLOOR_Y - 40, C.geranium); kitDecanter(g, 66, FLOOR_Y - 40, C.kCopper); kitEllipse(g, 100, FLOOR_Y - 44, 10, 4, C.tin); rect(g, 90, FLOOR_Y - 42, 20, 2, C.tinHi); px(g, 100, FLOOR_Y - 49, C.tinHi);   // decanters, and something under a dome
+    kitPot(g, 196, FLOOR_Y, 'fern'); kitRug(g, 320, 700, C.runner, C.runnerEdge, C.runnerMotif);
+    softGlowOn(g, 510, 110, 150, C.dcWarm, 0.1);
+    kitFloorFade(g, 0, 720);
+    nearShape(L.near, 70, 'plant');
+  },
+  onEnter() { actor('iris').hidden = !MEM5.real; },
+  light: { dark: 0.12, aura: 0, lights: (camX) => [[510 - camX, 110, 230, 0.95, 0.3], [240 - camX, 120, 130, 0.8, 0.3]] },
+  live(camX, t) {
+    const X = x => Math.round(x - camX), fl = FLOOR_Y, T = SALOON;
+    // her family, behind the table: her father standing at its head, the rest in their places
+    memAt(X(374), MEM5.real, () => drawMemAdult(ctx, 0, fl - 9, t, { top: C.frameOuter, hi: C.m3, low: C.frameOuter, hair: C.boyHairSh, beard: C.boyHairSh, reach: MEM5.real ? (MEM5.arm ? 0 : undefined) : 1 }));
+    drawMemAdult(ctx, X(442), fl, t + 1, { top: C.runner, hi: C.runnerEdge, low: C.runner, long: true, bun: true, hair: C.boyHair });
+    drawMemChild(ctx, X(478), fl - 8, t + 2, { coat: C.printSea, hi: C.printSky, hat: C.boyHair, bare: true });
+    [[522, C.printSky, C.paper, C.boyHairSh, 1], [562, C.bCoat, C.m4, C.paper, 0], [602, C.leafDark, C.leaf, C.boyHair, 1], [642, C.m2, C.m4, C.boyHairSh, 0]].forEach(([x, top, hi, hair, lady], i) =>
+      drawMemAdult(ctx, X(x), fl, t + 3 + i, { top, hi, low: top, long: !!lady, bun: !!lady, hair, beard: !lady && i === 1 ? C.paper : null }));
+    if (MEM5.seat) memAt(X(MEM5.ix), false, () => { if (MEM5.ix > 352) { ctx.beginPath(); ctx.rect(-30, 0, 60, fl - 10); ctx.clip(); } drawIris(ctx, 0, fl + Math.round(MEM5.down), t, false); });   // Iris, in her place (sitting: lower, and nothing of her below the cloth)
+    // the table: a white cloth, eight places, five candles
+    const tx = X(T.tx), ty = T.ty;
+    rect(ctx, tx, ty, T.tw, 4, C.ringWhite); rect(ctx, tx, ty + 4, T.tw, 20, C.paper); rect(ctx, tx, ty + 4, 1, 20, C.ringWhite);
+    for (let i = 0; i < T.tw; i += 16) rect(ctx, tx + i, ty + 22 + ((i / 16) % 2), 16, 3, C.cloth);
+    rect(ctx, tx + 8, ty + 25, 4, 9, C.shelfDark); rect(ctx, tx + T.tw - 12, ty + 25, 4, 9, C.shelfDark);
+    for (let i = 0; i < 8; i++) { const cx = tx + 24 + i * 38; kitEllipse(ctx, cx, ty - 1, 7, 2, C.ringWhite); kitEllipse(ctx, cx, ty - 2, 4, 1, i % 2 ? C.leaf : C.stew); rect(ctx, cx + 10, ty - 6, 2, 5, C.dcGlass); rect(ctx, cx - 11, ty - 1, 1, 2, C.tinHi); }
+    for (let i = 0; i < 5; i++) { const cx = tx + 40 + i * 60; rect(ctx, cx, ty - 12, 2, 10, C.dcWax); rect(ctx, cx - 2, ty - 2, 6, 2, C.kCopper); }
+    if (!MEM5.real) {                                                                                                                              // the switchblade, between his hands and hers: open, shut, open
+      const sx = X(389), sy = ty - 9, a = (0.5 - 0.5 * Math.cos(t * 1.5)) * Math.PI;
+      rect(ctx, sx - 2, sy, 5, 2, C.pipBody); px(ctx, sx - 2, sy, C.jacaHi);
+      for (let i = 1; i < 6; i++) px(ctx, sx + 2 + Math.round(Math.cos(a) * i), sy - Math.round(Math.sin(a) * i), C.dcGlass);
+    } else {                                                                                                                                       // the storage room's floor is still under this one
+      const gx = X(ML.gapX);
+      rect(ctx, gx - 9, fl, 18, 2, C.dcDark); rect(ctx, gx - 6, fl + 2, 12, 1, C.dcDark);
+      if (MEM5.plate) { const sx = X(ML.gapX + 30); kitEllipse(ctx, sx, fl - 2, 8, 2, C.ringWhite); if (MEM5.plate === 1) for (let i = 0; i < 4; i++) kitDisc(ctx, sx - 5 + i * 3, fl - 4, 1, C.leaf); }
+    }
+  },
+  glow(camX, t) {
+    const X = x => Math.round(x - camX);
+    for (const x of SALOON.sconces) { const f = flick(t, x); softGlow(X(x), 82, 16, C.dcWarm, 0.3 * f); drawFlame(X(x), 84, f); }
+    for (let i = 0; i < 5; i++) { const x = X(SALOON.tx + 41 + i * 60), f = flick(t, i + 3); softGlow(x, SALOON.ty - 16, 14, C.dcWarm, 0.3 * f); drawFlame(x, SALOON.ty - 12, f); }
+    for (const x of [487, 499, 521, 533]) drawFlame(X(x), 28, flick(t, x));
+    if (!MEM5.real) { const a = ctx.globalAlpha; ctx.globalAlpha = a * 0.26; drawMemoryMist(t * 1000); ctx.globalAlpha = a; }
+  },
+  actors: [{ id: 'iris', name: 'IRIS', draw: drawIris, x: ML.gapX, hidden: true }],
+});
 scene('ch5_hold', function* () {                           // the switchblade, and what it remembers
+  yield S.view({ z: 2, x: ML.gapX, y: 122, bars: 16 }, 0.8); // in on Iris, and what she has in her hand
   yield S.ask(['She reaches into a pocket in her pinafore and pulls out a small folding switchblade — mother-of-pearl handle, Edwardian make.', 'IRIS| "My father gave me this. For sharpening my pencils. He said a girl who studies should always be able to sharpen her own pencils."', 'IRIS| "Would you like to hold it? I don’t let just anyone."'], ['"I would. Thank you."']);
   yield S.fade(1, 0.4);
-  cine(drawSwitchbladeMemoryCinematic);
+  MEM5.real = false; MEM5.seat = true; MEM5.ix = 404; MEM5.down = 10; MEM5.plate = 0; MEM5.arm = false;
+  viewTo({ z: 1, bars: 16 }, 0); cutTo('mem5_dining'); CAM.lock = CAM.x = 240;
   yield S.fade(0, 0.6);
-  yield S.say(['*A dining room on a ship. Edwardian. Long table, white tablecloths, candles.', '*Iris’s father shows her how to fold the switchblade. Always away from yourself, dear.', '*Her mother, across the table. Her brother making a face. Four others. All alive, all mid-meal.']);
-  yield S.fade(1, 0.4); vigHide();
+  yield S.say(['*A dining room on a ship. Edwardian. Long table, white tablecloths, candles.']);
+  yield S.view({ z: 2, x: 392, y: 122 }, 2.2);               // her father's hands, and hers
+  yield S.say(['*Iris’s father shows her how to fold the switchblade. Always away from yourself, dear.']);
+  yield S.view({ x: 500, y: 122 }, 2.6);                     // along the table: her mother, her brother, the others
+  yield S.say(['*Her mother, across the table. Her brother making a face. Four others. All alive, all mid-meal.']);
+  yield S.fade(1, 0.4);
+  cutBack(); viewReset();
   actor('iris').alpha = 1;
   G.flags.iris = 5;
   yield S.fade(0, 0.5);
 });
 scene('ch5_send', function* () {                           // Pip sends the memory back, and Iris goes home
-  const ir = actor('iris');
+  const ir = actor('iris'), home = pip.x;
   yield S.ask(['Pip opens the journal. He turns to the memory that formed when he touched the switchblade.', 'Iris’s family at dinner. The dining room. Her father’s hands. Her mother saying eat your sprouts.', 'He turns to it and chooses.'], ['Send it: Iris’s family at dinner — the dining room, the sprouts.']);
   yield S.fade(1, 0.4);
-  cine(drawIrisDiningRoomCinematic);
+  MEM5.real = true; MEM5.seat = false; MEM5.down = 0; MEM5.plate = 0; MEM5.arm = false; pip.x = ML.gapX - 28;
+  viewTo({ z: 1, bars: 16 }, 0); cutTo('mem5_dining'); CAM.lock = CAM.x = 100;
   yield S.fade(0, 0.7);
-  yield S.say(['The dining room blooms in — not as a vision, but as a place that is, briefly, real.', 'The long table, white tablecloths, candles. Her father in his dark suit. Her mother. Her brother. All of them alive, mid-meal, laughing.', 'FATHER| "There you are, darling. Come and finish your dinner."', 'MOTHER| "And eat your sprouts, too."']);
+  yield S.say(['The dining room blooms in — not as a vision, but as a place that is, briefly, real.', 'The long table, white tablecloths, candles. Her father in his dark suit. Her mother. Her brother. All of them alive, mid-meal, laughing.']);
+  yield S.view({ z: 2, x: 424, y: 122 }, 2.0);               // her father, her mother, her brother
+  yield S.say(['FATHER| "There you are, darling. Come and finish your dinner."', 'MOTHER| "And eat your sprouts, too."']);
   yield S.press('ArrowUp', D5.hintStay);
+  yield S.view({ x: ML.gapX - 12, y: 124 }, 1.8);            // back to the two of them
   yield S.say(['Iris is crying — a child’s clean crying, not a sad cry. She turns to Pip.', 'IRIS| "Thank you, ghost-boy."', 'PIP| "Pip. My name is Pip."', 'IRIS| "Pip. Thank you."']);
   yield S.press('ArrowDown', D5.hintKnife);
-  yield S.say(['She closes her hand around his on the switchblade. Then she opens his fingers and presses the blade into his palm.', 'IRIS| "Keep it. You’ll need it. I think — I think where you’re going, you’ll need something to hold."', 'Iris turns toward the floorboards. She kneels. She reaches between the boards.', 'A squeeze, then a pop — and she pulls something up. A small plate of brussels sprouts, soaked from the sea. They look perfect anyway.']);
+  yield S.say(['She closes her hand around his on the switchblade. Then she opens his fingers and presses the blade into his palm.', 'IRIS| "Keep it. You’ll need it. I think — I think where you’re going, you’ll need something to hold."', 'Iris turns toward the floorboards. She kneels. She reaches between the boards.']);
+  MEM5.plate = 1;
+  yield S.say(['A squeeze, then a pop — and she pulls something up. A small plate of brussels sprouts, soaked from the sea. They look perfect anyway.']);
   yield S.press('ArrowDown', D5.hintSprout);
   playEatSfx();   // AUDIO: S-eat
-  yield S.say(['IRIS| "They’re cold."', 'PIP| "They’re not bad. They’re really not."', 'They finish the sprouts together. The plate empties. The dining room around them is still there — her family still warm, still waiting.']);
+  yield S.say(['IRIS| "They’re cold."', 'PIP| "They’re not bad. They’re really not."']);
+  MEM5.plate = 2;
+  yield S.say(['They finish the sprouts together. The plate empties. The dining room around them is still there — her family still warm, still waiting.']);
   yield S.press('ArrowUp', D5.hintStay);
+  yield S.view({ z: 1, bars: 16 }, 1.4);                     // out, to the whole room
+  MEM5.arm = true;
   yield S.say(['Iris stands. Her father holds out his arm.', 'FATHER| "Come on, darling."', 'Iris walks toward the table. She does not turn back to Pip. The last thing visible is Iris taking her seat, picking up her fork, beginning to eat.']);
+  const she = actor('iris');
+  yield S.timed(3.2, (t) => { const k = easeIO(clamp(t / 3.2, 0, 1)); she.x = ML.gapX + k * (336 - ML.gapX); CAM.lock = CAM.x = Math.round(100 + k * 140); });   // she goes to them, and the room goes with her
+  she.hidden = true; MEM5.seat = true; MEM5.ix = 336;
+  yield S.tween(MEM5, 'ix', 404, 1.6);                       // round the head of the table, and into her place
+  MEM5.arm = false;
+  yield S.tween(MEM5, 'down', 10, 0.7);                      // and she sits
+  yield S.wait(1.4);
   yield S.fade(1, 0.7);
-  vigHide(); ir.hidden = true;
+  cutBack(); viewReset(); pip.x = home; ir.hidden = true;
   G.flags.irisGone = true; G.flags.blade = true; G.flags.iris = 8;
   yield S.fade(0, 0.8);
   yield S.say(['The room is the storage room again. Pip is alone with Pätu. The plate is empty. The switchblade is in his pocket.']);
@@ -13131,6 +13259,13 @@ room({
     outJacaranda(g, 830, 110, r);
     rect(g, 890, FLOOR_Y - 70, 70, 70, C.ochre); rect(g, 890, FLOOR_Y - 70, 70, 2, C.ochreHi); kitEllipse(g, 925, FLOOR_Y - 44, 18, 10, C.tw0); rect(g, 907, FLOOR_Y - 44, 36, 44, C.tw0);       // the arch into Johannes's yard
     softGlowOn(g, 925, FLOOR_Y - 20, 40, C.dcWarm, 0.25);
+    // Sprint 55: a harbour street at dusk, with the day's things left out
+    const r5 = mulberry(931);
+    rect(g, 62, FLOOR_Y - 10, 6, 10, C.dcIron3); rect(g, 61, FLOOR_Y - 11, 8, 2, C.dcIronHi); kitNetPile(g, 186, FLOOR_Y);                             // a bollard; the nets
+    kitPot(g, 222, FLOOR_Y, 'flower'); kitPot(g, 350, FLOOR_Y, 'herb'); rect(g, 268, FLOOR_Y - 2, 32, 2, C.ochreHi); kitBench(g, 432, FLOOR_Y);
+    for (let i = 0; i < 80; i++) { const tx = [400, 830][i % 2] - 44 + Math.floor(r5() * 88); px(g, tx, FLOOR_Y + 1 + Math.floor(r5() * 5), i % 3 ? C.jaca : C.jacaHi); }   // what the trees have let go of
+    kitPot(g, 652, FLOOR_Y, 'flower'); rect(g, 694, FLOOR_Y - 2, 32, 2, C.ochreHi); kitBike(g, 764, FLOOR_Y); kitWheelbarrow(g, 808, FLOOR_Y); kitBarrel(g, 868, FLOOR_Y);
+    ['post', 'plant', 'crate'].forEach((k, i) => nearShape(L.near, 120 + i * 420, k));
     for (const x of [140, 620, 1100]) outJacaranda(L.fore, x, 150, r);
     for (let x = 0; x < L.near.canvas.width; x += 7) rect(L.near, x, 262 - ((x * 13) % 9), 1, 8 + ((x * 13) % 9), C.dcDark);
   },
@@ -13144,7 +13279,10 @@ room({
     { id: 'sb-tree', x: 402, y: 70, text: D5.sbTree },
     { id: 'sb-sign', x: 601, y: 114, text: D5.sbSign },
     { id: 'sb-arch', x: 880, y: 104, text: D5.sbArch },
+    { id: 'sb-nets', x: 186, y: 168, text: D5.sbNets },
+    { id: 'sb-bike', x: 764, y: 160, text: D5.sbBike },
   ],
+  possess: [toy('sign', 'sb-shop', 304, FLOOR_Y - 72, { reach: 30 }), toy('cloth', 'sb-towel', 546, FLOOR_Y - 51, { w: 14, h: 18, body: C.paper, reach: 24 })],
   treats: [{ id: 'melktert', x: 510, y: FLOOR_Y - 64, name: 'Melktert', note: D5.treatMelk, kind: 'tin', a: C.potato, b: C.kCopper }],
 });
 
@@ -13401,12 +13539,18 @@ room({
     outOchreWall(g, 0, 480, 92);
     rect(g, 0, FLOOR_Y - 70, 26, 70, C.tw0); kitEllipse(g, 13, FLOOR_Y - 70, 13, 8, C.tw0);                                 // the arch he came in by
     outOchreWall(g, 330, 150, 112, { windows: [[20, 34, true]], door: 84 });                                             // the house
-    kitShelf(g, 130, FLOOR_Y - 50, 86); kitJarRow(g, 134, FLOOR_Y - 50, 10, r);                                          // the spice shelf, out in the yard
+    kitShelf(g, 130, FLOOR_Y - 50, 86); kitJarRow(g, 158, FLOOR_Y - 50, 7, r);                                          // the spice shelf, out in the yard
     rect(g, 110, FLOOR_Y - 24, 70, 4, C.shelfHi); rect(g, 114, FLOOR_Y - 20, 3, 20, C.shelfWood); rect(g, 173, FLOOR_Y - 20, 3, 20, C.shelfWood);   // a work table
     rect(g, 118, FLOOR_Y - 30, 20, 6, C.shelfWood); rect(g, 150, FLOOR_Y - 28, 6, 4, C.carrot); rect(g, 158, FLOOR_Y - 29, 8, 5, C.potato);
     rect(g, 290, FLOOR_Y - 16, 30, 4, C.shelfHi); rect(g, 292, FLOOR_Y - 12, 3, 12, C.shelfWood); rect(g, 315, FLOOR_Y - 12, 3, 12, C.shelfWood);   // his stool by the fire
     for (let i = 0; i < 7; i++) { rect(g, 40 + i * 9, FLOOR_Y - 8, 8, 8, C.shelfWood); kitDisc(g, 44 + i * 9, FLOOR_Y - 4, 3, C.shelfHi); }       // wood for the fire
     for (let x = 0; x < 480; x += 60) { rect(g, x + 10, FLOOR_Y - 108, 1, 14, C.tw1); rect(g, x + 7, FLOOR_Y - 94, 7, 6, C.kCopperRim); px(g, x + 10, FLOOR_Y - 92, C.dcWarm); }   // a string of small lamps along the wall
+    // Sprint 55: a yard somebody cooks in every night
+    rect(g, 391, FLOOR_Y - 68, 8, 2, C.kRail); rect(g, 408, FLOOR_Y - 2, 36, 2, C.ochreHi);                                  // the bell's bracket by the door; the step
+    kitBucket(g, 200, FLOOR_Y); kitPot(g, 346, FLOOR_Y, 'herb'); kitPot(g, 466, FLOOR_Y, 'flower'); rect(g, 140, FLOOR_Y - 25, 6, 1, C.tinHi);
+    for (const x of [216, 222, 256, 262]) { rect(g, x, FLOOR_Y - 3, 5, 3, C.tw3); px(g, x, FLOOR_Y - 3, C.tw4); }               // stones round the fire
+    kitPepperString(g, 226, FLOOR_Y - 88, 5); kitDisc(g, 262, FLOOR_Y - 66, 6, C.neutralDeep); kitDisc(g, 262, FLOOR_Y - 66, 4, C.frameOuter); rect(g, 261, FLOOR_Y - 79, 2, 8, C.neutralDeep);   // chillies drying; a pan on a nail
+    nearShape(L.near, 60, 'pot'); nearShape(L.near, 400, 'plant');
     softGlowOn(g, 240, FLOOR_Y - 10, 110, C.dcWarm, 0.16);
     for (let x = 0; x < L.near.canvas.width; x += 7) rect(L.near, x, 262 - ((x * 13) % 9), 1, 8 + ((x * 13) % 9), C.dcDark);
   },
@@ -13423,8 +13567,11 @@ room({
     { id: 'y5-bowl', x: 150, y: 138, down: true, when: () => !!G.flags.cooked5 && !G.flags.meal5, scene: 'ch5_meal' },
     { id: 'y5-pot', x: 240, y: 134, text: D5.y5Pot },
     { id: 'y5-shelf', x: 196, y: 118, text: D5.y5Shelf },
-    { id: 'y5-lamps', x: 70, y: 82, text: D5.y5Lamps },
+    { id: 'y5-lamps', x: 100, y: 82, text: D5.y5Lamps },
+    { id: 'y5-wood', x: 56, y: 168, text: D5.y5Wood },
+    { id: 'y5-window', x: 358, y: 114, text: D5.y5Window },
   ],
+  possess: [toy('bottles', 'y5-jars', 144, FLOOR_Y - 57, { reach: 20 }), toy('bell', 'y5-bell', 396, FLOOR_Y - 60, { reach: 24 })],
   treats: [{ id: 'rusk', x: 124, y: FLOOR_Y - 34, name: 'Beskuit', note: D5.treatRusk, kind: 'bar', a: C.kCopperHi, b: C.paper }],
   triggers: [{ scene: 'ch5_courtyard_in', x0: 60, x1: 480 }],
 });
@@ -13447,18 +13594,61 @@ scene('ch5_cook', function* () {
   G.flags.cooked5 = true;
   setMusic('chefs');   // AUDIO: M-ch5_cook
 });
+/* Chapter 5's meal memory (Sprint 55): a clearing in the veld, the same pot when it was new. A stage. */
+stage({ id: 'mem5_veld',
+  paint(L) {
+    const g = L.wall, r = mulberry(1958), fw = L.far.canvas.width, dw = L.deep.canvas.width;
+    outSky(L.far, fw, [C.tw0, C.tw1, C.tw2, C.tw3, C.tw4], 40);
+    rect(L.far, 0, 96, fw, 14, ca(C.dcWarm, 0.2)); rect(L.far, 0, 104, fw, 6, ca(C.dcWarm, 0.3));                                                    // the last of the day, along the edge of the world
+    for (let i = 0; i < 40; i++) px(L.far, Math.floor(r() * fw), Math.floor(r() * 70), i % 5 ? C.jacaHi : C.paper);                                   // the first stars
+    for (const [x, w, h] of [[30, 110, 22], [210, 60, 12], [330, 150, 28], [520, 90, 16]]) { rect(L.far, x, 110 - h, w, h, C.tw0); rect(L.far, x - 8, 110 - Math.round(h * 0.6), w + 16, Math.round(h * 0.6), C.tw0); rect(L.far, x - 16, 110 - Math.round(h * 0.25), w + 32, Math.round(h * 0.25), C.tw0); }   // koppies, flat on top
+    rect(L.far, 0, 110, fw, 170, C.tw1);
+    for (const x of [60, 250, 470, 610]) outThorn(L.deep, x, 46 + (x % 3) * 8, C.tw0, C.tw0);
+    rect(L.deep, 0, FLOOR_Y - 8, dw, 8, C.tw0);
+    for (let x = 0; x < dw; x += 3) rect(L.deep, x, FLOOR_Y - 10 - ((x * 7) % 5), 1, 4 + ((x * 7) % 5), C.tw0);
+    outGround(g, 0, 480, PAL.veld, 53);
+    outThorn(g, 96, 112, C.shelfDark, C.leafDark);
+    for (let x = 0; x < 480; x += 3) if ((x * 11) % 7 < 4) rect(g, x, FLOOR_Y - 2 - ((x * 7) % 6), 1, 3 + ((x * 7) % 6), (x * 5) % 3 ? C.twine : C.sack);   // long grass, gone to straw
+    kitEllipse(g, 400, FLOOR_Y - 4, 16, 8, C.tw3); kitEllipse(g, 396, FLOOR_Y - 7, 9, 3, C.tw4); kitEllipse(g, 426, FLOOR_Y - 2, 9, 5, C.tw3);       // rocks
+    for (let i = 0; i < 6; i++) { rect(g, 126 + i * 8, FLOOR_Y - 7, 7, 7, C.shelfWood); kitDisc(g, 129 + i * 8, FLOOR_Y - 4, 2, C.shelfHi); }
+    for (let i = 0; i < 4; i++) { rect(g, 134 + i * 8, FLOOR_Y - 13, 7, 6, C.shelfWood); kitDisc(g, 137 + i * 8, FLOOR_Y - 10, 2, C.shelfHi); }      // wood for the fire
+    rect(g, 304, FLOOR_Y - 2, 56, 3, C.geranium); for (let i = 0; i < 56; i += 8) rect(g, 304 + i, FLOOR_Y - 2, 2, 3, C.paper); rect(g, 304, FLOOR_Y - 2, 56, 1, C.geraniumHi);   // a blanket
+    for (const x of [220, 256]) { rect(g, x, FLOOR_Y - 3, 6, 3, C.tw3); px(g, x, FLOOR_Y - 3, C.tw4); }                                             // stones round the fire
+    outThorn(g, 452, 86, C.shelfDark, C.leafDark);
+    for (const x of [44, 372, 470]) for (let i = -3; i <= 3; i++) for (let j = 0; j < 9 - Math.abs(i); j++) px(g, x + i * 2 + Math.round(i * j * 0.3), FLOOR_Y - 1 - j, i % 2 ? C.leaf : C.leafDark);   // aloes
+    for (let i = 0; i < 16; i++) rect(g, 18 - Math.round(i * 0.5), FLOOR_Y - 26 + i * 2 - 6, 6 + i, 2, i % 3 ? C.ochre : C.ochreHi);                 // a termite mound
+    rect(g, 186, FLOOR_Y - 8, 8, 8, C.neutralDeep); rect(g, 185, FLOOR_Y - 9, 10, 2, C.tin); rect(g, 194, FLOOR_Y - 6, 3, 1, C.tin);                // a kettle, keeping warm
+    softGlowOn(g, 240, FLOOR_Y - 10, 120, C.dcWarm, 0.16);
+    for (let x = 0; x < L.near.canvas.width; x += 5) rect(L.near, x, 258 - ((x * 13) % 11), 1, 12 + ((x * 13) % 11), C.tw0);
+  },
+  light: { dark: 0.4, aura: 0, lights: (camX, t) => [[240 - camX, FLOOR_Y - 18, 160, 0.95 * flick(t, 8), 0.2]] },
+  live(camX, t) { drawPotjie(Math.round(240 - camX), t, true); },
+  glow(camX, t) {
+    softGlow(240 - camX, FLOOR_Y - 10, 56, C.dcWarm, 0.34 * flick(t, 8));
+    for (let i = 0; i < 8; i++) { const u = (t * 0.5 + i * 0.125) % 1; px(ctx, Math.round(240 - camX + Math.sin(u * 7 + i * 2) * (4 + u * 10)), Math.round(FLOOR_Y - 30 - u * 70), ca(C.dcFlameTip, 1 - u)); }   // sparks, going up
+    const a = ctx.globalAlpha; ctx.globalAlpha = a * 0.24; drawMemoryMist(t * 1000); ctx.globalAlpha = a;
+  },
+  actors: [
+    { id: 'pa', x: 204, draw: (g, cx, fl, t) => drawMemAdult(g, cx, fl, t, { top: C.sackHi, hi: C.paper, low: C.shelfDark, hair: C.boyHairSh, kneel: true, reach: 2 }) },
+    { id: 'ma', x: 278, face: -1, draw: (g, cx, fl, t) => drawMemAdult(g, cx, fl, t + 1, { top: C.printSky, hi: C.paper, low: C.printSea, long: true, bun: true, hair: C.boyHair, apron: true, reach: 0 }) },
+    { id: 'boy', x: 334, face: -1, draw: (g, cx, fl, t) => drawMemChild(g, cx, fl, t, { coat: C.sack, hi: C.sackHi, hat: C.boyHair, bare: true, ground: true }) },
+  ],
+});
 scene('ch5_meal', function* () {
+  yield S.view({ z: 2, x: 214, y: 126, bars: 16 }, 0.9);     // the bowl on the table, the pot, Johannes
   yield S.say(['JOHANNES| "For our cat-friend’s friend, whoever they may be. You eat first, ghost."', 'He says it as a joke, half to himself, half to the air. He doesn’t know Pip is there. But the bowl is there. Pip takes it.']);
   vigTo((g, t) => dishView(g, t, foodPotjie, true));
   yield S.wait(0.9);
   yield S.press('ArrowDown', D1.hintBite);
   playEatSfx();   // AUDIO: S-eat
-  yield S.fade(1, 0.4);
-  cine(drawPotjieChildFireCinematic);
-  yield S.fade(0, 0.6);
-  yield S.say(['*A clearing in the veld, decades ago. A fire going.', '*A young couple tending a black cast-iron pot. The same pot, when it was new.', '*A small boy on a blanket. Watching. He is Johannes, when he was a child.']);
+  yield S.fade(1, 0.4); vigHide(); viewTo({ z: 1, bars: 16 }, 0); cutTo('mem5_veld'); yield S.fade(0, 0.6);
+  yield S.say(['*A clearing in the veld, decades ago. A fire going.']);
+  yield S.view({ z: 2, x: 240, y: 128 }, 2.2);               // the two of them, and the pot between
+  yield S.say(['*A young couple tending a black cast-iron pot. The same pot, when it was new.']);
+  yield S.view({ x: 316, y: 130 }, 2.0);                     // across the fire, to who is watching
+  yield S.say(['*A small boy on a blanket. Watching. He is Johannes, when he was a child.']);
   yield S.fade(1, 0.5);
-  vigHide();
+  cutBack(); viewReset();
   G.flags.meal5 = true;
   if (G.meals.indexOf(5) < 0) G.meals.push(5);
   gainStrength(100);
@@ -13493,7 +13683,10 @@ room({
     { id: 'g5-jar', x: 322, y: 126, text: D5.g5Jar },
     { id: 'g5-stove', x: 105, y: 124, text: D5.g5Stove },
     { id: 'g5-chalk', x: 585, y: 48, text: D5.g5Chalk },
+    { id: 'g5-radio', x: 542, y: 132, text: D5.g5Radio },
+    { id: 'g5-ladles', x: 69, y: 92, text: D5.g5Ladles },
   ],
+  possess: [toy('kettle', 'g5-kettle', 166, 141, { reach: 20 }), toy('pot', 'g5-pot', 276, 56, { reach: 26 })],
   triggers: [{ scene: 'ch5_henrik', x0: 0, x1: 720 }],
 });
 scene('ch5_henrik', function* () {

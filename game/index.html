@@ -728,8 +728,6 @@
 </head>
 <body>
 
-<!-- archive/game-v1/index.html:1119-1119 -->
-<audio id="title-track" src="assets/audio/title.mp3" loop preload="auto"></audio>
 <!-- archive/game-v1/index.html:1123-1124 -->
 <audio id="bg-music-a" loop preload="auto"></audio>
 <audio id="bg-music-b" loop preload="auto"></audio>
@@ -1465,18 +1463,6 @@ const moveWhisper = {
 
 /* ── archive/game-v1/index.html:3023 ── */
 let _sfxWasMoving = false;
-
-/* ── archive/game-v1/index.html:3026-3029 ── */
-const MUSIC_TRACKS = {
-  main:  'assets/audio/stowaway-polka.mp3',
-  chefs: 'assets/audio/chefs.mp3',
-};
-
-/* ── archive/game-v1/index.html:3030-3033 ── */
-const MONSTER_TRACKS = [
-  'assets/audio/monster-1.mp3',
-  'assets/audio/monster-2.mp3',
-];
 
 /* ── archive/game-v1/index.html:3412 ── */
 const keysHeld = Object.create(null);
@@ -2224,77 +2210,6 @@ function playPhaseSfx() {
   osc.start(now); osc.stop(now + 0.41);
 }
 
-/* ── archive/game-v1/index.html:13114-13119 ── */
-function resolveSrc(trackId) {
-  if (trackId === 'monster') {
-    return MONSTER_TRACKS[Math.random() < 0.5 ? 0 : 1];
-  }
-  return MUSIC_TRACKS[trackId] || MUSIC_TRACKS.main;
-}
-
-/* ── archive/game-v1/index.html:13121-13181 ── */
-function playMusic(trackId) {
-  const targetSrc = resolveSrc(trackId);
-  const activeEl  = music.current === 'a' ? music.audioA : music.audioB;
-
-  // No-op if the current active element is already playing this src
-  if (activeEl.src.endsWith(targetSrc) && music.trackId !== null) return;
-
-  // First call (nothing loaded yet) — just set src; no crossfade
-  if (music.trackId === null) {
-    activeEl.src    = targetSrc;
-    activeEl.volume = music.baseVolume;
-    music.trackId   = trackId;
-    if (music.on && music.unlocked) {
-      activeEl.play().catch(() => {});
-    }
-    return;
-  }
-
-  // Crossfade: ramp active out, incoming in, over ~1.2s
-  const incomingEl = music.current === 'a' ? music.audioB : music.audioA;
-  // #143 — MUSIC IS CONTINUOUS. Assigning .src invokes the media load algorithm and
-  // restarts that element at 0:00 EVEN IF the URL is unchanged. The incoming element is
-  // usually already holding the track we want (main -> chefs -> main just alternates the
-  // two elements), so the old unconditional assignment restarted the theme from the top
-  // every single time the player left the kitchen. Only load when it is genuinely a
-  // different track; otherwise resume from wherever that element already is.
-  if (!incomingEl.src || !incomingEl.src.endsWith(targetSrc)) {
-    incomingEl.src = targetSrc;
-  }
-  incomingEl.volume = 0;
-
-  if (music.on && music.unlocked) {
-    incomingEl.play().catch(() => {});
-  }
-
-  const FADE_MS   = 1200;
-  const startTime = performance.now();
-  const fromVol   = activeEl.volume;
-
-  music.crossfading = true;
-
-  function fade(now) {
-    const t = Math.min((now - startTime) / FADE_MS, 1);
-    // R02 (#112): clamp to [0,1]. An overlapping crossfade re-trigger (a new switchTrack
-    // while music.crossfading is already true) can drive these computed volumes slightly
-    // out of range (≈ -0.016), throwing IndexSizeError on assignment.
-    activeEl.volume  = Math.max(0, Math.min(1, fromVol * (1 - t)));
-    incomingEl.volume = Math.max(0, Math.min(1, music.on ? music.baseVolume * t : 0));
-
-    if (t < 1) {
-      requestAnimationFrame(fade);
-    } else {
-      activeEl.pause();
-      activeEl.volume   = music.baseVolume;  // reset for next use
-      music.current     = music.current === 'a' ? 'b' : 'a';
-      music.trackId     = trackId;
-      music.crossfading = false;
-    }
-  }
-  requestAnimationFrame(fade);
-}
-
 /* ── archive/game-v1/index.html:13183-13193 ── */
 function unlockMusic() {
   if (music.unlocked) return;
@@ -2646,6 +2561,7 @@ function validateRooms() {                             // run once at boot: no e
     for (const side of ['left', 'right']) {
       if (ex[side] && !ROOMS[ex[side].to]) throw new Error('Room ' + id + ' exits ' + side + ' to a room that does not exist: ' + ex[side].to);
     }
+    if (!ROOMS[id].music) throw new Error('Room ' + id + ' names no music slot (use \'none\' for silence)');
   }
 }
 let ROOM = null;
@@ -2964,22 +2880,101 @@ function fxTone(type, f0, f1, dur, vol, delay) {
   osc.start(t0); osc.stop(t0 + dur + 0.02);
 }
 let _fxNoiseBuf = null;
-function fxNoise(dur, vol, freq, q, delay) {
-  if (!sfx.unlocked || !sfx.ctx) return;
-  const ac = sfx.ctx, t0 = ac.currentTime + (delay || 0);
+function fxNoiseBuffer() {                               // one second of white noise, made once
   if (!_fxNoiseBuf) {
-    _fxNoiseBuf = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
+    _fxNoiseBuf = sfx.ctx.createBuffer(1, sfx.ctx.sampleRate, sfx.ctx.sampleRate);
     const d = _fxNoiseBuf.getChannelData(0);
     for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
   }
+  return _fxNoiseBuf;
+}
+function fxNoise(dur, vol, freq, q, delay) {
+  if (!sfx.unlocked || !sfx.ctx) return;
+  const ac = sfx.ctx, t0 = ac.currentTime + (delay || 0);
   const src = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
-  src.buffer = _fxNoiseBuf; src.loop = true;
+  src.buffer = fxNoiseBuffer(); src.loop = true;
   f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = q;
   g.gain.setValueAtTime(0, t0);
   g.gain.linearRampToValueAtTime(vol, t0 + Math.min(0.01, dur * 0.3));
   g.gain.linearRampToValueAtTime(0, t0 + dur);
   src.connect(f); f.connect(g); g.connect(sfx.master);
   src.start(t0); src.stop(t0 + dur + 0.02);
+}
+
+/* ---- the ship's horn: a big old liner leaving port at night. Made here; there is no audio file ----
+   Two long blasts of about four seconds, a short gap between. A blast is a chord of low reeds (62 Hz, a second voice
+   a hair sharp, a third voice a major third above), rich in harmonics and rounded by a lowpass that opens as the note
+   swells, so it is warm and not buzzy. Air rushes at the start, and the pitch scoops up into the note. The fjord
+   walls answer through three feedback delays, each darker than the last, for a few seconds afterwards.
+   To hear it alone: open the game with ?horn on the address, pass the gate, and press H (or click the picture). */
+const DEV_HORN = typeof location !== 'undefined' && /[?&]horn\b/.test(location.search || '');
+const HORN = { go: false, t0: -99, until: 0 };
+function sfxShipHorn() {   // AUDIO: S-shiphorn (definition)
+  HORN.go = true;                                        // the picture: smoke goes up with the first blast, sound or no sound
+  if (!sfx.unlocked || !sfx.ctx || sfx.ctx.currentTime < HORN.until) return;   // one horn at a time
+  const ac = sfx.ctx, t0 = ac.currentTime + 0.05, LEN = 4, GAP = 0.9;
+  HORN.until = t0 + LEN * 2 + GAP + 4;
+  const out = ac.createGain(), sum = ac.createGain(), wet = ac.createGain();
+  out.gain.value = 0.6; wet.gain.value = 0.22;
+  sum.connect(out); sum.connect(wet); out.connect(sfx.master);
+  for (const [sec, back, hz] of [[0.53, 0.36, 1100], [0.89, 0.42, 800], [1.37, 0.4, 560]]) {   // three walls at three distances
+    const d = ac.createDelay(2), f = ac.createBiquadFilter(), g = ac.createGain();
+    d.delayTime.value = sec; f.type = 'lowpass'; f.frequency.value = hz; g.gain.value = back;
+    wet.connect(d); d.connect(f); f.connect(g); g.connect(d); f.connect(out);
+  }
+  for (const at of [t0, t0 + LEN + GAP]) {
+    const lp = ac.createBiquadFilter(), env = ac.createGain();
+    lp.type = 'lowpass'; lp.Q.value = 0.8;
+    lp.frequency.setValueAtTime(170, at);
+    lp.frequency.linearRampToValueAtTime(560, at + 1.6);
+    lp.frequency.setValueAtTime(560, at + LEN - 0.5);
+    lp.frequency.linearRampToValueAtTime(220, at + LEN + 0.3);
+    env.gain.setValueAtTime(0, at);
+    env.gain.linearRampToValueAtTime(0.45, at + 0.3);    // it speaks,
+    env.gain.linearRampToValueAtTime(1, at + 1.8);       // swells slowly,
+    env.gain.setValueAtTime(1, at + LEN - 0.4);
+    env.gain.linearRampToValueAtTime(0, at + LEN + 0.3); // and the valve closes
+    for (const [mul, vol] of [[1, 0.34], [1.006, 0.26], [1.26, 0.22]]) {
+      const o = ac.createOscillator(), g = ac.createGain(), hz = 62 * mul;
+      o.type = 'sawtooth';
+      o.frequency.setValueAtTime(hz * 0.93, at);         // the scoop: it starts a little flat
+      o.frequency.exponentialRampToValueAtTime(hz, at + 0.4);
+      o.frequency.setValueAtTime(hz, at + LEN - 0.4);
+      o.frequency.linearRampToValueAtTime(hz * 0.985, at + LEN + 0.3);   // and sags as the steam runs out
+      g.gain.value = vol;
+      o.connect(g); g.connect(lp);
+      o.start(at); o.stop(at + LEN + 0.4);
+    }
+    const air = ac.createBufferSource(), band = ac.createBiquadFilter(), ag = ac.createGain();   // breath: air through the trumpet, most of it as the note starts
+    air.buffer = fxNoiseBuffer(); air.loop = true;
+    band.type = 'bandpass'; band.frequency.value = 900; band.Q.value = 0.7;
+    ag.gain.setValueAtTime(0, at);
+    ag.gain.linearRampToValueAtTime(0.16, at + 0.12);
+    ag.gain.linearRampToValueAtTime(0.03, at + 1.2);
+    ag.gain.setValueAtTime(0.03, at + LEN - 0.3);
+    ag.gain.linearRampToValueAtTime(0, at + LEN + 0.3);
+    lp.connect(env); env.connect(sum);
+    air.connect(band); band.connect(ag); ag.connect(sum);
+    air.start(at); air.stop(at + LEN + 0.4);
+  }
+  setTimeout(() => out.disconnect(), (HORN.until - ac.currentTime + 1) * 1000);   // or the three echo loops would run on, silent, for ever
+}
+/* Under the horn: the engines, low and throbbing, and water along the hull. They fade in, and out over the last three seconds. */
+function sfxDeparture(sec) {   // AUDIO: S-departure (definition)
+  if (!sfx.unlocked || !sfx.ctx) return;
+  const ac = sfx.ctx, t0 = ac.currentTime, end = t0 + sec;
+  for (const [type, hz, q, vol, rate, depth] of [['lowpass', 140, 0.7, 1.6, 1.7, 0.25], ['bandpass', 800, 0.5, 0.12, 0.23, 0.6]]) {
+    const src = ac.createBufferSource(), f = ac.createBiquadFilter(), trem = ac.createGain(), g = ac.createGain(), lfo = ac.createOscillator(), lg = ac.createGain();
+    src.buffer = fxNoiseBuffer(); src.loop = true;
+    f.type = type; f.frequency.value = hz; f.Q.value = q;
+    lfo.frequency.value = rate; lg.gain.value = depth; lfo.connect(lg); lg.connect(trem.gain);   // the engines throb; the water comes and goes
+    g.gain.setValueAtTime(0, t0);
+    g.gain.linearRampToValueAtTime(vol, t0 + 1.5);
+    g.gain.setValueAtTime(vol, end - 3);
+    g.gain.linearRampToValueAtTime(0, end);
+    src.connect(f); f.connect(trem); trem.connect(g); g.connect(sfx.master);
+    src.start(t0); src.stop(end + 0.1); lfo.start(t0); lfo.stop(end + 0.1);
+  }
 }
 function sfxHurt()     { fxTone('triangle', 520, 180, 0.25, 0.24); }   // AUDIO: S-hurt (definition)
 function sfxMark()     { fxTone('triangle', 880, 880, 0.12, 0.18); fxTone('triangle', 1320, 1320, 0.2, 0.16, 0.09); }   // AUDIO: S-mark (definition)
@@ -3179,7 +3174,7 @@ function fightStart(id, resume) {
   if (resume) { pip.x = def.arena.start; pip.body.facing = 'right'; pip.float.altitude = 0; pip.float.vy = 0; }
   pip.x = clamp(pip.x, def.arena.minX, def.arena.maxX);
   camHold(def.arena.camX);
-  setMusic(def.music || (def.ch % 2 ? 'monsterA' : 'monsterB'));   // AUDIO: M-fight-start
+  setMusic(def.music || (def.ch % 2 ? 'fightA' : 'fightB'));   // AUDIO: M-fight-start
   saveGame();                                            // from here a reload comes back to this fight's start
   fightSet('begin');
   def.begin(resume);
@@ -3231,7 +3226,7 @@ function fightWin() {
   G.fightAt = null; G.done['fight-' + def.id] = true;
   PROPS = (ROOM.possess || []).filter(p => !p.when || p.when()).map(makeProp);   // after the win is recorded: some of a room's toys only appear once its creature has gone
   camRelease();
-  setMusic('none');   // AUDIO: M-fight-win
+  setMusic('resolved');                                  // then, about three seconds on, the room's own music   // AUDIO: M-fight-win
   pip.stomach.value = pip.stomach.max;
   saveGame();
 }
@@ -3342,7 +3337,7 @@ function sealTick(dt) {
     if (SEAL.t >= 0.7) { SEAL.step = 'eyes'; SEAL.t = 0; SEAL.said = false; }
   } else if (SEAL.step === 'eyes') {
     if (!SEAL.said && SEAL.t >= 0.9) { SEAL.said = true; say('eyes-' + o.jar.id, o.eyes.lines); }
-    else if (SEAL.said && SEAL.t >= 3) { SEAL.step = 'chant'; SEAL.t = 0; SEAL.beatT = 0; }
+    else if (SEAL.said && SEAL.t >= 3) { SEAL.step = 'chant'; SEAL.t = 0; SEAL.beatT = 0; setMusic('seal'); }   // the fight's track gives way to the seal's (a practice chant never comes through here)   // AUDIO: M-seal
   } else if (SEAL.step === 'chant') {
     SEAL.beatT += dt;
     if (SEAL.beatT >= sealBeat()) sealMiss();
@@ -3501,48 +3496,105 @@ function drawDark(camX, t) {
   ctx.drawImage(LAYERS.dark, 0, 0);
 }
 
-/* ---- music: silence on the wordless walks, a monster track for a fight, the chef track for a meal ----
-   setMusic() names what should be playing; musicTick() moves toward it and never interrupts a
-   crossfade the carried-over playMusic() is still running. */
-MUSIC_TRACKS.title = 'assets/audio/title.mp3';
-MUSIC_TRACKS.monsterA = MONSTER_TRACKS[0];
-MUSIC_TRACKS.monsterB = MONSTER_TRACKS[1];
-const MUS = { want: 'none', out: 0 };
-function setMusic(id) { MUS.want = id; }
+/* ---- music ----
+   THE MUSIC MAP: one line per slot, and the file it plays today. A slot marked standIn is waiting for a track of
+   its own: put the mp3 in assets/audio/ and change that slot's file on its line here. Nothing else needs to change.
+     file: null   silence            loop: false  plays once and stops         vol   a share of the music volume
+     drone: true  made in Web Audio   then: 'room' hands back to the room's own music when the piece is over
+                                                   (after sec seconds while the slot has no piece)
+   Rooms, fights and scenes name a slot with setMusic(); musicTick() moves toward it every frame. Two players
+   cross over in about 1.2 seconds. design-docs/AUDIO-CUES.md lists the map and is rebuilt from this table. */
+const AUDIO_DIR = 'assets/audio/';
+const MUSIC = {
+  main:     { file: 'stowaway-polka.mp3' },
+  chefs:    { file: 'chefs.mp3' },
+  fightA:   { file: 'monster-1.mp3' },
+  fightB:   { file: 'monster-2.mp3' },
+  memory:   { file: 'chefs.mp3', vol: 0.5, standIn: true },
+  shadow:   { file: 'monster-2.mp3', standIn: true },
+  ending:   { file: 'stowaway-polka.mp3', loop: false, standIn: true },
+  seal:     { file: null, loop: false, standIn: true },
+  resolved: { file: null, loop: false, sec: 3, then: 'room', standIn: true },
+  ashore:   { file: 'stowaway-polka.mp3', standIn: true },
+  dark:     { file: null, drone: true },
+  intro:    { file: null },
+};
+const MUS = { want: 'none', was: 'none', t: 0, els: null, on: 0, file: [null, null], v: [0, 0], to: [0, 0], lvl: [0, 0], primed: [false, false], hard: false, blocked: false, drone: null, droneTo: 0 };   // per player: v its fade (0 to 1), to where the fade is going, lvl its slot's volume
+function setMusic(id) {
+  if (id !== 'none' && !MUSIC[id]) throw new Error('No such music slot: ' + id);
+  MUS.want = id;
+}
+function roomMusic() {                                    // what the room Pip is standing in asks for (the room behind a stage, while a stage is up)
+  const def = CUT.on ? CUT.keep.room : ROOM;
+  return !def ? 'none' : typeof def.music === 'function' ? def.music() : def.music || 'none';
+}
+function musPlay(el) {                                    // start a player, and remember it if the browser says no: audioWake() tries again inside the next gesture
+  const p = el.play();
+  if (p && p.then) p.then(() => {}, (e) => { if (e && e.name === 'NotAllowedError') MUS.blocked = true; });
+}
 function musicTick(dt) {   // AUDIO: M-engine
-  if (!music.audioA || music.crossfading) return;
-  const el = music.current === 'a' ? music.audioA : music.audioB;
-  if (MUS.want === 'none' || SET.music <= 0) {
-    if (music.trackId !== null) {                          // fade out, then stop. The stop is on a count of its own: iOS ignores an audio element's volume
-      MUS.out += dt;
-      el.volume = Math.max(0, el.volume - dt * 0.8);
-      if (el.volume <= 0.01 || MUS.out >= 1.3) { music.audioA.pause(); music.audioB.pause(); music.trackId = null; MUS.out = 0; }   // AUDIO: M-fade-out
+  if (!MUS.els) return;
+  const fresh = MUS.was !== MUS.want;
+  if (fresh) { MUS.was = MUS.want; MUS.t = 0; }
+  MUS.t += dt;
+  let slot = MUSIC[MUS.want];
+  if (!fresh && slot && slot.then) {                     // a piece that hands back when it is over
+    const el = MUS.els[MUS.on];
+    if (slot.file && SET.music > 0 ? el.ended || el.error : MUS.t >= (slot.sec || 0)) { setMusic(roomMusic()); return; }   // AUDIO: M-then
+  }
+  const file = slot && slot.file && SET.music > 0 ? AUDIO_DIR + slot.file : null;
+  if (file && MUS.file[MUS.on] !== file) {               // a different piece: the other player takes it and the two cross over
+    MUS.on = 1 - MUS.on;   // AUDIO: M-cross
+    if (MUS.file[MUS.on] !== file) { MUS.file[MUS.on] = file; MUS.els[MUS.on].src = file; }   // #143: a player that still holds the piece picks it up where it left off
+    MUS.v[MUS.on] = 0; MUS.lvl[MUS.on] = SET.music * (slot.vol || 1);
+  }
+  if (file && fresh && (slot.loop === false || MUS.els[MUS.on].ended)) { try { MUS.els[MUS.on].currentTime = 0; } catch (e) { /* nothing loaded yet: it starts at the top anyway */ } }
+  const step = MUS.hard ? 1 : dt / 1.2;                  // a fade takes about 1.2 seconds, whatever the volume
+  for (let i = 0; i < 2; i++) {
+    const el = MUS.els[i], to = file && i === MUS.on ? 1 : 0;
+    MUS.to[i] = to;
+    if (to) {
+      MUS.lvl[i] += clamp(SET.music * (slot.vol || 1) - MUS.lvl[i], -step, step);   // the volume row, or a slot with a share of its own, arrives gently too
+      el.loop = slot.loop !== false;
+      if (el.paused && !el.error && !MUS.blocked && !(el.ended && !el.loop)) musPlay(el);   // AUDIO: M-start
     }
-    return;
+    MUS.v[i] += clamp(to - MUS.v[i], -step, step);
+    if (!MUS.hard) el.volume = clamp(MUS.v[i] * MUS.lvl[i], 0, 1);
+    if (!to && MUS.v[i] <= 0 && !el.paused) el.pause();   // AUDIO: M-fade-out
   }
-  MUS.out = 0;
-  if (music.trackId !== MUS.want) {
-    music.baseVolume = SET.music;
-    if (music.trackId === null) el.volume = SET.music;
-    playMusic(MUS.want);   // AUDIO: M-start
-  } else if (Math.abs(el.volume - SET.music) > 0.01) {
-    el.volume = SET.music; music.baseVolume = SET.music;
+  droneSet(slot && slot.drone ? SET.music * 0.1 : 0);
+}
+/* The 'dark' slot: three low reeds a hair apart, the third a fifth up, through a lowpass that breathes. It is music, so it
+   follows the music volume and not the sound-effect volume. */
+function droneSet(level) {   // AUDIO: M-drone
+  const ac = sfx.ctx;
+  if (!ac || level === MUS.droneTo) return;
+  if (!MUS.drone) {
+    const lp = ac.createBiquadFilter(), g = ac.createGain(), lfo = ac.createOscillator(), depth = ac.createGain();
+    lp.type = 'lowpass'; lp.frequency.value = 240; lp.Q.value = 0.5;
+    g.gain.value = 0;
+    for (const hz of [55, 55.3, 82.6]) { const o = ac.createOscillator(); o.type = 'sawtooth'; o.frequency.value = hz; o.connect(lp); o.start(); }
+    lfo.frequency.value = 0.06; depth.gain.value = 70; lfo.connect(depth); depth.connect(lp.frequency); lfo.start();
+    lp.connect(g); g.connect(ac.destination);
+    MUS.drone = g;
   }
+  MUS.droneTo = level;
+  MUS.drone.gain.cancelScheduledValues(ac.currentTime);
+  MUS.drone.gain.setTargetAtTime(level, ac.currentTime, 0.4);   // about 1.2 seconds to arrive
 }
 function applySfxVolume() { if (sfx.master) sfx.master.gain.value = SET.sfx; }
-/* Phones only let a page start sound later if the audio element was first played inside a tap. */
-function primeAudio() {   // AUDIO: M-prime
-  for (const el of [music.audioA, music.audioB]) {
-    el.muted = true;
-    el.src = MUSIC_TRACKS.title;
-    const p = el.play();
-    const done = () => {
-      const active = music.current === 'a' ? music.audioA : music.audioB;
-      if (music.trackId === null || el !== active) el.pause();
-      el.muted = false;
-    };
-    if (p && p.then) p.then(done, done); else done();
-  }
+/* A browser only lets a page make sound from inside a real gesture: a key, a click, a lifted finger. A touch button's
+   press is not one, which is how "Press any key" could leave a phone silent for the whole visit. So every real gesture
+   comes here: the sound context is woken, each music player is opened once (a phone then lets it start later without a
+   gesture), and a start the browser refused is tried again. */
+function audioWake() {   // AUDIO: M-wake
+  if (!music.unlocked || !MUS.els) return;
+  if (sfx.ctx && sfx.ctx.state === 'suspended') sfx.ctx.resume();
+  MUS.blocked = false;
+  MUS.els.forEach((el, i) => {
+    if (!MUS.file[i]) { if (!MUS.primed[i]) { MUS.primed[i] = true; el.load(); } }
+    else if (MUS.to[i] > 0 && el.paused && !el.error && !(el.ended && !el.loop)) musPlay(el);
+  });
 }
 
 /* ---- recipe links: the one place to edit (mirror of recipes.md) ---- */
@@ -3637,7 +3689,7 @@ function showCredits() {
   el.innerHTML = creditsHtml();
   el.classList.add('open');
   document.getElementById('stomach-indicator').classList.remove('visible');
-  setMusic('main');   // AUDIO: M-credits
+  if (MUS.want !== 'ending') setMusic('main');           // the ending piece is left to finish under the credits   // AUDIO: M-credits
 }
 function creditsHtml() {
   let h = '<h2>The Last Bites</h2><p class="cr-line">' + CREDITS.line + '</p><h2>' + CREDITS.recipesHead + '</h2>';
@@ -3675,7 +3727,7 @@ function showTitle() {
   ROOM = null;
   sceneStop();
   FADE.a = 0; FADE.to = 0;
-  setMusic('title');   // AUDIO: M-title
+  setMusic(DEV_HORN ? 'intro' : 'main');   // AUDIO: M-title
 }
 function titleSelect(i) {
   TITLE.sel = (i + TITLE.items.length) % TITLE.items.length;
@@ -3707,8 +3759,8 @@ function gateOpen() {
   document.getElementById('gate-overlay').classList.add('hidden');
   unlockMusic();                                          // carried over; also unlocks the sound-effects context   // AUDIO: M-unlock
   applySfxVolume();
-  primeAudio();
   showTitle();
+  musicTick(0);                                           // the title's music is started here, inside the key or click that opened the gate
 }
 
 /* ---- pause menu: Gentle mode, volume, Restart Chapter (in place), back to the title ---- */
@@ -3861,16 +3913,18 @@ const STAGES = {}, CUT = { on: false, keep: null };
 function stage(def) {
   STAGES[def.id] = Object.assign({ w: W, minX: -1e6, maxX: 1e6, noPatu: true, exits: {}, entry: {}, props: [], stage: true }, def);
   if (!def.pip) STAGES[def.id].pipAlpha = () => 0;
+  if (!def.music && /^mem/.test(def.id)) STAGES[def.id].music = 'memory';   // every memory place; any other stage leaves the music as it is
 }
 function cutTo(id) {
   const def = STAGES[id];
   if (!def) throw new Error('No such stage: ' + id);
-  if (!CUT.on) CUT.keep = { room: ROOM, layers: Object.assign({}, LAYERS), actors: ACTORS, props: PROPS, cam: CAM.x, lock: CAM.lock, glide: CAM.glide };
+  if (!CUT.on) CUT.keep = { room: ROOM, layers: Object.assign({}, LAYERS), actors: ACTORS, props: PROPS, cam: CAM.x, lock: CAM.lock, glide: CAM.glide, music: MUS.want };
   CUT.on = true;
   ROOM = def; PROPS = [];
   ACTORS = (def.actors || []).map(a => Object.assign({ y: FLOOR_Y, face: 1, glow: false, hidden: false, alpha: 1, speaking: false }, a));
   roomPaint(def);
   CAM.lock = def.camX || 0; CAM.glide = false; CAM.x = CAM.lock;
+  if (def.music) setMusic(def.music);   // AUDIO: M-stage
   if (def.onEnter) def.onEnter();
 }
 function cutBack() {
@@ -3878,6 +3932,7 @@ function cutBack() {
   const k = CUT.keep;
   CUT.on = false; CUT.keep = null;
   ROOM = k.room; ACTORS = k.actors; PROPS = k.props;
+  setMusic(MUSIC[k.music] && MUSIC[k.music].loop === false ? roomMusic() : k.music);   // what was playing before the cut (a piece that plays once is not started again)   // AUDIO: M-stage-back
   for (const n in k.layers) LAYERS[n] = k.layers[n];
   CAM.x = k.cam; CAM.lock = k.lock; CAM.glide = k.glide;
 }
@@ -3932,6 +3987,7 @@ function onKey(code) {
     if (code === 'ArrowUp' || code === 'KeyW') titleSelect(TITLE.sel - 1);
     else if (code === 'ArrowDown' || code === 'KeyS') titleSelect(TITLE.sel + 1);
     else if (confirmKey(code)) TITLE.items[TITLE.sel][1]();
+    else if (DEV_HORN && code === 'KeyH') sfxShipHorn();   // AUDIO: S-shiphorn
     return;
   }
   if (UI.mode === 'end' || UI.mode === 'credits') { if (confirmKey(code) || code === 'Escape') showTitle(); return; }
@@ -3970,7 +4026,7 @@ window.addEventListener('blur', dropKeys);
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden) { lastStamp = null; return; }
   dropKeys();
-  if (music.audioA) { music.audioA.pause(); music.audioB.pause(); music.trackId = null; }   // AUDIO: M-hidden
+  if (MUS.els) { MUS.els[0].pause(); MUS.els[1].pause(); MUS.v[0] = MUS.v[1] = 0; droneSet(0); }   // when the tab comes back, musicTick() picks both up where they were   // AUDIO: M-hidden
 });
 /* A click or a tap on the picture is the same as Space for narration, cards and menus. */
 document.getElementById('game').addEventListener('click', (e) => {
@@ -3979,10 +4035,13 @@ document.getElementById('game').addEventListener('click', (e) => {
     if (NOTE.open) { noteClose(); return; }
     if (PAUSE.open) return;
     if (UI.mode === 'play' && !dialogue.active) return;         // in play a tap on the picture does nothing; the buttons do
-    if (UI.mode === 'title' && !TITLE.about) return;            // on the title only the items answer: a stray click must not start the game over
+    if (UI.mode === 'title' && !TITLE.about) { if (DEV_HORN) sfxShipHorn(); return; }   // on the title only the items answer: a stray click must not start the game over (with ?horn it sounds the horn)   // AUDIO: S-shiphorn
     onKey('Space');
   } catch (err) { showError(err); }
 });
+/* After the game's own handlers, so that the gesture which opens the gate also unlocks the sound. A touch button's
+   made-up key event is not a gesture (isTrusted is false); the finger lifting is. */
+for (const ev of ['keydown', 'click', 'touchend']) document.addEventListener(ev, (e) => { if (e.isTrusted) audioWake(); });
 
 /* ---- one frame ---- */
 function update(dt) {
@@ -4065,7 +4124,7 @@ function render(stamp) {
 let lastStamp = null;
 function frame(stamp) {
   requestAnimationFrame(frame);
-  if (PAUSE.open || NOTE.open || document.hidden) { lastStamp = null; return; }
+  if (PAUSE.open || NOTE.open || document.hidden) { if (!document.hidden) musicTick(1 / 60); lastStamp = null; return; }   // time stands still, but the music still follows its volume row
   if (lastStamp === null) lastStamp = stamp;
   const dt = Math.min((stamp - lastStamp) / 1000, 0.1);
   lastStamp = stamp;
@@ -4585,6 +4644,12 @@ function drawTitleScene(g, t) {
   rect(g, sx, sy, 210, 14, C.dcIron0); rect(g, sx + 8, sy + 14, 194, 5, C.dcIron0); rect(g, sx - 12, sy, 12, 6, C.dcIron0);
   rect(g, sx + 30, sy - 12, 150, 12, C.dcIron1); rect(g, sx + 52, sy - 22, 100, 10, C.dcIron1);
   for (const fx of [88, 122]) { rect(g, sx + fx, sy - 40, 14, 18, C.dcIron2); rect(g, sx + fx, sy - 40, 14, 3, C.runnerEdge); }
+  if (HORN.go) { HORN.go = false; HORN.t0 = t; }
+  const age = t - HORN.t0;                                                 // the horn's first blast throws smoke up from both funnels: puffs that rise, drift astern, swell and thin
+  if (age < 10) for (const fx of [88, 122]) for (let i = 0; i < 14; i++) {   // a puff every 0.3 s for as long as the blast lasts
+    const a = age - i * 0.3, k = a / 6;
+    if (a > 0 && k < 1) kitDisc(g, Math.round(sx + fx + 7 + a * (5 + i % 3) + Math.sin(i * 2.4 + a) * 2), Math.round(sy - 42 - a * (10 - k * 4)), 2 + Math.round(k * 6), ca(i % 2 ? C.dcIronHi : C.dcRivet, 0.7 * (1 - k)));
+  }
   for (let i = 0; i < 16; i++) { const lit = (i * 7 + Math.floor(t * 0.2)) % 5 !== 0; rect(g, sx + 14 + i * 12, sy + 4, 3, 3, lit ? C.dcWarm : C.dcIron2); }
   for (let i = 0; i < 9; i++) rect(g, sx + 38 + i * 15, sy - 8, 4, 3, i % 4 === 2 ? C.dcIron2 : C.dcWarm);
   rect(g, sx, sy + 19, 210, 1, C.dcSeaGlint);
@@ -7361,6 +7426,7 @@ const HALL_DOORS = [['636', 140], ['638', 330], ['640', 520], ['642', 710], ['64
 const HALL_SCONCES = [250, 440, 630, 820, 1060, 1290];
 room({
   id: 'ch1_hall', ch: 1, w: 1440, minX: 30, maxX: 1412,
+  music: () => (G.done.ch1_wake ? 'main' : 'intro'),   // AUDIO: M-room-ch1_hall
   entry: { left: 60, right: 1396, start: 240, gp: 920, c646: 1164 },
   exits: { right: { to: 'ch1_corridor', entry: 'left', gate: () => (G.flags.bed ? null : D1.gateStairs) } },
   paint(L) {
@@ -7417,14 +7483,18 @@ room({
 const WAKE = { a: 0 };
 scene('ch1_wake', function* () {                           // the cold open, then Pip materialises and a passenger walks straight through him
   WAKE.a = 0;
-  vigShow((g, t) => drawTitleScene(g, t));                 // the Mnemosyne under way, off Bergen. No words
-  yield S.wait(3.6);
+  vigShow((g, t) => drawTitleScene(g, t));                 // the Mnemosyne leaving Bergen at night. No words and no music: the engines, the water, the horn
+  sfxDeparture(12);   // AUDIO: S-departure
+  yield S.wait(1.0);
+  sfxShipHorn();                                           // two long blasts; smoke goes up with the first   // AUDIO: S-shiphorn
+  yield S.wait(5.6);                                       // the first blast and its echo over the picture; the second begins as the picture goes, and is heard from inside
   yield S.fade(1, 0.6);
   vigHide();
   yield S.fade(0, 0.9);
   yield S.wait(0.5);
   yield S.timed(2.2, (t) => { WAKE.a = clamp(t / 2.2, 0, 1); });
   WAKE.a = 1;
+  setMusic('main');                                        // the hallway wake: the theme comes in once he is there and the horn has died away   // AUDIO: M-ch1_wake
   yield S.wait(1.5);
   const p = actor('passenger');
   p.hidden = false; p.x = pip.x + 300;
@@ -7446,6 +7516,7 @@ scene('ch1_gp_door', function* () {                        // the first time, hi
 /* ---- GRANDPARENTS' CABIN ---- */
 room({
   id: 'ch1_gp', ch: 1, w: 480, minX: 24, maxX: 456, entry: { left: 50, right: 430 },
+  music: 'main',   // AUDIO: M-room-ch1_gp
   exits: { left: { to: 'ch1_hall', entry: 'gp' }, right: { to: 'ch1_cabin', entry: 'left' } },
   paint(L) {
     ch1NightFar(L.far, L.far.canvas.width, 126, 62);
@@ -7524,6 +7595,7 @@ scene('ch1_radio_page', function* () {                     // at the cart, with 
 const SHELF_646 = { x: 96, y: 96 };
 room({
   id: 'ch1_cabin', ch: 1, w: 480, minX: 24, maxX: 456, entry: { left: 50, right: 430, door: 60 },
+  music: 'main',   // AUDIO: M-room-ch1_cabin
   exits: { left: { to: 'ch1_hall', entry: 'c646', gate: () => (G.flags.bed ? null : D1.gateCabinLeave) } },
   paint(L) {
     ch1NightFar(L.far, L.far.canvas.width, 204, 62);
@@ -7992,6 +8064,7 @@ function drawCart(sx) {                                    // the janitor's cart
 }
 room({
   id: 'ch1_corridor', ch: 1, w: 960, minX: 30, maxX: 930, entry: { left: 60, right: 900 },
+  music: 'dark',   // AUDIO: M-room-ch1_corridor
   exits: { left: { to: 'ch1_hall', entry: 'right' }, right: { to: 'ch1_junction', entry: 'left', gate: () => (G.flags.janitor ? null : 'The cart is too heavy, and Pip’s hands pass through it.') } },
   paint(L) {
     ch1NightFar(L.far, L.far.canvas.width);
@@ -8136,6 +8209,7 @@ scene('ch1_stairs', function* () {
 const JV = { x: VENT.x - JUNCTION_X, y: VENT.y, w: VENT.w, h: VENT.h };       // the vent, in this room's coordinates
 room({
   id: 'ch1_junction', ch: 1, w: 480, minX: 20, maxX: 440, entry: { left: 46, right: 420 },
+  music: 'dark',   // AUDIO: M-room-ch1_junction
   exits: { left: { to: 'ch1_corridor', entry: 'right' }, right: { to: 'ch1_kitchen', entry: 'left', gate: () => (G.done['fight-spider'] ? null : D1.gateJunction) } },
   paint(L) {
     rect(L.far, 0, 0, 480, H, C.dcIron0);
@@ -8384,7 +8458,7 @@ function spBlobTick(dt, t) {                               // true when the blob
   return true;
 }
 fight({
-  id: 'spider', ch: 1, phases: 3, need: 3, music: 'monsterA', after: 'ch1_spider_after',   // AUDIO: M-fight-spider
+  id: 'spider', ch: 1, phases: 3, need: 3, music: 'fightA', after: 'ch1_spider_after',   // AUDIO: M-fight-spider
   arena: { camX: 0, minX: 30, maxX: 436, start: 56 },
   boss: () => ({ x: SP.cx, y: -30, pose: 'hang', eyes: 'open', look: 0, rot: 0, glow: 0, tap: 0, lead: 0, squash: 0, wraps: 0, bundle: 0, scale: 1 }),
   props: () => [120, 235, 350].map((x, i) => ({ id: 'lamp' + i, kind: 'lamp', x, y: 78, hookY: 21, w: 14, h: 16, reach: 30, trick: 'swing', swingT: 9, onTrick: spSwing,
@@ -10355,7 +10429,7 @@ function drawSmallPlate(sx, y, full, t) {
 }
 room({
   id: 'ch1_kitchen', ch: 1, w: 720, minX: 30, maxX: 690, entry: { left: 56, right: 664 },
-  music: () => (G.flags.meal && !G.flags.story ? 'chefs' : 'none'),   // AUDIO: M-room-ch1_kitchen
+  music: () => (G.flags.story ? 'main' : 'chefs'),   // AUDIO: M-room-ch1_kitchen
   exits: { left: { to: 'ch1_junction', entry: 'right' },
            right: { to: 'ch1_deck', entry: 'left', gate: () => (G.flags.story ? null : G.flags.meal ? K_GATE : D1.gateKitchenEarly) } },
   paint(L) {
@@ -10600,6 +10674,7 @@ function ch1AuroraFar(g, w) {                              // the night, and the
 }
 room({
   id: 'ch1_deck', ch: 1, w: 720, minX: 30, maxX: 690, entry: { left: 56, right: 664 },
+  music: 'main',   // AUDIO: M-room-ch1_deck
   exits: { left: { to: 'ch1_kitchen', entry: 'right' } },
   blocked: { right: () => (G.done.ch1_farewell ? D1.gateGangway : null) },
   paint(L) {
@@ -10828,6 +10903,7 @@ function ch2Far(g, w) {                                    // Käsmu at dusk: a 
 /* ---- THE LOWER DECK: a wordless walk, a cat, and a pan ---- */
 room({
   id: 'ch2_lower', ch: 2, w: 960, minX: 30, maxX: 930, entry: { left: 60, right: 900, start: 70 },
+  music: 'main',   // AUDIO: M-room-ch2_lower
   exits: { right: { to: 'ch2_kasmu', entry: 'left', gate: () => (G.flags.pan ? null : D2.gateNoPan) } },
   paint(L) {
     const r = mulberry(202), g = L.wall;
@@ -10977,6 +11053,7 @@ scene('ch2_patu', function* () {                           // the cat, and what 
 const HOUSE_COOL = { wall: C.m2, board: C.m1, trim: C.m4, roof: C.m1, roofHi: C.m3 };
 room({
   id: 'ch2_kasmu', ch: 2, w: 1200, minX: 30, maxX: 1170, entry: { left: 60, right: 1140 },
+  music: 'ashore',   // AUDIO: M-room-ch2_kasmu
   exits: { left: { to: 'ch2_lower', entry: 'right' }, right: { to: 'ch2_yard', entry: 'left' } },
   paint(L) {
     const r = mulberry(77), g = L.wall, d = L.deep;
@@ -11046,6 +11123,7 @@ function drawPanAt(sx, y) {                                // Leida's cast-iron 
 }
 room({
   id: 'ch2_yard', ch: 2, w: 480, minX: 24, maxX: 450, entry: { left: 46, right: 420 },
+  music: 'ashore',   // AUDIO: M-room-ch2_yard
   exits: { left: { to: 'ch2_kasmu', entry: 'right' }, right: { to: 'ch2_cottage', entry: 'left', gate: () => (G.done.ch2_leida_meets ? null : D2.gateYard) } },
   paint(L) {
     const r = mulberry(31), g = L.wall;
@@ -11111,7 +11189,7 @@ function sfxPanDull() { fxTone('square', 140, 120, 0.08, 0.1); }   // AUDIO: S-p
 function hdHeat() { return clamp(1 - ((F.phase - 1) + F.marks / F.def.need) / F.def.phases, 0, 1); }
 function hdMark() { F.B.flinch = 0.5; if (fightMark()) { F.v.rain = null; fightSet('soften'); } }
 fight({
-  id: 'haldjas', ch: 2, phases: 3, need: 3, music: 'monsterB', after: 'ch2_leida_meets',   // AUDIO: M-fight-haldjas
+  id: 'haldjas', ch: 2, phases: 3, need: 3, music: 'fightB', after: 'ch2_leida_meets',   // AUDIO: M-fight-haldjas
   arena: { camX: 0, minX: 24, maxX: 440, start: 46 },
   boss: () => ({ x: YARD.altarX, y: FLOOR_Y - 6, flinch: 0, gold: 0 }),
   props: () => YARD.lamps.map((x, i) => ({ id: 'lantern' + i, kind: 'lantern', x, y: YARD.lampY, w: 12, h: 18, reach: 30, trick: 'light',
@@ -11403,7 +11481,7 @@ function foodKotletid(g, cx, cy) {
 }
 room({
   id: 'ch2_cottage', ch: 2, w: 480, minX: 24, maxX: 456, entry: { left: 50, right: 430 },
-  music: () => (G.flags.meal2 ? 'chefs' : 'none'),   // AUDIO: M-room-ch2_cottage
+  music: () => (G.flags.meal2 ? 'chefs' : 'ashore'),   // AUDIO: M-room-ch2_cottage
   exits: {},                                               // the door is behind him until the chapter ends at it; it always says why
   blocked: { left: () => (G.flags.promise ? null : G.flags.meal2 ? D2.gateCottagePatu : D2.gateCottageEarly) },
   noPatu: true,                                            // she is drawn here by the room itself, at Leida's feet or at the door
@@ -11577,6 +11655,7 @@ function outBrickRow(g, x, w, h, lit, door) {              // a brick terrace ho
 const FORE3 = { t0: -1, dur: 2.6 };
 room({
   id: 'ch3_lower', ch: 3, w: 960, minX: 30, maxX: 930, entry: { left: 60, right: 900, start: 70 },
+  music: 'main',   // AUDIO: M-room-ch3_lower
   exits: { right: { to: 'ch3_dock', entry: 'left' } },
   paint(L) {
     const r = mulberry(303), g = L.wall;
@@ -11639,6 +11718,7 @@ scene('ch3_opening', function* () {
 /* ---- THE DOCKS ---- */
 room({
   id: 'ch3_dock', ch: 3, w: 960, minX: 30, maxX: 930, entry: { left: 60, right: 900 },
+  music: 'ashore',   // AUDIO: M-room-ch3_dock
   noPatu: patuAway3,
   exits: { left: { to: 'ch3_lower', entry: 'right' }, right: { to: 'ch3_gate', entry: 'left' } },
   paint(L) {
@@ -11695,6 +11775,7 @@ scene('ch3_man', function* () {                            // the man from the s
 /* ---- THE DOCK GATE: the Black Shuck's threshold ---- */
 room({
   id: 'ch3_gate', ch: 3, w: 480, minX: 24, maxX: 452, entry: { left: 46, right: 430 },
+  music: 'ashore',   // AUDIO: M-room-ch3_gate
   noPatu: patuAway3,
   exits: { left: { to: 'ch3_dock', entry: 'right' }, right: { to: 'ch3_bevois', entry: 'left', gate: () => (G.done['fight-shuck'] ? null : D3.gateShuck) } },
   paint(L) {
@@ -11767,7 +11848,7 @@ function drawShuck(sx, y, B, t) {                          // the gallery's Blac
   ctx.restore();
 }
 fight({
-  id: 'shuck', ch: 3, phases: 3, need: 3, music: 'monsterA', after: 'ch3_shuck_after',   // AUDIO: M-fight-shuck
+  id: 'shuck', ch: 3, phases: 3, need: 3, music: 'fightA', after: 'ch3_shuck_after',   // AUDIO: M-fight-shuck
   arena: { camX: 0, minX: 24, maxX: 440, start: 46 },
   boss: () => ({ x: 530, y: FLOOR_Y, face: -1, rot: 0, squash: 0 }),
   props: () => [
@@ -11886,6 +11967,7 @@ scene('ch3_shuck_after', function* () {
 const BV = { shop: 230, news: 520, door: 834 };
 room({
   id: 'ch3_bevois', ch: 3, w: 960, minX: 30, maxX: 930, entry: { left: 60, right: 900, house: 834 },
+  music: 'ashore',   // AUDIO: M-room-ch3_bevois
   noPatu: patuAway3,
   exits: { left: { to: 'ch3_gate', entry: 'right', gate: () => (G.done.ch3_farewell && !G.flags.matches ? D3.gateMatches : null) } },
   paint(L) {
@@ -12047,7 +12129,7 @@ function foodCurry(g, cx, cy) {
 room({
   id: 'ch3_kitchen', ch: 3, w: 720, minX: 30, maxX: 690, entry: { left: 56, right: 664 },
   noPatu: true,
-  music: () => (G.flags.cooked3 ? 'chefs' : 'none'),   // AUDIO: M-room-ch3_kitchen
+  music: () => (G.flags.cooked3 ? 'chefs' : 'ashore'),   // AUDIO: M-room-ch3_kitchen
   exits: {},
   blocked: { left: () => D3.gateKitchen3 },
   paint(L) {
@@ -12244,6 +12326,7 @@ const patuAway4 = () => !!G.flags.patuAway4;
 const ALLEY_CATS = [150, 300, 470, 640, 790, 960];
 room({
   id: 'ch4_alley', ch: 4, w: 1200, minX: 30, maxX: 1170, entry: { left: 60, right: 1140, start: 70 },
+  music: 'ashore',   // AUDIO: M-room-ch4_alley
   noPatu: patuAway4,
   exits: { right: { to: 'ch4_square', entry: 'left' } },
   blocked: { left: () => D4.gateHarbour },
@@ -12322,6 +12405,7 @@ function drawSquarePatu(sx, t, stage) {                    // Pätu in the ice: 
 }
 room({
   id: 'ch4_square', ch: 4, w: 480, minX: 24, maxX: 452, entry: { left: 46, right: 430 },
+  music: 'ashore',   // AUDIO: M-room-ch4_square
   noPatu: () => !G.done['fight-kara'],
   exits: { left: { to: 'ch4_alley', entry: 'right' } },
   blocked: { right: () => (G.done.ch4_kara_after ? null : D4.gateSquare) },
@@ -12404,7 +12488,7 @@ function kkReveal() {                                      // the flare shows hi
   if (!kkMark()) fightSet('reveal');
 }
 fight({
-  id: 'kara', ch: 4, phases: 3, need: 3, music: 'monsterB', after: 'ch4_kara_after',   // AUDIO: M-fight-kara
+  id: 'kara', ch: 4, phases: 3, need: 3, music: 'fightB', after: 'ch4_kara_after',   // AUDIO: M-fight-kara
   arena: { camX: 0, minX: 24, maxX: 440, start: 46 },
   boss: () => ({ x: KK.homeX, y: FLOOR_Y, face: -1, swell: 0, alpha: 1 }),
   props: () => [{ id: 'candle', kind: 'candle', x: KK.candleX, y: KK.candleY, w: 10, h: 16, reach: 30, lit: true, cupT: 0, flareT: 0, trick: 'cup',
@@ -12648,7 +12732,7 @@ const K4_TALK = [                                          // after the taste: t
 room({
   id: 'ch4_kitchen', ch: 4, w: 480, minX: 24, maxX: 456, entry: { left: 50, right: 430 },
   noPatu: true,
-  music: () => (G.flags.meal4 ? 'chefs' : 'none'),   // AUDIO: M-room-ch4_kitchen
+  music: () => (G.flags.meal4 ? 'chefs' : 'ashore'),   // AUDIO: M-room-ch4_kitchen
   exits: {},
   blocked: { left: () => D4.gateKitchen4 },
   paint(L) {
@@ -12874,6 +12958,7 @@ function drawMamEye(px0, py0, scale, alpha, t) {
 const FORE5 = { t0: -1, dur: 2.8 };
 room({
   id: 'ch5_lower', ch: 5, w: 720, minX: 30, maxX: 690, entry: { left: 60, right: 660, start: 70 },
+  music: 'dark',   // AUDIO: M-room-ch5_lower
   exits: { right: { to: 'ch5_storage', entry: 'left' } },
   blocked: { left: () => D5.gateUp },
   paint(L) {
@@ -12942,6 +13027,7 @@ const IRIS_TALK = [                                        // the old game's lin
 ];
 room({
   id: 'ch5_storage', ch: 5, w: 480, minX: 24, maxX: 452, entry: { left: 46, right: 430 },
+  music: 'dark',   // AUDIO: M-room-ch5_storage
   exits: { left: { to: 'ch5_lower', entry: 'right' } },
   blocked: { right: () => (G.done['fight-mamlambo'] ? null : 'Pip cannot leave the ship until the Mamlambo is gone.') },
   paint(L) {
@@ -13146,7 +13232,7 @@ function mlSlam(p) {                                       // a deadlight comes 
   return false;
 }
 fight({
-  id: 'mamlambo', ch: 5, phases: 2, need: 3, music: 'monsterA', after: 'ch5_mam_after',   // AUDIO: M-fight-mamlambo
+  id: 'mamlambo', ch: 5, phases: 2, need: 3, music: 'fightA', after: 'ch5_mam_after',   // AUDIO: M-fight-mamlambo
   arena: { camX: 0, minX: 24, maxX: 452, start: 60 },
   boss: () => ({ x: 240, y: ML.py }),
   props: () => ML.ports.map((x, i) => ({ id: 'lid' + i, i, x, y: ML.py - 22, w: 32, h: 12, reach: 30, trick: 'slam', shutT: 0,
@@ -13275,6 +13361,7 @@ function outJacaranda(g, x, h, r) {                        // a jacaranda in flo
 }
 room({
   id: 'ch5_saldanha', ch: 5, w: 960, minX: 30, maxX: 930, entry: { left: 60, right: 900 },
+  music: 'ashore',   // AUDIO: M-room-ch5_saldanha
   exits: { right: { to: 'ch5_courtyard', entry: 'left' } },
   blocked: { left: () => D5.gateShip5 },
   paint(L) {
@@ -13564,7 +13651,7 @@ function drawPotjie(sx, t, lit) {                          // the black cast-iro
 room({
   id: 'ch5_courtyard', ch: 5, w: 480, minX: 24, maxX: 452, entry: { left: 46, right: 430 },
   noPatu: () => !!G.flags.bagOn,
-  music: () => (G.flags.cooked5 ? 'chefs' : 'none'),   // AUDIO: M-room-ch5_courtyard
+  music: () => (G.flags.cooked5 ? 'chefs' : 'ashore'),   // AUDIO: M-room-ch5_courtyard
   exits: { left: { to: 'ch5_saldanha', entry: 'right', gate: () => (G.flags.bagOn ? D5.gateYard5 : null) } },
   paint(L) {
     const r = mulberry(939), g = L.wall;
@@ -13769,6 +13856,7 @@ function hazeOver(camX, t) { for (let i = 0; i < 9; i++) rect(ctx, Math.round(((
 const FORE6 = { t0: -1, dur: 3.0 };
 room({
   id: 'ch6_lower', ch: 6, w: 720, minX: 30, maxX: 690, entry: { left: 60, right: 660, start: 70 },
+  music: 'main',   // AUDIO: M-room-ch6_lower
   exits: { right: { to: 'ch6_grove', entry: 'left' } },
   blocked: { left: () => D6.gateUp6 },
   paint(L) {
@@ -13844,6 +13932,7 @@ function drawChime(sx, y, ang, ring) {                     // a bamboo chime on 
 function drawKnots(sx, n) { for (let i = 0; i < n; i++) { rect(ctx, sx - 7 + i * 5, FLOOR_Y - 8, 4, 3, C.pKnot); px(ctx, sx - 6 + i * 5, FLOOR_Y - 9, C.pShroud); } }   // the knots still tied at his feet
 room({
   id: 'ch6_grove', ch: 6, w: 480, minX: 24, maxX: 452, entry: { left: 46, right: 430 },
+  music: 'ashore',   // AUDIO: M-room-ch6_grove
   exits: { left: { to: 'ch6_lower', entry: 'right' }, right: { to: 'ch6_kolonodale', entry: 'left', gate: () => (G.done.ch6_soothe ? null : D6.gateGrove) } },
   paint(L) {
     const r = mulberry(1011), g = L.wall, d = L.deep;
@@ -13905,7 +13994,7 @@ function pcAnswer(i) {                                     // the memory Pip off
   else { F.v.hops = 0; fightSet('p0_rest'); say('pocong-wrong', [R.answers[i]]); }
 }
 fight({
-  id: 'pocong', ch: 6, phases: 3, need: 1, music: 'monsterB', after: 'ch6_pocong_after',   // AUDIO: M-fight-pocong
+  id: 'pocong', ch: 6, phases: 3, need: 1, music: 'fightB', after: 'ch6_pocong_after',   // AUDIO: M-fight-pocong
   arena: { camX: 0, minX: 24, maxX: 440, start: 46 },
   boss: () => ({ x: 330, y: FLOOR_Y, squash: 0 }),
   props: () => PC.chimes.map((x, i) => ({ id: 'chime' + i, x, y: PC.chimeY, w: 16, h: 18, reach: 30, trick: 'shake', ringT: 0,
@@ -14018,6 +14107,7 @@ function outPalm(g, x, h) {                                // a coconut palm, le
 }
 room({
   id: 'ch6_kolonodale', ch: 6, w: 960, minX: 30, maxX: 930, entry: { left: 60, right: 900, warung: 852 },
+  music: 'ashore',   // AUDIO: M-room-ch6_kolonodale
   exits: { left: { to: 'ch6_grove', entry: 'right' } },
   paint(L) {
     const r = mulberry(1021), g = L.wall, d = L.deep;
@@ -14190,7 +14280,7 @@ function foodLemper(g, cx, cy) {
 room({
   id: 'ch6_warung', ch: 6, w: 480, minX: 24, maxX: 456, entry: { left: 50, right: 430 },
   noPatu: true,
-  music: () => (G.flags.cooked6 ? 'chefs' : 'none'),   // AUDIO: M-room-ch6_warung
+  music: () => (G.flags.cooked6 ? 'chefs' : 'ashore'),   // AUDIO: M-room-ch6_warung
   exits: {},
   blocked: { left: () => D6.gateWarung },
   paint(L) {
@@ -14417,6 +14507,7 @@ function fungiGlow(camX, t, xs) { for (const x of xs) softGlow(Math.round(x - ca
 const FORE7 = { t0: -1, dur: 3.2 };
 room({
   id: 'ch7_lower', ch: 7, w: 720, minX: 30, maxX: 690, entry: { left: 60, right: 660, start: 70 },
+  music: 'main',   // AUDIO: M-room-ch7_lower
   exits: { right: { to: 'ch7_dock', entry: 'left' } },
   blocked: { left: () => D7.gateUp7 },
   paint(L) {
@@ -14484,6 +14575,7 @@ function drawFirePatch(sx, t, k) {                         // a fire on the plan
 }
 room({
   id: 'ch7_dock', ch: 7, w: 480, minX: 24, maxX: 452, entry: { left: 46, right: 430 },
+  music: 'ashore',   // AUDIO: M-room-ch7_dock
   noPatu: () => !G.done['fight-boitata'],
   exits: { left: { to: 'ch7_lower', entry: 'right' }, right: { to: 'ch7_forest', entry: 'left', gate: () => (G.done.ch7_boitata_after ? null : D7.gateDock) } },
   paint(L) {
@@ -14551,7 +14643,7 @@ function btTip(p) {                                        // a bucket goes over
 }
 function btMark() { F.v.done = fightMark(); if (F.v.done) fightSet('reel'); else if (F.phase === 2) fightSet('reel'); }
 fight({
-  id: 'boitata', ch: 7, phases: 2, need: 3, music: 'monsterA', after: 'ch7_boitata_after',   // AUDIO: M-fight-boitata
+  id: 'boitata', ch: 7, phases: 2, need: 3, music: 'fightA', after: 'ch7_boitata_after',   // AUDIO: M-fight-boitata
   arena: { camX: 0, minX: 24, maxX: 440, start: 46 },
   boss: () => ({ x: BT.homeX, y: FLOOR_Y + 30, face: -1 }),
   props: () => BT.spots.map((x, i) => ({ id: 'bucket' + i, i, x, y: BT.bucketY, w: 16, h: 16, reach: 30, trick: 'tip', tipT: 0,
@@ -14661,6 +14753,7 @@ scene('ch7_boitata_after', function* () {
 const TREES7 = [[60, 26], [250, 34], [470, 28], [700, 36]];
 room({
   id: 'ch7_forest', ch: 7, w: 960, minX: 30, maxX: 930, entry: { left: 60, right: 900 },
+  music: 'ashore',   // AUDIO: M-room-ch7_forest
   exits: { left: { to: 'ch7_dock', entry: 'right' }, right: { to: 'ch7_house', entry: 'left', gate: () => (G.done.ch7_departure ? D7.gateHouseAfter : null) } },
   paint(L) {
     const r = mulberry(1111), g = L.wall, d = L.deep;
@@ -14878,7 +14971,7 @@ const H7_TALK = [                                          // what Beatriz and J
 room({
   id: 'ch7_house', ch: 7, w: 480, minX: 24, maxX: 456, entry: { left: 50, right: 430 },
   noPatu: true,
-  music: () => (G.flags.cooked7 ? 'chefs' : 'none'),   // AUDIO: M-room-ch7_house
+  music: () => (G.flags.cooked7 ? 'chefs' : 'ashore'),   // AUDIO: M-room-ch7_house
   exits: {},
   blocked: { left: () => D7.gateHouse },
   paint(L) {
@@ -15260,6 +15353,7 @@ function outWalkup(g, x, w, h, lit, door) {                // a brick three-stor
 const ST = { home: 720, babcia: 240 };
 room({
   id: 'ch8_street', ch: 8, w: 960, minX: 30, maxX: 930, entry: { left: 60, right: 900, start: 70, home: 734, babcia: 254 },
+  music: 'ashore',   // AUDIO: M-room-ch8_street
   exits: {},
   blocked: { left: () => D8.gatePier, right: () => D8.gateStreetEnd },
   paint(L) {
@@ -15328,6 +15422,7 @@ scene('ch8_walk_babcia', function* () {
 /* ---- THE HALLWAY, AND 2B ---- */
 room({
   id: 'ch8_hall', ch: 8, w: 480, minX: 24, maxX: 456, entry: { left: 50, right: 420 },
+  music: 'ashore',   // AUDIO: M-room-ch8_hall
   exits: { left: { to: 'ch8_street', entry: 'home' }, right: { to: 'ch8_kitchen', entry: 'left', gate: () => (G.done.ch8_hallway ? null : D8.gateDoor2B) } },
   paint(L) {
     const g = L.wall;
@@ -15400,7 +15495,7 @@ function drawPierogiPlate(sx, y) { kitEllipse(ctx, sx, y, 12, 3, C.ringWhite); f
 room({
   id: 'ch8_kitchen', ch: 8, w: 480, minX: 24, maxX: 456, entry: { left: 50, right: 430 },
   noPatu: true,
-  music: () => (G.flags.pierogi ? 'chefs' : 'none'),   // AUDIO: M-room-ch8_kitchen
+  music: () => (G.flags.pierogi ? 'chefs' : G.done['fight-shadow'] ? 'none' : 'dark'),   // AUDIO: M-room-ch8_kitchen
   pipAlpha: () => (G.flags.crossed ? 0 : 1 - (ROOMS.ch8_kitchen.gone || 0)),
   exits: { left: { to: 'ch8_hall', entry: 'right', gate: () => (G.flags.oneMore ? null : D8.gateKitchen8) } },
   paint(L) {
@@ -15517,7 +15612,7 @@ function shAsk() {                                         // the journal, or th
     choices: (first ? Q.options.map(n => SH_MEM[n]) : Q.options).map((text, i) => ({ text, onSelect() { UI.textRun = 0; closeDialogue(); if (i === Q.right) shRight(); else shWrong(); } })) });
 }
 fight({
-  id: 'shadow', ch: 8, phases: 3, get need() { return shNeed(); }, music: 'monsterB', after: 'ch8_well',   // AUDIO: M-fight-shadow
+  id: 'shadow', ch: 8, phases: 3, get need() { return shNeed(); }, music: 'shadow', after: 'ch8_well',   // AUDIO: M-fight-shadow
   arena: { camX: 0, minX: 24, maxX: 320, start: 60 },
   boss: () => ({ x: KT.shadowX, y: FLOOR_Y }),
   props: () => [],
@@ -15892,6 +15987,7 @@ const B8_TALK = [                                          // what Babcia feels,
 ];
 room({
   id: 'ch8_babcia', ch: 8, w: 480, minX: 24, maxX: 456, entry: { left: 50, right: 430 },
+  music: () => (G.flags.epilogue ? 'ending' : 'none'),   // AUDIO: M-room-ch8_babcia
   noPatu: true,
   pipAlpha: () => (G.flags.crossed ? 0 : 1),
   exits: {},                                               // he leaves when he has given what he came to give
@@ -15970,6 +16066,7 @@ scene('ch8_last_bite', function* () {                      // Henrik tries one. 
   yield S.say(D8.lastOne);
   yield S.press('ArrowDown', D8.hintLastBite);
   playEatSfx();   // AUDIO: S-eat
+  setMusic('ending');                                      // from the last bite to the end of the epilogue; it plays once   // AUDIO: M-ch8_last_bite
   if (G.meals.indexOf(8) < 0) G.meals.push(8);
   yield S.fade(1, 0.5); vigHide(); yield S.fade(0, 0.7);
   yield S.say(['Pip smiles.', 'His mother holds out her hand. His father stands beside her. Erik gives him a small nod from across the kitchen — I’ll see you soon. Pätu rubs against Pip’s ankle one last time and then sits, calmly, watching.', 'Pip takes his mother’s hand.']);
@@ -16016,6 +16113,8 @@ function boot() {
   loadSettings();
   music.audioA = document.getElementById('bg-music-a');       // as the old game's initMusic()
   music.audioB = document.getElementById('bg-music-b');
+  MUS.els = [music.audioA, music.audioB];
+  MUS.els[0].volume = 0.5; MUS.hard = MUS.els[0].volume !== 0.5;   // an iPhone or iPad will not let a page set volume: there, a change of music is a clean cut instead of a fade
   initTouchControls();                                        // carried over: the D-pad and buttons send key events
   layout();
   window.addEventListener('resize', layout);

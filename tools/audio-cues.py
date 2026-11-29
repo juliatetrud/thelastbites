@@ -5,6 +5,9 @@
                                           and rewrite the generated tables in the cue sheet
     python3 tools/audio-cues.py --check   change nothing; fail if a cue point has no comment, or the sheet is stale
 
+The Music section at the top of the sheet is rebuilt from the game's one music table (`const MUSIC`): each slot,
+where it plays, its file, whether that file is a stand-in, and every place in the code that asks for it.
+
 A cue point is: a line that sets the music (`setMusic(...)`, a room's or a fight's `music:`), a line that plays a
 sound effect (a call to an `sfx…()` function or to one of the old game's `play…Sfx()` functions, or a bare
 `fxTone` / `fxNoise`), and the definition of each sound. IDs come from the code, so they do not move when lines do:
@@ -17,22 +20,40 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GAME = os.path.join(ROOT, 'game', 'index.html')
 SHEET = os.path.join(ROOT, 'design-docs', 'AUDIO-CUES.md')
 TAG = re.compile(r'\s*/\* ── (?:archive/game-v1/index\.html|art/galleries/character-gallery\.html):(\d+)(?:-(\d+))? ── \*/')
-FILES = {'none': 'silence', 'chefs': 'chefs.mp3', 'monsterA': 'monster-1.mp3', 'monsterB': 'monster-2.mp3',
-         'title': 'title.mp3', 'main': 'stowaway-polka.mp3'}
+FILES = {'none': 'silence'}                                # slot -> words for a table cell; filled from the game's MUSIC table
+# What each slot is for (Julia's map of 29 Nov 2026) and, for a slot still waiting for its own track, what that track wants to be.
+SLOTS = {
+    'main':     ('The title, the hallway wake, ship rooms between chapters', ''),
+    'chefs':    ('Galley cooking, and every meal', ''),
+    'fightA':   ('The fights of the odd chapters: 1, 3, 5 and 7', ''),
+    'fightB':   ('The fights of the even chapters: 2, 4 and 6', ''),
+    'memory':   ('Every memory place, and the memory inside each meal', 'Slow waltz, music box or solo accordion, the polka melody softened'),
+    'shadow':   ('The Shadow fight in Chapter 8', 'The main theme in a minor key, fractured, coming back together'),
+    'ending':   ('The last bite through the epilogue. Plays once, no loop', 'The main theme warm and complete; it ends'),
+    'seal':     ('The chant and the seal in Chapters 5 to 7. A sting of 5 to 8 seconds', 'Low voices or bowed glass rising to a soft cork'),
+    'resolved': ('Just after each creature leaves. About 3 seconds, then the room\'s own music', 'Relief, not triumph'),
+    'ashore':   ('Port exploration: every room ashore', 'One loop, with a lead instrument that can be swapped per country'),
+    'dark':     ('The dark corridor, the hold, other unlit rooms', ''),
+    'intro':    ('The departure cold open: no music, only the horn, the water and the engines', ''),
+}
 OLD_SFX = {'playCollectSfx': 'S-collect', '_playCelebratoryHorn': 'S-horn', 'playEatSfx': 'S-eat', 'playInspectSfx': 'S-inspect',
            'startMoveSfx': 'S-move-start', 'stopMoveSfx': 'S-move-stop', 'playPhaseSfx': 'S-phase'}
 OLD_WHAT = {'S-collect': 'two rising sine notes (the old game\'s pick-up chime)', 'S-horn': 'a short brassy fanfare, three notes',
             'S-eat': 'a soft low "mm" swallow', 'S-inspect': 'one small falling sine blip',
             'S-move-start': 'filtered noise, faded in: the whisper of Pip moving', 'S-move-stop': 'the whisper faded out over 0.22 s',
             'S-phase': 'a falling sine, 600 to 160 Hz (the old game\'s walk-through-a-wall sound)'}
-WHAT = {'S-chantok': 'one triangle note per arrow, each a whole tone above the last', 'S-chitter': 'four quick clicks of high noise',
+WHAT = {'S-shiphorn': 'the ship\'s horn: two blasts of about 4 s, 0.9 s apart. Each is three sawtooth reeds (62 Hz, one 10 cents sharp, one a major third above) through a lowpass that opens from 170 to 560 Hz; band-passed noise for the breath; a scoop up into the pitch; three feedback delays (0.53, 0.89 and 1.37 s) for the echo off the fjord walls',
+        'S-departure': 'under the horn: noise through a 140 Hz lowpass, throbbing at 1.7 Hz (the engines), and noise around 800 Hz that comes and goes (water)',
+        'S-chantok': 'one triangle note per arrow, each a whole tone above the last', 'S-chitter': 'four quick clicks of high noise',
         'S-chimes': 'three triangle notes going up, like bamboo knocking', 'S-tangle': 'five falling triangle notes, then one rising sine',
         'S-inline-mamlambo-2': 'a low sine, 90 to 60 Hz, held for as long as the pull lasts'}
 FN_MUSIC = {'enterRoom': 'M-room', 'fightStart': 'M-fight-start', 'fightWin': 'M-fight-win', 'showCard': 'M-card',
-            'showEnd': 'M-end', 'showCredits': 'M-credits', 'showTitle': 'M-title'}
-ENGINE = [(r'^function musicTick\(', 'M-engine'), (r'^function primeAudio\(', 'M-prime'), (r'^\s*unlockMusic\(\);', 'M-unlock'),
-          (r'^\s*if \(music\.audioA\) \{ music\.audioA\.pause\(\)', 'M-hidden'), (r'^\s*playMusic\(MUS\.want\);', 'M-start'),
-          (r'if \(el\.volume <= 0\.01 \|\| MUS\.out', 'M-fade-out')]
+            'showEnd': 'M-end', 'showCredits': 'M-credits', 'showTitle': 'M-title', 'musicTick': 'M-then',
+            'sealTick': 'M-seal', 'cutTo': 'M-stage', 'cutBack': 'M-stage-back'}
+ENGINE = [(r'^function musicTick\(', 'M-engine'), (r'^function audioWake\(', 'M-wake'), (r'^\s*unlockMusic\(\);', 'M-unlock'),
+          (r'^\s*if \(MUS\.els\) \{ MUS\.els\[0\]\.pause\(\)', 'M-hidden'), (r'!MUS\.blocked && .*musPlay\(el\);', 'M-start'),
+          (r'^\s*MUS\.on = 1 - MUS\.on;', 'M-cross'), (r'if \(!to && MUS\.v\[i\] <= 0', 'M-fade-out'),
+          (r'^function droneSet\(', 'M-drone')]
 
 
 def load():
@@ -181,15 +202,74 @@ def music_words(expr):
     expr = expr.strip()
     m = re.match(r"'(\w+)'$", expr)
     if m: return FILES.get(m.group(1), m.group(1))
-    m = re.match(r"\(\) => \((.+) \? '(\w+)' : '(\w+)'\)$", expr)
+    m = re.match(r"\(\) => \(([^?]+) \? '(\w+)' : '(\w+)'\)$", expr)
     if m: return '%s while `%s`; otherwise %s' % (FILES.get(m.group(2), m.group(2)), m.group(1), FILES.get(m.group(3), m.group(3)))
-    m = re.search(r"\? '(\w+)' : '(\w+)'", expr)
-    if m: return '%s or %s: `%s`' % (FILES.get(m.group(1), m.group(1)), FILES.get(m.group(2), m.group(2)), expr)
+    names = list(dict.fromkeys(re.findall(r"'(\w+)'", re.sub(r"\[[^\]]*\]", '', expr))))
+    if names: return '%s: `%s`' % (' or '.join(FILES.get(n, n) for n in names), expr)
     return '`%s`' % expr
+
+
+def music_table(code):
+    """The game's MUSIC table: [(slot, {file, vol, loop, standIn, drone, then, sec})], in the order written."""
+    a = next(i for i, c in enumerate(code) if c.startswith('const MUSIC = {'))
+    out = []
+    for c in code[a + 1:]:
+        if c.startswith('};'): break
+        m = re.match(r"\s+(\w+):\s+\{(.*)\},?\s*$", c)
+        if not m: raise SystemExit('audio-cues: a line of the MUSIC table could not be read: ' + c.strip())
+        body = m.group(2); f = re.search(r"file: (?:null|'([^']+)')", body)
+        if not f: raise SystemExit('audio-cues: the MUSIC slot %s names no file (write file: null for silence)' % m.group(1))
+        num = lambda k: (re.search(r'\b%s: ([\d.]+)' % k, body) or [None, None])[1]
+        out.append((m.group(1), {'file': f.group(1), 'vol': num('vol'), 'sec': num('sec'), 'loop': 'loop: false' not in body,
+                                 'standIn': 'standIn: true' in body, 'drone': 'drone: true' in body, 'then': "then: 'room'" in body}))
+    names = [n for n, _ in out]
+    if sorted(names) != sorted(SLOTS): raise SystemExit('audio-cues: the MUSIC table in the game and SLOTS in tools/audio-cues.py name different slots: ' + ', '.join(sorted(set(names) ^ set(SLOTS))))
+    return out
+
+
+def slot_file(d):
+    if d['drone']: return 'no file: a quiet low drone made in the browser'
+    if not d['file']: return 'no file: silence'
+    return '`%s`%s' % (d['file'], ', at %d%% of the music volume' % round(float(d['vol']) * 100) if d['vol'] else '')
+
+
+def music_section(lines):
+    code, carried, ctx, blocks, chapter, cues, sid = analyse(lines)
+    table = music_table(code)
+    asked = {n: [] for n, _ in table}
+    def add(slot, where):
+        if slot in asked and where not in asked[slot]: asked[slot].append(where)
+    for i, ids in cues:
+        for eid, kind, detail in ids:
+            if kind in ('music', 'musicprop'):
+                for slot in re.findall(r"'(\w+)'", re.sub(r"\[[^\]]*\]", '', detail)): add(slot, '`%s`' % eid)
+    stages = re.findall(r"^stage\(\{\s*(?:\n\s*)?id: '(mem\w+)'", '\n'.join(code), re.M)
+    if stages: add('memory', 'every memory stage, through `M-stage`: ' + ', '.join('`%s`' % s for s in stages))
+    out = ['## Music\n',
+           'Julia\'s music map of 29 Nov 2026, as it is wired. The whole map is one table in `game/index.html`, `const MUSIC`, one line per slot. **To give a slot its own track,** put the mp3 in `game/assets/audio/` and change the file name on that slot\'s line; nothing else needs to change. This section is rebuilt from that table and from the code by `python3 tools/audio-cues.py`, so it cannot fall behind.\n',
+           '| Slot | Plays | File now | Stand-in? |\n|---|---|---|---|']
+    for name, d in table:
+        stand = '**STAND-IN.** Waiting for its own track' if d['standIn'] else 'No. This is its own track' if d['file'] else 'No. Nothing is waiting'
+        out.append('| `%s` | %s | %s | %s |' % (name, SLOTS[name][0], slot_file(d), stand))
+    out.append('\nSilence (`none`) is not a slot. It is still asked for in a few places on purpose; they are listed in section 3.\n')
+    out.append('### What each new track wants to be\n')
+    out.append('| Slot | Style note | Length and shape |\n|---|---|---|')
+    for name, d in table:
+        if not d['standIn']: continue
+        shape = 'Plays once' if not d['loop'] else 'Loops'
+        if d['then']: shape += '; when it ends the room\'s music returns (after %s s while the slot is silent)' % d['sec']
+        out.append('| `%s` | %s | %s |' % (name, SLOTS[name][1], shape))
+    out.append('\n### Where the code asks for each slot\n')
+    out.append('| Slot | Asked for by |\n|---|---|')
+    for name, d in table:
+        out.append('| `%s` | %s |' % (name, ', '.join(asked[name]) or '**nowhere: in the table but never asked for**'))
+    return '\n'.join(out) + '\n'
 
 
 def tables(lines):
     code, carried, ctx, blocks, chapter, cues, sid = analyse(lines)
+    for name, d in music_table(code):
+        FILES[name] = '`%s` (%s)' % (name, 'drone' if d['drone'] else d['file'] or 'silence')
     text = '\n'.join(code)
     cue_at = dict(cues)
     by_block = {}
@@ -290,6 +370,7 @@ def tables(lines):
 
 
 START, END = '<!-- GENERATED:START (python3 tools/audio-cues.py) -->', '<!-- GENERATED:END -->'
+MSTART, MEND = '<!-- MUSIC:START (python3 tools/audio-cues.py) -->', '<!-- MUSIC:END -->'
 
 if __name__ == '__main__':
     check = '--check' in sys.argv
@@ -302,6 +383,8 @@ if __name__ == '__main__':
     sheet = open(SHEET, encoding='utf-8').read() if os.path.exists(SHEET) else '# Audio cue sheet\n\n%s\n%s\n' % (START, END)
     a = sheet.index(START) + len(START); b = sheet.index(END)
     new = sheet[:a] + '\n\n' + gen + '\n' + sheet[b:]
+    a = new.index(MSTART) + len(MSTART); b = new.index(MEND)
+    new = new[:a] + '\n\n' + music_section(lines2) + '\n' + new[b:]
     if check:
         if new != sheet: sys.exit('audio-cues: design-docs/AUDIO-CUES.md is out of date. Run python3 tools/audio-cues.py')
         ids_code = set(re.findall(r'\b[MS]-[\w-]+', ' '.join(l for l in lines2 if 'AUDIO:' in l)))

@@ -1,55 +1,128 @@
 # Audio cue sheet
 
-Written 29 Nov 2026 for the later audio pass (Sprint 55, issue #150). **No audio file was added or changed to make this.** It records what the game plays today, where each piece starts and stops, and where the gaps are.
+First written 29 Nov 2026 (Sprint 55, issue #150). Brought up to date the same day for Sprint 56 (issue #151): the music map, and the ship's horn. **No audio file has been added, edited, re-encoded or renamed.** It records what the game plays today, where each piece starts and stops, and where the gaps are.
+
+<!-- MUSIC:START (python3 tools/audio-cues.py) -->
+
+## Music
+
+Julia's music map of 29 Nov 2026, as it is wired. The whole map is one table in `game/index.html`, `const MUSIC`, one line per slot. **To give a slot its own track,** put the mp3 in `game/assets/audio/` and change the file name on that slot's line; nothing else needs to change. This section is rebuilt from that table and from the code by `python3 tools/audio-cues.py`, so it cannot fall behind.
+
+| Slot | Plays | File now | Stand-in? |
+|---|---|---|---|
+| `main` | The title, the hallway wake, ship rooms between chapters | `stowaway-polka.mp3` | No. This is its own track |
+| `chefs` | Galley cooking, and every meal | `chefs.mp3` | No. This is its own track |
+| `fightA` | The fights of the odd chapters: 1, 3, 5 and 7 | `monster-1.mp3` | No. This is its own track |
+| `fightB` | The fights of the even chapters: 2, 4 and 6 | `monster-2.mp3` | No. This is its own track |
+| `memory` | Every memory place, and the memory inside each meal | `chefs.mp3`, at 50% of the music volume | **STAND-IN.** Waiting for its own track |
+| `shadow` | The Shadow fight in Chapter 8 | `monster-2.mp3` | **STAND-IN.** Waiting for its own track |
+| `ending` | The last bite through the epilogue. Plays once, no loop | `stowaway-polka.mp3` | **STAND-IN.** Waiting for its own track |
+| `seal` | The chant and the seal in Chapters 5 to 7. A sting of 5 to 8 seconds | no file: silence | **STAND-IN.** Waiting for its own track |
+| `resolved` | Just after each creature leaves. About 3 seconds, then the room's own music | no file: silence | **STAND-IN.** Waiting for its own track |
+| `ashore` | Port exploration: every room ashore | `stowaway-polka.mp3` | **STAND-IN.** Waiting for its own track |
+| `dark` | The dark corridor, the hold, other unlit rooms | no file: a quiet low drone made in the browser | No. Nothing is waiting |
+| `intro` | The departure cold open: no music, only the horn, the water and the engines | no file: silence | No. Nothing is waiting |
+
+Silence (`none`) is not a slot. It is still asked for in a few places on purpose; they are listed in section 3.
+
+### What each new track wants to be
+
+| Slot | Style note | Length and shape |
+|---|---|---|
+| `memory` | Slow waltz, music box or solo accordion, the polka melody softened | Loops |
+| `shadow` | The main theme in a minor key, fractured, coming back together | Loops |
+| `ending` | The main theme warm and complete; it ends | Plays once |
+| `seal` | Low voices or bowed glass rising to a soft cork | Plays once |
+| `resolved` | Relief, not triumph | Plays once; when it ends the room's music returns (after 3 s while the slot is silent) |
+| `ashore` | One loop, with a lead instrument that can be swapped per country | Loops |
+
+### Where the code asks for each slot
+
+| Slot | Asked for by |
+|---|---|
+| `main` | `M-credits`, `M-title`, `M-room-ch1_hall`, `M-ch1_wake`, `M-room-ch1_gp`, `M-room-ch1_cabin`, `M-room-ch1_kitchen`, `M-room-ch1_deck`, `M-room-ch2_lower`, `M-room-ch3_lower`, `M-room-ch6_lower`, `M-room-ch7_lower` |
+| `chefs` | `M-room-ch1_kitchen`, `M-ch1_meal`, `M-room-ch2_cottage`, `M-ch2_meal`, `M-room-ch3_kitchen`, `M-ch3_cook`, `M-room-ch4_kitchen`, `M-ch4_cook`, `M-room-ch4_galley`, `M-room-ch5_courtyard`, `M-ch5_cook`, `M-room-ch5_galley`, `M-room-ch6_warung`, `M-ch6_cook`, `M-room-ch6_galley`, `M-room-ch7_house`, `M-ch7_cook`, `M-room-ch8_kitchen`, `M-ch8_cook` |
+| `fightA` | `M-fight-start`, `M-fight-spider`, `M-fight-shuck`, `M-fight-mamlambo`, `M-fight-boitata` |
+| `fightB` | `M-fight-start`, `M-fight-haldjas`, `M-fight-kara`, `M-fight-pocong` |
+| `memory` | every memory stage, through `M-stage`: `mem1_cottage`, `mem1_lefse`, `mem2_kitchen`, `mem2_school`, `mem3_dinner`, `mem4_orchard`, `mem5_dining`, `mem5_veld`, `mem6_yard`, `mem7_chain`, `mem7_birthday`, `mem8_table` |
+| `shadow` | `M-fight-shadow` |
+| `ending` | `M-room-ch8_babcia`, `M-ch8_last_bite` |
+| `seal` | `M-seal` |
+| `resolved` | `M-fight-win` |
+| `ashore` | `M-room-ch2_kasmu`, `M-room-ch2_yard`, `M-room-ch2_cottage`, `M-room-ch3_dock`, `M-room-ch3_gate`, `M-room-ch3_bevois`, `M-room-ch3_kitchen`, `M-room-ch4_alley`, `M-room-ch4_square`, `M-room-ch4_kitchen`, `M-room-ch5_saldanha`, `M-room-ch5_courtyard`, `M-room-ch6_grove`, `M-room-ch6_kolonodale`, `M-room-ch6_warung`, `M-room-ch7_dock`, `M-room-ch7_forest`, `M-room-ch7_house`, `M-room-ch8_street`, `M-room-ch8_hall` |
+| `dark` | `M-room-ch1_corridor`, `M-room-ch1_junction`, `M-room-ch5_lower`, `M-room-ch5_storage`, `M-room-ch8_kitchen` |
+| `intro` | `M-title`, `M-room-ch1_hall` |
+
+<!-- MUSIC:END -->
 
 ## How to use it
 
 - Every point in the code where sound starts, stops or changes carries a comment: `// AUDIO: M-…` for music, `// AUDIO: S-…` for a sound effect. The same ids are in this sheet. To find every place one sound is used, search `game/index.html` for its id.
-- Sections 5 and 6 are **generated from the code** by `python3 tools/audio-cues.py`. Do not edit them by hand: change the code, run the tool, and they follow. `python3 tools/check.py` fails if a cue point has no comment or this sheet has fallen behind.
+- The **Music** section above and sections 5 and 6 are **generated from the code** by `python3 tools/audio-cues.py`. Do not edit them by hand: change the code, run the tool, and they follow. `python3 tools/check.py` fails if a cue point has no comment or this sheet has fallen behind.
 - Sections 1 to 4 and section 7 are written by hand.
 
 ## 1. The audio files
 
-Five files, all music, in `game/assets/audio/`. Every sound effect is made in the browser (section 6).
+Five files, all music, in `game/assets/audio/`. Every sound effect, the ship's horn and the `dark` drone are made in the browser.
 
-| File | Name in the code | Where it plays |
-|---|---|---|
-| `title.mp3` | `title` | The title screen only |
-| `chefs.mp3` | `chefs` | Every meal, and Henrik's galley in Chapters 4, 5 and 6 |
-| `monster-1.mp3` | `monsterA` | The fights of Chapters 1, 3, 5 and 7 |
-| `monster-2.mp3` | `monsterB` | The fights of Chapters 2, 4, 6 and 8 |
-| `stowaway-polka.mp3` | `main` | The credits only |
+| File | Slots that play it today |
+|---|---|
+| `stowaway-polka.mp3` | `main`. Stand-in for `ashore` and `ending` |
+| `chefs.mp3` | `chefs`. Stand-in for `memory`, at half volume |
+| `monster-1.mp3` | `fightA` |
+| `monster-2.mp3` | `fightB`. Stand-in for `shadow` |
+| `title.mp3` | **Nothing plays it now.** The title plays the main theme, as the map says. The file is left where it is |
 
 ## 2. How music moves
 
-The game names what should be playing (`setMusic`), and one function moves toward it every frame.
+A room, a fight or a scene names a slot (`setMusic`). One function compares what is wanted with what is playing, every frame, and moves toward it. There are two players, so that one piece can fade out while the next fades in.
 
 | Cue | What happens |
 |---|---|
-| `M-unlock`, `M-prime` | The first key or tap at "Press any key to begin". Sound is unlocked, and both music players are started muted for an instant so that phones allow music to start later without a tap |
+| `M-unlock` | The first key, click or tap at "Press any key to begin". The sound context is made, and the title's music is started inside that same gesture |
+| `M-wake` | **Every real key, click and lifted finger after that.** The sound context is woken if the browser put it to sleep; each music player is opened once, which is what lets a phone start it later without a tap; and a start the browser refused is tried again. This is the fix for the gate leaving a phone silent |
 | `M-engine` | Every frame: compare what should be playing with what is |
-| `M-start` | **From silence to a track: a hard start.** The file starts from its beginning at full music volume. There is no fade in. **From one track to another: a 1.2 second crossfade** (the old game's code). The incoming track picks up where it was last paused if its player still holds it; otherwise it starts from the top |
-| `M-fade-out` | **To silence: a straight fade**, about half a second at the default volume (1.25 s at full), then both players stop. On an iPhone or iPad, where a page cannot set volume, the music plays on at full for 1.3 seconds and then stops dead |
-| `M-room` | **Walking into a room** sets the music to what that room asks for. A room that asks for nothing means silence. The room is only asked at the moment Pip enters |
-| `M-fight-start`, `M-fight-win` | A fight sets its monster track when it starts and silence when it is won. A retry does not restart the track |
-| `M-hidden` | The browser tab is hidden: music is paused at once, no fade. When the tab comes back the wanted track starts again from the top |
+| `M-cross` | **A different piece is wanted: a crossfade of about 1.2 seconds.** The idle player takes the new piece. If it still holds that piece from earlier it picks it up where it left off; otherwise the piece starts from the top |
+| `M-start` | A player that should be sounding and is not is started, and **fades in over about 1.2 seconds**. There are no hard starts any more |
+| `M-fade-out` | A player that is no longer wanted fades out over about 1.2 seconds and is then paused |
+| (no cue) | **Two slots on the same file** (for example `main` and `ashore` today): the piece plays straight on. Nothing restarts. A slot with its own share of the volume (`memory`) glides to it |
+| `M-then` | A piece that hands back: when `resolved` is over (three seconds, while it has no file), the room's own music returns |
+| `M-drone` | The `dark` slot. Three low sawtooth reeds (55, 55.3 and 82.6 Hz) through a slow-breathing lowpass, at a tenth of the music volume. It follows the Music row of the pause menu, not the Sound row |
+| `M-room` | **Walking into a room** sets the music to that room's slot. Every room names one; the game will not start if a room does not. The room is only asked at the moment Pip enters |
+| `M-fight-start`, `M-fight-win` | A fight sets its slot when it starts. A retry does not restart the piece. Winning sets `resolved` |
+| `M-seal` | Chapters 5 to 7: when the chant begins, the fight's piece gives way to the `seal` slot |
+| `M-stage`, `M-stage-back` | A scene cuts to a memory place: the `memory` slot. Back in the room: whatever was playing before the cut |
+| `M-hidden` | The browser tab is hidden: both players and the drone stop at once. When the tab comes back they carry on from where they were, with a fade in |
 
-Volumes: music starts at 0.4 (pause menu: five steps from 0 to 0.8). Sound effects start at full (pause menu: five steps). While the pause menu or the notebook is open nothing advances: music carries on as it was, and a new music volume takes hold when the menu closes.
+Volumes: music starts at 0.4 (pause menu: five steps from 0 to 0.8). Sound effects start at full (pause menu: five steps). While the pause menu or the notebook is open the game stands still, but the music still follows its volume row, so the Music row can be judged by ear.
 
-## 3. Screens outside play
+A piece that plays once (`ending`, and `seal` and `resolved` when they have files) starts from the top each time it is asked for and is not repeated when it ends.
+
+## 3. Screens outside play, and the silences that are left
 
 | Screen | Cue | What plays |
 |---|---|---|
 | "Press any key to begin" | none | Silence |
-| Title | `M-title` | `title.mp3`, hard start |
+| Title | `M-title` | `main`, faded in. (Opened with `?horn` on the address, the title stays silent so the horn can be heard alone) |
 | Chapter card and Henrik's hand-off | `M-card` | Fade to silence. Every chapter begins in silence |
 | "To be continued" card (not reachable now that all eight chapters exist) | `M-end` | Fade to silence |
-| Credits | `M-credits` | `stowaway-polka.mp3`. It follows the silent epilogue, so it is a hard start |
+| Credits | `M-credits` | The `ending` piece is left to finish. Arriving any other way, `main` |
+
+**Silence is still asked for in these places. None of them is in the map, so each was left as it was:**
+
+| Where | Cue | Why it was left |
+|---|---|---|
+| Every chapter card | `M-card` | A breath between chapters. Chapter 1's card leads into the horn |
+| Henrik's kitchen, from the end of his story until Pip leaves the room | `M-ch1_henrik` | The scene stops the music on his last line |
+| Henrik's galley in Chapter 7 (Erik's birthday) | `M-room-ch7_galley` | The one galley that was silent before. The birthday itself is a memory place and plays `memory` |
+| Pip's kitchen in Chapter 8, after the Shadow and before the pierogi are made | `M-room-ch8_kitchen` | The Pocong's release and Henrik's arrival. Before the Shadow the room plays `dark` |
+| Babcia's kitchen, until the epilogue | `M-room-ch8_babcia` | Pip gives his memory here |
 
 ## 4. Sounds that belong to no one chapter
 
 | When | Cues |
 |---|---|
+| The departure cold open (Chapter 1, before Pip wakes) | `S-departure` (engines and water, 12 seconds), then `S-shiphorn` one second in. Smoke rises from both funnels on the first blast |
 | Pip starts and stops moving | `S-move-start`, `S-move-stop` |
 | ↑ to look at something, and each time the game's asked-for key is pressed | `S-inspect` |
 | ↓ to take a treat (and pocketing the radio) | `S-collect`, then `S-horn` for a treat |
@@ -57,6 +130,8 @@ Volumes: music starts at 0.4 (pause menu: five steps from 0 to 0.8). Sound effec
 | In any fight: an opening earned · Pip hit · Pip fades · Pip re-forms | `S-mark` · `S-hurt` · `S-fade` · `S-reform` |
 | The seal (Chapters 5 to 7, and the practice in Chapter 4): entering · each right arrow · a wrong arrow · sealed | `S-possess` · `S-chantok` · `S-chantmiss` · `S-seal` |
 | A bite of any meal | `S-eat` |
+
+**The ship's horn (`S-shiphorn`).** Two blasts of about four seconds with 0.9 seconds between them. Each blast is three sawtooth reeds: 62 Hz, a second one ten cents sharp, and a third a major third above. A lowpass opens from 170 to 560 Hz as the note swells, so it is warm and not buzzy. There is a breath of band-passed noise as the note starts, and the pitch scoops up into the note from seven per cent flat. Three feedback delays (0.53, 0.89 and 1.37 seconds, each darker than the last) are the echo off the fjord walls; it fades over three to four seconds. It goes through the Sound row of the pause menu and the first-gesture unlock like every other effect. **To hear it alone:** open `game/index.html?horn`, press a key at the gate, then press **H** (or click the picture). The title stays silent in that mode.
 
 <!-- GENERATED:START (python3 tools/audio-cues.py) -->
 
@@ -70,15 +145,15 @@ A scene with "no change" plays under whatever the room or an earlier scene set. 
 
 | Room | Music when Pip walks in | Cue | Other sounds made by the room itself |
 |---|---|---|---|
-| `ch1_hall` | silence | `M-room` (the general rule) | — |
-| `ch1_gp` | silence | `M-room` (the general rule) | — |
-| `ch1_cabin` | silence | `M-room` (the general rule) | — |
-| `ch1_corridor` | silence | `M-room` (the general rule) | — |
-| `ch1_junction` | silence | `M-room` (the general rule) | — |
-| `ch1_kitchen` | chefs.mp3 while `G.flags.meal && !G.flags.story`; otherwise silence | `M-room-ch1_kitchen` | — |
-| `ch1_deck` | silence | `M-room` (the general rule) | — |
+| `ch1_hall` | `main` (stowaway-polka.mp3) while `G.done.ch1_wake`; otherwise `intro` (silence) | `M-room-ch1_hall` | — |
+| `ch1_gp` | `main` (stowaway-polka.mp3) | `M-room-ch1_gp` | — |
+| `ch1_cabin` | `main` (stowaway-polka.mp3) | `M-room-ch1_cabin` | — |
+| `ch1_corridor` | `dark` (drone) | `M-room-ch1_corridor` | — |
+| `ch1_junction` | `dark` (drone) | `M-room-ch1_junction` | — |
+| `ch1_kitchen` | `main` (stowaway-polka.mp3) while `G.flags.story`; otherwise `chefs` (chefs.mp3) | `M-room-ch1_kitchen` | — |
+| `ch1_deck` | `main` (stowaway-polka.mp3) | `M-room-ch1_deck` | — |
 
-**Fight: `spider`, in `ch1_junction`** · 3 phases · music: monster-1.mp3 (`M-fight-spider`), from the moment the fight starts (`M-fight-start`) until it is won (`M-fight-win`, a fade to silence). The track does not change between phases, and a retry does not restart it.
+**Fight: `spider`, in `ch1_junction`** · 3 phases · music: `fightA` (monster-1.mp3) (`M-fight-spider`), from the moment the fight starts (`M-fight-start`) until it is won (`M-fight-win`, a fade to silence). The track does not change between phases, and a retry does not restart it.
 
 | Moment in the fight (state or step) | Sounds |
 |---|---|
@@ -102,7 +177,7 @@ A scene with "no change" plays under whatever the room or an earlier scene set. 
 
 | Scene | Where | Music | Pictures held over the room | Sounds |
 |---|---|---|---|---|
-| `ch1_wake` | `ch1_hall` | no change | drawTitleScene | — |
+| `ch1_wake` | `ch1_hall` | → `main` (stowaway-polka.mp3) (`M-ch1_wake`) | drawTitleScene | `S-departure`, `S-shiphorn` |
 | `ch1_gp_door` | `ch1_hall` | no change | — | — |
 | `ch1_gp_first` | `ch1_gp` | no change | — | — |
 | `ch1_gp_call` | `ch1_gp` | no change | — | — |
@@ -118,7 +193,7 @@ A scene with "no change" plays under whatever the room or an earlier scene set. 
 | `ch1_stairs` | `ch1_corridor` | no change | — | — |
 | `ch1_spider_after` | `ch1_junction` | no change | — | — |
 | `ch1_plate` | `ch1_kitchen` | no change | — | — |
-| `ch1_meal` | `ch1_kitchen` | → chefs.mp3 (`M-ch1_meal`) | dishView foodLefse; a picture | `S-clank`, `S-eat` |
+| `ch1_meal` | `ch1_kitchen` | → `chefs` (chefs.mp3) (`M-ch1_meal`) | dishView foodLefse; a picture | `S-clank`, `S-eat` |
 | `ch1_henrik` | `ch1_kitchen` | → silence (`M-ch1_henrik`) | — | — |
 | `ch1_farewell` | `ch1_deck` | no change | — | — |
 | `ch1_offer` | `ch1_deck` | no change | — | — |
@@ -129,12 +204,12 @@ A scene with "no change" plays under whatever the room or an earlier scene set. 
 
 | Room | Music when Pip walks in | Cue | Other sounds made by the room itself |
 |---|---|---|---|
-| `ch2_lower` | silence | `M-room` (the general rule) | `S-clank` |
-| `ch2_kasmu` | silence | `M-room` (the general rule) | — |
-| `ch2_yard` | silence | `M-room` (the general rule) | — |
-| `ch2_cottage` | chefs.mp3 while `G.flags.meal2`; otherwise silence | `M-room-ch2_cottage` | — |
+| `ch2_lower` | `main` (stowaway-polka.mp3) | `M-room-ch2_lower` | `S-clank` |
+| `ch2_kasmu` | `ashore` (stowaway-polka.mp3) | `M-room-ch2_kasmu` | — |
+| `ch2_yard` | `ashore` (stowaway-polka.mp3) | `M-room-ch2_yard` | — |
+| `ch2_cottage` | `chefs` (chefs.mp3) while `G.flags.meal2`; otherwise `ashore` (stowaway-polka.mp3) | `M-room-ch2_cottage` | — |
 
-**Fight: `haldjas`, in `ch2_yard`** · 3 phases · music: monster-2.mp3 (`M-fight-haldjas`), from the moment the fight starts (`M-fight-start`) until it is won (`M-fight-win`, a fade to silence). The track does not change between phases, and a retry does not restart it.
+**Fight: `haldjas`, in `ch2_yard`** · 3 phases · music: `fightB` (monster-2.mp3) (`M-fight-haldjas`), from the moment the fight starts (`M-fight-start`) until it is won (`M-fight-win`, a fade to silence). The track does not change between phases, and a retry does not restart it.
 
 | Moment in the fight (state or step) | Sounds |
 |---|---|
@@ -151,7 +226,7 @@ A scene with "no change" plays under whatever the room or an earlier scene set. 
 | `ch2_patu` | `ch2_lower` | no change | — | — |
 | `ch2_leida_meets` | `ch2_yard` | no change | — | — |
 | `ch2_cook` | `ch2_cottage` | no change | — | — |
-| `ch2_meal` | `ch2_cottage` | → chefs.mp3 (`M-ch2_meal`) | dishView foodKotletid | `S-eat` |
+| `ch2_meal` | `ch2_cottage` | → `chefs` (chefs.mp3) (`M-ch2_meal`) | dishView foodKotletid | `S-eat` |
 | `ch2_he_liked` | `ch2_cottage` | no change | — | — |
 | `ch2_promise` | `ch2_cottage` | no change | — | — |
 | `ch2_altar` | `ch2_cottage` | no change | — | — |
@@ -162,13 +237,13 @@ A scene with "no change" plays under whatever the room or an earlier scene set. 
 
 | Room | Music when Pip walks in | Cue | Other sounds made by the room itself |
 |---|---|---|---|
-| `ch3_lower` | silence | `M-room` (the general rule) | — |
-| `ch3_dock` | silence | `M-room` (the general rule) | — |
-| `ch3_gate` | silence | `M-room` (the general rule) | — |
-| `ch3_bevois` | silence | `M-room` (the general rule) | — |
-| `ch3_kitchen` | chefs.mp3 while `G.flags.cooked3`; otherwise silence | `M-room-ch3_kitchen` | — |
+| `ch3_lower` | `main` (stowaway-polka.mp3) | `M-room-ch3_lower` | — |
+| `ch3_dock` | `ashore` (stowaway-polka.mp3) | `M-room-ch3_dock` | — |
+| `ch3_gate` | `ashore` (stowaway-polka.mp3) | `M-room-ch3_gate` | — |
+| `ch3_bevois` | `ashore` (stowaway-polka.mp3) | `M-room-ch3_bevois` | — |
+| `ch3_kitchen` | `chefs` (chefs.mp3) while `G.flags.cooked3`; otherwise `ashore` (stowaway-polka.mp3) | `M-room-ch3_kitchen` | — |
 
-**Fight: `shuck`, in `ch3_gate`** · 3 phases · music: monster-1.mp3 (`M-fight-shuck`), from the moment the fight starts (`M-fight-start`) until it is won (`M-fight-win`, a fade to silence). The track does not change between phases, and a retry does not restart it.
+**Fight: `shuck`, in `ch3_gate`** · 3 phases · music: `fightA` (monster-1.mp3) (`M-fight-shuck`), from the moment the fight starts (`M-fight-start`) until it is won (`M-fight-win`, a fade to silence). The track does not change between phases, and a retry does not restart it.
 
 | Moment in the fight (state or step) | Sounds |
 |---|---|
@@ -194,7 +269,7 @@ A scene with "no change" plays under whatever the room or an earlier scene set. 
 | `ch3_matches` | `ch3_bevois` | no change | — | — |
 | `ch3_end` | `ch3_bevois` | no change | — | — |
 | `ch3_sandy` | `ch3_kitchen` | no change | — | — |
-| `ch3_cook` | `ch3_kitchen` | → chefs.mp3 (`M-ch3_cook`) | — | — |
+| `ch3_cook` | `ch3_kitchen` | → `chefs` (chefs.mp3) (`M-ch3_cook`) | — | — |
 | `ch3_michel` | `ch3_kitchen` | no change | — | — |
 | `ch3_meal` | `ch3_kitchen` | no change | dishView foodCurry | `S-eat` |
 | `ch3_after_taste` | `ch3_kitchen` | no change | — | — |
@@ -206,12 +281,12 @@ A scene with "no change" plays under whatever the room or an earlier scene set. 
 
 | Room | Music when Pip walks in | Cue | Other sounds made by the room itself |
 |---|---|---|---|
-| `ch4_alley` | silence | `M-room` (the general rule) | — |
-| `ch4_square` | silence | `M-room` (the general rule) | — |
-| `ch4_kitchen` | chefs.mp3 while `G.flags.meal4`; otherwise silence | `M-room-ch4_kitchen` | — |
-| `ch4_galley` | chefs.mp3 | `M-room-ch4_galley` | — |
+| `ch4_alley` | `ashore` (stowaway-polka.mp3) | `M-room-ch4_alley` | — |
+| `ch4_square` | `ashore` (stowaway-polka.mp3) | `M-room-ch4_square` | — |
+| `ch4_kitchen` | `chefs` (chefs.mp3) while `G.flags.meal4`; otherwise `ashore` (stowaway-polka.mp3) | `M-room-ch4_kitchen` | — |
+| `ch4_galley` | `chefs` (chefs.mp3) | `M-room-ch4_galley` | — |
 
-**Fight: `kara`, in `ch4_square`** · 3 phases · music: monster-2.mp3 (`M-fight-kara`), from the moment the fight starts (`M-fight-start`) until it is won (`M-fight-win`, a fade to silence). The track does not change between phases, and a retry does not restart it.
+**Fight: `kara`, in `ch4_square`** · 3 phases · music: `fightB` (monster-2.mp3) (`M-fight-kara`), from the moment the fight starts (`M-fight-start`) until it is won (`M-fight-win`, a fade to silence). The track does not change between phases, and a retry does not restart it.
 
 | Moment in the fight (state or step) | Sounds |
 |---|---|
@@ -236,7 +311,7 @@ A scene with "no change" plays under whatever the room or an earlier scene set. 
 | `ch4_kara_after` | `ch4_square` | no change | — | — |
 | `ch4_door` | `ch4_square` | no change | — | — |
 | `ch4_walnuts` | `ch4_kitchen` | no change | — | — |
-| `ch4_cook` | `ch4_kitchen` | → chefs.mp3 (`M-ch4_cook`) | — | — |
+| `ch4_cook` | `ch4_kitchen` | → `chefs` (chefs.mp3) (`M-ch4_cook`) | — | — |
 | `ch4_meal` | `ch4_kitchen` | no change | dishView foodMuhammara | `S-eat` |
 | `ch4_after_taste` | `ch4_kitchen` | no change | — | — |
 | `ch4_omer` | `ch4_kitchen` | no change | — | — |
@@ -249,13 +324,13 @@ A scene with "no change" plays under whatever the room or an earlier scene set. 
 
 | Room | Music when Pip walks in | Cue | Other sounds made by the room itself |
 |---|---|---|---|
-| `ch5_lower` | silence | `M-room` (the general rule) | `S-land` |
-| `ch5_storage` | silence | `M-room` (the general rule) | — |
-| `ch5_saldanha` | silence | `M-room` (the general rule) | — |
-| `ch5_courtyard` | chefs.mp3 while `G.flags.cooked5`; otherwise silence | `M-room-ch5_courtyard` | — |
-| `ch5_galley` | chefs.mp3 | `M-room-ch5_galley` | — |
+| `ch5_lower` | `dark` (drone) | `M-room-ch5_lower` | `S-land` |
+| `ch5_storage` | `dark` (drone) | `M-room-ch5_storage` | — |
+| `ch5_saldanha` | `ashore` (stowaway-polka.mp3) | `M-room-ch5_saldanha` | — |
+| `ch5_courtyard` | `chefs` (chefs.mp3) while `G.flags.cooked5`; otherwise `ashore` (stowaway-polka.mp3) | `M-room-ch5_courtyard` | — |
+| `ch5_galley` | `chefs` (chefs.mp3) | `M-room-ch5_galley` | — |
 
-**Fight: `mamlambo`, in `ch5_storage`** · 2 phases · music: monster-1.mp3 (`M-fight-mamlambo`), from the moment the fight starts (`M-fight-start`) until it is won (`M-fight-win`, a fade to silence). The track does not change between phases, and a retry does not restart it.
+**Fight: `mamlambo`, in `ch5_storage`** · 2 phases · music: `fightA` (monster-1.mp3) (`M-fight-mamlambo`), from the moment the fight starts (`M-fight-start`) until it is won (`M-fight-win`, a fade to silence). The track does not change between phases, and a retry does not restart it.
 
 | Moment in the fight (state or step) | Sounds |
 |---|---|
@@ -277,7 +352,7 @@ A scene with "no change" plays under whatever the room or an earlier scene set. 
 | `ch5_mam_after` | `ch5_storage` | no change | — | — |
 | `ch5_courtyard_in` | `ch5_courtyard` | no change | — | — |
 | `ch5_messenger` | `ch5_courtyard` | no change | — | — |
-| `ch5_cook` | `ch5_courtyard` | → chefs.mp3 (`M-ch5_cook`) | — | — |
+| `ch5_cook` | `ch5_courtyard` | → `chefs` (chefs.mp3) (`M-ch5_cook`) | — | — |
 | `ch5_meal` | `ch5_courtyard` | no change | dishView foodPotjie | `S-eat` |
 | `ch5_farewell` | `ch5_courtyard` | no change | — | — |
 | `ch5_henrik` | `ch5_galley` | no change | — | — |
@@ -289,13 +364,13 @@ A scene with "no change" plays under whatever the room or an earlier scene set. 
 
 | Room | Music when Pip walks in | Cue | Other sounds made by the room itself |
 |---|---|---|---|
-| `ch6_lower` | silence | `M-room` (the general rule) | — |
-| `ch6_grove` | silence | `M-room` (the general rule) | — |
-| `ch6_kolonodale` | silence | `M-room` (the general rule) | — |
-| `ch6_warung` | chefs.mp3 while `G.flags.cooked6`; otherwise silence | `M-room-ch6_warung` | — |
-| `ch6_galley` | chefs.mp3 | `M-room-ch6_galley` | — |
+| `ch6_lower` | `main` (stowaway-polka.mp3) | `M-room-ch6_lower` | — |
+| `ch6_grove` | `ashore` (stowaway-polka.mp3) | `M-room-ch6_grove` | — |
+| `ch6_kolonodale` | `ashore` (stowaway-polka.mp3) | `M-room-ch6_kolonodale` | — |
+| `ch6_warung` | `chefs` (chefs.mp3) while `G.flags.cooked6`; otherwise `ashore` (stowaway-polka.mp3) | `M-room-ch6_warung` | — |
+| `ch6_galley` | `chefs` (chefs.mp3) | `M-room-ch6_galley` | — |
 
-**Fight: `pocong`, in `ch6_grove`** · 3 phases · music: monster-2.mp3 (`M-fight-pocong`), from the moment the fight starts (`M-fight-start`) until it is won (`M-fight-win`, a fade to silence). The track does not change between phases, and a retry does not restart it.
+**Fight: `pocong`, in `ch6_grove`** · 3 phases · music: `fightB` (monster-2.mp3) (`M-fight-pocong`), from the moment the fight starts (`M-fight-start`) until it is won (`M-fight-win`, a fade to silence). The track does not change between phases, and a retry does not restart it.
 
 | Moment in the fight (state or step) | Sounds |
 |---|---|
@@ -313,7 +388,7 @@ A scene with "no change" plays under whatever the room or an earlier scene set. 
 | `ch6_soothe` | `ch6_grove` | no change | — | — |
 | `ch6_flash` | `ch6_kolonodale` | no change | — | — |
 | `ch6_tirta` | `ch6_warung` | no change | — | — |
-| `ch6_cook` | `ch6_warung` | → chefs.mp3 (`M-ch6_cook`) | — | — |
+| `ch6_cook` | `ch6_warung` | → `chefs` (chefs.mp3) (`M-ch6_cook`) | — | — |
 | `ch6_meal` | `ch6_warung` | no change | dishView foodLemper | `S-eat` |
 | `ch6_after_taste` | `ch6_warung` | no change | — | — |
 | `ch6_farewell` | `ch6_warung` | no change | — | — |
@@ -326,13 +401,13 @@ A scene with "no change" plays under whatever the room or an earlier scene set. 
 
 | Room | Music when Pip walks in | Cue | Other sounds made by the room itself |
 |---|---|---|---|
-| `ch7_lower` | silence | `M-room` (the general rule) | — |
-| `ch7_dock` | silence | `M-room` (the general rule) | — |
-| `ch7_forest` | silence | `M-room` (the general rule) | — |
-| `ch7_house` | chefs.mp3 while `G.flags.cooked7`; otherwise silence | `M-room-ch7_house` | — |
+| `ch7_lower` | `main` (stowaway-polka.mp3) | `M-room-ch7_lower` | — |
+| `ch7_dock` | `ashore` (stowaway-polka.mp3) | `M-room-ch7_dock` | — |
+| `ch7_forest` | `ashore` (stowaway-polka.mp3) | `M-room-ch7_forest` | — |
+| `ch7_house` | `chefs` (chefs.mp3) while `G.flags.cooked7`; otherwise `ashore` (stowaway-polka.mp3) | `M-room-ch7_house` | — |
 | `ch7_galley` | silence | `M-room-ch7_galley` | — |
 
-**Fight: `boitata`, in `ch7_dock`** · 2 phases · music: monster-1.mp3 (`M-fight-boitata`), from the moment the fight starts (`M-fight-start`) until it is won (`M-fight-win`, a fade to silence). The track does not change between phases, and a retry does not restart it.
+**Fight: `boitata`, in `ch7_dock`** · 2 phases · music: `fightA` (monster-1.mp3) (`M-fight-boitata`), from the moment the fight starts (`M-fight-start`) until it is won (`M-fight-win`, a fade to silence). The track does not change between phases, and a retry does not restart it.
 
 | Moment in the fight (state or step) | Sounds |
 |---|---|
@@ -353,7 +428,7 @@ A scene with "no change" plays under whatever the room or an earlier scene set. 
 | `ch7_capuchin` | `ch7_forest` | no change | — | — |
 | `ch7_arrival` | `ch7_house` | no change | — | — |
 | `ch7_two_things` | `ch7_house` | no change | — | — |
-| `ch7_cook` | `ch7_house` | → chefs.mp3 (`M-ch7_cook`) | — | — |
+| `ch7_cook` | `ch7_house` | → `chefs` (chefs.mp3) (`M-ch7_cook`) | — | — |
 | `ch7_meal` | `ch7_house` | no change | dishView foodMoqueca | `S-eat` |
 | `ch7_after_taste` | `ch7_house` | no change | — | — |
 | `ch7_departure` | `ch7_house` | no change | — | — |
@@ -367,12 +442,12 @@ A scene with "no change" plays under whatever the room or an earlier scene set. 
 
 | Room | Music when Pip walks in | Cue | Other sounds made by the room itself |
 |---|---|---|---|
-| `ch8_street` | silence | `M-room` (the general rule) | — |
-| `ch8_hall` | silence | `M-room` (the general rule) | — |
-| `ch8_kitchen` | chefs.mp3 while `G.flags.pierogi`; otherwise silence | `M-room-ch8_kitchen` | — |
-| `ch8_babcia` | silence | `M-room` (the general rule) | — |
+| `ch8_street` | `ashore` (stowaway-polka.mp3) | `M-room-ch8_street` | — |
+| `ch8_hall` | `ashore` (stowaway-polka.mp3) | `M-room-ch8_hall` | — |
+| `ch8_kitchen` | `chefs` (chefs.mp3) or silence or `dark` (drone): `() => (G.flags.pierogi ? 'chefs' : G.done['fight-shadow'] ? 'none' : 'dark')` | `M-room-ch8_kitchen` | — |
+| `ch8_babcia` | `ending` (stowaway-polka.mp3) while `G.flags.epilogue`; otherwise silence | `M-room-ch8_babcia` | — |
 
-**Fight: `shadow`, in `ch8_kitchen`** · 3 phases · music: monster-2.mp3 (`M-fight-shadow`), from the moment the fight starts (`M-fight-start`) until it is won (`M-fight-win`, a fade to silence). The track does not change between phases, and a retry does not restart it.
+**Fight: `shadow`, in `ch8_kitchen`** · 3 phases · music: `shadow` (monster-2.mp3) (`M-fight-shadow`), from the moment the fight starts (`M-fight-start`) until it is won (`M-fight-win`, a fade to silence). The track does not change between phases, and a retry does not restart it.
 
 | Moment in the fight (state or step) | Sounds |
 |---|---|
@@ -393,14 +468,14 @@ A scene with "no change" plays under whatever the room or an earlier scene set. 
 | `ch8_well` | `ch8_kitchen` | no change | — | `S-warm` |
 | `ch8_release` | `ch8_kitchen` | no change | — | — |
 | `ch8_henrik` | `ch8_kitchen` | no change | — | — |
-| `ch8_cook` | `ch8_kitchen` | → chefs.mp3 (`M-ch8_cook`) | — | — |
+| `ch8_cook` | `ch8_kitchen` | → `chefs` (chefs.mp3) (`M-ch8_cook`) | — | — |
 | `ch8_veil` | `ch8_kitchen` | no change | — | — |
 | `ch8_one_more` | `ch8_kitchen` | no change | — | — |
 | `ch8_babcia_in` | `ch8_babcia` | no change | — | — |
 | `ch8_babcia_look` | `ch8_babcia` | no change | — | — |
 | `ch8_gift` | `ch8_babcia` | no change | — | `S-warm` |
 | `ch8_final` | `ch8_kitchen` | no change | — | — |
-| `ch8_last_bite` | `ch8_kitchen` | no change | dishView foodPierogi | `S-eat` |
+| `ch8_last_bite` | `ch8_kitchen` | → `ending` (stowaway-polka.mp3) (`M-ch8_last_bite`) | dishView foodPierogi | `S-eat` |
 | `ch8_epilogue` | `ch8_babcia` | no change | — | — |
 
 ## 6. Every sound effect
@@ -422,6 +497,7 @@ All of these are made in the browser from tones and filtered noise. None is an a
 | `S-collect` | `playCollectSfx` | two rising sine notes (the old game's pick-up chime) | `collectTry()`; scene `ch1_radio` |
 | `S-creak` | `sfxCreak` | sawtooth tone, 180 to 120 Hz, 0.35 s; sawtooth tone, 130 to 190 Hz, 0.3 s, after 0.3 s | **nowhere: defined but never played** |
 | `S-cup` | `sfxCup` | sine tone, 300 to 260 Hz, 0.2 s | fight `kara` · `onTrick` |
+| `S-departure` | `sfxDeparture` | under the horn: noise through a 140 Hz lowpass, throbbing at 1.7 Hz (the engines), and noise around 800 Hz that comes and goes (water) | scene `ch1_wake` |
 | `S-ding` | `sfxDing` | triangle tone, 1560 Hz, 0.6 s; sine tone, 3120 Hz, 0.3 s | **nowhere: defined but never played** |
 | `S-eat` | `playEatSfx` | a soft low "mm" swallow | scene `ch1_meal`; scene `ch2_meal`; scene `ch3_meal`; scene `ch4_meal`; scene `ch5_send`; scene `ch5_meal`; scene `ch6_meal`; scene `ch7_meal`; scene `ch8_last_bite` |
 | `S-eject` | `sfxEject` | square tone, 300 to 120 Hz, 0.12 s; noise around 900 Hz, 0.12 s | `possEject()` |
@@ -451,6 +527,7 @@ All of these are made in the browser from tones and filtered noise. None is an a
 | `S-rush` | `sfxRush` | noise around 900 Hz, 0.45 s | fight `spider` · `p1_tell`; fight `shuck` · `p0_tell_charge` |
 | `S-seal` | `sfxSeal` | sine tone, 900 to 120 Hz, 0.9 s; sine tone, 90 to 60 Hz, 0.25 s, after 0.9 s; noise around 2400 Hz, 0.5 s, after 0.2 s | `sealKey()` |
 | `S-sheepish` | `sfxSheepish` | sine tone, 600 to 420 Hz, 0.3 s | fight `spider` · `finish` |
+| `S-shiphorn` | `sfxShipHorn` | the ship's horn: two blasts of about 4 s, 0.9 s apart. Each is three sawtooth reeds (62 Hz, one 10 cents sharp, one a major third above) through a lowpass that opens from 170 to 560 Hz; band-passed noise for the breath; a scoop up into the pitch; three feedback delays (0.53, 0.89 and 1.37 s) for the echo off the fjord walls | `onKey()`; `dropKeys()`; scene `ch1_wake` |
 | `S-shriek` | `sfxShriek` | sawtooth tone, 1400 to 500 Hz, 0.5 s; noise around 2400 Hz, 0.4 s | `kkReveal()`; fight `kara` · `rout_wait`; `mlSlam()`; fight `boitata` · `p0_lunge` |
 | `S-skid` | `sfxSkid` | noise around 600 Hz, 0.16 s | fight `spider` · `p1_charge`; fight `shuck` · `p0_charge` |
 | `S-snuff` | `sfxSnuff` | sine tone, 400 to 150 Hz, 0.2 s; noise around 1500 Hz, 0.15 s | `kkGustLands()`; fight `kara` · `p0_tell_gust`; fight `kara` · `p0_lurk_blow` |
@@ -480,34 +557,37 @@ All of these are made in the browser from tones and filtered noise. None is an a
 
 ## 7. Flags: silent gaps and odd transitions
 
-Nothing below was changed. Each is a place for the audio pass to look.
+Brought up to date for Sprint 56. Struck-through rows were closed by the music map.
 
 ### Silent gaps
 
 | # | Where | What is missing |
 |---|---|---|
-| G1 | Everywhere | **No ambience at all.** No ship hum, sea, rain in Southampton, wind in Istanbul, frogs or insects, street noise in Greenpoint. The walks are silent by design (the spec says so), but silent here means nothing but Pip's whisper and the look and take blips |
+| G1 | Everywhere | **Almost no ambience.** The unlit rooms now have the `dark` drone and the cold open has engines and water. There is still no ship hum in the lit rooms, no sea, no rain in Southampton, no wind in Istanbul, no frogs or insects, no street noise in Greenpoint |
 | G2 | Every line of text | **Text is silent.** No tick as it types, no voice sound for any speaker |
-| G3 | Chapter 1 | **Every cinematic is silent:** the mirror (`ch1_mirror`), the bed reveal (`ch1_bed`), the wire shock (`ch1_wire_shock`, apart from the trick's own blip), the dock farewell and the Nøkken glimpse (`ch1_farewell`), Henrik's offer (`ch1_offer`). No sound and no music |
-| G4 | Every meal | **The memory has no cue of its own.** It arrives and leaves under `chefs.mp3`, which started earlier. Only the bite (`S-eat`) marks it |
+| G3 | Chapter 1 | The cinematics have no sound of their own: the mirror (`ch1_mirror`), the bed reveal (`ch1_bed`), the wire shock (`ch1_wire_shock`, apart from the trick's own blip), the dock farewell and the Nøkken glimpse (`ch1_farewell`), Henrik's offer (`ch1_offer`). They now play under their room's music |
+| ~~G4~~ | Every meal | ~~The memory has no cue of its own.~~ It now plays the `memory` slot (a stand-in: `chefs.mp3` at half volume, so today it is heard as the cooks' piece dropping back) |
 | G5 | Each creature's first glimpse | Silent by design in every chapter except Chapter 5, where the hull takes a knock (`S-land`) |
-| G6 | Fight entrances | The Haldjas and the Pocong arrive with no sound of their own; the monster track carries it |
-| G7 | The seal | Nothing sounds during the seconds Pip looks out through the creature's eyes |
-| G8 | Scenes with no sound and no music | The janitor and his cart (`ch1_janitor`), the man from the sea (`ch3_man`), Iris (one blip in `ch5_iris`), the capuchin (`ch7_capuchin`), Erik's birthday (`ch7_erik`, `ch7_gift`, `ch7_erik_talk`), the bottom of the well apart from one chime, the Pocong's release (`ch8_release`), the veil opening (`ch8_veil`), Babcia's kitchen apart from one chime, the epilogue (`ch8_epilogue`) |
+| G6 | Fight entrances | The Haldjas and the Pocong arrive with no sound of their own; the fight's piece carries it |
+| G7 | The seal | Nothing new sounds during the seconds Pip looks out through the creature's eyes; the fight's piece plays on until the chant |
+| G8 | Scenes with no sound of their own | The janitor and his cart (`ch1_janitor`), the man from the sea (`ch3_man`), Iris (one blip in `ch5_iris`), the capuchin (`ch7_capuchin`), Erik's birthday (`ch7_erik`, `ch7_gift`, `ch7_erik_talk`), the Pocong's release (`ch8_release`), the veil opening (`ch8_veil`), the epilogue (`ch8_epilogue`). Most now sit under their room's music; the ones in the rooms listed in section 3 are still in silence |
 | G9 | Doors and walls | No sound for a door, a room change, or passing through the warm wall. `S-phase`, the old game's walk-through-a-wall sound, is still defined and is never played |
-| G10 | Chapter 7, Henrik's galley | The one galley with no music (`M-room-ch7_galley` is silence). It reads as deliberate, for Erik's birthday; worth confirming |
+| G10 | Chapter 7, Henrik's galley | Still the one galley with no music (`M-room-ch7_galley`). It reads as deliberate, for Erik's birthday; worth confirming |
+| G11 | The `seal` and `resolved` slots | **Stand-ins of silence.** After every win there are three seconds of nothing and then the room's music; in Chapters 5 to 7 the chant and the seal are heard over silence |
 
 ### Odd transitions
 
 | # | Where | What happens |
 |---|---|---|
-| T1 | Every start from silence | **Hard starts.** A fight's track, the cooks' track and the title track all begin at full volume from the top of the file, with no fade in. In a fight this lands on the first frame of the creature's entrance |
-| T2 | Every fight | The track restarts from its beginning each time a fight begins after silence. Two tracks serve eight fights, by odd and even chapter |
-| T3 | Winning a fight | The monster track fades in about half a second on the last opening. In Chapters 5 to 7 that is after the chant, so the same track plays through the possession and the chant. The scene that follows every fight plays in silence |
-| T4 | Where the cooks' track begins | Not the same point in each chapter: at the meal in Chapters 1 and 2 (`M-ch1_meal`, `M-ch2_meal`), at the start of the cooking in Chapters 3 to 8 (`M-ch3_cook` and so on) |
-| T5 | Where the cooks' track ends | Chapter 1: faded to silence by Henrik's talk (`M-ch1_henrik`). Chapter 2: it plays to the end of the chapter and fades under the next card. Chapters 3 and 7: it fades when Pip leaves the kitchen. Chapters 4, 5 and 6: it carries on into Henrik's galley, which asks for the same track. Chapter 8: it starts with the pierogi, fades when Pip goes out to Babcia and Dziadek's, hard-starts again when he comes home, and fades when the picture moves to Babcia's kitchen for the epilogue |
+| ~~T1~~ | Every start from silence | ~~Hard starts.~~ Every start now fades in over about 1.2 seconds |
+| T2 | Every fight | A fight's piece usually starts from its beginning: two players hold the last two pieces, and by the next fight neither holds the fight's. Two pieces serve seven fights, by odd and even chapter; the Shadow borrows the even one |
+| T3 | Winning a fight | The fight's piece fades over 1.2 seconds into `resolved` (silence today), and the room's own music comes back three seconds later. In Chapters 5 to 7 the fight's piece gives way to `seal` (silence today) when the chant begins. If the scene after a fight cuts to a memory place inside those three seconds, the room's music returns when the memory ends |
+| T4 | Where the cooks' piece begins | Not the same point in each chapter: at the meal in Chapters 1 and 2 (`M-ch1_meal`, `M-ch2_meal`), at the start of the cooking in Chapters 3 to 8 (`M-ch3_cook` and so on). In Chapter 1 Henrik's kitchen now plays it from the moment Pip walks in, until his story |
+| T5 | Where the cooks' piece ends | Chapter 1: stopped by Henrik's story (`M-ch1_henrik`). Chapter 2: it plays to the end of the chapter and fades under the next card. Chapters 3 and 7: it crosses to the port's piece when Pip leaves the kitchen. Chapters 4, 5 and 6: it carries on into Henrik's galley. Chapter 8: it starts with the pierogi, crosses to the street's piece when Pip goes out to Babcia and Dziadek's, comes back when he comes home, and gives way to `ending` at the last bite |
 | T6 | Rooms whose music depends on a flag | The room is asked only when Pip walks in. If the flag changes while he stands there, nothing happens until a scene sets the music itself or he leaves and returns |
-| T7 | The credits | The only place `stowaway-polka.mp3` is heard. It hard-starts out of the silent epilogue |
-| T8 | Coming back to a hidden tab | The track starts again from the top, at full volume |
-| T9 | iPhone and iPad | No fade of any kind is possible there. Fades become a 1.3 second wait and a dead stop; a crossfade becomes 1.2 seconds of both tracks at full volume. Untested on a device |
-| T10 | Title to Chapter I | The title track fades to silence under the first chapter card. Continue from the title goes straight to the saved room's music, usually silence |
+| T7 | The ending and the credits | `ending` plays once, from the last bite. The stand-in is the whole polka (3 minutes 21 seconds), so it normally runs through the epilogue and into the credits; a player who lingers will hear it stop. Back at the title the main theme starts again |
+| ~~T8~~ | Coming back to a hidden tab | ~~The track starts again from the top, at full volume.~~ It carries on from where it was, with a fade in |
+| T9 | iPhone and iPad | A page cannot set volume there. A change of piece is now a clean cut (it used to be 1.2 seconds of both at full volume), the Music row can only switch music off, and `memory` cannot be played quieter than `chefs`. Untested on a device |
+| T10 | Title to Chapter I | The main theme fades to silence under the first chapter card. Then the cold open (`intro`: no music), and the theme returns when Pip has appeared in the hallway |
+| T11 | One piece in three slots | `main`, `ashore` and `ending` are all the polka today, so stepping ashore does not change the music, and most of the game is that one piece until the new tracks arrive |
+| T12 | The second horn blast | It begins while the ship is still in the picture and finishes after the cut to the hallway, with its echo under Pip appearing. The cold open's picture holds about three seconds longer than it did, to give the first blast room |

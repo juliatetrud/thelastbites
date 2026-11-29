@@ -249,7 +249,7 @@ function makeEl(tag, id) {
     setAttribute: function () {}, focus: function () {}, blur: function () {}, select: function () {},
     querySelectorAll: function () { return []; }, querySelector: function () { return null; }, closest: function () { return null; },
     getBoundingClientRect: function () { return { left: 0, top: 0, width: 100, height: 20 }; },
-    play: function () { return { then: function (ok) { ok(); }, catch: function () {} }; }, pause: function () {},
+    play: function () { return { then: function (ok) { ok(); }, catch: function () {} }; }, pause: function () {}, load: function () {},
     getContext: function () { if (!el._ctx) el._ctx = makeCtx(el); return el._ctx; }
   };
   if (PAGE_SIZE[id]) { el.width = PAGE_SIZE[id][0]; el.height = PAGE_SIZE[id][1]; }
@@ -268,12 +268,12 @@ var navigator = { maxTouchPoints: 0 };
 var STORE = {};
 var localStorage = { getItem: function (k) { return Object.prototype.hasOwnProperty.call(STORE, k) ? STORE[k] : null; }, setItem: function (k, v) { STORE[k] = String(v); }, removeItem: function (k) { delete STORE[k]; } };
 function KeyboardEvent(type, init) { this.type = type; this.code = init && init.code; }
-function audioParam() { return { value: 0, setValueAtTime: function () {}, linearRampToValueAtTime: function () {}, exponentialRampToValueAtTime: function () {}, cancelScheduledValues: function () {} }; }
-function audioNode() { return { connect: function () {}, start: function () {}, stop: function () {}, gain: audioParam(), frequency: audioParam(), Q: audioParam(), type: '', buffer: null, loop: false }; }
+function audioParam() { return { value: 0, setValueAtTime: function () {}, linearRampToValueAtTime: function () {}, exponentialRampToValueAtTime: function () {}, setTargetAtTime: function () {}, cancelScheduledValues: function () {} }; }
+function audioNode() { return { connect: function () {}, disconnect: function () {}, start: function () {}, stop: function () {}, gain: audioParam(), frequency: audioParam(), Q: audioParam(), delayTime: audioParam(), type: '', buffer: null, loop: false }; }
 function AudioContext() {
   this.currentTime = 0; this.sampleRate = 2000; this.state = 'running'; this.destination = {};
   this.resume = function () {};
-  this.createOscillator = audioNode; this.createGain = audioNode; this.createBiquadFilter = audioNode; this.createBufferSource = audioNode;
+  this.createOscillator = audioNode; this.createGain = audioNode; this.createBiquadFilter = audioNode; this.createBufferSource = audioNode; this.createDelay = audioNode;
   this.createBuffer = function (ch, n) { var d = new Float32Array(n); return { getChannelData: function () { return d; } }; };
 }
 

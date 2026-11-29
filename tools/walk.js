@@ -76,7 +76,7 @@ function makeEl(tag, id) {
   var classes = {};
   var el = {
     tagName: (tag || 'div').toUpperCase(), id: id || '', style: {}, dataset: {}, children: [], hidden: false,
-    textContent: '', innerHTML: '', value: '', width: 0, height: 0, volume: 1, muted: false, src: '', currentTime: 0, clientWidth: 1440, clientHeight: 810,
+    textContent: '', innerHTML: '', value: '', width: 0, height: 0, volume: 1, muted: false, src: '', currentTime: 0, paused: true, ended: false, error: null, loop: false, clientWidth: 1440, clientHeight: 810,
     classList: {
       add: function () { for (var i = 0; i < arguments.length; i++) classes[arguments[i]] = true; },
       remove: function () { for (var i = 0; i < arguments.length; i++) delete classes[arguments[i]]; },
@@ -88,7 +88,7 @@ function makeEl(tag, id) {
     setAttribute: function () {}, focus: function () {}, blur: function () {}, select: function () {},
     querySelectorAll: function () { return []; }, querySelector: function () { return null; }, closest: function () { return null; },
     getBoundingClientRect: function () { return { left: 0, top: 0, width: 100, height: 20 }; },
-    play: function () { return { then: function (ok) { ok(); }, catch: function () {} }; }, pause: function () {},
+    play: function () { el.paused = false; return { then: function (ok) { ok(); }, catch: function () {} }; }, pause: function () { el.paused = true; }, load: function () {},
     getContext: function () { if (!el._ctx) el._ctx = makeCtx(el); return el._ctx; }
   };
   return el;
@@ -123,10 +123,11 @@ function KeyboardEvent(type, init) { this.type = type; this.code = init && init.
 function audioParam() {
   function chk(v) { if (typeof v !== 'number' || !isFinite(v)) throw new Error('audio value ' + v); }
   return { value: 0, setValueAtTime: function (v, t) { chk(v); chk(t); }, linearRampToValueAtTime: function (v, t) { chk(v); chk(t); },
-           exponentialRampToValueAtTime: function (v, t) { chk(v); chk(t); if (v <= 0) throw new Error('exponential ramp to ' + v); }, cancelScheduledValues: function () {} };
+           exponentialRampToValueAtTime: function (v, t) { chk(v); chk(t); if (v <= 0) throw new Error('exponential ramp to ' + v); },
+           setTargetAtTime: function (v, t, k) { chk(v); chk(t); chk(k); if (k <= 0) throw new Error('time constant ' + k); }, cancelScheduledValues: function (t) { chk(t); } };
 }
 function audioNode(extra) {
-  var n = { connect: function () {}, start: function () {}, stop: function () {}, gain: audioParam(), frequency: audioParam(), Q: audioParam(), type: '', buffer: null, loop: false };
+  var n = { connect: function (to) { if (!to) throw new Error('audio node connected to nothing'); }, disconnect: function () {}, start: function () {}, stop: function () {}, gain: audioParam(), frequency: audioParam(), Q: audioParam(), delayTime: audioParam(), type: '', buffer: null, loop: false };
   for (var k in extra) n[k] = extra[k];
   return n;
 }
@@ -137,6 +138,7 @@ function AudioContext() {
   this.createGain = function () { return audioNode(); };
   this.createBiquadFilter = function () { return audioNode(); };
   this.createBufferSource = function () { return audioNode(); };
+  this.createDelay = function () { return audioNode(); };
   this.createBuffer = function (ch, n) { var d = new Float32Array(n); return { getChannelData: function () { return d; } }; };
 }
 

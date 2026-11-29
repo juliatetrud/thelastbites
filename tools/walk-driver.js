@@ -23,6 +23,7 @@ function tick(n) {
     update(DT);
     render(NOW);
     WALK.frames++;
+    musicCheck();
     if (inScene && !RUN.it && UI.mode === 'play' && TRANS.on && !TRANS.swapped) {   // a scene has just ended by sending Pip elsewhere
       const d = readSave();
       if (!d || d.g.room !== TRANS.to) throw new Error('A scene ended on the way to ' + TRANS.to + ', but the save is in ' + (d ? d.g.room : 'no room'));
@@ -292,9 +293,23 @@ function sideChecks() {
 }
 
 /* ---- the run ---- */
+/* Sprint 56: the music map. Every frame, the player that should be sounding holds the wanted slot's file and has been
+   started, and only one player is on its way up; once a change has had its 1.2 seconds, the other one is silent and stopped. */
+function musicCheck() {
+  const slot = MUSIC[MUS.want], file = slot && slot.file ? AUDIO_DIR + slot.file : null;
+  if (MUS.want !== 'none') WALK.slots[MUS.want] = true;
+  if (MUS.was !== MUS.want) return;                        // asked for since the last frame: the game has not acted on it yet
+  for (let i = 0; i < 2; i++) {
+    const el = MUS.els[i], on = file && i === MUS.on;
+    if (!(MUS.v[i] >= 0 && MUS.v[i] <= 1)) throw new Error('Music volume out of range: ' + MUS.v[i]);
+    if (on && (MUS.file[i] !== file || el.src !== file || el.paused)) throw new Error('Slot ' + MUS.want + ' is wanted, but its player holds ' + MUS.file[i] + (el.paused ? ' and is stopped' : ''));
+    if (!on && MUS.to[i] !== 0) throw new Error('A music player that is not wanted is still being turned up (' + MUS.want + ')');
+    if (MUS.t > 1.4 && (on ? Math.abs(el.volume - SET.music * (slot.vol || 1)) > 0.001 : MUS.v[i] !== 0 || !el.paused)) throw new Error('1.4 seconds after a change to ' + MUS.want + ', player ' + i + ' has not settled');
+  }
+}
 function fullRun(gentle) {
   WALK.gentle = gentle;
-  WALK.rooms = {}; WALK.epoch = {}; WALK.edges = {}; WALK.doors = {}; WALK.toyed = {}; WALK.sig = ''; WALK.sinceProgress = 0;   // each run starts knowing nothing
+  WALK.rooms = {}; WALK.epoch = {}; WALK.edges = {}; WALK.doors = {}; WALK.toyed = {}; WALK.slots = {}; WALK.sig = ''; WALK.sinceProgress = 0;   // each run starts knowing nothing
   STORE = {};
   SET.gentle = gentle;
   for (const k in FOUGHT) delete FOUGHT[k];
@@ -314,6 +329,7 @@ function fullRun(gentle) {
   for (const id in SCENES) if (!G.done[id]) throw new Error('Scene ' + id + ' was never played to its end');
   for (const id in FIGHTS) if (!G.done['fight-' + id]) throw new Error('Fight ' + id + ' was never won');
   if (!G.flags.radio || !G.flags.paged) throw new Error('The hand radio was never pocketed, or never used at the cart');
+  for (const id in MUSIC) if (!WALK.slots[id]) throw new Error('The music slot ' + id + ' was never asked for in a whole playthrough');
   if (!gentle) {
     for (const id in ROOMS) for (const side of ['left', 'right']) {
       if (ROOMS[id].exits && ROOMS[id].exits[side] && WALK.edges[id + ':' + side] !== 'crossed') throw new Error('Room edge never crossed: ' + id + ' ' + side);

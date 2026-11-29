@@ -6,7 +6,8 @@
 Checks that need no run: the script parses; every element the script asks for by id is in the page;
 no function is defined twice; no external address except the recipe links; new draw code names colour
 tokens and never a raw colour; no debug switch; retired names and known slips do not appear; every
-DRAFT_TEXT entry is used; every line of the Chapter 1 playscript is in the game word for word.
+DRAFT_TEXT entry is used; every line of the Chapter 1 playscript is in the game word for word; the cue sheet is in
+step; the music engine passes tools/music-test.js.
 Then it runs the headless walk (tools/walk.js).
 No dependencies. Python 3 and the Mac's built-in JavaScript shell."""
 import os, re, subprocess, sys, tempfile
@@ -73,6 +74,10 @@ for word, why in [(r'\bMarta\b', 'retired name'), (r'\bJan\b', 'retired name'), 
 # 7b. every audio cue point carries its // AUDIO: comment, and design-docs/AUDIO-CUES.md is up to date
 r = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'audio-cues.py'), '--check'], capture_output=True, text=True, cwd=ROOT)
 if r.returncode != 0: bad((r.stderr or r.stdout).strip())
+
+# 7c. the music engine, tried against players that behave like a browser's (a refused start, a piece that ends, a phone's hard cut)
+r = subprocess.run([JSC, 'tools/music-test.js'], capture_output=True, text=True, cwd=ROOT)
+if 'MUSIC OK' not in r.stdout: bad((r.stdout + r.stderr).strip()[:400] or 'tools/music-test.js printed nothing')
 
 # 8. DRAFT_TEXT entries nothing uses
 block = script[script.index('const DRAFT_TEXT = {'):script.index('/* @@DRAFT-TEXT@@')]

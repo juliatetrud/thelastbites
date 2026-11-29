@@ -18,8 +18,35 @@ addendum at its end), not from memory. Update this file after every stage.
 | 8 | Chapter 7, Alter do Chão | **Done** 2026-11-28 |
 | 9 | Chapter 8, Greenpoint | **Done** 2026-11-28 |
 | 10 | Whole-game pass | **Done** 2026-11-28 |
+| — | Julia's first rulings (#149) | **Done** 2026-11-29 |
+| — | Tidy pass before the first playtest | **Done** 2026-11-29 |
 
 **The build is finished and waiting for Julia's playthrough in a browser.** Nothing here has been seen on a real screen or a phone.
+
+**Next:** Julia plays it with `design-docs/PLAYTEST.md`, then rules on the questions at the top of `design-docs/RULINGS.md` (32 open, 3 ruled). Issue #148 stays open until then.
+
+## Tidy pass before the first playtest (29 Nov 2026, issue #148)
+No change to the game's behaviour or story, and no new DRAFT lines. `game/index.html` is byte-for-byte what it was after the rulings.
+1. **Retired names.** The grandparents' first names are out of every design doc, outline and gallery label. They remain only where
+   the retirement is recorded (spec, RULINGS, roadmap log, `tools/check.py`, `CLAUDE.md`), in Julia's Chapter 1 playscript (hers),
+   and in old sprint specs and the dated audit (history).
+2. **One source of truth.** `README.md`, `CLAUDE.md` and the roadmap's opening describe the rebuilt game (fights, possession, the
+   creature table, the Shadow finale, Sandy Duncan, the retired names). 30 older docs carry a SUPERSEDED banner and 10 a PARTLY
+   SUPERSEDED one; none was deleted. Where a still-current doc disagrees with the spec it is listed in RULINGS section E, not changed.
+3. **Tools kept.** `tools/closure.py`, `tools/jsc-probe.js` and `tools/insert-parts.sh` came out of the temp folder; `tools/README.md`
+   says what everything is. `python3 tools/check.py` was run in a clean export of the tracked files (`git archive`), with nothing
+   else present, and ended WALK OK; `tools/shot.js` ran there too. The per-chapter part files and base snapshots were not kept:
+   the game file and git history replace them.
+4. **Rulings.** `RULINGS.md` opens with every open question (32), most important first, each with what the game does now, a
+   suggested answer and what changes otherwise. Nothing was decided.
+5. **Playtest sheet.** `design-docs/PLAYTEST.md`.
+
+Found on the way and listed in RULINGS, not changed:
+- The jar shelf in Cabin 646 cannot be reached after Chapter 1, so the player only sees the jars on Henrik's counter and in the
+  notebook (question 3, E12). The stage 10 note below said only that the jars "sit on the shelf".
+- On phones the hint words under the picture are hidden; only the wanted arrow is drawn (A16).
+- The game says Babcia's "son" sat across the table; an old character sheet says she is Pip's mother's mother (question 11, E11).
+- Two different files are called `08-character-reference-sheets.md` (question 30, E7).
 
 ## After stage 10: Julia's rulings of 29 Nov 2026 (issue #149)
 - Sandy **Duncan** everywhere (game, dedication, docs, galleries, checker). `tools/check.py` now fails on the old spelling.
@@ -155,6 +182,7 @@ python3 tools/check.py        # static checks, then the headless walk; must end 
 everything, takes every treat, possesses every prop, crosses every edge, times one retry per fight, leaves and
 resumes mid-fight, wins each fight through the fight's own `cheat()`, and repeats the run in Gentle mode.
 The driver's stage-1 fixture (rooms `fx_a`, `fx_b`) is no longer used now that `CHAPTERS[1]` is real.
+Everything the check needs is in the repo (`tools/README.md`); it was proved on a clean export on 29 Nov 2026.
 
 To look at a room without a browser:
 ```
@@ -169,7 +197,10 @@ It is a software canvas: layout is right, edges are not smoothed, text is not dr
 `@@DRAFT-TEXT@@` (text), `@@TOKENS@@`, `@@PALETTES@@`, `@@PROP-ART@@`, `@@CHARACTERS@@`, `@@CHAPTERS@@`.
 ```
 python3 tools/port.py insert game/index.html CHAPTERS part.js     # expand part.js and insert it above the marker
+sh tools/insert-parts.sh <folder> <prefix>                        # the same for a whole batch of part files, then the check
+python3 tools/closure.py <names…>                                 # what porting these from the old game would bring along
 ```
+Part files are used once and thrown away: after they are inserted, the game file is the only source.
 A part file may hold `@@GALLERY drawHenrik drawLeida@@` (gallery drawings, with the helpers they need) or
 `@@ARCHIVE name …@@` / `@@ARCHIVE-LINES a-b@@` (old game code, verbatim). Ported blocks carry a source tag;
 `tools/check.py` skips them when it looks for raw colours.
@@ -221,4 +252,4 @@ A part file may hold `@@GALLERY drawHenrik drawLeida@@` (gallery drawings, with 
 - A chapter card without a `handoff` closes itself after 4 s.
 
 ## Open DRAFT items
-All in `design-docs/RULINGS.md`.
+All in `design-docs/RULINGS.md`: the 32 open questions are at its top, the detail rows below them.

@@ -61,7 +61,7 @@ while i < len(lines):
 
 # 6. debug switches
 for n, ln in enumerate(lines):
-    if re.search(r'\?dev=|\?debug=|DEBUG_WARP|debugWarp|Shift\+Minus', ln) and 'or by ?dev=1 URL flag' not in ln:
+    if re.search(r'\?dev=|\?debug=|DEBUG_WARP|debugWarp|Shift\+Minus|KeyF\b', ln) and 'or by ?dev=1 URL flag' not in ln:   # KeyF: the slice's "F = fight" key, removed for good (Julia, 29 Nov 2026)
         bad('Debug switch, game/index.html:%d: %s' % (n + first_line, ln.strip()[:90]))
 
 # 7. retired names and known slips, in anything the player can read
@@ -69,6 +69,10 @@ for word, why in [(r'\bMarta\b', 'retired name'), (r'\bJan\b', 'retired name'), 
                   (r'\btwelve years old\b|\bwas twelve\b|\bis twelve\b', 'Pip is 11'), (r'murdered', 'the cause of death is his heart')]:
     for n, ln in enumerate(lines):
         if re.search(word, ln) and not re.match(r'\s*(//|/\*|\*)', ln): bad('%s (%s), game/index.html:%d: %s' % (re.sub(r'\\b', '', word), why, n + first_line, ln.strip()[:80]))
+
+# 7b. every audio cue point carries its // AUDIO: comment, and design-docs/AUDIO-CUES.md is up to date
+r = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'audio-cues.py'), '--check'], capture_output=True, text=True, cwd=ROOT)
+if r.returncode != 0: bad((r.stderr or r.stdout).strip())
 
 # 8. DRAFT_TEXT entries nothing uses
 block = script[script.index('const DRAFT_TEXT = {'):script.index('/* @@DRAFT-TEXT@@')]

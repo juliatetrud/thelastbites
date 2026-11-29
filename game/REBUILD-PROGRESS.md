@@ -25,6 +25,38 @@ addendum at its end), not from memory. Update this file after every stage.
 
 **Next:** Julia plays it with `design-docs/PLAYTEST.md`, then rules on the questions at the top of `design-docs/RULINGS.md` (32 open, 3 ruled). Issue #148 stays open until then.
 
+## Sprint 55: Julia's proof-slice notes (started 29 Nov 2026, issue #150)
+
+The request is saved verbatim as `design-docs/sprint-55-proof-slice-notes.md`. Resume from that file and this section.
+**Rules:** no installs; no change to story, creature roster, fight outcomes, the final line or the epilogue; every new line of
+text tagged DRAFT (and given a row in `RULINGS.md`); `python3 tools/check.py` must end WALK OK after every commit and the bot must
+win every fight. **Protect:** the spider's look, the foreshadow, the tells, all three phases, winning by tangling her silk.
+**Do not change:** retry feel, Normal vs Gentle, her exit and the hand-off to the meal. Commit after each part; push at the end.
+
+| Part | What | Status |
+|---|---|---|
+| A1 | Remove the "F = fight" key and its hint (game and `demos/proof-slice-v2.html`) | **Done** |
+| A2 | The hand radio goes into Pip's pocket, shows in the notebook, is used from the pocket at the cart | **Done** |
+| A3 | `design-docs/AUDIO-CUES.md` and `// AUDIO:` comments in the code | **Done** |
+| D9 | Open question in `RULINGS.md`: options for extra fight controls (log only) | Next |
+| B4 | Chapter 1 rooms: denser art, at least 5 things to look at, at least 2 things to slip into outside the fight | — |
+| B5 | The mirror cinematic redone | — |
+| B6 | The other Chapter 1 cinematics | — |
+| B7 | Before and after pictures and a contact sheet in `tools/shots/review-ch1/` | — |
+| C | The same pass for Chapters 2 to 8, one commit each, contact sheet in `tools/shots/review-chN/` | — |
+
+### Part A: what was done
+- **A1.** The game never had the key. In the slice: the handler, the words in the hint line and the "To the fight" button are gone.
+  `tools/check.py` fails if a `KeyF` handler appears in the game.
+- **A2.** `G.flags.radio`. `ch1_radio` (the coat) ends with **↓ pocket the radio**; `ch1_radio_page` now plays at the cart
+  (`dc-cart` prop) and no longer at the armchair. The radio in the coat is drawn in the room's `live()` until taken. Notebook
+  section `nbPocket`. RULINGS C1.26. The walk checks that the radio was pocketed and used.
+- **A3.** `tools/audio-cues.py` marks every cue point in the game with `// AUDIO: <id>` and writes sections 5 and 6 of the sheet
+  from the code; `check.py` runs it with `--check`. **After adding or moving any sound, run `python3 tools/audio-cues.py`.**
+  Carried-over blocks are never edited: their cue comment sits on a line above the block's tag.
+- The walk bot now walks a room's way back first when two ways are untried (a room entered by a door still has its own exit
+  crossed), and accepts a door that leads straight out.
+
 ## Tidy pass before the first playtest (29 Nov 2026, issue #148)
 No change to the game's behaviour or story, and no new DRAFT lines. `game/index.html` is byte-for-byte what it was after the rulings.
 1. **Retired names.** The grandparents' first names are out of every design doc, outline and gallery label. They remain only where

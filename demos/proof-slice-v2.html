@@ -410,7 +410,6 @@
 <div id="slice-bar">
   <span class="slice-group">
     <button type="button" id="btn-restart">Restart · R</button>
-    <button type="button" id="btn-fight">To the fight · F</button>
   </span>
   <span class="slice-group">
     <button type="button" id="btn-gentle"></button>
@@ -450,7 +449,7 @@
   </div>
 </div>
 
-<div id="slice-hint">← → move · hold Space to float · Space, click or tap: next line · D: Normal / Gentle · T: music track · L: lighting · F: to the fight · R: restart · Tab: feedback</div>
+<div id="slice-hint">← → move · hold Space to float · Space, click or tap: next line · D: Normal / Gentle · T: music track · L: lighting · R: restart · Tab: feedback</div>
 
 <!-- game/index.html:1246-1253 and :1256 — the game's touch controls, verbatim. The notebook and
      pause buttons (:1254-1255) are left out: the slice has neither. -->
@@ -3458,7 +3457,6 @@ function v2KeyAction(code) {
   if (!V2.started) { v2Begin(); return; }
   if (code === 'KeyD') { v2ToggleGentle(); return; }
   if (code === 'KeyT') { v2ToggleTrack(); return; }
-  if (code === 'KeyF') { v2Start(true); return; }
   if (code === 'KeyL') { v2ToggleLight(); return; }
   if (code === 'KeyR') { v2Start(false); return; }
 }
@@ -3485,7 +3483,6 @@ document.getElementById('game').addEventListener('click', (e) => {
 initTouchControls();                                         // game :15010 — the D-pad and the round action button send key events
 document.getElementById('btn-restart').addEventListener('click', () => { if (V2.started) v2Start(false); else v2Begin(); });
 document.getElementById('btn-light').addEventListener('click', v2ToggleLight);
-document.getElementById('btn-fight').addEventListener('click', () => { if (!V2.started) { V2.started = true; unlockMusic(); v2PrimeAudio(); } v2Start(true); });
 document.getElementById('btn-track').addEventListener('click', v2ToggleTrack);
 document.getElementById('btn-gentle').addEventListener('click', v2ToggleGentle);
 document.getElementById('btn-panel').addEventListener('click', () => v2Panel(true));

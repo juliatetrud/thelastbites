@@ -841,6 +841,7 @@ const DRAFT_TEXT = {
   /* DRAFT */ nbMeals:      'Meals remembered',
   /* DRAFT */ nbTreats:     'Treats the ship left out',
   /* DRAFT */ nbJars:       'On the shelf in Cabin 646',
+  /* DRAFT */ nbPocket:     'In Pip’s pocket',
   /* DRAFT */ nbNone:       'Nothing yet.',
   /* DRAFT */ nbClose:      'Tab or Esc to close',
   /* DRAFT */ pauseTitle:   'Paused',
@@ -863,6 +864,12 @@ const DRAFT_TEXT = {
     /* DRAFT */ hintBite:       '↓ take a bite',
     /* DRAFT */ hintTurn:       '→ turn around',
     /* DRAFT */ hintSetDown:    '↓ let the food down',
+    /* DRAFT */ hintPocket:     '↓ pocket the radio',
+    /* DRAFT */ hintRadio:      '↑ use the radio',
+    /* DRAFT */ radioPocket:    ['Pip slips the radio into his pocket. It goes on humming there.'],
+    /* DRAFT */ radioName:      'Dziadek’s hand radio',
+    /* DRAFT */ radioNote:      'From the pocket of Dziadek’s coat. It hums when Pip holds it.',
+    /* DRAFT */ gpCoat:         ['Dziadek’s wool coat, folded over the armchair. One pocket hangs a little lighter now.'],
     /* DRAFT */ gateStairs:     '*Not down there. Not yet. Something up here is wrong, and I want to know what.',
     /* DRAFT */ gateCabinDoor:  '*Cabin 646. That’s my door. Babcia has the key.',
     /* DRAFT */ gateCabinLeave: '*Not yet. Something in here is waiting for me to look at it.',
@@ -1989,6 +1996,7 @@ function unlockSfx() {
   } catch (e) { /* Web Audio unavailable — all cue calls are silent no-ops */ }
 }
 
+// AUDIO: S-collect (definition)  (in the carried-over block below, which is left untouched)
 /* ── archive/game-v1/index.html:12893-12906 ── */
 function playCollectSfx() {
   if (!sfx.unlocked || !sfx.ctx) return;
@@ -2005,6 +2013,7 @@ function playCollectSfx() {
   osc.start(now); osc.stop(now + 0.15);
 }
 
+// AUDIO: S-horn (definition)  (in the carried-over block below, which is left untouched)
 /* ── archive/game-v1/index.html:12909-12927 ── */
 function _playCelebratoryHorn() {
   if (!sfx.unlocked || !sfx.ctx) return;
@@ -2026,6 +2035,7 @@ function _playCelebratoryHorn() {
   });
 }
 
+// AUDIO: S-eat (definition)  (in the carried-over block below, which is left untouched)
 /* ── archive/game-v1/index.html:12983-12997 ── */
 function playEatSfx() {
   if (!sfx.unlocked || !sfx.ctx) return;
@@ -2043,6 +2053,7 @@ function playEatSfx() {
   osc.start(now); osc.stop(now + 0.26);
 }
 
+// AUDIO: S-inspect (definition)  (in the carried-over block below, which is left untouched)
 /* ── archive/game-v1/index.html:13015-13028 ── */
 function playInspectSfx() {
   if (!sfx.unlocked || !sfx.ctx) return;
@@ -2091,6 +2102,7 @@ function _initMoveWhisper() {
   moveWhisper.ready  = true;
 }
 
+// AUDIO: S-move-start (definition)  (in the carried-over block below, which is left untouched)
 /* ── archive/game-v1/index.html:13066-13074 ── */
 function startMoveSfx() {
   if (!sfx.unlocked || !sfx.ctx) return;
@@ -2102,6 +2114,7 @@ function startMoveSfx() {
   moveWhisper.gain.gain.linearRampToValueAtTime(0.055, now + 0.18);  // ~180ms fade-in
 }
 
+// AUDIO: S-move-stop (definition)  (in the carried-over block below, which is left untouched)
 /* ── archive/game-v1/index.html:13076-13082 ── */
 function stopMoveSfx() {
   if (!sfx.unlocked || !sfx.ctx || !moveWhisper.gain) return;
@@ -2111,6 +2124,7 @@ function stopMoveSfx() {
   moveWhisper.gain.gain.linearRampToValueAtTime(0, now + 0.22);  // ~220ms fade-out
 }
 
+// AUDIO: S-phase (definition)  (in the carried-over block below, which is left untouched)
 /* ── archive/game-v1/index.html:13090-13104 ── */
 function playPhaseSfx() {
   if (!sfx.unlocked || !sfx.ctx) return;
@@ -2587,7 +2601,7 @@ function enterRoom(id, entry) {
   roomPaint(def);
   CAM.lock = null; CAM.glide = false; CAM.x = camFollow();
   EDGE.latch = true;                                    // Pip must let go of the key, or step off the edge, before an exit will take him again
-  setMusic(typeof def.music === 'function' ? def.music() : def.music || 'none');   // silence unless the room says otherwise
+  setMusic(typeof def.music === 'function' ? def.music() : def.music || 'none');   // silence unless the room says otherwise   // AUDIO: M-room
   if (def.onEnter) def.onEnter();
   saveGame();
 }
@@ -2754,7 +2768,7 @@ function nearestProp(list, reach) {
 }
 function lookables(down) { return F.on || afterOwed() ? [] : (ROOM.props || []).filter(p => !!p.down === down); }   // nothing is looked at in the middle of a fight, or in the beat after one
 function useProp(p) {
-  playInspectSfx();
+  playInspectSfx();   // AUDIO: S-inspect
   if (p.go) {                                            // a door: it leads somewhere, or says why not
     const why = p.gate ? p.gate() : null;
     if (why) { say('door-' + p.id, typeof why === 'string' ? [why] : why); return; }
@@ -2786,7 +2800,7 @@ function collectTry() {
   if (!tr) { pip.squatTimer = SQUAT_DURATION; return false; }   // nothing here: Pip squats anyway, as he always has
   G.treats.push(tr.id);
   gainStrength(10);
-  playCollectSfx(); _playCelebratoryHorn();
+  playCollectSfx(); _playCelebratoryHorn();   // AUDIO: S-collect, S-horn
   TREATFX.t = 0; TREATFX.treat = tr;
   saveGame();
   return true;
@@ -2824,7 +2838,7 @@ function moveTick(dt) {
   if (l && !r) { pip.x -= sp * dt; pip.body.facing = 'left'; }
   if (r && !l) { pip.x += sp * dt; pip.body.facing = 'right'; }
   const moving = (l && !r) || (r && !l);
-  if (moving !== _sfxWasMoving) { _sfxWasMoving = moving; if (moving) startMoveSfx(); else stopMoveSfx(); }
+  if (moving !== _sfxWasMoving) { _sfxWasMoving = moving; if (moving) startMoveSfx(); else stopMoveSfx(); }   // AUDIO: S-move-start, S-move-stop
   const lo = F.on ? Math.max(ROOM.minX, F.def.arena.minX) : ROOM.minX, hi = F.on ? Math.min(ROOM.maxX, F.def.arena.maxX) : ROOM.maxX;
   pip.x = clamp(pip.x, lo, hi);
 }
@@ -2870,19 +2884,19 @@ function fxNoise(dur, vol, freq, q, delay) {
   src.connect(f); f.connect(g); g.connect(sfx.master);
   src.start(t0); src.stop(t0 + dur + 0.02);
 }
-function sfxHurt()     { fxTone('triangle', 520, 180, 0.25, 0.24); }
-function sfxMark()     { fxTone('triangle', 880, 880, 0.12, 0.18); fxTone('triangle', 1320, 1320, 0.2, 0.16, 0.09); }
-function sfxLand()     { fxTone('sine', 160, 45, 0.22, 0.35); fxNoise(0.1, 0.18, 300, 1); }
-function sfxStun()     { fxTone('sine', 700, 350, 0.5, 0.08); fxTone('sine', 760, 380, 0.5, 0.06, 0.12); }
-function sfxFade()     { fxTone('sine', 500, 160, 0.4, 0.14); }
-function sfxReform()   { fxTone('sine', 300, 900, 0.4, 0.12); }
-function sfxPossess()  { fxTone('sine', 420, 980, 0.22, 0.14); fxNoise(0.18, 0.06, 4200, 3); }
-function sfxLeave()    { fxTone('sine', 900, 380, 0.18, 0.1); }
-function sfxEject()    { fxNoise(0.12, 0.22, 900, 1); fxTone('square', 300, 120, 0.12, 0.08); }
-function sfxTrick()    { fxNoise(0.1, 0.2, 1400, 2); fxTone('triangle', 300, 520, 0.12, 0.1); }
-function sfxChantOk(i) { fxTone('triangle', 440 * Math.pow(1.122, i * 2), 440 * Math.pow(1.122, i * 2), 0.22, 0.16); }
-function sfxChantMiss(){ fxTone('square', 160, 110, 0.18, 0.08); }
-function sfxSeal()     { fxTone('sine', 900, 120, 0.9, 0.16); fxNoise(0.5, 0.1, 2400, 2, 0.2); fxTone('sine', 90, 60, 0.25, 0.3, 0.9); }
+function sfxHurt()     { fxTone('triangle', 520, 180, 0.25, 0.24); }   // AUDIO: S-hurt (definition)
+function sfxMark()     { fxTone('triangle', 880, 880, 0.12, 0.18); fxTone('triangle', 1320, 1320, 0.2, 0.16, 0.09); }   // AUDIO: S-mark (definition)
+function sfxLand()     { fxTone('sine', 160, 45, 0.22, 0.35); fxNoise(0.1, 0.18, 300, 1); }   // AUDIO: S-land (definition)
+function sfxStun()     { fxTone('sine', 700, 350, 0.5, 0.08); fxTone('sine', 760, 380, 0.5, 0.06, 0.12); }   // AUDIO: S-stun (definition)
+function sfxFade()     { fxTone('sine', 500, 160, 0.4, 0.14); }   // AUDIO: S-fade (definition)
+function sfxReform()   { fxTone('sine', 300, 900, 0.4, 0.12); }   // AUDIO: S-reform (definition)
+function sfxPossess()  { fxTone('sine', 420, 980, 0.22, 0.14); fxNoise(0.18, 0.06, 4200, 3); }   // AUDIO: S-possess (definition)
+function sfxLeave()    { fxTone('sine', 900, 380, 0.18, 0.1); }   // AUDIO: S-leave (definition)
+function sfxEject()    { fxNoise(0.12, 0.22, 900, 1); fxTone('square', 300, 120, 0.12, 0.08); }   // AUDIO: S-eject (definition)
+function sfxTrick()    { fxNoise(0.1, 0.2, 1400, 2); fxTone('triangle', 300, 520, 0.12, 0.1); }   // AUDIO: S-trick (definition)
+function sfxChantOk(i) { fxTone('triangle', 440 * Math.pow(1.122, i * 2), 440 * Math.pow(1.122, i * 2), 0.22, 0.16); }   // AUDIO: S-chantok (definition)
+function sfxChantMiss(){ fxTone('square', 160, 110, 0.18, 0.08); }   // AUDIO: S-chantmiss (definition)
+function sfxSeal()     { fxTone('sine', 900, 120, 0.9, 0.16); fxNoise(0.5, 0.1, 2400, 2, 0.2); fxTone('sine', 90, 60, 0.25, 0.3, 0.9); }   // AUDIO: S-seal (definition)
 
 /* ---- possession ----
    Pip's one power. A prop that can be possessed shows a cold cyan glow. Up slips him inside,
@@ -2911,15 +2925,15 @@ function possTry() {
   if (!p) return false;
   POSS.prop = p;
   pip.x = p.x;
-  if (_sfxWasMoving) { _sfxWasMoving = false; stopMoveSfx(); }
-  sfxPossess();
+  if (_sfxWasMoving) { _sfxWasMoving = false; stopMoveSfx(); }   // AUDIO: S-move-stop
+  sfxPossess();   // AUDIO: S-possess
   if (p.onEnter) p.onEnter(p);
   return true;
 }
 function possTrick() {
   const p = POSS.prop;
   if (!p || p.busy > 0) return;
-  sfxTrick();
+  sfxTrick();   // AUDIO: S-trick
   p.onTrick(p);
 }
 function possLeave(silent) {
@@ -2929,13 +2943,13 @@ function possLeave(silent) {
   pip.x = p.x;
   pip.float.altitude = clamp(FLOOR_Y - p.y - 18, 0, floatCap()); pip.float.vy = 0;   // he comes out where the prop is, and drifts down
   if (p.onLeave) p.onLeave(p);
-  if (!silent) sfxLeave();
+  if (!silent) sfxLeave();   // AUDIO: S-leave
 }
 function possEject() {                                  // the prop he was in has been hit
   if (!POSS.prop) return;
   possLeave(true);
   POSS.cool = 1;
-  sfxEject(); shake(1, 0.15);
+  sfxEject(); shake(1, 0.15);   // AUDIO: S-eject
 }
 function possTick(dt) {
   if (POSS.cool > 0) POSS.cool -= dt;
@@ -3025,14 +3039,14 @@ function fightStart(id, resume) {
   if (resume) { pip.x = def.arena.start; pip.body.facing = 'right'; pip.float.altitude = 0; pip.float.vy = 0; }
   pip.x = clamp(pip.x, def.arena.minX, def.arena.maxX);
   camHold(def.arena.camX);
-  setMusic(def.music || (def.ch % 2 ? 'monsterA' : 'monsterB'));
+  setMusic(def.music || (def.ch % 2 ? 'monsterA' : 'monsterB'));   // AUDIO: M-fight-start
   saveGame();                                            // from here a reload comes back to this fight's start
   fightSet('begin');
   def.begin(resume);
 }
 function fightMark() {                                   // the player has earned one opening
   F.marks++;
-  sfxMark();
+  sfxMark();   // AUDIO: S-mark
   return F.marks >= F.def.need;
 }
 function fightNextPhase() {
@@ -3043,7 +3057,7 @@ function fightNextPhase() {
 function fightHurt() {
   if (!F.on || F.hurtT > 0 || F.retry || POSS.prop) return;
   F.hurtT = INVULN;                                      // about a second of flicker in which nothing can hit him
-  sfxHurt(); shake(1, 0.15);
+  sfxHurt(); shake(1, 0.15);   // AUDIO: S-hurt
   loseStrength(HIT_COST);                                // carried over; at 0 it calls triggerBlinkBack(), which is the retry
 }
 /* The retry: no lives, no text, no lost progress. One second from 0 strength to play. */
@@ -3051,7 +3065,7 @@ function fightRetry() {
   if (F.retry || !F.on) return;
   possLeave(true);
   F.retry = { t: 0, reset: false, alpha: 1 };
-  sfxFade();
+  sfxFade();   // AUDIO: S-fade
 }
 function fightRetryTick(dt) {
   const R = F.retry;
@@ -3062,7 +3076,7 @@ function fightRetryTick(dt) {
       R.reset = true;
       fightStart(F.def.id, true);                        // phase 1 from the top, strength full, the arena as it was
       F.retry = R;                                       // fightStart() cleared it; the re-form is still running
-      sfxReform();
+      sfxReform();   // AUDIO: S-reform
     }
   } else {
     R.alpha = Math.min(1, (R.t - 0.45) / 0.55);          // and re-forms where the fight began
@@ -3077,7 +3091,7 @@ function fightWin() {
   PROPS = (ROOM.possess || []).filter(p => !p.when || p.when()).map(makeProp);
   camRelease();
   G.fightAt = null; G.done['fight-' + def.id] = true;
-  setMusic('none');
+  setMusic('none');   // AUDIO: M-fight-win
   pip.stomach.value = pip.stomach.max;
   saveGame();
 }
@@ -3164,7 +3178,7 @@ function sealStart(o) {
   SEAL.step = o.practice ? 'chant' : 'enter';
   SEAL.beatT = 0;
   for (const k in keysHeld) keysHeld[k] = false;
-  if (!o.practice) sfxPossess();
+  if (!o.practice) sfxPossess();   // AUDIO: S-possess
 }
 function sealBeat() { return 1.4 * tellK(); }            // how long each arrow stays lit
 function sealKey(code) {
@@ -3172,12 +3186,12 @@ function sealKey(code) {
   const k = ARROWS.indexOf(code === 'KeyW' ? 'ArrowUp' : code === 'KeyS' ? 'ArrowDown' : code === 'KeyA' ? 'ArrowLeft' : code === 'KeyD' ? 'ArrowRight' : code);
   if (k < 0) return;
   if (k === SEAL.seq[SEAL.idx]) {
-    sfxChantOk(SEAL.idx);
+    sfxChantOk(SEAL.idx);   // AUDIO: S-chantok
     SEAL.idx++; SEAL.beatT = 0;
-    if (SEAL.idx >= SEAL.seq.length) { SEAL.step = SEAL.o.practice ? 'done' : 'seal'; SEAL.t = 0; if (!SEAL.o.practice) sfxSeal(); }
+    if (SEAL.idx >= SEAL.seq.length) { SEAL.step = SEAL.o.practice ? 'done' : 'seal'; SEAL.t = 0; if (!SEAL.o.practice) sfxSeal(); }   // AUDIO: S-seal
   } else sealMiss();
 }
-function sealMiss() { sfxChantMiss(); SEAL.idx = 0; SEAL.beatT = 0; SEAL.flash = 0.35; }   // start the ring again; nothing is lost
+function sealMiss() { sfxChantMiss(); SEAL.idx = 0; SEAL.beatT = 0; SEAL.flash = 0.35; }   // start the ring again; nothing is lost   // AUDIO: S-chantmiss
 function sealTick(dt) {
   if (!SEAL.on) return;
   const o = SEAL.o;
@@ -3355,14 +3369,14 @@ MUSIC_TRACKS.monsterA = MONSTER_TRACKS[0];
 MUSIC_TRACKS.monsterB = MONSTER_TRACKS[1];
 const MUS = { want: 'none', out: 0 };
 function setMusic(id) { MUS.want = id; }
-function musicTick(dt) {
+function musicTick(dt) {   // AUDIO: M-engine
   if (!music.audioA || music.crossfading) return;
   const el = music.current === 'a' ? music.audioA : music.audioB;
   if (MUS.want === 'none' || SET.music <= 0) {
     if (music.trackId !== null) {                          // fade out, then stop. The stop is on a count of its own: iOS ignores an audio element's volume
       MUS.out += dt;
       el.volume = Math.max(0, el.volume - dt * 0.8);
-      if (el.volume <= 0.01 || MUS.out >= 1.3) { music.audioA.pause(); music.audioB.pause(); music.trackId = null; MUS.out = 0; }
+      if (el.volume <= 0.01 || MUS.out >= 1.3) { music.audioA.pause(); music.audioB.pause(); music.trackId = null; MUS.out = 0; }   // AUDIO: M-fade-out
     }
     return;
   }
@@ -3370,14 +3384,14 @@ function musicTick(dt) {
   if (music.trackId !== MUS.want) {
     music.baseVolume = SET.music;
     if (music.trackId === null) el.volume = SET.music;
-    playMusic(MUS.want);
+    playMusic(MUS.want);   // AUDIO: M-start
   } else if (Math.abs(el.volume - SET.music) > 0.01) {
     el.volume = SET.music; music.baseVolume = SET.music;
   }
 }
 function applySfxVolume() { if (sfx.master) sfx.master.gain.value = SET.sfx; }
 /* Phones only let a page start sound later if the audio element was first played inside a tap. */
-function primeAudio() {
+function primeAudio() {   // AUDIO: M-prime
   for (const el of [music.audioA, music.audioB]) {
     el.muted = true;
     el.src = MUSIC_TRACKS.title;
@@ -3438,7 +3452,7 @@ function showCard(n) {
   document.getElementById('stomach-indicator').classList.remove('visible');
   UI.mode = 'card'; CARD.t = 0; CARD.said = false; CARD.n = n;
   UI.textRun = 0;                                        // a chapter card is a break: the four-line count starts again
-  setMusic('none');
+  setMusic('none');   // AUDIO: M-card
   FADE.a = 1; FADE.to = 1;
 }
 function cardTick(dt) {
@@ -3474,7 +3488,7 @@ function showEnd(text) {
   document.getElementById('end-sprint-text').textContent = text;
   document.getElementById('end-sprint-overlay').classList.add('visible');
   document.getElementById('stomach-indicator').classList.remove('visible');
-  setMusic('none');
+  setMusic('none');   // AUDIO: M-end
 }
 function showCredits() {
   UI.mode = 'credits';
@@ -3483,7 +3497,7 @@ function showCredits() {
   el.innerHTML = creditsHtml();
   el.classList.add('open');
   document.getElementById('stomach-indicator').classList.remove('visible');
-  setMusic('main');
+  setMusic('main');   // AUDIO: M-credits
 }
 function creditsHtml() {
   let h = '<h2>The Last Bites</h2><p class="cr-line">' + CREDITS.line + '</p><h2>' + CREDITS.recipesHead + '</h2>';
@@ -3521,7 +3535,7 @@ function showTitle() {
   ROOM = null;
   sceneStop();
   FADE.a = 0; FADE.to = 0;
-  setMusic('title');
+  setMusic('title');   // AUDIO: M-title
 }
 function titleSelect(i) {
   TITLE.sel = (i + TITLE.items.length) % TITLE.items.length;
@@ -3551,7 +3565,7 @@ function aboutShow(open) {
 }
 function gateOpen() {
   document.getElementById('gate-overlay').classList.add('hidden');
-  unlockMusic();                                          // carried over; also unlocks the sound-effects context
+  unlockMusic();                                          // carried over; also unlocks the sound-effects context   // AUDIO: M-unlock
   applySfxVolume();
   primeAudio();
   showTitle();
@@ -3563,7 +3577,7 @@ function pauseOpen() {
   if (UI.mode !== 'play' || PAUSE.open) return;
   PAUSE.open = true; PAUSE.sel = 0;
   for (const k in keysHeld) keysHeld[k] = false;
-  if (_sfxWasMoving) { _sfxWasMoving = false; stopMoveSfx(); }
+  if (_sfxWasMoving) { _sfxWasMoving = false; stopMoveSfx(); }   // AUDIO: S-move-stop
   pausePaint();
   document.getElementById('pause-overlay').classList.add('open');
 }
@@ -3630,7 +3644,7 @@ function noteOpen() {
   if (UI.mode !== 'play' || PAUSE.open || dialogue.active || RUN.it || SEAL.on) return;
   NOTE.open = true;
   for (const k in keysHeld) keysHeld[k] = false;
-  if (_sfxWasMoving) { _sfxWasMoving = false; stopMoveSfx(); }
+  if (_sfxWasMoving) { _sfxWasMoving = false; stopMoveSfx(); }   // AUDIO: S-move-stop
   const el = document.getElementById('notebook-screen');
   let h = '<h2>' + DRAFT_TEXT.nbMeals + ' · ' + G.meals.length + ' of 8</h2>';
   if (!G.meals.length) h += '<p class="nb-empty">' + DRAFT_TEXT.nbNone + '</p>';
@@ -3641,6 +3655,7 @@ function noteOpen() {
   h += '<h2>' + DRAFT_TEXT.nbTreats + ' · ' + G.treats.length + '</h2>';
   if (!G.treats.length) h += '<p class="nb-empty">' + DRAFT_TEXT.nbNone + '</p>';
   for (const id of G.treats) { const tr = TREATS[id]; if (tr) h += '<p>' + tr.name + '<br><span class="nb-note">' + tr.note + '</span></p>'; }
+  if (G.flags.radio) h += '<h2>' + DRAFT_TEXT.nbPocket + '</h2><p>' + D1.radioName + '<br><span class="nb-note">' + D1.radioNote + '</span></p>';
   if (G.jars.length) {
     h += '<h2>' + DRAFT_TEXT.nbJars + '</h2>';
     for (const id of G.jars) { const j = JARS[id]; if (j) h += '<p>' + j.name + '<br><span class="nb-note">' + (G.flags['free-' + id] ? j.freed : j.note) + '</span></p>'; }
@@ -3736,7 +3751,7 @@ function onKey(code) {
   if (SEAL.on) { sealKey(code); return; }
   if (UI.wantKey) {
     const alias = { KeyW: 'ArrowUp', KeyS: 'ArrowDown', KeyA: 'ArrowLeft', KeyD: 'ArrowRight' };
-    if ((alias[code] || code) === UI.wantKey) { UI.wantKey = null; UI.textRun = 0; playInspectSfx(); }
+    if ((alias[code] || code) === UI.wantKey) { UI.wantKey = null; UI.textRun = 0; playInspectSfx(); }   // AUDIO: S-inspect
     return;
   }
   if (!isFree()) return;
@@ -3756,13 +3771,13 @@ document.addEventListener('keydown', (e) => {
   if (!e.repeat) { try { onKey(e.code); } catch (err) { showError(err); } }
 });
 document.addEventListener('keyup', (e) => { keysHeld[e.code] = false; });
-function dropKeys() { for (const k in keysHeld) keysHeld[k] = false; if (_sfxWasMoving) { _sfxWasMoving = false; stopMoveSfx(); } }
+function dropKeys() { for (const k in keysHeld) keysHeld[k] = false; if (_sfxWasMoving) { _sfxWasMoving = false; stopMoveSfx(); } }   // AUDIO: S-move-stop
 window.addEventListener('blur', dropKeys);
 /* The game stops while the tab is hidden: no music, no held keys, no time passing. */
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden) { lastStamp = null; return; }
   dropKeys();
-  if (music.audioA) { music.audioA.pause(); music.audioB.pause(); music.trackId = null; }
+  if (music.audioA) { music.audioA.pause(); music.audioB.pause(); music.trackId = null; }   // AUDIO: M-hidden
 });
 /* A click or a tap on the picture is the same as Space for narration, cards and menus. */
 document.getElementById('game').addEventListener('click', (e) => {
@@ -3791,7 +3806,7 @@ function update(dt) {
   if (UI.mode !== 'play') return;                          // a scene may have ended the chapter
   if (isFree()) UI.textRun = 0;                            // the player has the controls
   const free = isFree() && !POSS.prop;
-  if (!free && _sfxWasMoving) { _sfxWasMoving = false; stopMoveSfx(); }
+  if (!free && _sfxWasMoving) { _sfxWasMoving = false; stopMoveSfx(); }   // AUDIO: S-move-stop
   if (free) { moveTick(dt); edgeTick(); if (isFree()) triggerTick(); }
   floatTick(dt, free && F.slowT <= 0);                     // webbed or slowed: too heavy to rise
   possTick(dt);
@@ -6799,7 +6814,7 @@ room({
     { id: 'hall-bulletin', x: 610, y: 52, text: ['A bulletin board says, “The Mnemosyne (Nem-OSS-uh-nee) welcomes you aboard. Today’s port: Bergen.”'] },
     { id: 'hall-luggage', x: 1040, y: 138, text: ['*That looks just like the bear Babcia gave me…'] },
     { id: 'hall-sconce', x: 820, y: 56, text: ['An oil lamp flickers, not quite in time with itself.'] },
-    { id: 'hall-gpdoor', x: 920, y: 100, scene: 'ch1_gp_door', again: () => !!G.flags.cart && !G.flags.paged },
+    { id: 'hall-gpdoor', x: 920, y: 100, scene: 'ch1_gp_door', again: () => !G.flags.bed || !G.flags.radio },   // worth going in again: the way to Cabin 646 is through their wall, and the radio is in there
     { id: 'hall-646door', x: 1180, y: 100, go: { to: 'ch1_cabin', entry: 'door' }, gate: () => (G.flags.bed ? null : D1.gateCabinDoor) },
   ],
   triggers: [{ scene: 'ch1_wake', x0: 0, x1: 1440 }],
@@ -6844,7 +6859,7 @@ room({
     kitWindow(L.wall, 60, 44, 96, 62, PAL.cabin);
     kitBed(L.wall, 250, FLOOR_Y, 120, false);
     kitArmchair(L.wall, 196, FLOOR_Y);
-    rect(L.wall, 184, 148, 22, 6, C.bCoat); rect(L.wall, 184, 148, 22, 1, C.bgShadow); rect(L.wall, 200, 150, 5, 7, C.shelfWood); px(L.wall, 204, 149, C.brassBell);   // Dziadek's coat, the radio in its pocket
+    rect(L.wall, 184, 148, 22, 6, C.bCoat); rect(L.wall, 184, 148, 22, 1, C.bgShadow);   // Dziadek's coat (the radio in its pocket is drawn live, until Pip takes it)
     kitSuitcase(L.wall, 410, FLOOR_Y);
     kitFrame(L.wall, 273, 68, 26, 20, (g, x, y, w, h) => { rect(g, x, y, w, h, C.paper); rect(g, x + 9, y + 5, 6, 7, C.jSkin); rect(g, x + 8, y + 12, 8, 6, C.printSky); rect(g, x + 15, y + 8, 7, 5, C.hApron); });   // the sixth birthday: Pip and a pierogi as big as his face
     kitFrame(L.wall, 345, 72, 14, 12, (g, x, y, w, h) => { rect(g, x, y, w, h, C.paper); rect(g, x + 2, y + 3, 3, 7, C.bCoat); rect(g, x + 7, y + 3, 3, 7, C.bKerchief); px(g, x + 3, y + 2, C.jSkin); px(g, x + 8, y + 2, C.jSkin); });   // a smaller one: a man and a woman
@@ -6854,6 +6869,7 @@ room({
     softGlowOn(L.wall, 108, 150, 70, C.dcMoon, 0.06);
   },
   light: { dark: 0.36, aura: 72, lights: (camX) => [[108 - camX, 76, 90, 0.7, 0.3], [118 - camX, 170, 80, 0.4, 0.2], [472 - camX, 110, 40, 0.4, 0.2]] },
+  live(camX) { if (!G.flags.radio) { rect(ctx, 200 - camX, 150, 5, 7, C.shelfWood); px(ctx, 204 - camX, 149, C.brassBell); } },   // the hand radio, until it goes into Pip's pocket
   // the wall they share with Cabin 646 hums warm: a ghost can pass through
   glow(camX, t) { for (let y = 40; y < 168; y += 9) px(ctx, 470 - camX + Math.round(Math.sin(t * 2 + y) * 2), y, ca(C.dcWarm, 0.35 + 0.25 * Math.sin(t * 3 + y))); softGlow(472 - camX, 110, 34, C.dcWarm, 0.12); },
   actors: [
@@ -6862,7 +6878,7 @@ room({
       draw: (g, cx, fl, t, sp) => { drawBabcia(g, cx, fl - 13, t, sp); kitBedFront(g, cx - 68, fl, 120); } },
   ],
   props: [
-    { id: 'gp-armchair', x: 196, y: 140, scene: () => (G.flags.cart && !G.flags.paged ? 'ch1_radio_page' : 'ch1_radio'), again: () => !!G.flags.cart && !G.flags.paged },
+    { id: 'gp-armchair', x: 196, y: 140, scene: () => (G.flags.radio ? null : 'ch1_radio'), text: D1.gpCoat },   // the radio is taken once; after that it is the coat
     { id: 'gp-photo', x: 286, y: 62, text: ['A photograph from Pip’s sixth birthday shows him grinning, holding a pierogi as big as his face.'] },
     { id: 'gp-parents', x: 352, y: 66, text: D1.parentsPhoto },
     { id: 'gp-suitcase', x: 410, y: 148, text: ['The suitcase is open. His favorite shirt is on top — the one with the boat on it.'] },
@@ -6877,11 +6893,17 @@ scene('ch1_gp_first', function* () {                       // the playscript's f
 scene('ch1_gp_call', function* () {
   yield S.say(['PIP| What’s wrong? Dziadek? Babcia? Can you hear me?', 'PIP| Hello?', 'Dziadek and Babcia only hear the hum of the ship.']);
 });
-scene('ch1_radio', function* () {
+scene('ch1_radio', function* () {                          // he tries it, and keeps it: from here on the radio is in his pocket
   yield S.say(['Dziadek’s wool coat is folded over the armchair with a hand held radio in the pocket.', '*I wonder if I could reach them through this radio.', 'PIP| Hello? Hello?', 'Static crackles in the room, muffling Pip’s small voice. The radio hums.']);
+  yield S.press('ArrowDown', D1.hintPocket);
+  G.flags.radio = true;
+  playCollectSfx();   // AUDIO: S-collect
+  yield S.say(D1.radioPocket);
 });
-scene('ch1_radio_page', function* () {                     // after the cart: the radio calls the janitor
-  yield S.say(['PIP| “Calling J Henriksen. You cart is blocking the stairs.”']);
+const CART_LOOK = ['A janitor’s cart, abandoned mid-shift. The clipboard reads: "J. Henriksen, Maintenance."', 'The cart is too heavy, and Pip’s hands pass through it.', '*J. Henriksen… Dziadek’s radio could call him.'];
+scene('ch1_radio_page', function* () {                     // at the cart, with the radio already in his pocket: no walk back to the cabin
+  if (!G.flags.cart) { yield S.say(CART_LOOK); G.flags.cart = true; yield S.press('ArrowUp', D1.hintRadio); }
+  yield S.say(['PIP| “Calling J Henriksen. You cart is blocking the stairs.”'], 'gp-radio-page-choice');   // this id is the one the old drawing code shows the radio in his hand for
   G.flags.paged = true;
 });
 
@@ -7334,8 +7356,8 @@ room({
   actors: [{ id: 'janitor', name: 'JANITOR', draw: drawJanitor, x: -30, hidden: true }],
   possess: [{ id: 'wire', kind: 'wire', x: 420, y: 172, w: 18, h: 10, reach: 26, trick: 'spark', when: () => !G.flags.sconce, onTrick() { playScene('ch1_wire_shock'); } }],
   props: [
-    { id: 'dc-cart', x: 805, y: 140, when: () => !G.flags.janitor, onEnd() { G.flags.cart = true; saveGame(); },
-      text: ['A janitor’s cart, abandoned mid-shift. The clipboard reads: "J. Henriksen, Maintenance."', 'The cart is too heavy, and Pip’s hands pass through it.', '*J. Henriksen… Dziadek’s radio could call him.'] },
+    { id: 'dc-cart', x: 805, y: 140, when: () => !G.flags.janitor, onEnd() { G.flags.cart = true; saveGame(); }, text: CART_LOOK,
+      scene: () => (G.flags.radio && !G.flags.paged ? 'ch1_radio_page' : null), again: () => !!G.flags.radio && !G.flags.paged },   // with the radio in his pocket he calls from here
     { id: 'dc-stairwell', x: 880, y: 100, when: () => !!G.flags.janitor, scene: 'ch1_stairs' },
     { id: 'dc-notice', x: 750, y: 62, text: D1.corrNotice },
     { id: 'dc-crates', x: 634, y: 150, text: D1.corrCrates },
@@ -7562,19 +7584,19 @@ function drawMother(sx, sy, o) {
   }
   ctx.restore();
 }
-function sfxTap()      { fxNoise(0.05, 0.3, 2600, 6); fxTone('square', 180, 120, 0.04, 0.06); }
-function sfxRush()     { fxNoise(0.45, 0.16, 900, 0.8); for (let i = 0; i < 6; i++) fxNoise(0.02, 0.12, 3000, 6, i * 0.06); }
-function sfxSkid()     { fxNoise(0.16, 0.16, 600, 1); }
-function sfxBonk()     { fxTone('sine', 140, 50, 0.18, 0.32); fxNoise(0.08, 0.2, 400, 1); }
-function sfxWhistle()  { fxTone('sine', 1900, 900, 0.45, 0.08); fxNoise(0.3, 0.07, 5000, 2, 0.05); }
-function sfxHum()      { fxTone('triangle', 220, 660, 0.45, 0.11); }
-function sfxSpit()     { fxNoise(0.12, 0.22, 1800, 3); fxTone('square', 500, 200, 0.08, 0.05); }
-function sfxSplat()    { fxNoise(0.14, 0.2, 700, 1.5); }
-function sfxChitter()  { for (let i = 0; i < 4; i++) fxNoise(0.03, 0.16, 3400, 8, i * 0.07); }
-function sfxTangle()   { for (let i = 0; i < 5; i++) fxTone('triangle', 1200 - i * 160, 1100 - i * 160, 0.1, 0.15, i * 0.08); fxTone('sine', 900, 1500, 0.25, 0.1, 0.5); }
-function sfxPop()      { fxNoise(0.1, 0.2, 1500, 1); fxTone('sine', 500, 900, 0.12, 0.1); }
-function sfxSheepish() { fxTone('sine', 600, 420, 0.3, 0.09); }
-function sfxClank()    { fxNoise(0.12, 0.16, 500, 2); fxTone('square', 90, 70, 0.1, 0.08); }
+function sfxTap()      { fxNoise(0.05, 0.3, 2600, 6); fxTone('square', 180, 120, 0.04, 0.06); }   // AUDIO: S-tap (definition)
+function sfxRush()     { fxNoise(0.45, 0.16, 900, 0.8); for (let i = 0; i < 6; i++) fxNoise(0.02, 0.12, 3000, 6, i * 0.06); }   // AUDIO: S-rush (definition)
+function sfxSkid()     { fxNoise(0.16, 0.16, 600, 1); }   // AUDIO: S-skid (definition)
+function sfxBonk()     { fxTone('sine', 140, 50, 0.18, 0.32); fxNoise(0.08, 0.2, 400, 1); }   // AUDIO: S-bonk (definition)
+function sfxWhistle()  { fxTone('sine', 1900, 900, 0.45, 0.08); fxNoise(0.3, 0.07, 5000, 2, 0.05); }   // AUDIO: S-whistle (definition)
+function sfxHum()      { fxTone('triangle', 220, 660, 0.45, 0.11); }   // AUDIO: S-hum (definition)
+function sfxSpit()     { fxNoise(0.12, 0.22, 1800, 3); fxTone('square', 500, 200, 0.08, 0.05); }   // AUDIO: S-spit (definition)
+function sfxSplat()    { fxNoise(0.14, 0.2, 700, 1.5); }   // AUDIO: S-splat (definition)
+function sfxChitter()  { for (let i = 0; i < 4; i++) fxNoise(0.03, 0.16, 3400, 8, i * 0.07); }   // AUDIO: S-chitter (definition)
+function sfxTangle()   { for (let i = 0; i < 5; i++) fxTone('triangle', 1200 - i * 160, 1100 - i * 160, 0.1, 0.15, i * 0.08); fxTone('sine', 900, 1500, 0.25, 0.1, 0.5); }   // AUDIO: S-tangle (definition)
+function sfxPop()      { fxNoise(0.1, 0.2, 1500, 1); fxTone('sine', 500, 900, 0.12, 0.1); }   // AUDIO: S-pop (definition)
+function sfxSheepish() { fxTone('sine', 600, 420, 0.3, 0.09); }   // AUDIO: S-sheepish (definition)
+function sfxClank()    { fxNoise(0.12, 0.16, 500, 2); fxTone('square', 90, 70, 0.1, 0.08); }   // AUDIO: S-clank (definition)
 
 /* The fight. Pip has no attack. Every move she makes leaves a line of silk, from where she
    anchored on the pipe to where the move ended. Three lamps hang in among the lines and glow
@@ -7599,7 +7621,7 @@ function spSwing(p) {
   if (!spLive()) return false;
   const near = spNear(p);
   if (near.length < 2) {                                   // nothing to knot; but a lamp in the face still stops her for a moment
-    if (Math.abs(B.x - p.x) < 44 && Math.abs(B.y - p.y) < 56) { sfxStun(); V.home = F.phase === 1 ? 'p1_idle' : 'p_climb'; V.fromY = B.y; V.anchorX = B.x; fightSet('p_yank'); }
+    if (Math.abs(B.x - p.x) < 44 && Math.abs(B.y - p.y) < 56) { sfxStun(); V.home = F.phase === 1 ? 'p1_idle' : 'p_climb'; V.fromY = B.y; V.anchorX = B.x; fightSet('p_yank'); }   // AUDIO: S-stun
     return false;
   }
   V.threads = V.threads.filter(th => th !== near[0] && th !== near[1]);
@@ -7609,7 +7631,7 @@ function spSwing(p) {
   B.wraps = F.marks;
   V.blob = null; V.babies.length = 0; V.peek = null;
   if (done) spTangle();
-  else { sfxStun(); V.home = F.phase === 1 ? 'p1_idle' : 'p_climb'; V.fromY = B.y; V.anchorX = B.x; fightSet('p_yank'); }
+  else { sfxStun(); V.home = F.phase === 1 ? 'p1_idle' : 'p_climb'; V.fromY = B.y; V.anchorX = B.x; fightSet('p_yank'); }   // AUDIO: S-stun
   return true;
 }
 function spTangle() {
@@ -7617,7 +7639,7 @@ function spTangle() {
   V.fromX = B.x; V.fromY = B.y; V.landed = false; V.popped = false;
   V.babies.length = 0; V.peek = null; V.blob = null; F.slowT = 0;
   B.glow = 0; B.squash = 0; B.tap = 0;
-  sfxTangle();
+  sfxTangle();   // AUDIO: S-tangle
   fightSet('tangle');
 }
 function spCrawlTo(state) {                                // she picks a spot across the room from Pip, so her next line reaches over
@@ -7632,21 +7654,21 @@ function spAim() {                                         // where Pip is right
 function spSpitFrom(next) {                                // start a web blob toward where Pip was when the tell began
   const V = F.v, B = F.B, x0 = B.x, y0 = B.y + 10, dx = V.targetX - x0, dy = V.targetY - y0, len = Math.sqrt(dx * dx + dy * dy) || 1;
   V.blob = { x0, y0, x: x0, y: y0, vx: dx / len * SP.blobV, vy: dy / len * SP.blobV, next };
-  sfxSpit();
+  sfxSpit();   // AUDIO: S-spit
 }
 function spBlobTick(dt, t) {                               // true when the blob has landed
   const V = F.v, bl = V.blob;
   bl.x += bl.vx * dt; bl.y += bl.vy * dt;
   const onPip = !POSS.prop && touchesPip(bl.x, bl.y, 6), onProp = hitPossessed(bl.x, bl.y, 6);
   if (!(onPip || onProp || bl.y >= FLOOR_Y - 5 || bl.y <= SP.ceilY || bl.x <= 14 || bl.x >= 446 || t > 2)) return false;
-  sfxSplat(); puff(bl.x, bl.y, 5);
+  sfxSplat(); puff(bl.x, bl.y, 5);   // AUDIO: S-splat
   if (onPip) F.slowT = 2.5;                                // webbed: slowed, and too heavy to rise
   spLine(bl.x0, bl.y0, bl.x, bl.y);
   V.blob = null; F.B.glow = 0;
   return true;
 }
 fight({
-  id: 'spider', ch: 1, phases: 3, need: 3, music: 'monsterA', after: 'ch1_spider_after',
+  id: 'spider', ch: 1, phases: 3, need: 3, music: 'monsterA', after: 'ch1_spider_after',   // AUDIO: M-fight-spider
   arena: { camX: 0, minX: 30, maxX: 436, start: 56 },
   boss: () => ({ x: SP.cx, y: -30, pose: 'hang', eyes: 'open', look: 0, rot: 0, glow: 0, tap: 0, lead: 0, squash: 0, wraps: 0, bundle: 0, scale: 1 }),
   props: () => [120, 235, 350].map((x, i) => ({ id: 'lamp' + i, kind: 'lamp', x, y: 78, hookY: 21, w: 14, h: 16, reach: 30, trick: 'swing', swingT: 9, onTrick: spSwing,
@@ -7664,7 +7686,7 @@ fight({
     B.wraps = 0; B.bundle = 0; B.rot = 0; B.glow = 0; B.lead = 0; B.tap = 0;
     fightSet(n === 1 ? 'p1_idle' : 'p_climb');
   },
-  finish() { sfxSheepish(); F.v.showMarks = false; fightSet('exit_sheepish'); },
+  finish() { sfxSheepish(); F.v.showMarks = false; fightSet('exit_sheepish'); },   // AUDIO: S-sheepish
   cheat() {                                                // the walk's opening: two lines beside the middle lamp, then the lamp's own trick
     if (!spLive()) return false;
     const lamp = PROPS[1];
@@ -7684,7 +7706,7 @@ fight({
         if (V.peek.t <= 0) { const s = V.peek.side; for (let i = 0; i < 2; i++) V.babies.push({ x: (s < 0 ? 10 : 450) + s * i * 44, v: -s * SP.babyV }); V.peek = null; }
       } else {
         V.babyT -= dt;
-        if (V.babyT <= 0 && !V.babies.length) { V.babySide = -V.babySide; V.peek = { side: V.babySide, t: SP.tellPeek * tellK() }; V.babyT = SP.babyGap; sfxChitter(); }
+        if (V.babyT <= 0 && !V.babies.length) { V.babySide = -V.babySide; V.peek = { side: V.babySide, t: SP.tellPeek * tellK() }; V.babyT = SP.babyGap; sfxChitter(); }   // AUDIO: S-chitter
       }
     }
     for (let i = V.babies.length - 1; i >= 0; i--) {
@@ -7708,7 +7730,7 @@ fight({
     intro_look(dt, t) {                                      // sizes Pip up
       const B = F.B;
       B.look = Math.sign(pip.x - B.x) || 1; B.rot = Math.sin(t * 3) * 0.08; B.eyes = t > 0.45 ? 'smug' : 'wide'; B.y = 104 + Math.round(Math.sin(t * 4) * 2);
-      if (t >= 1.0) { sfxChitter(); fightSet('intro_wiggle'); }
+      if (t >= 1.0) { sfxChitter(); fightSet('intro_wiggle'); }   // AUDIO: S-chitter
     },
     intro_wiggle(dt, t) {                                    // "this will be fun"
       const B = F.B;
@@ -7719,7 +7741,7 @@ fight({
       const B = F.B, k = Math.min(1, t / 0.8), e = k * k * (3 - 2 * k);
       B.x = SP.cx + (SP.R - 20 - SP.cx) * e; B.y = 104 + (SP.standY - 104) * e - Math.sin(k * Math.PI) * 24;
       B.pose = k < 0.85 ? 'hang' : 'stand'; B.look = -1;
-      if (k >= 1) { B.y = SP.standY; sfxLand(); shake(1, 0.2); B.squash = 0.12; FREEZE.on = false; F.v.showMarks = true; fightSet('p1_idle'); }
+      if (k >= 1) { B.y = SP.standY; sfxLand(); shake(1, 0.2); B.squash = 0.12; FREEZE.on = false; F.v.showMarks = true; fightSet('p1_idle'); }   // AUDIO: S-land
     },
     // ---------- she answers hovering and hiding: a web blob at wherever Pip is ----------
     px_tell(dt, t) {                                         // TELL: her abdomen glows brighter
@@ -7733,7 +7755,7 @@ fight({
       const B = F.B, V = F.v, toPip = Math.sign(pip.x - B.x) || 1;
       B.pose = 'stand'; B.eyes = 'smug'; B.look = toPip; B.lead = 0; B.rot = 0; B.y = SP.standY;
       if (t < 0.7) return;
-      if (V.hover > 2.2) { const a = spAim(); V.targetX = a[0]; V.targetY = a[1]; V.home = 'p1_idle'; V.blobNext = 'p1_idle'; sfxHum(); fightSet('px_tell'); return; }
+      if (V.hover > 2.2) { const a = spAim(); V.targetX = a[0]; V.targetY = a[1]; V.home = 'p1_idle'; V.blobNext = 'p1_idle'; sfxHum(); fightSet('px_tell'); return; }   // AUDIO: S-hum
       if (pip.float.altitude < 10 && !POSS.prop) { V.dir = toPip; V.anchorX = B.x; V.taps = 0; fightSet('p1_tell'); }
       else B.y = SP.standY - Math.round(Math.abs(Math.sin(t * 6)) * 3);   // Pip is out of reach: she bounces, waiting
     },
@@ -7742,13 +7764,13 @@ fight({
       B.pose = 'rear'; B.eyes = 'wide'; B.look = V.dir; B.tap = 0;
       for (let i = 0; i < 2; i++) {
         const at = i ? 0.68 : 0.30;
-        if (k >= at && V.taps === i) { V.taps = i + 1; sfxTap(); puff(B.x + V.dir * 12, FLOOR_Y - 2, 3); }
+        if (k >= at && V.taps === i) { V.taps = i + 1; sfxTap(); puff(B.x + V.dir * 12, FLOOR_Y - 2, 3); }   // AUDIO: S-tap
         if (k >= at && k < at + 0.16) B.tap = 1;
       }
       if (k >= 1) {                                          // she runs at where Pip is now, and 70 px past it
         const ahead = (pip.x - B.x) * V.dir > 0, stop = ahead ? pip.x + V.dir * 70 : (V.dir > 0 ? SP.R : SP.L);
         V.bonk = stop <= SP.L || stop >= SP.R; V.stopX = clamp(stop, SP.L, SP.R);
-        B.tap = 0; sfxRush(); fightSet('p1_charge');
+        B.tap = 0; sfxRush(); fightSet('p1_charge');   // AUDIO: S-rush
       }
     },
     p1_charge(dt) {                                          // COUNTER: float over her
@@ -7758,10 +7780,10 @@ fight({
       if ((B.x - V.stopX) * V.dir < 0) return;
       B.x = V.stopX;
       if (Math.abs(pip.x - B.x) < 26 && pip.float.altitude < 24) fightHurt();   // the last step of the charge can still catch him
-      if (V.bonk) { sfxBonk(); shake(2, 0.22); } else sfxSkid();
+      if (V.bonk) { sfxBonk(); shake(2, 0.22); } else sfxSkid();   // AUDIO: S-skid, S-bonk
       puff(B.x + V.dir * 16, FLOOR_Y - 2, 6);
       spLine(V.anchorX, SP.ceilY, B.x, FLOOR_Y - 8);
-      sfxStun(); fightSet('p1_dizzy');
+      sfxStun(); fightSet('p1_dizzy');   // AUDIO: S-stun
     },
     p1_dizzy(dt, t) {                                        // OPENING: she stumbles for 1.5 s and cannot hurt Pip
       const B = F.B;
@@ -7784,8 +7806,8 @@ fight({
       B.x = V.anchorX; B.y = SP.hangY;
       const a = spAim();                                     // she aims at where Pip is when the tell begins
       V.targetX = a[0]; V.targetY = a[1];
-      if (F.phase === 2) { V.dropY = POSS.prop ? POSS.prop.y : SP.dropY; sfxWhistle(); fightSet('p2_tell'); }
-      else { sfxHum(); fightSet('p3_tell'); }
+      if (F.phase === 2) { V.dropY = POSS.prop ? POSS.prop.y : SP.dropY; sfxWhistle(); fightSet('p2_tell'); }   // AUDIO: S-whistle
+      else { sfxHum(); fightSet('p3_tell'); }   // AUDIO: S-hum
     },
     // ---------- phase 2: ceiling drops ----------
     p2_tell(dt, t) {                                         // TELL: a thread and dust fall on the spot
@@ -7797,7 +7819,7 @@ fight({
       const B = F.B, V = F.v, k = Math.min(1, t / 0.30), e = k * k;
       B.pose = 'hang'; B.eyes = 'happy';
       B.x = V.anchorX + (V.targetX - V.anchorX) * e; B.y = SP.hangY + (V.dropY - SP.hangY) * e;
-      if (k >= 1) { sfxLand(); shake(2, 0.2); B.squash = 0.12; puff(B.x, FLOOR_Y - 2, 7); fightSet('p2_bob'); }
+      if (k >= 1) { sfxLand(); shake(2, 0.2); B.squash = 0.12; puff(B.x, FLOOR_Y - 2, 7); fightSet('p2_bob'); }   // AUDIO: S-land
     },
     p2_bob(dt, t) {                                          // she bobs on the line as her babies do; pass her at the top of a bob
       const B = F.B, V = F.v;
@@ -7834,8 +7856,8 @@ fight({
       B.y = V.fromY + (SP.standY + 8 - V.fromY) * fall * fall;
       if (fall >= 1) B.y -= Math.abs(Math.sin((t - 0.7) * 9)) * Math.max(0, 5 - (t - 0.7) * 6);
       B.rot = fall < 1 ? fall * Math.PI * 4 : t < 2.0 ? Math.sin(t * 13) * 0.16 : 0;
-      if (!V.landed && fall >= 1) { V.landed = true; sfxLand(); shake(2, 0.2); B.squash = 0.12; puff(B.x, FLOOR_Y - 2, 7); }
-      if (!V.popped && t >= 2.0) { V.popped = true; V.threads.length = 0; V.knots.length = 0; B.wraps = 0; puff(B.x, B.y, 12); sfxPop(); }   // she wriggles free
+      if (!V.landed && fall >= 1) { V.landed = true; sfxLand(); shake(2, 0.2); B.squash = 0.12; puff(B.x, FLOOR_Y - 2, 7); }   // AUDIO: S-land
+      if (!V.popped && t >= 2.0) { V.popped = true; V.threads.length = 0; V.knots.length = 0; B.wraps = 0; puff(B.x, B.y, 12); sfxPop(); }   // she wriggles free   // AUDIO: S-pop
       if (t >= 2.6) { B.rot = 0; B.bundle = 0; B.y = SP.standY; B.pose = 'stand'; fightNextPhase(); }
     },
     // ---------- she leaves: mischievous, not destroyed ----------
@@ -7848,7 +7870,7 @@ fight({
       const B = F.B;
       B.pose = 'run'; B.eyes = 'sheepish'; B.lead = 1; B.look = 1; B.y = SP.runY;
       B.x += 150 * dt; F.v.vent = Math.min(1, F.v.vent + dt * 3);
-      if (B.x >= JV.x - 20) { B.x = JV.x - 20; sfxClank(); fightSet('exit_squeeze'); }
+      if (B.x >= JV.x - 20) { B.x = JV.x - 20; sfxClank(); fightSet('exit_squeeze'); }   // AUDIO: S-clank
     },
     exit_squeeze(dt, t) {
       const B = F.B, k = Math.min(1, t / 0.7);
@@ -9617,7 +9639,7 @@ function drawSmallPlate(sx, y, full, t) {
 }
 room({
   id: 'ch1_kitchen', ch: 1, w: 720, minX: 30, maxX: 690, entry: { left: 56, right: 664 },
-  music: () => (G.flags.meal && !G.flags.story ? 'chefs' : 'none'),
+  music: () => (G.flags.meal && !G.flags.story ? 'chefs' : 'none'),   // AUDIO: M-room-ch1_kitchen
   exits: { left: { to: 'ch1_junction', entry: 'right' },
            right: { to: 'ch1_deck', entry: 'left', gate: () => (G.flags.story ? null : G.flags.meal ? K_GATE : D1.gateKitchenEarly) } },
   paint(L) {
@@ -9683,7 +9705,7 @@ scene('ch1_meal', function* () {
   yield S.wait(0.5);
   yield S.say(['He takes a bite.', 'The food hovers in the air.', 'Behind him, a sound. A pan drops. A man yelps.', 'HENRIK| ”AAAAAAAA—“']);
   yield S.press('ArrowRight', D1.hintTurn);
-  setMusic('chefs');
+  setMusic('chefs');   // AUDIO: M-ch1_meal
   cine(drawHenrikSitsDownCinematic, henrikSitsDownCin);
   yield S.wait(1.2);
   yield S.say(['HENRIK| “…Så. Du er gutten fra hytte 646 — so. You are the boy from cabin 646.”', 'PIP| “…you can see me?”', 'HENRIK| “Yes. Don’t ask why. Not today.”', 'Henrik looks at the food, still hovering.']);
@@ -9692,15 +9714,15 @@ scene('ch1_meal', function* () {
   vigTo((g, t) => dishView(g, t, foodLefse));
   yield S.wait(0.9);
   yield S.press('ArrowDown', D1.hintBite);
-  playEatSfx();
+  playEatSfx();   // AUDIO: S-eat
   vigTo((g, t, age) => { drawMemory6aScene(age); const a = g.globalAlpha; g.globalAlpha = a * 0.5; drawMemoryMist(t * 1000); g.globalAlpha = a; });
   yield S.say(['The kitchen shimmers.', 'A young Norwegian boy in a cottage kitchen, watching an old man’s hands cure salmon. Sun through a window. The smell of dill. The man is his grandfather.', 'And Pip understands, for the first time, that food carries the story of the person who made it.']);
   yield S.press('ArrowDown', D1.hintBite);
-  playEatSfx();
+  playEatSfx();   // AUDIO: S-eat
   vigTo((g, t, age) => { drawMemory6bScene(age); const a = g.globalAlpha; g.globalAlpha = a * 0.5; drawMemoryMist(t * 1000); g.globalAlpha = a; });
   yield S.say(['Pip takes a bite of the lefse.', 'A different kitchen now. Different time.', 'An older Henrik — recognizably grown — teaching a young boy to make the same lefse. The child’s face is turned away, in profile, in half-shadow. The child laughs at something off-screen.', 'That every meal is a love letter from someone, to someone.']);
   yield S.press('ArrowDown', D1.hintBite);
-  playEatSfx();
+  playEatSfx();   // AUDIO: S-eat
   yield S.say(['That if he can taste enough of them — really taste — he might learn the world.', 'Pip finishes the dish in record time.']);
   vigTo((g, t, age) => drawPostMemoryScene(age));
   yield S.wait(0.8);
@@ -9718,7 +9740,7 @@ scene('ch1_henrik', function* () {
   if (!henrikHasMore()) { yield S.say(['Henrik sits quietly on the stool. The kitchen has gone still.']); return; }
   yield S.say(K_TALK[n]);
   G.flags.talk = n + 1;
-  if (n + 1 === K_TALK.length) { G.flags.story = true; setMusic('none'); }
+  if (n + 1 === K_TALK.length) { G.flags.story = true; setMusic('none'); }   // AUDIO: M-ch1_henrik
 });
 
 /* ---- THE OBSERVATION DECK ---- */
@@ -9923,7 +9945,7 @@ room({
     { id: 'haldjas', name: 'HALDJAS', x: 850, glow: true, draw: (g, cx, fl, t) => drawHaldjas(g, cx, fl + 38, t) },
   ],
   possess: [{ id: 'locker', kind: 'hatch', x: 720, y: 157, w: 30, h: 30, reach: 30, trick: 'open', when: () => !G.flags.hatch, draw() {},
-    onTrick(p) { G.flags.hatch = true; p.locked = true; sfxClank(); saveGame(); } }],
+    onTrick(p) { G.flags.hatch = true; p.locked = true; sfxClank(); saveGame(); } }],   // AUDIO: S-clank
   props: [
     { id: 'ld-mice', x: 300, y: 168, text: D2.ldMice },
     { id: 'ld-plate', x: 341, y: 94, text: D2.ldPlate },
@@ -10069,23 +10091,23 @@ room({
      the rain   she rises, and three patches of ground glow: stand between them
    A sweep is aimed at wherever Pip is, on the floor, in the air or inside a lantern. */
 const HD = { L: 20, R: 460, lowY: FLOOR_Y - 14, highY: FLOOR_Y - 52, restX: 240, restY: 96, tellSweep: 0.6, tellRain: 0.7, sweepV: 500, rest: 1.4, rainFor: 0.6 };
-function sfxGust()  { fxNoise(0.5, 0.2, 1200, 0.7); fxTone('sine', 300, 900, 0.5, 0.06); }
-function sfxChime() { fxTone('triangle', 1320, 1320, 0.3, 0.1); fxTone('triangle', 1760, 1760, 0.3, 0.07, 0.1); }
-function sfxPanRing() { fxTone('triangle', 620, 600, 0.7, 0.2); fxTone('sine', 1240, 1200, 0.5, 0.08); }
-function sfxPanDull() { fxTone('square', 140, 120, 0.08, 0.1); }
+function sfxGust()  { fxNoise(0.5, 0.2, 1200, 0.7); fxTone('sine', 300, 900, 0.5, 0.06); }   // AUDIO: S-gust (definition)
+function sfxChime() { fxTone('triangle', 1320, 1320, 0.3, 0.1); fxTone('triangle', 1760, 1760, 0.3, 0.07, 0.1); }   // AUDIO: S-chime (definition)
+function sfxPanRing() { fxTone('triangle', 620, 600, 0.7, 0.2); fxTone('sine', 1240, 1200, 0.5, 0.08); }   // AUDIO: S-panring (definition)
+function sfxPanDull() { fxTone('square', 140, 120, 0.08, 0.1); }   // AUDIO: S-pandull (definition)
 function hdHeat() { return clamp(1 - ((F.phase - 1) + F.marks / F.def.need) / F.def.phases, 0, 1); }
 function hdMark() { F.B.flinch = 0.5; if (fightMark()) { F.v.rain = null; fightSet('soften'); } }
 fight({
-  id: 'haldjas', ch: 2, phases: 3, need: 3, music: 'monsterB', after: 'ch2_leida_meets',
+  id: 'haldjas', ch: 2, phases: 3, need: 3, music: 'monsterB', after: 'ch2_leida_meets',   // AUDIO: M-fight-haldjas
   arena: { camX: 0, minX: 24, maxX: 440, start: 46 },
   boss: () => ({ x: YARD.altarX, y: FLOOR_Y - 6, flinch: 0, gold: 0 }),
   props: () => YARD.lamps.map((x, i) => ({ id: 'lantern' + i, kind: 'lantern', x, y: YARD.lampY, w: 12, h: 18, reach: 30, trick: 'light',
-      onTrick(p) { if (p.lit) return; p.lit = true; p.locked = true; sfxChime(); puff(p.x, p.y, 8, C.dcFlameTip, 50); hdMark(); } }))
+      onTrick(p) { if (p.lit) return; p.lit = true; p.locked = true; sfxChime(); puff(p.x, p.y, 8, C.dcFlameTip, 50); hdMark(); } }))   // AUDIO: S-chime
     .concat([
       { id: 'hearth', x: YARD.hearthX, y: FLOOR_Y - 12, w: 30, h: 26, reach: 30, trick: 'blow', locked: true, fire: 0, draw(p, sx, t) { drawYardHearth(sx, p.fire, t); },
-        onTrick(p) { p.fire++; p.spent = 1.3; sfxGust(); puff(p.x, p.y, 10, C.dcFlame, 60); hdMark(); } },
+        onTrick(p) { p.fire++; p.spent = 1.3; sfxGust(); puff(p.x, p.y, 10, C.dcFlame, 60); hdMark(); } },   // AUDIO: S-gust
       { id: 'pan', x: YARD.panX, y: FLOOR_Y - 5, w: 22, h: 10, reach: 28, trick: 'ring', locked: true, draw(p, sx) { drawPanAt(sx, FLOOR_Y - 5 - (p.busy > 0 ? 3 : 0)); },
-        onTrick(p) { p.busy = 0.3; p.spent = 0.9; if (F.state === 'p0_rest') { sfxPanRing(); puff(p.x, p.y - 4, 6, C.haldGold, 40); hdMark(); } else sfxPanDull(); } },
+        onTrick(p) { p.busy = 0.3; p.spent = 0.9; if (F.state === 'p0_rest') { sfxPanRing(); puff(p.x, p.y - 4, 6, C.haldGold, 40); hdMark(); } else sfxPanDull(); } },   // AUDIO: S-panring, S-pandull
     ]),
   begin(resume) {
     const B = F.B;
@@ -10122,12 +10144,12 @@ fight({
       if (F.phase > 1 && V.n % 2 === 0) {                  // the rain: one patch where Pip is, two more beside it
         const at = POSS.prop ? POSS.prop.x : pip.x, side = at < 240 ? 1 : -1;
         V.rain = [at, clamp(at + side * 96, 30, 450), clamp(at + side * 192, 30, 450)];
-        sfxChime(); fightSet('p0_tell_rain');
+        sfxChime(); fightSet('p0_tell_rain');   // AUDIO: S-chime
       } else {                                             // the sweep, at whatever height Pip is
         V.lane = POSS.prop ? (POSS.prop.y < FLOOR_Y - 30 ? 'high' : 'low') : pip.float.altitude > 10 ? 'high' : 'low';
         V.dir = pip.x < 240 ? 1 : -1;                      // she starts from the far side, so he sees her coming (1: from the right, moving left)
         V.fromX = B.x; V.fromY = B.y;
-        sfxGust(); fightSet('p0_tell_sweep');
+        sfxGust(); fightSet('p0_tell_sweep');   // AUDIO: S-gust
       }
     },
     p0_tell_sweep(dt, t) {                                 // TELL: she bunches at one edge, and a dotted line shows the height
@@ -10146,7 +10168,7 @@ fight({
     p0_tell_rain(dt, t) {                                  // TELL: she rises, and three patches of ground glow
       const B = F.B;
       B.x += (HD.restX - B.x) * Math.min(1, dt * 4); B.y += (58 - B.y) * Math.min(1, dt * 4);
-      if (t >= HD.tellRain * tellK()) { sfxGust(); fightSet('p0_rain'); }
+      if (t >= HD.tellRain * tellK()) { sfxGust(); fightSet('p0_rain'); }   // AUDIO: S-gust
     },
     p0_rain(dt, t) {                                       // COUNTER: stand between the patches
       for (const x of F.v.rain) {
@@ -10368,7 +10390,7 @@ function foodKotletid(g, cx, cy) {
 }
 room({
   id: 'ch2_cottage', ch: 2, w: 480, minX: 24, maxX: 456, entry: { left: 50, right: 430 },
-  music: () => (G.flags.meal2 ? 'chefs' : 'none'),
+  music: () => (G.flags.meal2 ? 'chefs' : 'none'),   // AUDIO: M-room-ch2_cottage
   exits: {},                                               // the door is behind him until the chapter ends at it; it always says why
   blocked: { left: () => (G.flags.promise ? null : G.flags.meal2 ? D2.gateCottagePatu : D2.gateCottageEarly) },
   noPatu: true,                                            // she is drawn here by the room itself, at Leida's feet or at the door
@@ -10437,12 +10459,12 @@ scene('ch2_cook', function* () {                           // two questions at t
   G.flags.cooked = true;
 });
 scene('ch2_meal', function* () {
-  setMusic('chefs');
+  setMusic('chefs');   // AUDIO: M-ch2_meal
   yield S.say(['LEIDA| "Sit, Pip. Eat."', 'Wooden plate. Sour cream. Potatoes. The table is long. The window full of geraniums.']);
   vigTo((g, t) => dishView(g, t, foodKotletid, true));
   yield S.wait(0.9);
   yield S.press('ArrowDown', D1.hintBite);
-  playEatSfx();
+  playEatSfx();   // AUDIO: S-eat
   yield S.say(['Pip takes a bite.']);
   yield S.fade(1, 0.4);
   lunchboxCin.phase = 'A';
@@ -10450,7 +10472,7 @@ scene('ch2_meal', function* () {
   yield S.fade(0, 0.6);
   yield S.say(['*The cottage falls away.', 'Winter. A wooden schoolhouse. A thin boy in a too-light jacket, sitting alone on a step.', 'The girl with the tin pail walks to him and sits down without asking.']);
   yield S.press('ArrowDown', D1.hintBite);
-  playEatSfx();
+  playEatSfx();   // AUDIO: S-eat
   yield S.say(['LEIDA| “My mother always packs two. Take it.”', 'He takes it carefully, the way someone eats who has learned not to rush food.', '*They sit on the step. The wind moves in the birches. No words. Just the warmth of a meatball passed between cold hands.']);
   yield S.fade(1, 0.5);
   vigHide();
@@ -10673,14 +10695,14 @@ room({
      the charge  he paws the ground twice and a dotted line runs along it: float over him        (from phase 2)
    Both are aimed at wherever Pip is, in the air or inside a thing. */
 const SK = { L: 44, R: 430, tell: 0.6, chargeV: 300, rest: 1.2, leap: 0.55 };
-function sfxBark()  { fxTone('sawtooth', 150, 80, 0.16, 0.26); fxNoise(0.1, 0.2, 500, 1.2); }
-function sfxGrowl() { fxTone('sawtooth', 70, 55, 0.5, 0.14); fxNoise(0.4, 0.07, 200, 0.8); }
+function sfxBark()  { fxTone('sawtooth', 150, 80, 0.16, 0.26); fxNoise(0.1, 0.2, 500, 1.2); }   // AUDIO: S-bark (definition)
+function sfxGrowl() { fxTone('sawtooth', 70, 55, 0.5, 0.14); fxNoise(0.4, 0.07, 200, 0.8); }   // AUDIO: S-growl (definition)
 function skPlayful() { return /^p0_(idle|tell_pounce|tell_charge|land)$/.test(F.state); }
 function skFetch(x, y) {                                   // he drops whatever he was about to do and goes after it
   const V = F.v, B = F.B;
   V.fx0 = B.x; V.lureX = clamp(x, SK.L, SK.R); V.lureY = y; V.done = fightMark(); V.mark = null;
   B.face = V.lureX < B.x ? -1 : 1; B.rot = 0; B.squash = 0;
-  sfxBark(); fightSet('fetch');
+  sfxBark(); fightSet('fetch');   // AUDIO: S-bark
 }
 function drawShuck(sx, y, B, t) {                          // the gallery's Black Shuck; the fight only moves, turns and squashes him
   ctx.save();
@@ -10692,7 +10714,7 @@ function drawShuck(sx, y, B, t) {                          // the gallery's Blac
   ctx.restore();
 }
 fight({
-  id: 'shuck', ch: 3, phases: 3, need: 3, music: 'monsterA', after: 'ch3_shuck_after',
+  id: 'shuck', ch: 3, phases: 3, need: 3, music: 'monsterA', after: 'ch3_shuck_after',   // AUDIO: M-fight-shuck
   arena: { camX: 0, minX: 24, maxX: 440, start: 46 },
   boss: () => ({ x: 530, y: FLOOR_Y, face: -1, rot: 0, squash: 0 }),
   props: () => [
@@ -10701,11 +10723,11 @@ fight({
       onTrick(p) { p.swingT = 0; p.spent = 2.4; if (skPlayful()) skFetch(p.x + (F.B.x < p.x ? -26 : 26), p.y + 10); } },
     { id: 'barrel', kind: 'barrel', x: 110, y: FLOOR_Y - 8, w: 16, h: 16, reach: 28, trick: 'roll', locked: true, vx: 0, rollT: 0,
       tick(p, dt) { if (!p.vx) return; p.x = clamp(p.x + p.vx * dt, 70, 400); p.rollT -= dt; if (p.rollT <= 0 || p.x <= 70 || p.x >= 400) p.vx = 0; },
-      onTrick(p) { const dir = p.x < 240 ? 1 : -1; p.vx = dir * 170; p.rollT = 1.5; p.spent = 2.6; fxNoise(0.6, 0.12, 300, 1); if (skPlayful()) skFetch(clamp(p.x + dir * 250, 70, 400), FLOOR_Y); } },
+      onTrick(p) { const dir = p.x < 240 ? 1 : -1; p.vx = dir * 170; p.rollT = 1.5; p.spent = 2.6; fxNoise(0.6, 0.12, 300, 1); if (skPlayful()) skFetch(clamp(p.x + dir * 250, 70, 400), FLOOR_Y); } },   // AUDIO: S-inline-shuck-1
     { id: 'stick', x: 340, y: FLOOR_Y - 3, w: 22, h: 8, reach: 28, trick: 'throw', locked: true, fly: null,
       draw(p, sx) { const lift = p.fly ? Math.round(Math.sin(Math.min(1, p.fly.t / 0.8) * Math.PI) * 60) : 0; rect(ctx, sx - 10, Math.round(p.y) - lift, 20, 3, C.shelfHi); rect(ctx, sx - 10, Math.round(p.y) - lift, 20, 1, C.sackHi); rect(ctx, sx + 4, Math.round(p.y) - lift - 2, 2, 2, C.shelfHi); },
       tick(p, dt) { if (!p.fly) return; p.fly.t += dt; const k = Math.min(1, p.fly.t / 0.8); p.x = p.fly.x0 + (p.fly.x1 - p.fly.x0) * k; if (k >= 1) p.fly = null; },
-      onTrick(p) { const dir = p.x < 240 ? 1 : -1; p.fly = { x0: p.x, x1: clamp(p.x + dir * 240, 70, 410), t: 0 }; p.spent = 2.6; fxTone('sine', 400, 900, 0.3, 0.08); if (skPlayful()) skFetch(p.fly.x1, FLOOR_Y - 40); } },
+      onTrick(p) { const dir = p.x < 240 ? 1 : -1; p.fly = { x0: p.x, x1: clamp(p.x + dir * 240, 70, 410), t: 0 }; p.spent = 2.6; fxTone('sine', 400, 900, 0.3, 0.08); if (skPlayful()) skFetch(p.fly.x1, FLOOR_Y - 40); } },   // AUDIO: S-inline-shuck-2
   ],
   begin(resume) {
     const B = F.B;
@@ -10715,7 +10737,7 @@ fight({
     else { FREEZE.on = true; fightSet('intro_step'); }
   },
   phaseStart(n) { PROPS.forEach((p, i) => { p.locked = i !== n - 1; }); F.B.y = FLOOR_Y; fightSet('p0_idle'); },
-  finish() { F.v.showMarks = false; sfxBark(); fightSet('exit_bound'); },
+  finish() { F.v.showMarks = false; sfxBark(); fightSet('exit_bound'); },   // AUDIO: S-bark
   cheat() {                                                // the walk does the phase's own trick, through the prop's own code
     if (!skPlayful()) return false;
     const p = PROPS[F.phase - 1];
@@ -10728,15 +10750,15 @@ fight({
       B.x = 530 - 150 * k; B.y = FLOOR_Y - Math.abs(Math.sin(t * 7)) * 2 * (1 - k); B.face = -1;
       if (k >= 1) { fightSet('intro_wait'); say('shuck-warning', ['A massive black dog steps into the road ahead. Eyes glowing. Still as an omen.', 'In the old stories, the Black Shuck means someone has died. He stands at thresholds. He is always hungry.']); }
     },
-    intro_wait(dt, t) { if (t > 0.3) { FREEZE.on = false; F.v.showMarks = true; sfxGrowl(); fightSet('p0_idle'); } },
+    intro_wait(dt, t) { if (t > 0.3) { FREEZE.on = false; F.v.showMarks = true; sfxGrowl(); fightSet('p0_idle'); } },   // AUDIO: S-growl
     p0_idle(dt, t) {                                       // watching Pip, weight shifting from paw to paw
       const B = F.B, V = F.v, tgt = POSS.prop || pip;
       B.face = tgt.x < B.x ? -1 : 1; B.rot = 0; B.squash = 0; B.y = FLOOR_Y;
       if (t < SK.rest * (F.phase === 3 ? 0.7 : 1)) return;
       V.n++;
-      if (F.phase > 1 && V.n % 2 === 0 && !POSS.prop && pip.float.altitude < 30) { V.dir = pip.x < B.x ? -1 : 1; V.taps = 0; sfxGrowl(); fightSet('p0_tell_charge'); return; }
+      if (F.phase > 1 && V.n % 2 === 0 && !POSS.prop && pip.float.altitude < 30) { V.dir = pip.x < B.x ? -1 : 1; V.taps = 0; sfxGrowl(); fightSet('p0_tell_charge'); return; }   // AUDIO: S-growl
       V.tx = clamp(tgt.x, SK.L, SK.R); V.ty = POSS.prop ? Math.min(FLOOR_Y, POSS.prop.y + 16) : FLOOR_Y - pip.float.altitude;   // where Pip is now, even in the air
-      sfxGrowl(); fightSet('p0_tell_pounce');
+      sfxGrowl(); fightSet('p0_tell_pounce');   // AUDIO: S-growl
     },
     p0_tell_pounce(dt, t) {                                // TELL: the play-bow, and a shadow where he will come down
       const B = F.B, T = SK.tell * tellK();
@@ -10753,29 +10775,29 @@ fight({
     p0_fall(dt) {
       const B = F.B;
       B.y = Math.min(FLOOR_Y, B.y + 300 * dt); B.rot *= 0.8;
-      if (B.y >= FLOOR_Y) { B.rot = 0; B.squash = 0.12; sfxLand(); shake(2, 0.2); puff(B.x, FLOOR_Y - 2, 7, C.sl4); fightSet('p0_land'); }
+      if (B.y >= FLOOR_Y) { B.rot = 0; B.squash = 0.12; sfxLand(); shake(2, 0.2); puff(B.x, FLOOR_Y - 2, 7, C.sl4); fightSet('p0_land'); }   // AUDIO: S-land
     },
     p0_land(dt, t) { F.B.squash = Math.max(0, 0.12 - t * 0.3); if (t >= 0.55) fightSet('p0_idle'); },   // a shake, a look round: an opening
     p0_tell_charge(dt, t) {                                // TELL: he paws the ground twice
       const B = F.B, V = F.v, k = t / (SK.tell * tellK());
       B.face = V.dir;
-      for (let i = 0; i < 2; i++) { const at = i ? 0.62 : 0.25; if (k >= at && V.taps === i) { V.taps = i + 1; sfxTap(); puff(B.x + V.dir * 20, FLOOR_Y - 2, 4, C.sl4); } }
-      if (k >= 1) { V.stop = V.dir > 0 ? SK.R : SK.L; sfxRush(); fightSet('p0_charge'); }
+      for (let i = 0; i < 2; i++) { const at = i ? 0.62 : 0.25; if (k >= at && V.taps === i) { V.taps = i + 1; sfxTap(); puff(B.x + V.dir * 20, FLOOR_Y - 2, 4, C.sl4); } }   // AUDIO: S-tap
+      if (k >= 1) { V.stop = V.dir > 0 ? SK.R : SK.L; sfxRush(); fightSet('p0_charge'); }   // AUDIO: S-rush
     },
     p0_charge(dt, t) {                                     // COUNTER: float over him
       const B = F.B, V = F.v;
       B.x += V.dir * SK.chargeV * dt; B.y = FLOOR_Y - Math.abs(Math.sin(t * 16)) * 4;
       if (touchesPip(B.x, FLOOR_Y - 18, 18)) fightHurt();
       hitPossessed(B.x, FLOOR_Y - 12, 18);
-      if ((B.x - V.stop) * V.dir >= 0) { B.x = V.stop; B.y = FLOOR_Y; sfxSkid(); puff(B.x, FLOOR_Y - 2, 6, C.sl4); fightSet('p0_land'); }
+      if ((B.x - V.stop) * V.dir >= 0) { B.x = V.stop; B.y = FLOOR_Y; sfxSkid(); puff(B.x, FLOOR_Y - 2, 6, C.sl4); fightSet('p0_land'); }   // AUDIO: S-skid
     },
     fetch(dt, t) {                                         // after it, on it, and delighted
       const B = F.B, V = F.v;
       if (t < 0.5) { const k = t / 0.5; B.x = V.fx0 + (V.lureX - V.fx0) * k; B.y = FLOOR_Y + (Math.min(FLOOR_Y, V.lureY + 20) - FLOOR_Y) * Math.sin(k * Math.PI * 0.5) - Math.sin(k * Math.PI) * 14; }
-      else if (t < 1.5) { B.y = Math.min(FLOOR_Y, B.y + 220 * dt); B.rot = Math.sin(t * 22) * 0.1; if (B.y >= FLOOR_Y && !V.mark) { V.mark = true; sfxLand(); puff(B.x, FLOOR_Y - 2, 5, C.sl4); } }
+      else if (t < 1.5) { B.y = Math.min(FLOOR_Y, B.y + 220 * dt); B.rot = Math.sin(t * 22) * 0.1; if (B.y >= FLOOR_Y && !V.mark) { V.mark = true; sfxLand(); puff(B.x, FLOOR_Y - 2, 5, C.sl4); } }   // AUDIO: S-land
       else { B.rot = 0; B.y = FLOOR_Y; fightSet(V.done ? 'happy' : 'p0_idle'); }
     },
-    happy(dt, t) { const B = F.B; B.y = FLOOR_Y - Math.abs(Math.sin(t * 9)) * 8; if (t >= 0.1 && t - dt < 0.1) sfxBark(); if (t >= 1.3) { B.y = FLOOR_Y; fightNextPhase(); } },
+    happy(dt, t) { const B = F.B; B.y = FLOOR_Y - Math.abs(Math.sin(t * 9)) * 8; if (t >= 0.1 && t - dt < 0.1) sfxBark(); if (t >= 1.3) { B.y = FLOOR_Y; fightNextPhase(); } },   // AUDIO: S-bark
     exit_bound(dt, t) {                                    // pleased with himself, he goes: through the gate, which was never really shut to him
       const B = F.B;
       if (t < 0.7) { B.y = FLOOR_Y - Math.abs(Math.sin(t * 9)) * 8; return; }
@@ -10963,7 +10985,7 @@ function foodCurry(g, cx, cy) {
 room({
   id: 'ch3_kitchen', ch: 3, w: 720, minX: 30, maxX: 690, entry: { left: 56, right: 664 },
   noPatu: true,
-  music: () => (G.flags.cooked3 ? 'chefs' : 'none'),
+  music: () => (G.flags.cooked3 ? 'chefs' : 'none'),   // AUDIO: M-room-ch3_kitchen
   exits: {},
   blocked: { left: () => D3.gateKitchen3 },
   paint(L) {
@@ -11044,7 +11066,7 @@ scene('ch3_cook', function* () {                           // four questions at 
   yield S.press('ArrowDown', D3.hintStir);
   yield S.say(['He trails off. He picks up the spoon and stirs the pan.', 'SANDY| "Hard man, Jesse. Climbed a mountain with me once after we’d been drinking till two in the morning. Good lad."', 'Caitlin glances toward the head of the table. She has heard this story before. She loves it.']);
   G.flags.cooked3 = true;
-  setMusic('chefs');
+  setMusic('chefs');   // AUDIO: M-ch3_cook
 });
 scene('ch3_michel', function* () {
   const m = actor('michel');
@@ -11064,14 +11086,14 @@ scene('ch3_meal', function* () {
   vigTo((g, t) => dishView(g, t, foodCurry));
   yield S.wait(0.9);
   yield S.press('ArrowDown', D1.hintBite);
-  playEatSfx();
+  playEatSfx();   // AUDIO: S-eat
   yield S.say(['Pip takes a bite.']);
   yield S.fade(1, 0.4);
   cine(drawCurryTasteMemoryCinematic);
   yield S.fade(0, 0.6);
   yield S.say(['*For a held second, Pip sees the kitchen through Sandy’s eyes.', 'A similar dinner from before. Sandy at the stove. The family already gathered.', '*The warmth of doing it. The completeness of being the one who feeds them.']);
   yield S.press('ArrowDown', D1.hintBite);
-  playEatSfx();
+  playEatSfx();   // AUDIO: S-eat
   yield S.say(['*The memory holds for a beat. Then Pip is back at the doorway.']);
   yield S.fade(1, 0.5);
   vigHide();
@@ -11250,36 +11272,36 @@ scene('ch4_square_in', function* () {                      // he freezes her bef
               candle while they show (Space) and she is on him
    If the flame goes out, Space strikes a match. After every gust or flare the candle will not hold Pip for a moment, and
    then he sends the cold along the ground at Pip himself: float over it. */
-function sfxMatch()  { fxNoise(0.12, 0.2, 3000, 2); fxTone('sine', 500, 900, 0.1, 0.06, 0.05); }
-function sfxCup()    { fxTone('sine', 300, 260, 0.2, 0.08); }
-function sfxBreath() { fxNoise(0.6, 0.18, 700, 0.6); }
-function sfxSnuff()  { fxNoise(0.15, 0.14, 1500, 1.5); fxTone('sine', 400, 150, 0.2, 0.05); }
-function sfxShriek() { fxTone('sawtooth', 1400, 500, 0.5, 0.14); fxNoise(0.4, 0.12, 2400, 2); }
+function sfxMatch()  { fxNoise(0.12, 0.2, 3000, 2); fxTone('sine', 500, 900, 0.1, 0.06, 0.05); }   // AUDIO: S-match (definition)
+function sfxCup()    { fxTone('sine', 300, 260, 0.2, 0.08); }   // AUDIO: S-cup (definition)
+function sfxBreath() { fxNoise(0.6, 0.18, 700, 0.6); }   // AUDIO: S-breath (definition)
+function sfxSnuff()  { fxNoise(0.15, 0.14, 1500, 1.5); fxTone('sine', 400, 150, 0.2, 0.05); }   // AUDIO: S-snuff (definition)
+function sfxShriek() { fxTone('sawtooth', 1400, 500, 0.5, 0.14); fxNoise(0.4, 0.12, 2400, 2); }   // AUDIO: S-shriek (definition)
 function kkMark() { if (fightMark()) { F.v.blow = null; fightSet('crack'); return true; } return false; }
 function kkGustLands() {                                   // his breath reaches the candle: cupped, the flame holds; not cupped, it goes out
   const c = PROPS[0], held = c.lit && c.cupT > 0;
   c.spent = 1.7;                                           // either way the candle lets Pip go
   if (held) { puff(c.x, c.y - 6, 6, C.dcFlameTip, 40); kkMark(); return true; }
-  if (c.lit) { c.lit = false; sfxSnuff(); puff(c.x, c.y - 6, 5, C.frost, 40); }
+  if (c.lit) { c.lit = false; sfxSnuff(); puff(c.x, c.y - 6, 5, C.frost, 40); }   // AUDIO: S-snuff
   if (POSS.prop === c) possEject();
   return false;
 }
 function kkReveal() {                                      // the flare shows him where he stands, and Pätu does the rest
   const V = F.v, B = F.B;
   B.x = KK.spots[V.spot]; B.alpha = 1; V.pounce = { x0: V.patuX, x1: B.x - 14, t: 0 };
-  sfxShriek();
+  sfxShriek();   // AUDIO: S-shriek
   if (!kkMark()) fightSet('reveal');
 }
 fight({
-  id: 'kara', ch: 4, phases: 3, need: 3, music: 'monsterB', after: 'ch4_kara_after',
+  id: 'kara', ch: 4, phases: 3, need: 3, music: 'monsterB', after: 'ch4_kara_after',   // AUDIO: M-fight-kara
   arena: { camX: 0, minX: 24, maxX: 440, start: 46 },
   boss: () => ({ x: KK.homeX, y: FLOOR_Y, face: -1, swell: 0, alpha: 1 }),
   props: () => [{ id: 'candle', kind: 'candle', x: KK.candleX, y: KK.candleY, w: 10, h: 16, reach: 30, lit: true, cupT: 0, flareT: 0, trick: 'cup',
     tick(p, dt) { if (p.cupT > 0) p.cupT -= dt; if (p.flareT > 0) p.flareT -= dt; p.trick = !p.lit ? 'strike a match' : F.phase === 3 ? 'flare' : 'cup the flame'; },
     onTrick(p) {
-      if (!p.lit) { p.lit = true; p.busy = 0.3; sfxMatch(); return; }
-      if (F.phase === 3) { p.flareT = 0.7; p.busy = 0.7; p.spent = 1.2; sfxMatch(); }
-      else { p.cupT = 0.8; p.busy = 0.8; sfxCup(); }
+      if (!p.lit) { p.lit = true; p.busy = 0.3; sfxMatch(); return; }   // AUDIO: S-match
+      if (F.phase === 3) { p.flareT = 0.7; p.busy = 0.7; p.spent = 1.2; sfxMatch(); }   // AUDIO: S-match
+      else { p.cupT = 0.8; p.busy = 0.8; sfxCup(); }   // AUDIO: S-cup
     } }],
   begin(resume) {
     const B = F.B;
@@ -11318,15 +11340,15 @@ fight({
       if (t < KK.rest) return;
       if (F.phase === 3) { V.spot = (V.spot + 1 + Math.floor(Math.random() * 2)) % 3; fightSet('p0_hide'); return; }
       V.n++;
-      if (V.n % 2 === 0 && !POSS.prop) { V.dir = pip.x < B.x ? -1 : 1; sfxGrowl(); fightSet('p0_tell_sweep'); return; }   // at Pip himself, when Pip is out in the open
-      V.feint = F.phase === 2; sfxBreath(); fightSet('p0_tell_gust');
+      if (V.n % 2 === 0 && !POSS.prop) { V.dir = pip.x < B.x ? -1 : 1; sfxGrowl(); fightSet('p0_tell_sweep'); return; }   // at Pip himself, when Pip is out in the open   // AUDIO: S-growl
+      V.feint = F.phase === 2; sfxBreath(); fightSet('p0_tell_gust');   // AUDIO: S-breath
     },
     p0_tell_gust(dt, t) {                                  // TELL: he fills his lungs, and the cold gathers in a line toward the flame
       const B = F.B, V = F.v, T = KK.tellGust * tellK() * (F.phase === 2 ? 1.5 : 1);
       B.swell = Math.min(1, t / T);
-      if (V.feint && t >= T * 0.4) { V.feint = false; V.blow = { t: 0, small: true }; sfxSnuff(); }      // phase 2: a false start, half a breath
+      if (V.feint && t >= T * 0.4) { V.feint = false; V.blow = { t: 0, small: true }; sfxSnuff(); }      // phase 2: a false start, half a breath   // AUDIO: S-snuff
       if (V.blow && V.blow.small) { V.blow.t += dt; if (V.blow.t > 0.2) V.blow = null; }
-      if (t >= T) { V.blow = { t: 0 }; sfxBreath(); kkGustLands(); if (F.state === 'p0_tell_gust') fightSet('p0_gust'); }
+      if (t >= T) { V.blow = { t: 0 }; sfxBreath(); kkGustLands(); if (F.state === 'p0_tell_gust') fightSet('p0_gust'); }   // AUDIO: S-breath
     },
     p0_gust(dt, t) {                                       // the breath itself: anything standing in it is hit
       const B = F.B, V = F.v;
@@ -11337,24 +11359,24 @@ fight({
     },
     p0_tell_sweep(dt, t) {                                 // TELL: he stoops, and a dotted line runs along the ground
       F.B.swell = Math.min(1, t / (KK.tellSweep * tellK()));
-      if (t >= KK.tellSweep * tellK()) { F.v.wave = { x: F.B.x, dir: F.v.dir }; sfxBreath(); fightSet('p0_sweep'); }
+      if (t >= KK.tellSweep * tellK()) { F.v.wave = { x: F.B.x, dir: F.v.dir }; sfxBreath(); fightSet('p0_sweep'); }   // AUDIO: S-breath
     },
     p0_sweep(dt, t) { F.B.swell = Math.max(0, 1 - t / 0.4); if (!F.v.wave || t > 1.4) fightSet('p0_idle'); },      // COUNTER: float over it
-    p0_hide(dt, t) { F.B.alpha = Math.max(0, 1 - t / 0.5); if (t >= 0.6) { F.B.x = KK.spots[F.v.spot]; fightSet('p0_tell_lurk'); sfxBreath(); } },
+    p0_hide(dt, t) { F.B.alpha = Math.max(0, 1 - t / 0.5); if (t >= 0.6) { F.B.x = KK.spots[F.v.spot]; fightSet('p0_tell_lurk'); sfxBreath(); } },   // AUDIO: S-breath
     p0_tell_lurk(dt, t) {                                  // TELL: a cloud of breath and two pale eyes, where he will step out
       if (PROPS[0].flareT > 0) { kkReveal(); return; }
-      if (t >= KK.tellLurk * tellK()) { F.B.alpha = 1; F.B.swell = 1; F.v.dir = pip.x < F.B.x ? -1 : 1; F.B.face = F.v.dir; fightSet('p0_lurk_blow'); sfxBreath(); }
+      if (t >= KK.tellLurk * tellK()) { F.B.alpha = 1; F.B.swell = 1; F.v.dir = pip.x < F.B.x ? -1 : 1; F.B.face = F.v.dir; fightSet('p0_lurk_blow'); sfxBreath(); }   // AUDIO: S-breath
     },
     p0_lurk_blow(dt, t) {                                  // not flared in time: he steps out and blows at Pip, and at the flame if it is near
       const B = F.B, c = PROPS[0], reach = (x) => (x - B.x) * F.v.dir > 0 && Math.abs(x - B.x) < 120;
       B.swell = Math.max(0, 1 - t / 0.5);
       if (t < 0.3 && !POSS.prop && reach(pip.x) && pip.float.altitude < 46) fightHurt();
-      if (t <= dt && reach(c.x)) { if (c.lit) { c.lit = false; sfxSnuff(); } if (POSS.prop === c) possEject(); }
+      if (t <= dt && reach(c.x)) { if (c.lit) { c.lit = false; sfxSnuff(); } if (POSS.prop === c) possEject(); }   // AUDIO: S-snuff
       if (t >= 0.7) fightSet('p0_idle');
     },
     reveal(dt, t) { const B = F.B; B.swell = 0; B.x += Math.sin(t * 40) * 0.8; if (t >= 1.3) { B.alpha = 1; fightSet('p0_idle'); F.t = KK.rest * 0.5; } },
     crack(dt, t) { if (t >= 1.2) fightNextPhase(); },      // her ice gives a little more
-    rout_wait(dt, t) { if (t > 0.2) { const V = F.v, B = F.B; V.pounce = { x0: V.patuX, x1: B.x - 12, t: 0 }; sfxShriek(); fightSet('rout'); } },
+    rout_wait(dt, t) { if (t > 0.2) { const V = F.v, B = F.B; V.pounce = { x0: V.patuX, x1: B.x - 12, t: 0 }; sfxShriek(); fightSet('rout'); } },   // AUDIO: S-shriek
     rout(dt, t) {                                          // Pätu, all four paws; the pouch; the line he keeps
       const B = F.B;
       B.x += Math.sin(t * 40) * 1.2; F.v.pouch = t > 0.5;
@@ -11515,7 +11537,7 @@ const K4_TALK = [                                          // after the taste: t
 room({
   id: 'ch4_kitchen', ch: 4, w: 480, minX: 24, maxX: 456, entry: { left: 50, right: 430 },
   noPatu: true,
-  music: () => (G.flags.meal4 ? 'chefs' : 'none'),
+  music: () => (G.flags.meal4 ? 'chefs' : 'none'),   // AUDIO: M-room-ch4_kitchen
   exits: {},
   blocked: { left: () => D4.gateKitchen4 },
   paint(L) {
@@ -11575,21 +11597,21 @@ scene('ch4_cook', function* () {                           // four questions, as
   yield* askUntil('MUHITTIN| "Last — breadcrumbs, cumin, paprika, lemon, olive oil. You select and push them to me. Which goes first?"', ['Cumin.', 'Paprika.'], 'MUHITTIN| "No no, that’s sumac — save that for kebab. Cumin first."');
   yield S.say(['MUHITTIN| "Cumin first. Good. Then paprika. Then breadcrumbs. Then lemon and olive oil last."', 'MUHITTIN| "The dip needs to rest a few minutes. The flavors need to find each other."', 'He slides the bread into the oven. Pätu sleeps. The kitchen smells of cumin, char, and yeast.']);
   G.flags.cooked4 = true;
-  setMusic('chefs');
+  setMusic('chefs');   // AUDIO: M-ch4_cook
 });
 scene('ch4_meal', function* () {
   yield S.say(['MUHITTIN| "Tell me what you think, ghost-boy."', 'He scoops muhammara into a small bowl, tears off bread, holds it out.']);
   vigTo((g, t) => dishView(g, t, foodMuhammara, true));
   yield S.wait(0.9);
   yield S.press('ArrowDown', D1.hintBite);
-  playEatSfx();
+  playEatSfx();   // AUDIO: S-eat
   yield S.say(['Pip takes a bite.']);
   yield S.fade(1, 0.4);
   cine(drawMuhamamaraOrchardCinematic);
   yield S.fade(0, 0.6);
   yield S.say(['*An autumn orchard. Walnut trees, leaves coming down.', '*A grandmother kneels between two boys. She cracks a walnut. Hands it over.']);
   yield S.press('ArrowDown', D1.hintBite);
-  playEatSfx();
+  playEatSfx();   // AUDIO: S-eat
   yield S.say(['*The younger boy eats it without chewing properly. She doesn’t scold him.', '*Something about the taste. Something about the light. Something about being small and looked after.']);
   yield S.fade(1, 0.5);
   vigHide();
@@ -11625,7 +11647,7 @@ const G4_TALK = [
 ];
 room({
   id: 'ch4_galley', ch: 4, w: 720, minX: 30, maxX: 690, entry: { left: 56, right: 664 },
-  music: 'chefs',
+  music: 'chefs',   // AUDIO: M-room-ch4_galley
   exits: {},
   blocked: { left: () => D4.gateGalley, right: () => D4.gateGalley },
   paint(L) { ROOMS.ch1_kitchen.paint(L); },                // the same kitchen, the same painter
@@ -11716,7 +11738,7 @@ room({
     for (let dy = -8; dy <= 8; dy++) for (let dx = -8; dx <= 8; dx++) if (dx * dx + dy * dy < 68) { const u = (dx + t * 60 + 400) % 14; px(ctx, sx + dx, 80 + dy, u < 9 ? C.bloodIron : C.uiInk); }
   },
   glow(camX, t) { for (const x of [110, 360, 610]) { const f = flick(t, x); softGlow(x - camX, 108, 22, C.dcWarm, 0.34 * f); drawFlame(x - camX, 110, f); } },
-  tick() { if (!G.flags.fore5 && pip.x >= 400) { FORE5.t0 = UI.clock; G.flags.fore5 = true; shake(1, 0.3); sfxLand(); } },
+  tick() { if (!G.flags.fore5 && pip.x >= 400) { FORE5.t0 = UI.clock; G.flags.fore5 = true; shake(1, 0.3); sfxLand(); } },   // AUDIO: S-land
   actors: [{ id: 'rat1', draw: drawEchoRat, x: 180, glow: true }, { id: 'rat2', draw: drawEchoRat, x: 470, glow: true, face: -1 }],
   props: [
     { id: 'h5-rats', x: 180, y: 160, text: D5.h5Rats },
@@ -11788,7 +11810,7 @@ function drawLid(sx, shut) {                               // an iron deadlight 
 scene('ch5_iris', function* () {                           // a squeeze, then a pop
   const ir = actor('iris');
   yield S.say(['The storage room at the end of the corridor. Moonlight through one porthole.', 'A sound from the floorboards. A squeeze, then a pop.']);
-  fxTone('sine', 200, 700, 0.25, 0.14); fxNoise(0.06, 0.2, 1800, 4, 0.26);
+  fxTone('sine', 200, 700, 0.25, 0.14); fxNoise(0.06, 0.2, 1800, 4, 0.26);   // AUDIO: S-inline-ch5_iris-1
   ir.hidden = false; ir.alpha = 0.7; ir.y = FLOOR_Y + 40;
   yield S.timed(1.2, (t) => { ir.y = FLOOR_Y + 40 - Math.min(1, t / 1.2) * 40; });
   yield S.say(['A wet shape rises from between two boards — a child, small, Edwardian clothes, soaked from the sea.', 'IRIS| "Oh. Hello."']);
@@ -11821,7 +11843,7 @@ scene('ch5_send', function* () {                           // Pip sends the memo
   yield S.press('ArrowDown', D5.hintKnife);
   yield S.say(['She closes her hand around his on the switchblade. Then she opens his fingers and presses the blade into his palm.', 'IRIS| "Keep it. You’ll need it. I think — I think where you’re going, you’ll need something to hold."', 'Iris turns toward the floorboards. She kneels. She reaches between the boards.', 'A squeeze, then a pop — and she pulls something up. A small plate of brussels sprouts, soaked from the sea. They look perfect anyway.']);
   yield S.press('ArrowDown', D5.hintSprout);
-  playEatSfx();
+  playEatSfx();   // AUDIO: S-eat
   yield S.say(['IRIS| "They’re cold."', 'PIP| "They’re not bad. They’re really not."', 'They finish the sprouts together. The plate empties. The dining room around them is still there — her family still warm, still waiting.']);
   yield S.press('ArrowUp', D5.hintStay);
   yield S.say(['Iris stands. Her father holds out his arm.', 'FATHER| "Come on, darling."', 'Iris walks toward the table. She does not turn back to Pip. The last thing visible is Iris taking her seat, picking up her fork, beginning to eat.']);
@@ -11832,7 +11854,7 @@ scene('ch5_send', function* () {                           // Pip sends the memo
   yield S.say(['The room is the storage room again. Pip is alone with Pätu. The plate is empty. The switchblade is in his pocket.']);
 });
 scene('ch5_thud', function* () {
-  shake(2, 0.5); sfxLand();
+  shake(2, 0.5); sfxLand();   // AUDIO: S-land
   yield S.wait(0.5);
   yield S.say(['A loud thud. The ship rocks.', 'Pip stumbles. Pätu’s fur stands up. Through the porthole — a long shape coiling against the hull. Eyes the size of dinner plates. The Mamlambo.']);
 });
@@ -11852,12 +11874,12 @@ function mlShadow(sx, t, a) {                              // its body, sliding 
 }
 function mlSlam(p) {                                       // a deadlight comes down. On the eye, it counts
   const V = F.v;
-  p.shutT = 4; p.busy = 0.4; p.spent = 1.2; sfxClank(); shake(1, 0.15);
-  if (V.eye === p.i && (F.state === 'p0_tell_eye' || F.state === 'p0_pull')) { V.eyeA = 0; sfxShriek(); puff(p.x, ML.py, 10, C.bloodIronHi, 80); V.done = fightMark(); fightSet('recoil'); return true; }
+  p.shutT = 4; p.busy = 0.4; p.spent = 1.2; sfxClank(); shake(1, 0.15);   // AUDIO: S-clank
+  if (V.eye === p.i && (F.state === 'p0_tell_eye' || F.state === 'p0_pull')) { V.eyeA = 0; sfxShriek(); puff(p.x, ML.py, 10, C.bloodIronHi, 80); V.done = fightMark(); fightSet('recoil'); return true; }   // AUDIO: S-shriek
   return false;
 }
 fight({
-  id: 'mamlambo', ch: 5, phases: 2, need: 3, music: 'monsterA', after: 'ch5_mam_after',
+  id: 'mamlambo', ch: 5, phases: 2, need: 3, music: 'monsterA', after: 'ch5_mam_after',   // AUDIO: M-fight-mamlambo
   arena: { camX: 0, minX: 24, maxX: 452, start: 60 },
   boss: () => ({ x: 240, y: ML.py }),
   props: () => ML.ports.map((x, i) => ({ id: 'lid' + i, i, x, y: ML.py - 22, w: 32, h: 12, reach: 30, trick: 'slam', shutT: 0,
@@ -11904,10 +11926,10 @@ fight({
       V.eyeA = Math.max(0, V.eyeA - dt * 3);
       if (t < MAM.rest) return;
       V.n++;
-      if (F.phase === 2 && V.n % 2 === 0) { V.dir = pip.x < 240 ? -1 : 1; fxTone('sawtooth', 50, 38, 0.8, 0.2); fightSet('p0_tell_ram'); return; }
+      if (F.phase === 2 && V.n % 2 === 0) { V.dir = pip.x < 240 ? -1 : 1; fxTone('sawtooth', 50, 38, 0.8, 0.2); fightSet('p0_tell_ram'); return; }   // AUDIO: S-inline-mamlambo-1
       const open = [0, 1, 2].filter(i => i !== V.eye && !(PROPS[i].shutT > 0));
       V.eye = open.length ? open[Math.floor(Math.random() * open.length)] : (V.eye + 1) % 3;
-      V.faked = false; sfxGrowl(); fightSet('p0_tell_eye');
+      V.faked = false; sfxGrowl(); fightSet('p0_tell_eye');   // AUDIO: S-growl
     },
     p0_tell_eye(dt, t) {                                   // TELL: the glass goes the colour of old blood, and the lid of the eye lifts
       const V = F.v, T = MAM.tellEye * tellK();
@@ -11916,9 +11938,9 @@ fight({
       if (t < T) return;
       if (F.phase === 2 && !V.faked && Math.random() < 0.6) {                      // phase 2: it shuts, and opens somewhere else
         const other = [0, 1, 2].filter(i => i !== V.eye && !(PROPS[i].shutT > 0));
-        if (other.length) { V.faked = true; V.eye = other[Math.floor(Math.random() * other.length)]; V.eyeA = 0; sfxGrowl(); fightSet('p0_tell_eye'); return; }
+        if (other.length) { V.faked = true; V.eye = other[Math.floor(Math.random() * other.length)]; V.eyeA = 0; sfxGrowl(); fightSet('p0_tell_eye'); return; }   // AUDIO: S-growl
       }
-      fxTone('sine', 90, 60, MAM.pull, 0.12); fightSet('p0_pull');
+      fxTone('sine', 90, 60, MAM.pull, 0.12); fightSet('p0_pull');   // AUDIO: S-inline-mamlambo-2
     },
     p0_pull(dt, t) {                                       // the pull, down to the floor under its port. COUNTER: be out from under it, or above it
       const V = F.v, x = ML.ports[V.eye];
@@ -11927,7 +11949,7 @@ fight({
     },
     recoil(dt, t) { if (t >= 1.1) { if (F.v.done) fightNextPhase(); else fightSet('p0_rest'); } },
     p0_tell_ram(dt, t) {                                   // TELL: its whole length goes past every port at once, and the hull groans
-      if (t >= MAM.tellRam * tellK()) { const V = F.v; V.ramT = 0; shake(2, 0.5); sfxLand(); if (POSS.prop) possEject(); fightSet('p0_ram'); }
+      if (t >= MAM.tellRam * tellK()) { const V = F.v; V.ramT = 0; shake(2, 0.5); sfxLand(); if (POSS.prop) possEject(); fightSet('p0_ram'); }   // AUDIO: S-land
     },
     p0_ram(dt, t) { if (F.v.ramT < 0 || t > 1.7) fightSet('p0_rest'); },         // COUNTER: float over the crates
     found(dt, t) { if (t > 0.2) { UI.wantKey = 'ArrowUp'; UI.wantHint = D5.hintReach; fightSet('reach'); } },
@@ -12265,7 +12287,7 @@ function drawPotjie(sx, t, lit) {                          // the black cast-iro
 room({
   id: 'ch5_courtyard', ch: 5, w: 480, minX: 24, maxX: 452, entry: { left: 46, right: 430 },
   noPatu: () => !!G.flags.bagOn,
-  music: () => (G.flags.cooked5 ? 'chefs' : 'none'),
+  music: () => (G.flags.cooked5 ? 'chefs' : 'none'),   // AUDIO: M-room-ch5_courtyard
   exits: { left: { to: 'ch5_saldanha', entry: 'right', gate: () => (G.flags.bagOn ? D5.gateYard5 : null) } },
   paint(L) {
     const r = mulberry(939), g = L.wall;
@@ -12320,14 +12342,14 @@ scene('ch5_cook', function* () {
   yield* askUntil('JOHANNES| "The liquid. The pot needs to breathe. What do we pour in?"', ['Beef stock, red wine, and a splash of brandy.', 'Just water.'], 'JOHANNES| "Water? No no. Beef stock and red wine. And brandy."');
   yield S.say(['JOHANNES| "For the soul, you see. The brandy is for the soul. Don’t tell my doctor."', 'He laughs, puts the lid on the potjie, and sits down beside the fire. Pätu climbs into his lap.', 'JOHANNES| "Now. We wait. The pot does the rest."']);
   G.flags.cooked5 = true;
-  setMusic('chefs');
+  setMusic('chefs');   // AUDIO: M-ch5_cook
 });
 scene('ch5_meal', function* () {
   yield S.say(['JOHANNES| "For our cat-friend’s friend, whoever they may be. You eat first, ghost."', 'He says it as a joke, half to himself, half to the air. He doesn’t know Pip is there. But the bowl is there. Pip takes it.']);
   vigTo((g, t) => dishView(g, t, foodPotjie, true));
   yield S.wait(0.9);
   yield S.press('ArrowDown', D1.hintBite);
-  playEatSfx();
+  playEatSfx();   // AUDIO: S-eat
   yield S.fade(1, 0.4);
   cine(drawPotjieChildFireCinematic);
   yield S.fade(0, 0.6);
@@ -12355,7 +12377,7 @@ const G5_TALK = [
 ];
 room({
   id: 'ch5_galley', ch: 5, w: 720, minX: 30, maxX: 690, entry: { left: 56, right: 664 },
-  music: 'chefs',
+  music: 'chefs',   // AUDIO: M-room-ch5_galley
   exits: {},
   blocked: { left: () => D4.gateGalley, right: () => D4.gateGalley },
   paint(L) { ROOMS.ch1_kitchen.paint(L); },
@@ -12520,8 +12542,8 @@ scene('ch6_grove_in', function* () {
      Knot 3  and a ring of his smoke runs out along the ground from where he lands: float over it
    When the last knot is cut he lays his hand on Pip's shoulder; Pip looks out through his eyes (↑), says the four
    words, and the jar is rest. It glows. He is let out again in Chapter 8. */
-function sfxChimes() { for (let i = 0; i < 3; i++) fxTone('triangle', 520 + i * 130, 520 + i * 130, 0.5, 0.1, i * 0.09); }
-function sfxHop()    { fxTone('sine', 110, 60, 0.14, 0.2); fxNoise(0.06, 0.1, 400, 1); }
+function sfxChimes() { for (let i = 0; i < 3; i++) fxTone('triangle', 520 + i * 130, 520 + i * 130, 0.5, 0.1, i * 0.09); }   // AUDIO: S-chimes (definition)
+function sfxHop()    { fxTone('sine', 110, 60, 0.14, 0.2); fxNoise(0.06, 0.1, 400, 1); }   // AUDIO: S-hop (definition)
 function pcStill() { F.B.squash = 0; F.v.ring = null; fightSet('still'); }
 function pcAnswer(i) {                                     // the memory Pip offers him
   const R = PC_RIDDLES[F.phase - 1];
@@ -12529,13 +12551,13 @@ function pcAnswer(i) {                                     // the memory Pip off
   else { F.v.hops = 0; fightSet('p0_rest'); say('pocong-wrong', [R.answers[i]]); }
 }
 fight({
-  id: 'pocong', ch: 6, phases: 3, need: 1, music: 'monsterB', after: 'ch6_pocong_after',
+  id: 'pocong', ch: 6, phases: 3, need: 1, music: 'monsterB', after: 'ch6_pocong_after',   // AUDIO: M-fight-pocong
   arena: { camX: 0, minX: 24, maxX: 440, start: 46 },
   boss: () => ({ x: 330, y: FLOOR_Y, squash: 0 }),
   props: () => PC.chimes.map((x, i) => ({ id: 'chime' + i, x, y: PC.chimeY, w: 16, h: 18, reach: 30, trick: 'shake', ringT: 0,
     draw(p, sx) { drawChime(sx, PC.chimeY, p.ringT > 0 ? Math.sin(p.ringT * 14) * 0.3 * p.ringT : 0, p.ringT); },
     tick(p, dt) { if (p.ringT > 0) p.ringT -= dt; },
-    onTrick(p) { p.ringT = 1; p.busy = 0.5; p.spent = 2.6; sfxChimes(); if ((F.state === 'p0_rest' || F.state === 'p0_tell') && Math.abs(F.B.x - p.x) < 150) pcStill(); } })),
+    onTrick(p) { p.ringT = 1; p.busy = 0.5; p.spent = 2.6; sfxChimes(); if ((F.state === 'p0_rest' || F.state === 'p0_tell') && Math.abs(F.B.x - p.x) < 150) pcStill(); } })),   // AUDIO: S-chimes
   begin(resume) {
     actor('pocong').hidden = true;
     Object.assign(F.v, { tx: 0, fx0: 0, hops: 0, ring: null, done: false });
@@ -12570,14 +12592,14 @@ fight({
     p0_tell(dt, t) {                                       // TELL: he sinks, and his smoke gathers where he will come down
       const B = F.B, T = Math.max(0.5, PC.tell * tellK());
       B.squash = 0.12 * Math.min(1, t / (T * 0.6));
-      if (t >= T) { F.v.fx0 = B.x; B.squash = 0; sfxHop(); fightSet('p0_hop'); }
+      if (t >= T) { F.v.fx0 = B.x; B.squash = 0; sfxHop(); fightSet('p0_hop'); }   // AUDIO: S-hop
     },
     p0_hop(dt, t) {                                        // COUNTER: be somewhere else
       const B = F.B, V = F.v, k = Math.min(1, t / PC.hop);
       B.x = V.fx0 + (V.tx - V.fx0) * k; B.y = FLOOR_Y - Math.sin(k * Math.PI) * 40;
       hitPossessed(B.x, B.y - 32, 20);
       if (k < 1) return;
-      B.y = FLOOR_Y; B.squash = 0.12; shake(1, 0.15); sfxLand(); puff(B.x, FLOOR_Y - 2, 8, C.cloth, 60);
+      B.y = FLOOR_Y; B.squash = 0.12; shake(1, 0.15); sfxLand(); puff(B.x, FLOOR_Y - 2, 8, C.cloth, 60);   // AUDIO: S-land
       if (!POSS.prop && Math.abs(pip.x - B.x) < 24 && pip.float.altitude < 30) fightHurt();
       if (F.phase >= 3) V.ring = { x: B.x, r: 10 };
       V.hops--;
@@ -12804,7 +12826,7 @@ function foodLemper(g, cx, cy) {
 room({
   id: 'ch6_warung', ch: 6, w: 480, minX: 24, maxX: 456, entry: { left: 50, right: 430 },
   noPatu: true,
-  music: () => (G.flags.cooked6 ? 'chefs' : 'none'),
+  music: () => (G.flags.cooked6 ? 'chefs' : 'none'),   // AUDIO: M-room-ch6_warung
   exits: {},
   blocked: { left: () => D6.gateWarung },
   paint(L) {
@@ -12868,14 +12890,14 @@ scene('ch6_cook', function* () {                           // the body, the hear
   yield* askUntil('TIRTA| "Chicken in the middle. Now you fold. Fold the leaf over — long sides first — then fold the ends. Like a little gift. Then tie. How do you tie?"', ['Fold long sides first, then tuck and tie the short ends.', 'Short ends first, then the long sides.'], 'TIRTA| "Ah — no, like this — long sides first — no like this — there, there. Long sides first, then tuck the ends. Try again."');
   yield S.say(['TIRTA| "There! There — you’ve got it. See? You are a ghost natural. I have never said that sentence before."', 'She is laughing. Pip is holding a small wrapped lemper of his own.']);
   G.flags.cooked6 = true;
-  setMusic('chefs');
+  setMusic('chefs');   // AUDIO: M-ch6_cook
 });
 scene('ch6_meal', function* () {
   yield S.say(['TIRTA| "Eat. Tell me what you see."', 'She unwraps a steamed lemper and passes it to Pip.']);
   vigTo((g, t) => dishView(g, t, foodLemper, true));
   yield S.wait(0.9);
   yield S.press('ArrowDown', D1.hintBite);
-  playEatSfx();
+  playEatSfx();   // AUDIO: S-eat
   yield S.fade(1, 0.4);
   cine(drawLemperFamilyCourtyardCinematic);
   yield S.fade(0, 0.6);
@@ -12902,7 +12924,7 @@ const G6_TALK = [
 ];
 room({
   id: 'ch6_galley', ch: 6, w: 720, minX: 30, maxX: 690, entry: { left: 56, right: 664 },
-  music: 'chefs',
+  music: 'chefs',   // AUDIO: M-room-ch6_galley
   exits: {},
   blocked: { left: () => D4.gateGalley, right: () => D4.gateGalley },
   paint(L) { ROOMS.ch1_kitchen.paint(L); },
@@ -13052,7 +13074,7 @@ room({
 scene('ch7_dock_in', function* () {
   yield S.say(['The dock at Alter do Chão. Dark — the moon behind clouds. The boat lanterns out. The air smells of river water.']);
   yield S.press('ArrowDown', D7.hintMatch);
-  sfxMatch(); G.flags.match = true;
+  sfxMatch(); G.flags.match = true;   // AUDIO: S-match
   yield S.say([D7.matchLine, 'The world goes still.', 'The dock’s water-surface ripples without wind. Something rises. Too long. Too bright. The Boitatá unfurls from the river — a coil of fire shaped like a serpent. Eyes the size of dinner plates. He has been hunting arsonists for centuries.', 'He looks down at Pip and the match.']);
 });
 
@@ -13065,17 +13087,17 @@ scene('ch7_dock_in', function* () {
      Then     he is down to an ember with eyes. Pip slips into the fire (↑), sees through him, says the words, and he is
               corked in the bottle for good
    Between times he sends a flame along the planks: float over it. His head will knock Pip out of a bucket. */
-function sfxSteam()  { fxNoise(0.5, 0.2, 2600, 0.8); }
-function sfxRoar()   { fxTone('sawtooth', 90, 50, 0.6, 0.2); fxNoise(0.5, 0.14, 500, 0.8); }
+function sfxSteam()  { fxNoise(0.5, 0.2, 2600, 0.8); }   // AUDIO: S-steam (definition)
+function sfxRoar()   { fxTone('sawtooth', 90, 50, 0.6, 0.2); fxNoise(0.5, 0.14, 500, 0.8); }   // AUDIO: S-roar (definition)
 function btTip(p) {                                        // a bucket goes over
   const V = F.v;
-  p.busy = 0.6; p.spent = 2.6; p.tipT = 0.7; fxNoise(0.3, 0.2, 900, 0.7);
+  p.busy = 0.6; p.spent = 2.6; p.tipT = 0.7; fxNoise(0.3, 0.2, 900, 0.7);   // AUDIO: S-inline-btTip-1
   V.splash.push({ x: p.x, t: 0 });
-  if (F.phase === 1 && V.burn[p.i] > 0) { V.burn[p.i] = 0; sfxSteam(); puff(p.x, FLOOR_Y - 4, 12, C.pipBody, 70); btMark(); }
+  if (F.phase === 1 && V.burn[p.i] > 0) { V.burn[p.i] = 0; sfxSteam(); puff(p.x, FLOOR_Y - 4, 12, C.pipBody, 70); btMark(); }   // AUDIO: S-steam
 }
 function btMark() { F.v.done = fightMark(); if (F.v.done) fightSet('reel'); else if (F.phase === 2) fightSet('reel'); }
 fight({
-  id: 'boitata', ch: 7, phases: 2, need: 3, music: 'monsterA', after: 'ch7_boitata_after',
+  id: 'boitata', ch: 7, phases: 2, need: 3, music: 'monsterA', after: 'ch7_boitata_after',   // AUDIO: M-fight-boitata
   arena: { camX: 0, minX: 24, maxX: 440, start: 46 },
   boss: () => ({ x: BT.homeX, y: FLOOR_Y + 30, face: -1 }),
   props: () => BT.spots.map((x, i) => ({ id: 'bucket' + i, i, x, y: BT.bucketY, w: 16, h: 16, reach: 30, trick: 'tip', tipT: 0,
@@ -13088,7 +13110,7 @@ fight({
     if (resume) { F.B.y = FLOOR_Y; fightSet('p0_rest'); }
     else { FREEZE.on = true; fightSet('intro'); say('ch7-boitata', ['His exhale throws the match-flame outward in three directions. A rope catches. A tarred plank catches. A piece of sailcloth catches.', 'BOITATÁ| "Little ghost. You carry a fire I cannot see. It is not the kind I burn. Something dark rides with you. I do not know its name."', 'The fires creep toward Pip. The match in his hand is half its size. A wooden bucket sits at the edge of the dock. The river is just below.']); }
   },
-  phaseStart(n) { F.v.burn = [0, 0, 0]; fightSet('p0_rest'); if (n === 2) sfxRoar(); },
+  phaseStart(n) { F.v.burn = [0, 0, 0]; fightSet('p0_rest'); if (n === 2) sfxRoar(); },   // AUDIO: S-roar
   finish() {
     F.v.showMarks = false; F.v.burn = [0, 0, 0]; F.v.wave = null; PROPS.forEach(p => { p.locked = true; });
     fightSet('found');
@@ -13114,15 +13136,15 @@ fight({
       B.x += (BT.homeX - B.x) * Math.min(1, dt * 3); B.y = FLOOR_Y + Math.sin(UI.clock * 2) * 2;
       if (t < BT.rest) return;
       V.n++;
-      if (V.n % 2 === 0 && !POSS.prop && pip.float.altitude < 12) { V.dir = -1; sfxGrowl(); fightSet('p0_tell_sweep'); return; }
+      if (V.n % 2 === 0 && !POSS.prop && pip.float.altitude < 12) { V.dir = -1; sfxGrowl(); fightSet('p0_tell_sweep'); return; }   // AUDIO: S-growl
       if (F.phase === 1) {
         const dry = [0, 1, 2].filter(i => !(V.burn[i] > 0));
         if (!dry.length) { V.dir = -1; fightSet('p0_tell_sweep'); return; }
-        V.spot = dry[Math.floor(Math.random() * dry.length)]; sfxGrowl(); fightSet('p0_tell_spit');
-      } else { V.fromRight = true; sfxRoar(); fightSet('p0_tell_lunge'); }
+        V.spot = dry[Math.floor(Math.random() * dry.length)]; sfxGrowl(); fightSet('p0_tell_spit');   // AUDIO: S-growl
+      } else { V.fromRight = true; sfxRoar(); fightSet('p0_tell_lunge'); }   // AUDIO: S-roar
     },
-    p0_tell_spit(dt, t) { if (t >= BT.tellSpit * tellK()) { F.v.burn[F.v.spot] = 0.15; fxNoise(0.2, 0.2, 1200, 1); puff(BT.spots[F.v.spot], FLOOR_Y - 4, 8, C.dcFlame, 60); fightSet('p0_rest'); } },   // TELL: a dotted arc from his mouth to where the fire will land
-    p0_tell_sweep(dt, t) { if (t >= BT.tellSweep * tellK()) { F.v.wave = { x: F.B.x, dir: -1 }; fxNoise(0.4, 0.2, 800, 0.8); fightSet('p0_sweep'); } },                                              // TELL: a dotted line along the planks
+    p0_tell_spit(dt, t) { if (t >= BT.tellSpit * tellK()) { F.v.burn[F.v.spot] = 0.15; fxNoise(0.2, 0.2, 1200, 1); puff(BT.spots[F.v.spot], FLOOR_Y - 4, 8, C.dcFlame, 60); fightSet('p0_rest'); } },   // TELL: a dotted arc from his mouth to where the fire will land   // AUDIO: S-inline-boitata-1
+    p0_tell_sweep(dt, t) { if (t >= BT.tellSweep * tellK()) { F.v.wave = { x: F.B.x, dir: -1 }; fxNoise(0.4, 0.2, 800, 0.8); fightSet('p0_sweep'); } },                                              // TELL: a dotted line along the planks   // AUDIO: S-inline-boitata-2
     p0_sweep(dt, t) { if (!F.v.wave || t > 1.4) fightSet('p0_rest'); },                                                                                                                         // COUNTER: float over it
     p0_tell_lunge(dt, t) { const B = F.B; B.y = FLOOR_Y - Math.min(1, t / (BT.tellLunge * tellK())) * 12; if (t >= BT.tellLunge * tellK()) fightSet('p0_lunge'); },                                // TELL: he rears, and a dotted line shows the way his head will go
     p0_lunge(dt, t) {                                      // his head goes the length of the dock under the buckets. COUNTER: keep to the planks; or have water falling where he passes
@@ -13130,7 +13152,7 @@ fight({
       V.hx = 470 - 460 * k; V.hy = BT.lungeY - Math.sin(k * Math.PI) * 14;
       if (touchesPip(V.hx, V.hy, 15)) fightHurt();
       hitPossessed(V.hx, V.hy, 15);
-      for (const s of V.splash) if (Math.abs(s.x - V.hx) < 20) { sfxSteam(); sfxShriek(); puff(V.hx, V.hy, 14, C.pipBody, 90); V.splash.length = 0; btMark(); return; }
+      for (const s of V.splash) if (Math.abs(s.x - V.hx) < 20) { sfxSteam(); sfxShriek(); puff(V.hx, V.hy, 14, C.pipBody, 90); V.splash.length = 0; btMark(); return; }   // AUDIO: S-shriek, S-steam
       if (k >= 1) fightSet('p0_rest');
     },
     reel(dt, t) { if (t >= 1.2) { if (F.v.done) fightNextPhase(); else fightSet('p0_rest'); } },
@@ -13389,7 +13411,7 @@ const H7_TALK = [                                          // what Beatriz and J
 room({
   id: 'ch7_house', ch: 7, w: 480, minX: 24, maxX: 456, entry: { left: 50, right: 430 },
   noPatu: true,
-  music: () => (G.flags.cooked7 ? 'chefs' : 'none'),
+  music: () => (G.flags.cooked7 ? 'chefs' : 'none'),   // AUDIO: M-room-ch7_house
   exits: {},
   blocked: { left: () => D7.gateHouse },
   paint(L) {
@@ -13456,23 +13478,23 @@ scene('ch7_cook', function* () {                           // cooking, and what 
   yield* askUntil('BEATRIZ| "One last thing — the dendê oil. How much?"', ['A generous pour — it should be vibrant orange-red. Dendê is the heart of Bahian cooking.', 'A careful spoonful — palm oil is rich, use it sparingly.'], 'BEATRIZ| "No no, you need a generous pour. Be bold with the dendê."');
   yield S.say(['BEATRIZ| "Yes. Don’t be shy with it. The orange is the color of the dish — if it’s not orange, you didn’t use enough."', 'She pours. The pot turns vibrant. She replaces the lid.']);
   G.flags.cooked7 = true;
-  setMusic('chefs');
+  setMusic('chefs');   // AUDIO: M-ch7_cook
 });
 scene('ch7_meal', function* () {
   yield S.say(['BEATRIZ| "Try the broth."', 'She lifts the wooden spoon from the pot, blows on it, and brings it close to Pip.']);
   vigTo((g, t) => dishView(g, t, foodMoqueca, true));
   yield S.wait(0.9);
   yield S.press('ArrowDown', D1.hintBite);
-  playEatSfx();
+  playEatSfx();   // AUDIO: S-eat
   yield S.fade(1, 0.4);
   cine(drawMoquecaChainCinematic);
   yield S.fade(0, 0.6);
   yield S.say(['*The stew on the fire. A clay pot. The same stew, different hands, different kitchens — but the same pot.', '*An old woman in a coastal kitchen, generations ago. Fish from the morning catch, palm oil poured without measuring. She knows the color by feel.', '*A neighbor’s door, a difficult week. The stew arrives in a wrapped cloth. No words. Just the pot.']);
   yield S.press('ArrowDown', D1.hintBite);
-  playEatSfx();
+  playEatSfx();   // AUDIO: S-eat
   yield S.say(['*A wartime kitchen. One fish. The cook stretches it to feed twelve. Eats last. Does not count what is left.', '*A celebration — a pot the size of a child. A whole community around it, eating outside, in the dark, under hung lights.', '*A modern kitchen. Two women learning together. Both laugh at once at the same moment of too much dendê. The orange is right. It is exactly right.']);
   yield S.press('ArrowDown', D1.hintBite);
-  playEatSfx();
+  playEatSfx();   // AUDIO: S-eat
   yield S.say(['*The gesture, traveling. The same arm. The same pour. The unbroken chain of it.']);
   yield S.fade(1, 0.5);
   vigHide();
@@ -13505,7 +13527,7 @@ const G7_TALK = [                                          // Pip relays between
 ];
 room({
   id: 'ch7_galley', ch: 7, w: 720, minX: 30, maxX: 690, entry: { left: 56, right: 664 },
-  music: 'none',
+  music: 'none',   // AUDIO: M-room-ch7_galley
   exits: {},
   blocked: { left: () => D4.gateGalley, right: () => D4.gateGalley },
   paint(L) { ROOMS.ch1_kitchen.paint(L); },
@@ -13708,7 +13730,7 @@ function drawPierogiPlate(sx, y) { kitEllipse(ctx, sx, y, 12, 3, C.ringWhite); f
 room({
   id: 'ch8_kitchen', ch: 8, w: 480, minX: 24, maxX: 456, entry: { left: 50, right: 430 },
   noPatu: true,
-  music: () => (G.flags.pierogi ? 'chefs' : 'none'),
+  music: () => (G.flags.pierogi ? 'chefs' : 'none'),   // AUDIO: M-room-ch8_kitchen
   pipAlpha: () => (G.flags.crossed ? 0 : 1 - (ROOMS.ch8_kitchen.gone || 0)),
   exits: { left: { to: 'ch8_hall', entry: 'right', gate: () => (G.flags.oneMore ? null : D8.gateKitchen8) } },
   paint(L) {
@@ -13787,12 +13809,12 @@ scene('ch8_kitchen_in', function* () {
    Before each of these it lashes out with its wires, low along the floor (float over) or high (keep down): a dotted
    line shows which. When the wires are gone it does not die. What happens next is not a fight. */
 const SH = { tell: 0.6, lashV: 460, rest: 1.0, lowY: FLOOR_Y - 14, highY: FLOOR_Y - 52, blobV: 56 };
-function sfxStatic() { fxNoise(0.5, 0.16, 3200, 0.6); fxTone('square', 60, 58, 0.5, 0.05); }
-function sfxWarm()   { fxTone('sine', 440, 660, 0.4, 0.12); fxTone('sine', 660, 880, 0.5, 0.08, 0.12); }
+function sfxStatic() { fxNoise(0.5, 0.16, 3200, 0.6); fxTone('square', 60, 58, 0.5, 0.05); }   // AUDIO: S-static (definition)
+function sfxWarm()   { fxTone('sine', 440, 660, 0.4, 0.12); fxTone('sine', 660, 880, 0.5, 0.08, 0.12); }   // AUDIO: S-warm (definition)
 function shNeed() { return F.phase === 1 ? 3 : F.phase === 2 ? 4 : 3; }
 function shRight() {                                       // a warmth lands: a wire falls
   const V = F.v, first = F.phase === 1;
-  V.blob = null; V.orb = { t: 0 }; V.wires++; sfxWarm();
+  V.blob = null; V.orb = { t: 0 }; V.wires++; sfxWarm();   // AUDIO: S-warm
   const done = fightMark();
   if (first) say('ch8-phase1-hit', [D8.pongHit, V.round < 2 ? 'SHADOW| "Again."' : 'SHADOW| "You’re better at this than I expected."']);
   else say('ch8-phase2-hit', [V.wires <= 6 ? 'A wire falls. The shadow is quieter.' : V.wires <= 8 ? 'Another wire. The shadow’s voice cracks at the edges.' : 'The shadow is furious now — wires thrashing, voice cracking into multiple registers.']);
@@ -13811,7 +13833,7 @@ function shAsk() {                                         // the journal, or th
     choices: (first ? Q.options.map(n => SH_MEM[n]) : Q.options).map((text, i) => ({ text, onSelect() { UI.textRun = 0; closeDialogue(); if (i === Q.right) shRight(); else shWrong(); } })) });
 }
 fight({
-  id: 'shadow', ch: 8, phases: 3, get need() { return shNeed(); }, music: 'monsterB', after: 'ch8_well',
+  id: 'shadow', ch: 8, phases: 3, get need() { return shNeed(); }, music: 'monsterB', after: 'ch8_well',   // AUDIO: M-fight-shadow
   arena: { camX: 0, minX: 24, maxX: 320, start: 60 },
   boss: () => ({ x: KT.shadowX, y: FLOOR_Y }),
   props: () => [],
@@ -13819,7 +13841,7 @@ fight({
     Object.assign(F.v, { round: 0, wires: 0, lane: 'low', lash: null, blob: null, orb: null, done: false });
     F.B.vis = true; F.v.showMarks = true;
     if (resume) fightSet('p0_rest');
-    else { FREEZE.on = true; fightSet('intro'); sfxStatic(); say('ch8-shadow-rises', ['Pip’s own outline darkens. The soft glow that has been with him dims. Black wires curl out of his shoulders, his hair, his fingertips — static-textured, alive in a low buzzing way, refusing to stay knotted.', D8.shadowFace, D8.shadowMirror, 'Pätu, in the doorway, sits. She does not approach. She does not run. She is going to wait.']); }
+    else { FREEZE.on = true; fightSet('intro'); sfxStatic(); say('ch8-shadow-rises', ['Pip’s own outline darkens. The soft glow that has been with him dims. Black wires curl out of his shoulders, his hair, his fingertips — static-textured, alive in a low buzzing way, refusing to stay knotted.', D8.shadowFace, D8.shadowMirror, 'Pätu, in the doorway, sits. She does not approach. She does not run. She is going to wait.']); }   // AUDIO: S-static
   },
   phaseStart(n) {
     F.v.round = n === 2 ? 3 : 7;
@@ -13843,7 +13865,7 @@ fight({
     intro3(dt, t) { if (t > 0.3) { FREEZE.on = false; fightSet('p0_rest'); } },
     p0_rest(dt, t) {
       if (t < SH.rest) return;
-      F.v.lane = pip.float.altitude > 10 ? 'high' : 'low'; sfxStatic(); fightSet('p0_tell');
+      F.v.lane = pip.float.altitude > 10 ? 'high' : 'low'; sfxStatic(); fightSet('p0_tell');   // AUDIO: S-static
     },
     p0_tell(dt, t) { if (t >= SH.tell * tellK()) { const V = F.v; V.lash = { x: KT.shadowX - 20, y: V.lane === 'low' ? SH.lowY : SH.highY }; fightSet('p0_lash'); } },   // TELL: its wires gather, and a dotted line shows the height
     p0_lash(dt, t) {                                       // COUNTER: low, float over it; high, keep down
@@ -13912,7 +13934,7 @@ scene('ch8_well', function* () {
   yield S.say(['PIP| "It’s not fair."', 'A long breath. The kitchen is very quiet.', 'PIP| "I was just a boy."', 'He says it to the empty kitchen. To Babcia and Dziadek’s chairs. To his mother and his father. To himself. He lets it be true.']);
   yield S.press('ArrowDown', D8.hintLetIt);
   yield S.say(['The kitchen is silent. Pätu pads over to him. She does not meow. She presses her side against his outline. They stay there for a long moment.', 'Then the last two wires fall away. The shadow does not dissolve outward — it re-integrates into Pip. The dark wires curl back into his silhouette, soften, and become part of him. The static-darkness disappears.']);
-  G.flags.whole = true; sfxWarm();
+  G.flags.whole = true; sfxWarm();   // AUDIO: S-warm
   yield S.wait(1.0);
   yield S.say(['Pip is Pip again. His outline is steady. He glows, faintly, warmer than before.', 'He is whole.']);
 });
@@ -14114,7 +14136,7 @@ scene('ch8_cook', function* () {                           // this time Pip is t
   yield S.ask(['PIP| "Good. Now make another. Fold the next one the same way."'], ['Do it again: press flat, fill the center, fold over, wave-crimp the edge. Again.']);
   yield S.say(['Henrik’s second pierogi is better. His third is nearly right. The wave-crimp is there.', 'PIP| "That one. Babcia would say that one is good."', 'HENRIK| "Babcia would be proud."']);
   G.flags.pierogi = true;
-  setMusic('chefs');
+  setMusic('chefs');   // AUDIO: M-ch8_cook
 });
 scene('ch8_veil', function* () {                           // the pierogi go into the pot, and a door opens that was not there
   const pa = actor('parents'), er = actor('erik'), h = actor('henrik');
@@ -14187,7 +14209,7 @@ scene('ch8_babcia_look', function* () {
 scene('ch8_gift', function* () {                           // the deepest memory he has, given
   yield S.say([D8.giftGather, 'He holds the memory in his open hands.', 'He moves close to Babcia. He does not touch her. He hovers near her shoulder. He gives.']);
   yield S.press('ArrowDown', D8.hintGiveIt);
-  sfxWarm();
+  sfxWarm();   // AUDIO: S-warm
   for (let i = 0; i < B8_TALK.length; i++) {
     yield S.say(B8_TALK[i]);
     yield S.press('ArrowUp', D5.hintStay);
@@ -14209,7 +14231,7 @@ scene('ch8_last_bite', function* () {                      // Henrik tries one. 
   yield S.wait(0.9);
   yield S.say(D8.lastOne);
   yield S.press('ArrowDown', D8.hintLastBite);
-  playEatSfx();
+  playEatSfx();   // AUDIO: S-eat
   if (G.meals.indexOf(8) < 0) G.meals.push(8);
   yield S.fade(1, 0.5); vigHide(); yield S.fade(0, 0.7);
   yield S.say(['Pip smiles.', 'His mother holds out her hand. His father stands beside her. Erik gives him a small nod from across the kitchen — I’ll see you soon. Pätu rubs against Pip’s ankle one last time and then sits, calmly, watching.', 'Pip takes his mother’s hand.']);

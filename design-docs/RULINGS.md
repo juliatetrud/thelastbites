@@ -141,7 +141,7 @@ Last updated 29 Nov 2026. Sprint 54, issues #148 and #149.
 - **Suggested:** keep, and swap any you know a better one for.
 - **If you choose differently:** a treat is a name, a one-line note and a small drawing.
 
-**26. The small new texts** (C1.7, C1.18–C1.20, C2.13–C2.15, C3.12–C3.14, C4.14–C4.15, C5.13–C5.14, C6.14–C6.15, C7.14–C7.15, C8.18, C8.21, C8.22)
+**26. The small new texts** (C1.7, C1.18–C1.20, C1.26, C2.13–C2.15, C3.12–C3.14, C4.14–C4.15, C5.13–C5.14, C6.14–C6.15, C7.14–C7.15, C8.18, C8.21, C8.22)
 - **Now:** about 150 short lines: what Pip says at a blocked way, what the narrator says about things in each room, the notebook's dish names and memory lines, and the credits' "Cook what Pip tasted."
 - **Suggested:** read them as you play and mark the ones that sound wrong.
 - **If you choose differently:** each is one entry in `DRAFT_TEXT`, under the key its row gives.
@@ -267,6 +267,12 @@ playscript's, word for word; `tools/check.py` compares all 110 playscript lines 
 | C1.23 | Babcia on the bed | The gallery's Babcia, drawn a little higher with the bed's near side over her, so she reads as sitting. No new figure | The gallery has no seated Babcia |
 | C1.24 | Henrik on his stool | The old game's seated Henrik (`drawHenrikSitting`), which the cinematics also use. Standing, he is the gallery's Henrik | The gallery has no seated Henrik |
 | C1.25 | The cinematic pictures | The old game's eight Chapter 1 cinematic drawings are carried over unchanged and held over the room. They show the old kitchen, not the new one | "Port… cinematics". Repainting them is a later pass if you want it |
+
+**Sprint 55 (Julia's proof-slice notes, 29 Nov 2026)**
+
+| # | What | Built as (DRAFT) | Why |
+|---|---|---|---|
+| C1.26 | **The hand radio goes into Pip's pocket** | At Dziadek's coat the four playscript lines play as before; then the game asks for **↓ pocket the radio** (`hintPocket`) and says `radioPocket`: "Pip slips the radio into his pocket. It goes on humming there." The radio is no longer drawn in the coat. From then on, ↑ at the janitor's cart makes the call from the pocket ("Calling J Henriksen. You cart is blocking the stairs.", your line, unchanged; if the cart is new to him its three lines come first, then **↑ use the radio**, `hintRadio`). He never walks back to the cabin. If he reaches the cart without the radio he still has to fetch it, once. The notebook shows it under `nbPocket` "In Pip’s pocket": `radioName` "Dziadek’s hand radio", `radioNote` "From the pocket of Dziadek’s coat. It hums when Pip holds it." The coat afterwards: `gpCoat` "Dziadek’s wool coat, folded over the armchair. One pocket hangs a little lighter now." | Julia's note 2. Your playscript already has him pull the radio "from his pocket" for the call. The old drawing of the radio in his hand is used while he speaks |
 
 ### C2. Chapter 2, Käsmu (stage 3)
 
@@ -467,6 +473,7 @@ New text is in `DRAFT_TEXT.ch8`. Old Chapter 8 lines are kept word for word wher
 | D12 | The Boitatá's buckets | A bucket hums only while tipping it would really count (his head is close), not through the whole tell | Tipping at the start of the hum always missed |
 | D13 | Small ones | The Shadow's ↑ prompt no longer sticks after a retry. The hurt flicker and the web's slowness cannot outlive a fight. Each foreshadow shows again after Restart Chapter. The Shuck barks once whatever the frame rate | |
 | D14 | The independent review | A second reader went through the engine and all eight chapters for things the walk cannot see and reported 14. All 14 are fixed (D1 to D13). The walk now also leans on the edge of every fight, checks every save made on the way out of a room, and checks that no save is left after the credits | The spec's "correctness review of the full file" |
+| D15 | The "F = fight" key (Sprint 55) | Removed from `demos/proof-slice-v2.html`: the key, the words in its hint line, and its "To the fight" button. The rebuilt game never had it, and `tools/check.py` now fails if a `KeyF` handler appears in the game. The slice's end-of-fight menu still offers "Fight again"; that is a menu choice after a win, not a key | Julia's note 1 |
 
 ## E. Where a doc still disagrees with the spec (found 29 Nov 2026; listed, not changed)
 

@@ -184,6 +184,7 @@ function chores() {                                        // look at everything
     onKey(p.down ? 'ArrowDown' : 'ArrowUp');
     if (p.go) { settle(); if (ROOM !== room) { WALK.doors[room.id + ':' + p.id] = true; return; } continue; }
     if (POSS.prop) { onKey('Space'); tick(10); if (POSS.prop) onKey('ArrowDown'); settle(); WALK.notes.push('In ' + room.id + ', looking at ' + p.id + ' slipped into a prop first'); continue; }
+    if (TRANS.on) { settle(); return; }                    // it was a way out, and Pip has taken it
     if (!dialogue.active && !RUN.it) throw new Error('Looking at ' + p.id + ' in ' + room.id + ' did nothing (' + where() + '; free ' + isFree() + ', gentle ' + WALK.gentle + ', fight on ' + F.on + ' ' + F.state + ', after owed ' + afterOwed() + ', seen ' + !!G.seen[p.id] + ')');
     WALK.looked++;
     settle();
@@ -240,6 +241,7 @@ function playThrough() {
     if (!sides.length) throw new Error('Room ' + room.id + ' has nothing left to do and no way out (' + where() + '; flags ' + JSON.stringify(G.flags) + '; done ' + Object.keys(G.done).filter(k => k.indexOf('ch' + G.chapter) === 0) + ')');
     const shut = s => (room.exits[s].gate && room.exits[s].gate() ? 1 : 0);                 // an open way first, then the one tried least
     sides.sort((a, b) => (shut(a) - shut(b)) || ((tries[room.id + a] || 0) - (tries[room.id + b] || 0)));
+    fresh.sort((a, b) => (WALK.rooms[room.exits[b].to] ? 1 : 0) - (WALK.rooms[room.exits[a].to] ? 1 : 0));   // of two untried ways, the one that leads back first: a room entered by a door still has its own way out walked
     const side = fresh.length ? fresh[0] : sides[0];
     tries[room.id + side] = (tries[room.id + side] || 0) + 1;
     if (!crossEdge(room, side)) continue;
@@ -304,6 +306,7 @@ function fullRun(gentle) {
   for (let n = 1; n <= built; n++) if (G.meals.indexOf(n) < 0) throw new Error('Chapter ' + n + ' finished without its meal in the notebook');
   for (const id in SCENES) if (!G.done[id]) throw new Error('Scene ' + id + ' was never played to its end');
   for (const id in FIGHTS) if (!G.done['fight-' + id]) throw new Error('Fight ' + id + ' was never won');
+  if (!G.flags.radio || !G.flags.paged) throw new Error('The hand radio was never pocketed, or never used at the cart');
   if (!gentle) {
     for (const id in ROOMS) for (const side of ['left', 'right']) {
       if (ROOMS[id].exits && ROOMS[id].exits[side] && WALK.edges[id + ':' + side] !== 'crossed') throw new Error('Room edge never crossed: ' + id + ' ' + side);

@@ -19,7 +19,6 @@ Live address once pushed: `https://juliatetrud.github.io/thelastbites/demos/proo
 | D | Difficulty button | Normal ↔ Gentle |
 | T | Fight music button | Monster track A ↔ B |
 | L | Light button | Dark 80% (spec) → dark 65% (game now) → lit |
-| F | To the fight button | Skip the walk, start at her entrance |
 | R | Restart button | Start again at the corridor's entrance |
 | Tab | Feedback button | The 14-row panel |
 

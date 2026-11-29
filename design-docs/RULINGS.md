@@ -22,10 +22,11 @@ Last updated 29 Nov 2026. Sprint 54 (issues #148, #149) and Sprint 55 (issue #15
 - **If you choose differently:** whichever you pick, the creature, the phases and the way each fight ends stay as they are, and Chapter 1 is not touched. Each option means re-timing the tells of the fights it reaches, in both Normal and Gentle, a new hint line (DRAFT) and, for A, deciding what the phone gesture is. Taking none leaves the fights as built.
 
 
-**34. Sprint 55 in every chapter: more to look at, toys, and the cinematics played in the rooms** (C1.27–C1.33, and the matching rows in each later chapter as it is done)
+**34. Sprint 55 in every chapter: more to look at, toys, and the cinematics played in the rooms** (C1.27–C1.33 and the "Sprint 55" table at the end of each chapter's section: C2.17–19, C3.16–18, C4.16–18, C5.15–19, C6.17–19, C7.16–19, C8.23–27)
 - **Now:** each room has at least five things to look at and two things to slip into for fun; the cinematics are staged in the rooms themselves with a close camera, and memories are places built like rooms. All new words are DRAFT.
 - **Suggested:** look at the contact sheets first (`tools/shots/review-ch1/contact-sheet.png`, then each later chapter's), then play Chapter 1 and say what to keep.
 - **If you choose differently:** any line, toy or close view can be changed or taken out on its own. The older separate pictures are still in the file if you want one back.
+- **Four places where I had to choose, and you may want the other way:** the storage room's toys are there before the Mamlambo, not after (C5.17) · younger Henrik has a full face at Erik's birthday, the only new one (C7.19) · Pip's kitchen has toys only before the Shadow, and Babcia's only until the gift (C8.24) · small wordless things in the Greenpoint rooms that imply a little (C8.25).
 
 ### First: two things only you can supply or settle
 
@@ -529,6 +530,16 @@ New text is in `DRAFT_TEXT.ch8`. Old Chapter 8 lines are kept word for word wher
 | C8.20 | Keys the game asks for | ↓ let it come · ↑ look at it · ↑ reach into the journal · ↑ look up · ↓ stay in it · → finish it for him · ← turn to him · ↓ another one · → go to them · ← look back · ↓ give it to her · ↑ stay with her · ↑ look at the plate · ↓ take the last bite · → go with her · → step through · ↓ stay a while | All in `DRAFT_TEXT.ch8` as `hint…` |
 | C8.21 | Gate lines and things to look at | Gates: `gatePier`, `gateStreetEnd`, `gateHomeFirst`, `gateBabciaEarly`, `gateBabciaAfter`, `gateBabciaRoom`, `gateDoor2B`, `gateKitchen8`. Street: `stDeli`, `stLaundry`, `stGargoyle`. Hallway: `hlStairs`, `hlNeighbour`, `hlMat`. Kitchen: `ktFridge`, `ktWindow`, `ktPhoto`. Babcia's: `bbPhoto`, `bbTv`, `bbWindow`, `bbAfter` | |
 | C8.22 | Notebook | `dish` "Babcia’s pierogi"; `memory` "A kitchen table with every chair filled. Babcia’s hands over small hands, showing the fold." | |
+
+**Sprint 55 (Julia's proof-slice notes, 29 Nov 2026)**
+
+| # | What | Built as (DRAFT) | Why |
+|---|---|---|---|
+| C8.23 | **Eight more things to look at** | Street: `stHydrant` "Painted so many times it has no edges left." · `stTree` "Somebody has been feeding it coffee grounds. It has not complained." Hallway: `hlMail` "Six little doors. One of them has never shut properly." · `hlUmbrellas` "Two umbrellas. Both belong to whoever gets there first." Pip's kitchen: `ktCalendar` "Nobody has turned the page." · `ktCurtain` "Washed so often the stripes have gone soft." (only until the pantry opens). Babcia and Dziadek's: `bbJars` "Dill in every one. It does not go with everything. It goes in everything." · `bbRadio` "Tuned to the Polish hour. It is not the Polish hour." | Five or more per room |
+| C8.24 | **Toys, and when they are there** | Street: the deli's hanging sign (swing), milk bottles by Babcia's stoop (clink). Hallway: the radiator valve (turn), the hanging lamp (swing). **Pip's kitchen: only before the Shadow** (the drawer under the sink, the tea towel on the fridge door; both are in the strip of floor Pip can reach before the fight starts). After the fight nothing in that room glows except what the story needs. **Babcia and Dziadek's: only until Pip has given his memory** (the kettle boils, the wall clock winds), so the epilogue has none | Two or more per room, without anything playful lit up in the last scenes. Say if you would rather the two kitchens had none at all |
+| C8.25 | **Art only, no words** | In Pip's kitchen: one cup upside down on the rack, a step for reaching the sink, lino worn through between the table and the stove. On the street: hopscotch nearly worn off. At Babcia's: two pairs of slippers by the door | Dressing. Each is a small implication with no line attached; say if any should go |
+| C8.26 | **The table is a place now** | Pip's own kitchen, painted by the same painter, lamp on and warmer: his mother, his father and Dziadek behind the table, Babcia at its head, small Pip in a high chair at the corner; the pot in the middle; the ball of dough goes from her hands to his; his father's glass comes up. Babcia and Dziadek are their own drawings; his mother and father are the small memory figures, never a face in full (their only full drawing is at the veil). Lines, order and the two "stay in it" presses unchanged | Julia's note 8 |
+| C8.27 | **The veil is played in the room** | The separate picture of two bars of light is gone. The pantry curtain is already drawn aside by the room and the parents already stand in its light, so the close camera simply goes there (and, before it, to the stove and the pot). Nothing else in the scene changed | Julia's note 8 |
 
 ## D. Whole-game pass (stage 10)
 

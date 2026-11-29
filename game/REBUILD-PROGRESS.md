@@ -43,7 +43,7 @@ win every fight. **Protect:** the spider's look, the foreshadow, the tells, all 
 | B5 | The mirror cinematic redone | **Done** |
 | B6 | The other Chapter 1 cinematics | **Done** |
 | B7 | Before and after pictures and a contact sheet in `tools/shots/review-ch1/` | **Done** |
-| C | The same pass for Chapters 2 to 8, one commit each, contact sheet in `tools/shots/review-chN/` | **Next: Chapter 8.** Done so far: Chapters 2, 3, 4, 5, 6, 7 |
+| C | The same pass for Chapters 2 to 8, one commit each, contact sheet in `tools/shots/review-chN/` | **Done**, Chapters 2 to 8 |
 
 ### Part C: the pass for one chapter (do these in order, then commit)
 1. Write `tools/shots/review-chN.js` (copy `review-ch1.js`: every room with `view()`, every scene that holds a picture with
@@ -92,6 +92,17 @@ win every fight. **Protect:** the spider's look, the foreshadow, the tells, all 
   scene step that moves `CAM.lock` and `VIEW.x` to kitchen i). `ch7_gift` restaged on stage `mem7_birthday`
   (`drawPapaLeaning`, a large figure drawn in `live`; `MEM7.tear`), and its last two lines play back in the galley.
   Review: `tools/shots/review-ch7/`.
+
+- **Chapter 8.** Rooms dressed; 8 new lines; 8 toys. Pip's kitchen has its toys only before the Shadow fight (they sit at
+  x < 110, where the fight has not started yet) and Babcia's only until `G.flags.gifted`; each room's `live` draws them as
+  furniture afterwards. `ch8_well`: only its middle was replaced, by stage `mem8_table` (the kitchen's own painter; everyone
+  drawn in `live`; `MEM8.dough`, `MEM8.glass`). `ch8_veil`: the old picture is replaced by the close camera on the pantry.
+  No scene calls `cine()` any more. `WALK_DENSE` is 8: every room in the game is under the five-and-two rule.
+  Review: `tools/shots/review-ch8/`.
+
+**Left over, on purpose:** the old cinematic drawing functions (`draw…Cinematic`, carried over in Sprint 54) are no longer
+called. They are still in the file so a picture can be brought back if Julia asks for one (RULINGS question 34); they can be
+deleted in one pass once she has ruled. The cinematics are still silent (AUDIO-CUES gap G3).
 
 ### Part B: what was done in Chapter 1
 - Rooms: 15 new things to look at, 15 toys, new dressing in all seven rooms (RULINGS C1.27, C1.28).

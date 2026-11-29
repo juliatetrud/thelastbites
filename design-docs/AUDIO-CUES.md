@@ -390,11 +390,11 @@ A scene with "no change" plays under whatever the room or an earlier scene set. 
 | `ch8_walk_babcia` | `ch8_street` | no change | — | — |
 | `ch8_hallway` | `ch8_hall` | no change | — | — |
 | `ch8_kitchen_in` | `ch8_kitchen` | no change | — | — |
-| `ch8_well` | `ch8_kitchen` | no change | drawPierogiTableCinematic | `S-warm` |
+| `ch8_well` | `ch8_kitchen` | no change | — | `S-warm` |
 | `ch8_release` | `ch8_kitchen` | no change | — | — |
 | `ch8_henrik` | `ch8_kitchen` | no change | — | — |
 | `ch8_cook` | `ch8_kitchen` | → chefs.mp3 (`M-ch8_cook`) | — | — |
-| `ch8_veil` | `ch8_kitchen` | no change | drawParentsThroughVeilCinematic | — |
+| `ch8_veil` | `ch8_kitchen` | no change | — | — |
 | `ch8_one_more` | `ch8_kitchen` | no change | — | — |
 | `ch8_babcia_in` | `ch8_babcia` | no change | — | — |
 | `ch8_babcia_look` | `ch8_babcia` | no change | — | — |

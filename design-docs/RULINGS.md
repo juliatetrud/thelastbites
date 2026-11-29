@@ -8,7 +8,7 @@ Last updated 29 Nov 2026. Sprint 54, issues #148 and #149.
 
 **Where the detail is.** Each question names its rows (A1, C7.2 and so on) in the tables further down, which quote the exact words. Every new line of text sits in one table in the game, `DRAFT_TEXT`, near the top of `game/index.html`, so most answers are a one-line edit.
 
-## Still open: 31 questions, most important first
+## Still open: 32 questions, most important first
 
 ### First: two things only you can supply or settle
 
@@ -24,151 +24,156 @@ Last updated 29 Nov 2026. Sprint 54, issues #148 and #149.
 
 ### Story choices I made that are yours to make
 
-**3. Why Henrik can see the dead** (C7.1)
+**3. The jar shelf in Cabin 646 cannot be visited after Chapter 1** (E12)
+- **Now:** the three sealed containers are drawn on the shelf in Cabin 646, and the notebook lists them under "On the shelf in Cabin 646". But the cabin is only on Chapter 1's map. From Chapter 2 on, every chapter starts on a lower deck or ashore, so in play the jars are only ever seen on Henrik's counter and in the notebook. My stage 10 report said the jars "sit on the Cabin 646 shelf" without saying this; that was incomplete.
+- **Suggested:** add a way into Cabin 646 from the lower deck at the start of Chapters 6 and 7, so the player can stand in front of the shelf. It is a change to the game, so it is listed here and not done.
+- **If you choose differently:** left as it is, the shelf is something the notebook mentions and Henrik talks about, and the player never sees it. Or the notebook's heading changes so it no longer promises a shelf.
+
+**4. Why Henrik can see the dead** (C7.1)
 - **Now:** in Chapter 7 he says he looked for Henrietta and Erik so long and so hard after they drowned that "something in me stayed open", and he has seen every ghost since except his own. I invented this; the spec only asked that he answer the question there.
 - **Suggested:** keep.
 - **If you choose differently:** give me the reason you want and I rewrite those four lines (`henrikAnswer`). If you would rather it stay a mystery, the spec's request for an answer goes unmet.
 
-**4. The Pocong is sealed in Chapter 6 and let out in Chapter 8** (C6.1, C6.6, C8.14)
+**5. The Pocong is sealed in Chapter 6 and let out in Chapter 8** (C6.1, C6.6, C8.14)
 - **Now:** after his knots are cut he goes into Henrik's pickle jar "the way a tired man lies down", and the jar glows. In Chapter 8, once Pip is whole, Pip opens the jar in his own kitchen, finishes three unfinished things for him, and he walks out through the window. In the old game he was freed at once in Chapter 6 and walked away.
 - **Suggested:** keep. It is what the spec asks for.
 - **If you choose differently:** freeing him in Chapter 6 means no seal in that chapter, no glowing jar on the shelf, no release scene in Chapter 8, and two of Henrik's hand-off lines rewritten.
 
-**5. The three-doors sincerity test in Chapter 2 is cut** (C2.5, C2.4, E4)
+**6. The three-doors sincerity test in Chapter 2 is cut** (C2.5, C2.4, E4)
 - **Now:** the Haldjas fight in Leida's yard is her test of Pip. After the meal the chapter goes straight to Pätu's promise and the offering at the stone.
 - **Suggested:** keep it cut. A second test after the fight, made of three long choices, slowed the chapter.
 - **If you choose differently:** the old text is in the archive and can go back in after the meal, as it was.
 
-**6. Chapter 7 no longer gives away the ending** (C7.2)
+**7. Chapter 7 no longer gives away the ending** (C7.2)
 - **Now:** five lines of Joana's and Beatriz's are cut or shortened, all the ones that say "give the warmth". What is left says only that the dark is not his enemy and that he must not push it away. No new words were written.
 - **Suggested:** keep the cuts.
 - **If you choose differently:** name any of the five (they are quoted in C7.2) and it goes back as it was.
 
-**7. The Chapter 7 card still calls the Boitatá a guardian** (C7.7)
+**8. The Chapter 7 card still calls the Boitatá a guardian** (C7.7)
 - **Now:** the card reads "VII · ALTER DO CHÃO · the fire that guards the forest", and the old line "He has been hunting arsonists for centuries" is kept. The spec makes him evil.
 - **Suggested:** change the subtitle. I would need your words for it, or say "drop it" and the card shows the place alone.
 - **If you choose differently:** kept as it is, the card promises a guardian and the chapter delivers something that only knows how to burn. That may be a contradiction, or a deliberate wrong-footing; it is your call.
 
-**8. Henrik's rule, and how Pip died** (A1, A2, C1.15, C1.16)
+**9. Henrik's rule, and how Pip died** (A1, A2, C1.15, C1.16)
 - **Now:** in Chapter 1 Henrik says: "Taste the world properly, and stand up to what stands between you and each cook, and the door will open." And, asked what happened: "Your heart stopped in your sleep. Nobody knew it was weak. Nobody did this to you."
 - **Suggested:** keep both, and change any wording you like.
 - **If you choose differently:** each is one entry in `DRAFT_TEXT` (`henrikRule`, `henrikCause`).
 
-**9. Pip's parents, mentioned twice before the end** (C1.17, C5.8)
+**10. Pip's parents, mentioned twice before the end** (C1.17, C5.8)
 - **Now:** in the grandparents' cabin there is a second photograph ("Mama and Tata. I was three."). In Chapter 5 Pip says he cannot hear his parents' voices, and Henrik answers that one day they will find the dish that remembers them.
 - **Suggested:** keep. "Mama and Tata" and "three" are my choices (the story bible says 3 to 4).
 - **If you choose differently:** tell me what Pip calls them and how old he was. Two short passages change.
 
-**10. Whose parents are Babcia and Dziadek?** (E11)
+**11. Whose parents are Babcia and Dziadek?** (E11)
 - **Now:** in Babcia's memory of the table the game keeps the old game's line "Her son alive, across from her", so they are Pip's father's parents. The older character sheet at the repo root says Babcia is "Pip's mother's mother" and Dziadek "Pip's mother's father".
 - **Suggested:** go with the game's line, which is the older of the two, and let me correct the two sheet lines.
 - **If you choose differently:** if they are his mother's parents, one word changes in the game ("son" to "daughter").
 
-**11. Henrik's dates** (A4, C4.1, C6.11, C7.9)
+**12. Henrik's dates** (A4, C4.1, C6.11, C7.9)
 - **Now:** Henrietta and Erik drowned together 31 years ago, in July. Erik was 11. Henrik went to sea the next spring and has cooked on ships for 30 years. Two of his Chapter 4 lines changed to fit: "thirty-one years now" (was "eleven") and "I had a—" (was "we had a—").
 - **Suggested:** keep. The old game gave four different counts.
 - **If you choose differently:** give me the numbers; five lines carry them.
 
-**12. Henrik teaches the chant** (C4.9)
+**13. Henrik teaches the chant** (C4.9)
 - **Now:** at the end of Chapter 4, after the Karakoncolos froze Pätu, Henrik sets a jam jar on the counter and teaches Pip the four words; the player tries the chant once on the jar. About ten new lines, all mine.
 - **Suggested:** keep, and reword freely.
 - **If you choose differently:** the spec fixes the place (the midpoint) but not the words; any of them can change.
 
-**13. The pan, and where the three containers come from** (C2.1, A11, C5.5)
+**14. The pan, and where the three containers come from** (C2.1, A11, C5.5)
 - **Now:** Henrik borrowed Leida's pan nine winters ago, which is why it is on the ship and why he sends Pip ashore with it. All three seal containers are Henrik's: the jam jar, the pickle jar, the oil bottle with the cork.
 - **Suggested:** keep. In each of Chapters 5 to 7 the fight comes before that chapter's cook, so the cook's kitchen cannot supply the container, as the spec first imagined.
 - **If you choose differently:** give me another reason for the pan, or other containers found on the ship; Henrik's hand-off lines name each one.
 
-**14. How Pip comes to take the last bite** (C8.8)
+**15. How Pip comes to take the last bite** (C8.8)
 - **Now:** Henrik tries a pierogi first, as in the old game ("Babcia would be proud."). Then, new: "And the last one is yours, Pip." He holds out the fork, and Pip, who has not held a fork since Bergen, holds this one.
 - **Suggested:** keep.
 - **If you choose differently:** if only Pip should eat, Henrik's bite and his line go, and with them the proof that Pip taught him the fold.
 
-**15. The Shadow's corrected lines** (A3, C8.1, C8.2, C8.5, C8.6)
+**16. The Shadow's corrected lines** (A3, C8.1, C8.2, C8.5, C8.6)
 - **Now:** "There is no chef-memory for a heart that stops in the night" replaces "for being murdered". Pip is "eleven years old" twice. Three riddle answers and two of the Shadow's throws were reworded where they misdescribed earlier chapters.
 - **Suggested:** keep. The spec listed each of these as a slip; the new wording is mine.
 - **If you choose differently:** each is one line; the old and new are side by side in C8.1 to C8.6.
 
 ### Best answered while you play (`PLAYTEST.md`)
 
-**16. The eight fights** (C1.1–C1.7, C2.7–C2.10, C3.2–C3.5, C4.2–C4.7, C5.3–C5.7, C6.4, C6.7, C7.4–C7.8, C8.9)
+**17. The eight fights** (C1.1–C1.7, C2.7–C2.10, C3.2–C3.5, C4.2–C4.7, C5.3–C5.7, C6.4, C6.7, C7.4–C7.8, C8.9)
 - **Now:** every trick, phase and tell is my invention, built from the one line the spec gave each creature. Each creature is seen once before its fight.
 - **Suggested:** play them before ruling. The playtest sheet says where each one is and what to try.
 - **If you choose differently:** a fight you do not like is reworked on its own, as its own issue. The rest of its chapter stands.
 
-**17. The rules of play** (A5–A10, A13–A15, C1.5, C1.6)
-- **Now:** ↑ slips into a thing that glows cold, Space does its trick, ↓ slips out. A hit takes 25 of 100. A struck object throws Pip out unhurt. Gentle mode drops the last phase and slows the tells. Dark rooms are 65% dark. Pätu follows Pip from Chapter 2 on. Chapter cards show "Notebook · N of 8".
+**18. The rules of play** (A5–A10, A13–A16, C1.5, C1.6)
+- **Now:** ↑ slips into a thing that glows cold, Space does its trick, ↓ slips out. A hit takes 25 of 100. A struck object throws Pip out unhurt. Gentle mode drops the last phase and slows the tells. Dark rooms are 65% dark. Pätu follows Pip from Chapter 2 on. Chapter cards show "Notebook · N of 8". On a phone the line of hint words under the picture is hidden, as it was in the old game; the player sees an arrow on the picture when a key is wanted, but not the words.
 - **Suggested:** keep, and judge by feel.
 - **If you choose differently:** each is one number or one line in the engine.
 
-**18. Long scenes are broken into short runs** (C1.12, C3.9, C4.13, C5.1, C6.9, C7.9, C7.10, C8.13, C8.20)
+**19. Long scenes are broken into short runs** (C1.12, C3.9, C4.13, C5.1, C6.9, C7.9, C7.10, C8.13, C8.20)
 - **Now:** never more than four lines before the player does something. Long scenes (Henrik's kitchen, Iris, Erik's birthday, the bottom of the well) stop every few lines and ask for a key: "↓ take a bite", "↑ stay with her", and so on. No line was reworded to do this.
 - **Suggested:** keep, and note any place where a key press feels wrong for the moment.
 - **If you choose differently:** a prompt can be moved, renamed or removed one at a time. Removing many breaks the four-line rule.
 
-**19. The route through each chapter** (C1.4, C1.13, C2.2, C2.3, C2.6, C3.6–C3.8, C4.8, C5.10, C6.8, C6.10, C7.11)
+**20. The route through each chapter** (C1.4, C1.13, C2.2, C2.3, C2.6, C3.6–C3.8, C4.8, C5.10, C6.8, C6.10, C7.11)
 - **Now:** each chapter is one walk from the ship to the cook with the fight on the way. Some old rooms moved or merged (Edie's shop is on Bevois Valley, Chapter 4 starts in the alley, Chapter 2 ends at the cottage door).
 - **Suggested:** keep, and note anywhere you felt lost or made to walk too far.
 - **If you choose differently:** rooms can be reordered, but each change is a rebuild of that stretch.
 
-**20. Old lines that are no longer shown, or were reworded** (C2.4, C3.4, C4.4, C4.6, C5.2, C5.6, C6.2, C6.3, C6.16, C7.3, C7.6, C8.3, C8.11, C8.12, C8.15)
+**21. Old lines that are no longer shown, or were reworded** (C2.4, C3.4, C4.4, C4.6, C5.2, C5.6, C6.2, C6.3, C6.16, C7.3, C7.6, C8.3, C8.11, C8.12, C8.15)
 - **Now:** lines that belonged to a puzzle the fight replaced are gone; walking instructions became key hints; a few lines lost a design label ("from Ch3", "the screen").
 - **Suggested:** accept, unless you miss one.
 - **If you choose differently:** name the line; each row quotes what was dropped.
 
-**21. Riddle answers are no longer always first** (C6.5, C8.10)
+**22. Riddle answers are no longer always first** (C6.5, C8.10)
 - **Now:** in the old game the true answer was always the top choice. Now its place varies.
 - **Suggested:** keep.
 - **If you choose differently:** one number per question puts it back.
 
-**22. Henrik's seven hand-off lines** (C2.1, C3.10, C4.10, C5.11, C6.12, C7.12, C8.17)
+**23. Henrik's seven hand-off lines** (C2.1, C3.10, C4.10, C5.11, C6.12, C7.12, C8.17)
 - **Now:** every chapter card from II on is followed by two to four new lines from Henrik: the port, the cook, what to take, and the count ("Three tastes of eight").
 - **Suggested:** read them as they come up in play, and reword freely.
 - **If you choose differently:** each is one entry (`handoff`) per chapter.
 
-**23. Who notices Pip** (C2.11, C3.15, C4.11, C5.9, C6.9, C7.10)
+**24. Who notices Pip** (C2.11, C3.15, C4.11, C5.9, C6.9, C7.10)
 - **Now:** only Leida got a new line ("And I can see you, child. The women of this house always could."). For the others an old line already does it. Johannes cannot see Pip at all, as before.
 - **Suggested:** keep.
 - **If you choose differently:** a half-line can be added for any cook.
 
-**24. Twenty-one new treats** (C2.12, C3.11, C4.12, C5.12, C6.13, C7.13, C8.19)
+**25. Twenty-one new treats** (C2.12, C3.11, C4.12, C5.12, C6.13, C7.13, C8.19)
 - **Now:** three per chapter from Chapter 2 on, each an ordinary sweet of its port (kohuke, a stick of rock, lokum, koeksister, klepon, brigadeiro, pączek and so on). None is a brand.
 - **Suggested:** keep, and swap any you know a better one for.
 - **If you choose differently:** a treat is a name, a one-line note and a small drawing.
 
-**25. The small new texts** (C1.7, C1.18–C1.20, C2.13–C2.15, C3.12–C3.14, C4.14–C4.15, C5.13–C5.14, C6.14–C6.15, C7.14–C7.15, C8.18, C8.21, C8.22)
+**26. The small new texts** (C1.7, C1.18–C1.20, C2.13–C2.15, C3.12–C3.14, C4.14–C4.15, C5.13–C5.14, C6.14–C6.15, C7.14–C7.15, C8.18, C8.21, C8.22)
 - **Now:** about 150 short lines: what Pip says at a blocked way, what the narrator says about things in each room, the notebook's dish names and memory lines, and the credits' "Cook what Pip tasted."
 - **Suggested:** read them as you play and mark the ones that sound wrong.
 - **If you choose differently:** each is one entry in `DRAFT_TEXT`, under the key its row gives.
 
-**26. Chapter 1: your playscript, and the opening** (C1.8–C1.11, C1.14, C1.21–C1.25, C2.16)
+**27. Chapter 1: your playscript, and the opening** (C1.8–C1.11, C1.14, C1.21–C1.25, C2.16)
 - **Now:** one word of yours is changed (Tallinn to Käsmu). A typo is kept as written ("You cart is blocking the stairs"). One line is not built ("Henrik stands quietly on the deck…"). The deck is not a dead end. The old departure cinematic is replaced by four seconds of the ship at sea. The Chapter 1 cinematic pictures still show the old kitchen.
 - **Suggested:** fix the typo ("Your"); leave the rest until you have seen it.
 - **If you choose differently:** each is small on its own; the cinematic pictures would be a repainting pass.
 
 ### Housekeeping
 
-**27. Older docs that still disagree with the spec** (E1, E2, E5, E8)
+**28. Older docs that still disagree with the spec** (E1, E2, E5, E8)
 - **Now:** some still-current docs say Pip is "10–12", call the Chapter 2 port Tallinn, or describe a creature as it was before the rebuild. They are listed in section E and I changed none of them.
 - **Suggested:** say "bring the docs into line" and I change those lines to match the spec, and nothing else.
 - **If you choose differently:** left alone, they stay as traps for the next reader. The outline's file name (`ch02-tallinn-outline.md`) would stay too unless you want it renamed.
 
-**28. Your Chapter 1 playscript still has the retired first names once** (E6)
+**29. Your Chapter 1 playscript still has the retired first names once** (E6)
 - **Now:** in one stage direction the player never sees, in the .docx and in its text copy.
 - **Suggested:** leave it; nothing in the game reads it.
 - **If you choose differently:** you change the .docx and I make the text copy again, or tell me to change only the copy.
 
-**29. Two different files are both called `08-character-reference-sheets.md`** (E7)
+**30. Two different files are both called `08-character-reference-sheets.md`** (E7)
 - **Now:** one at the repo root, one in `design-docs/`. They overlap and disagree.
 - **Suggested:** make the one in `design-docs/` the real one and mark the root one superseded.
 - **If you choose differently:** tell me which wins, or that you want them merged.
 
-**30. The music licence files are not in the repo** (B1)
+**31. The music licence files are not in the repo** (B1)
 - **Now:** five PDFs sit in `game/assets/Licenses/` on this Mac only. The repo is public, so committing them would publish them.
 - **Suggested:** keep them out, and keep your own copy somewhere safe.
 - **If you choose differently:** say "commit the licences".
 
-**31. The old build tools** (B2)
+**32. The old build tools** (B2)
 - **Now:** `build.js` and two Node tools from the old game are still in the repo. They cannot run here and do nothing to the new game.
 - **Suggested:** leave them for now.
 - **If you choose differently:** say "retire them" and they move to the archive.
@@ -200,6 +205,7 @@ Last updated 29 Nov 2026. Sprint 54, issues #148 and #149.
 | A13 | Notebook count on chapter cards | "Notebook · N of 8", counting meals eaten so far | The plan asks for the count; the wording is mine |
 | A14 | The four-line count and chapter cards | A chapter card is a break: the count of lines starts again when it appears, so Henrik's hand-off (up to three lines) can follow a chapter's last scene | The rule says "before the player moves or chooses"; a card is neither, but it is a full stop |
 | A15 | Pätu after Chapter 2 | She walks a few steps behind Pip in every room from then on, and stays out of fights unless a fight calls her in | The bible has her come aboard; the old game drew her only in some rooms |
+| A16 | Hint words on a phone | Hidden. The old game's style sheet hides the hint line on phones ("too small to read, redundant on touch") and that was carried over. So a phone player never sees "↑ slip inside", "space: swing · ↓ slip out" or "↓ take a bite" in words; they see the wanted arrow drawn on the picture, and the cold glow on things | Found while writing the playtest sheet (29 Nov 2026). Showing the words on phones would change the game's look there, so it is listed, not done. The playtest sheet asks Julia to note where it left her unsure |
 
 ## B. Not done, and why
 
@@ -479,4 +485,5 @@ Docs that open with a SUPERSEDED or PARTLY SUPERSEDED banner are not gone throug
 | E9 | `CLAUDE.md` said Node is on this Mac | It is not. **I did correct this one line** while bringing `CLAUDE.md` up to date, and say so here because it is your rules file: the list of tools no longer names `node`, and a note says to use the built-in `jsc` |
 | E10 | `recipes.md` | It pointed at a marker (`@@RECIPE-URLS@@`) the rebuilt game does not have; I changed that pointer to "search for `const RECIPE_URLS`". Its mentions of the old R16 and R18 release gates are left as they were |
 | E11 | Whose parents Babcia and Dziadek are | The game (the old game's line, kept): Babcia remembers "Her son alive, across from her" (`babciaTable`). The root `08-character-reference-sheets.md`, lines 149 and 180: "Pip's mother's mother", "Pip's mother's father" |
+| E12 | The spec's checklist: "the jars sit on the Cabin 646 shelf" | They are drawn there (`ch1_cabin`, the `cabin-shelf` prop), but no room after Chapter 1 leads to the cabin, so a player never sees them there. In play they are on Henrik's counter (`g5Jar`, `g6Jar`, `g7Jar`) and in the notebook |
 

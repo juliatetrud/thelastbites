@@ -1,0 +1,96 @@
+# Playtest sheet
+
+**Play here:** https://juliatetrud.github.io/thelastbites/ · once on a desktop, once on your phone · a fresh save each time (title → **Start over**, or **Play** if there is no save).
+
+Nobody has seen or heard this game yet. A robot has walked it from title to credits, so it should not get stuck. Everything a person has to judge is yours. Write what you notice under each chapter; one word is plenty.
+
+## Before you start
+
+| | Desktop | Phone |
+|---|---|---|
+| Move · float | ← → (or A D) · hold Space | ◀ ▶ · hold ● |
+| Look at a thing · take a treat | ↑ · ↓ | ▲ · ▼ |
+| Slip into a thing that glows cold · do its trick · slip out | ↑ · Space · ↓ | ▲ · ● · ▼ |
+| Next line of text | Space, Enter or a click | tap the picture, or ● |
+| Pause · notebook | Esc or P · Tab | ⏸ · ☰ |
+
+- **Gentle mode** is in the pause menu, second line. It drops each fight's last phase and slows every warning. Switch it on for one fight you found hard, and say whether it was enough.
+- **To lose on purpose:** a hit costs a quarter of the meter, so get hit four times. Pip should fade and be back at the start of the fight in under two seconds, with no text and nothing lost. Do this once in every fight. Each chapter below says the easiest way.
+- **Reload on purpose, twice:** once in the middle of a conversation and once in the middle of a fight, reload the page and choose **Continue**. You should be back in the same room, just before that scene or at the start of that fight, with nothing skipped and nothing lost.
+- **On the phone** the line of words under the picture is hidden. You get an arrow on the picture when the game wants a key, but not the words. Note every place that left you unsure what to press.
+
+## In every chapter, the things only you can judge
+
+- [ ] **Look:** does each room read at a glance? Anything floating, cut off, too dark, or text too small?
+- [ ] **Pacing:** a walk too long, a scene too wordy, a key press that breaks the mood?
+- [ ] **The fight:** can you see and hear each attack coming? Is it fair? Too easy, too hard? Is it clear what to slip into?
+- [ ] **Sound:** quiet on the walk, a monster tune in the fight, the cooks' tune at the meal? A sound on every warning and hit?
+- [ ] **Touch (phone):** can your thumbs reach everything? Do the buttons cover anything? Does holding ● to float while pressing ◀ ▶ work?
+- [ ] **Three feelings:** one moment that scared, one that amused, one that warmed.
+
+## Chapter by chapter
+
+**I · Bergen, aboard the ship.** Hallway → the cabins → the dark corridor → Henrik's kitchen → the deck.
+**Fight:** the mother spider, on the stair landing below the dark corridor (mend the lights at the fallen lamp first, then "Go down."). Float up, slip into a hanging lamp, swing it when two of her silk lines are near. Three knots a round.
+**Lose on purpose:** stay on the floor when she rears up and taps twice.
+**Also:** the card moves on by itself after four seconds · four treats · the notebook says 1 of 8 at the end.
+Notes: ______________________________________________________________
+______________________________________________________________________
+
+**II · Käsmu.** Lower deck (the pan is in the locker that rattles) → the village → Leida's yard → her cottage.
+**Fight:** the Haldjas, in Leida's yard. Light the three lanterns, then stoke the hearth three times, then ring the pan three times while she is still.
+**Lose on purpose:** stand in the path of her sweep (the dotted line), or on a patch of ground that glows.
+**Also:** Pätu walks with you from the end of this chapter on.
+Notes: ______________________________________________________________
+______________________________________________________________________
+
+**III · Southampton.** Lower deck → the docks → Dock Gate 4 → Bevois Valley (wine from Edie, then the lit house) → the kitchen → back down the street.
+**Fight:** the Black Shuck, at Dock Gate 4. Give him something to chase while he is watching: the buoy on the crane (float up to it), then a barrel, then a stick.
+**Lose on purpose:** stand on the shadow that shows where he will land.
+**Also:** take the matches from the newsstand before you leave · the dedication reads "In memory of Sandy Duncan and his wife Caitlin and children Robert, Archie, Max, Gus, and Bibi."
+Notes: ______________________________________________________________
+______________________________________________________________________
+
+**IV · Istanbul.** The cat alley → the square with the fountain → Muhittin's kitchen → Henrik's kitchen.
+**Fight:** the Karakoncolos, in the square. Slip into the candle on the fountain's rim. Press Space as he breathes in, to cup the flame. Later he fakes a breath first. At the end, flare the candle when two pale eyes show in the dark.
+**Lose on purpose:** stay on the ground when he sends the cold along the cobbles.
+**Also:** Henrik teaches the chant at the end. Press one wrong arrow on purpose; it should simply start again.
+Notes: ______________________________________________________________
+______________________________________________________________________
+
+**V · Saldanha Bay.** The hold → the storage room (Iris; press ↑ at her to hear more) → ashore → Johannes's yard → Henrik's kitchen.
+**Fight:** the Mamlambo, in the storage room, a few steps after Iris has gone. Float up beside the porthole where its eye is, slip into the iron cover, slam it. Later, crates slide along the floor: float over them.
+**Lose on purpose:** stand on the floor under the porthole where the eye is.
+**Also:** the first seal: ↑ when asked, look through its eye, then the arrows. The jam jar goes dark · Johannes cannot see you; Pätu carries the bag.
+Notes: ______________________________________________________________
+______________________________________________________________________
+
+**VI · Kolonodale.** Lower deck → the banana grove → the town → Tirta's warung → Henrik's kitchen.
+**Fight:** the Pocong, in the grove. Float up, slip into a bamboo chime near him, shake it between his hops. Answer his riddle with the true memory, then ↓ to cut a knot. Three knots.
+**Lose on purpose:** stand on the patch of smoke that shows where he will land.
+**Also:** a wrong riddle answer should cost only another try · after the seal the pickle jar glows.
+Notes: ______________________________________________________________
+______________________________________________________________________
+
+**VII · Alter do Chão.** Lower deck → the dock → the forest path → the house on stilts → Henrik's kitchen.
+**Fight:** the Boitatá, on the dock. Float up, slip into the bucket above a fire, tip it. Three fires. Then tip a bucket so the water is falling as his head passes under it; the bucket hums when it would count.
+**Lose on purpose:** stand in a fire, or stay on the planks when a flame runs along them.
+**Also:** the seal: the oil bottle stays dark · Erik's birthday · Henrik answers "how can you see me?".
+Notes: ______________________________________________________________
+______________________________________________________________________
+
+**VIII · Greenpoint.** The street → the red door → the hallway → Pip's kitchen → Babcia and Dziadek's, two blocks along → back home.
+**Fight:** the Shadow, in Pip's kitchen. It lashes low (float over) or high (stay down). When a dark memory drifts at you, press ↑ and choose the warm memory that answers it. Then seven things it says about Pip: choose the true answer each time.
+**Lose on purpose:** when a dark memory drifts at you, do not press ↑; let it hit until Pip fades. Wrong answers should cost nothing.
+**Also:** the pickle jar is opened and the Pocong goes free · Pip takes the last bite · the line is exactly "Mmmm. That was a perfect last bite." · a short epilogue follows · the credits list eight recipes (the links are placeholders until you send the addresses) · back at the title there is **Play**, not Continue.
+Notes: ______________________________________________________________
+______________________________________________________________________
+
+## When you have finished
+
+- [ ] Could someone who has read none of the notes say what Pip is trying to do, how he died, why Henrik can see him, what happened to his parents, and what the title means?
+- [ ] Which fight was the best, and which the worst?
+- [ ] On the phone, did the music stop when it should? (An iPhone fix is in and has never been tried on one.)
+- [ ] Then open `design-docs/RULINGS.md`. The open questions are at the top, most important first.
+
+Anything that looks broken: tell me the chapter, the room and what you pressed. If a dark red bar appears that starts "Game error:", copy that line.

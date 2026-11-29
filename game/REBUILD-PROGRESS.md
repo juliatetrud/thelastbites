@@ -43,7 +43,7 @@ win every fight. **Protect:** the spider's look, the foreshadow, the tells, all 
 | B5 | The mirror cinematic redone | **Done** |
 | B6 | The other Chapter 1 cinematics | **Done** |
 | B7 | Before and after pictures and a contact sheet in `tools/shots/review-ch1/` | **Done** |
-| C | The same pass for Chapters 2 to 8, one commit each, contact sheet in `tools/shots/review-chN/` | **Next: Chapter 7.** Done so far: Chapters 2, 3, 4, 5, 6 |
+| C | The same pass for Chapters 2 to 8, one commit each, contact sheet in `tools/shots/review-chN/` | **Next: Chapter 8.** Done so far: Chapters 2, 3, 4, 5, 6, 7 |
 
 ### Part C: the pass for one chapter (do these in order, then commit)
 1. Write `tools/shots/review-chN.js` (copy `review-ch1.js`: every room with `view()`, every scene that holds a picture with
@@ -86,6 +86,12 @@ win every fight. **Protect:** the spider's look, the foreshadow, the tells, all 
   `live` stops drawing those two once they are toys). New painters `kitCoconuts, kitFishLine, kitHen, kitSandals,
   kitBananaHand, kitLemper`. `ch6_meal` restaged; stage `mem6_yard` (w 720; people drawn in `live` behind the table, clipped
   at its top; the scene pans with `S.timed`, moving `CAM.lock` and `VIEW.x` together). Review: `tools/shots/review-ch6/`.
+
+- **Chapter 7.** Rooms dressed; 9 new lines; 10 toys (the dock's two after the fight; its planks left clear). Forest has a
+  `live` now (leaf-cutter ants). `ch7_meal` restaged on stage `mem7_chain` (w 960, five kitchens; `chainPan(i, sec)` is a
+  scene step that moves `CAM.lock` and `VIEW.x` to kitchen i). `ch7_gift` restaged on stage `mem7_birthday`
+  (`drawPapaLeaning`, a large figure drawn in `live`; `MEM7.tear`), and its last two lines play back in the galley.
+  Review: `tools/shots/review-ch7/`.
 
 ### Part B: what was done in Chapter 1
 - Rooms: 15 new things to look at, 15 toys, new dressing in all seven rooms (RULINGS C1.27, C1.28).

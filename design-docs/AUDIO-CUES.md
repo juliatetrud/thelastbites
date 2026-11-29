@@ -354,11 +354,11 @@ A scene with "no change" plays under whatever the room or an earlier scene set. 
 | `ch7_arrival` | `ch7_house` | no change | — | — |
 | `ch7_two_things` | `ch7_house` | no change | — | — |
 | `ch7_cook` | `ch7_house` | → chefs.mp3 (`M-ch7_cook`) | — | — |
-| `ch7_meal` | `ch7_house` | no change | dishView foodMoqueca; drawMoquecaChainCinematic | `S-eat` |
+| `ch7_meal` | `ch7_house` | no change | dishView foodMoqueca | `S-eat` |
 | `ch7_after_taste` | `ch7_house` | no change | — | — |
 | `ch7_departure` | `ch7_house` | no change | — | — |
 | `ch7_erik` | `ch7_galley` | no change | — | — |
-| `ch7_gift` | `ch7_galley` | no change | drawErikBirthdayMemoryCinematic | — |
+| `ch7_gift` | `ch7_galley` | no change | — | — |
 | `ch7_erik_talk` | `ch7_galley` | no change | — | — |
 
 ### Chapter 8

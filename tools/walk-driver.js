@@ -13,7 +13,7 @@
    meal is not in the notebook; a retry slower than two seconds; a save that does not resume. */
 
 const DT = 1 / 30;
-const WALK_DENSE = 6;                                      // Sprint 55: the chapters whose rooms have had the denser pass. Raise it as each chapter is done
+const WALK_DENSE = 7;                                      // Sprint 55: the chapters whose rooms have had the denser pass. Raise it as each chapter is done
 const WALK = { frames: 0, edges: {}, rooms: {}, epoch: {}, doors: {}, looked: 0, taken: 0, wayOut: 0, held: 0, requit: {}, toyed: {}, possessed: 0, retries: 0, seals: 0, saves: 0, notes: [], gentle: false, sinceProgress: 0, sig: '' };
 
 function tick(n) {

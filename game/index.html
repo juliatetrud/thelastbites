@@ -1145,6 +1145,15 @@ const DRAFT_TEXT = {
     /* DRAFT */ treatPisang:    'Pisang goreng — a fried banana fritter, still warm, from Tirta’s table.',
   },
   ch7: {
+    /* DRAFT */ l7Bucket:       ['It fills by a finger a day. Nobody has found where from.'],
+    /* DRAFT */ l7Boots:        ['Toes to the door. Somebody means to leave quickly.'],
+    /* DRAFT */ dk7Cloth:       ['Folded by someone in a hurry to be indoors.'],
+    /* DRAFT */ dk7Rope:        ['Stiff with river. It has dried a thousand times, and never once all the way.'],
+    /* DRAFT */ fpAnts:         ['A green river, going the other way.'],
+    /* DRAFT */ fpOrchid:       ['It flowers one night a year. This is not the night.'],
+    /* DRAFT */ h7Hats:         ['Two hats on one peg. Neither will say whose is underneath.'],
+    /* DRAFT */ g7Shelf:        ['Every label in the same hand. The newest ones lean a little.'],
+    /* DRAFT */ g7Ladles:       ['Still warm from the wash. Henrik has been keeping busy.'],
     /* DRAFT */ handoff:        ['HENRIK| “Alter do Chão. The Amazon. Two women, Joana and Beatriz, cook moqueca in a house on stilts at the edge of the trees.”', 'HENRIK| “Six tastes of eight. Take the oil bottle, the one with the cork. I hope you will not need it.”', 'HENRIK| “And Pip. Today is a hard day for me. If I am short with you later, it is not you.”'],
     /* DRAFT */ dish:           'Joana and Beatriz’s Bahian moqueca',
     /* DRAFT */ memory:         'One clay pot in many kitchens: a coast, a neighbour’s door, a war, a feast. The same arm, the same pour.',
@@ -14413,6 +14422,13 @@ room({
     for (let i = 0; i < 30; i++) rect(g, Math.floor(r() * 700), 150 + Math.floor(r() * 26), 2 + Math.floor(r() * 4), 1, ca(C.bananaDeep, 0.6));   // something green is getting in at the seams
     kitCrate(g, 200, FLOOR_Y, 30, 24); kitTrolley(g, 440, FLOOR_Y);
     rect(g, 664, 56, 56, 124, C.dcIron4); rect(g, 668, 60, 52, 120, C.am0);                                                                     // the gangway door: no light outside at all
+    // Sprint 55: a deck the forest has started on
+    rect(g, 109, 35, 3, 18, C.dcIron3); rect(g, 109, 35, 1, 18, C.dcIronHi);                                                                    // a drop pipe, with a valve on the end of it
+    for (const [x, n] of [[560, 26], [618, 18], [36, 22], [330, 12]]) for (let i = 0; i < n; i++) { const vx = x + Math.round(Math.sin(i * 0.5) * 2); px(g, vx, 36 + i * 3, C.bananaDeep); if (i % 4 === 1) rect(g, vx + 1, 36 + i * 3, 3, 2, C.banana); }   // creepers, down from the pipe run
+    kitBucket(g, 540, FLOOR_Y); for (let y = 40; y < 160; y += 9) px(g, 540, y, ca(C.dcGlass, 0.5));                                             // a bucket, and what it is under
+    kitBoots(g, 636, FLOOR_Y); kitCoil(g, 100, FLOOR_Y); kitHooks(g, 296, 96, [[C.geranium, 16], [C.cloth, 0], [C.sack, 12]]);
+    kitPaper(g, 404, 88, 14, 18, (gg, x, y) => { for (let i = 0; i < 5; i++) rect(gg, x + 2, y + 3 + i * 3, 10 - (i % 3) * 2, 1, C.paperInk); });
+    ['luggage', 'crate', 'post'].forEach((k, i) => nearShape(L.near, 180 + i * 330, k));
     kitFloorFade(g, 0, 720);
     for (let x = 120; x < L.near.canvas.width; x += 430) { rect(L.near, x, 244, 64, 26, C.dcDark); rect(L.near, x, 244, 64, 1, C.dcIron1); }
   },
@@ -14432,7 +14448,10 @@ room({
     { id: 'l7-porthole', x: 380, y: 62, text: D7.l7Porthole },
     { id: 'l7-seam', x: 320, y: 160, text: D7.l7Seam },
     { id: 'l7-trolley', x: 440, y: 138, text: D7.l7Trolley },
+    { id: 'l7-bucket', x: 540, y: 164, text: D7.l7Bucket },
+    { id: 'l7-boots', x: 636, y: 168, text: D7.l7Boots },
   ],
+  possess: [toy('valve', 'l7-valve', 110, 56, { reach: 26 }), toy('crate', 'l7-box', 582, FLOOR_Y - 10, { w: 26, h: 20, reach: 22 })],
   treats: [{ id: 'brigadeiro', x: 214, y: FLOOR_Y - 31, name: 'Brigadeiro', note: D7.treatBrig, kind: 'twist', a: C.kotletDeep, b: C.paper }],
   triggers: [{ scene: 'ch7_opening', x0: 0, x1: 720 }],
 });
@@ -14472,11 +14491,19 @@ room({
     rect(g, 226, FLOOR_Y - 5, 30, 5, C.dcIron0); rect(g, 226, FLOOR_Y - 5, 30, 1, C.dcIron2);                                                                             // a tarred plank
     rect(g, 336, FLOOR_Y - 9, 30, 9, C.cloth); rect(g, 336, FLOOR_Y - 9, 30, 1, C.pipBody); rect(g, 344, FLOOR_Y - 12, 14, 3, C.cloth);                                     // a heap of sailcloth
     rect(g, 424, FLOOR_Y - 26, 9, 26, C.am2); rect(g, 422, FLOOR_Y - 28, 13, 3, C.am3);                                                                                    // a piling, for a cat
+    // Sprint 55: a working dock, shut for the night. The planks stay clear: that is where the fight is
+    for (const x of BT.spots) { rect(g, x - 2, 21, 5, 4, C.dcIron3); px(g, x, 22, C.dcIronHi); }                                                                          // a block for each bucket's rope
+    for (let x = 384; x <= 432; x += 6) rect(g, x, 21, 1, 48 - Math.round(Math.abs(x - 408) * 0.6), C.rope); for (let y = 27; y < 60; y += 6) rect(g, 384, y, 49, 1, ca(C.rope, 0.7)); for (const x of [390, 408, 426]) kitDisc(g, x, 23, 2, C.geranium);   // a net, hung from the beam to dry
+    rect(g, 446, 58, 8, 2, C.dcIron3); rect(g, 184, 21, 3, 3, C.dcIron3);                                                                                                 // a bracket for the lamp; the eye the hoist's hook hangs from
+    kitCrate(g, 2, FLOOR_Y, 22, 16); kitCrate(g, 4, FLOOR_Y - 16, 18, 12); rect(g, 462, FLOOR_Y, 2, 60, C.dcIron3); rect(g, 474, FLOOR_Y, 2, 60, C.dcIron3); for (let y = FLOOR_Y + 8; y < FLOOR_Y + 60; y += 10) rect(g, 462, y, 14, 2, C.dcIron3);   // fish boxes; a ladder down to the water
+    for (const x of [70, 250, 400]) { rect(g, x, FLOOR_Y - 3, 8, 3, C.dcIron3); rect(g, x + 2, FLOOR_Y - 5, 4, 2, C.dcIron3); }                                             // cleats
+    for (const x of [60, 200, 330]) { rect(d, x + 31, FLOOR_Y - 60, 8, 5, C.am2); for (let y = FLOOR_Y - 8; y < FLOOR_Y; y += 3) rect(d, x + 8, y, 54, 1, ca(C.am3, 0.4)); }   // the boats' lamps, out; their shapes in the water
     kitFloorFade(g, 0, 480);
   },
   light: { dark: 0.62, aura: 72, lights: () => [] },
   live(camX, t) {
     if (!F.on) for (const x of BT.spots) drawBucket(Math.round(x - camX), BT.bucketY, false);
+    if (F.on || !G.done['fight-boitata']) { PROP_ART.lantern({ y: 68, lit: false }, Math.round(450 - camX), t); PROP_ART.rope({ y: 64, hookY: 24, ang: 0, body: C.dcIron3 }, Math.round(185 - camX)); }   // toys once it is sealed; until then, furniture
     if (!G.done['fight-boitata']) drawPatuAt(428 - camX, FLOOR_Y - 28, t, -1);                                                                                           // Pätu, up on the piling, out of it
     if (G.flags.match && !F.on && !G.done['fight-boitata']) drawFlame(Math.round(pip.x - camX) + 9, Math.round(pip.y - pip.float.altitude) - 22, flick(t, 1));
   },
@@ -14484,7 +14511,10 @@ room({
     { id: 'dk7-boats', x: 90, y: 136, text: D7.dk7Boats },
     { id: 'dk7-hoist', x: 43, y: 60, text: D7.dk7Hoist },
     { id: 'dk7-water', x: 300, y: 172, text: () => (G.done['fight-boitata'] ? D7.dk7WaterAfter : D7.dk7Water) },
+    { id: 'dk7-cloth', x: 351, y: 166, text: D7.dk7Cloth },
+    { id: 'dk7-rope', x: 120, y: 170, text: D7.dk7Rope },
   ],
+  possess: [toy('lantern', 'dk7-lamp', 450, 68, { reach: 24, when: () => !!G.done['fight-boitata'] }), toy('rope', 'dk7-hook', 185, 64, { hookY: 24, body: C.dcIron3, reach: 30, when: () => !!G.done['fight-boitata'] })],
   triggers: [{ scene: 'ch7_dock_in', x0: 0, x1: 480 }, { fight: 'boitata', x0: 84, x1: 480, when: () => !!G.done.ch7_dock_in }],
 });
 scene('ch7_dock_in', function* () {
@@ -14642,13 +14672,23 @@ room({
     rect(g, 880, FLOOR_Y - 112, 28, 54, C.dcWarm); rect(g, 880, FLOOR_Y - 112, 28, 2, C.dcFlameTip);                                                                // the open doorway
     for (let i = 0; i < 8; i++) { rect(g, 866 - i * 8, FLOOR_Y - 54 + i * 7, 34, 2, C.shelfHi); rect(g, 866 - i * 8, FLOOR_Y - 52 + i * 7, 34, 5, C.shelfDark); }    // steps up to it
     softGlowOn(g, 894, FLOOR_Y - 84, 70, C.dcWarm, 0.22);
+    // Sprint 55: a forest with things living in it
+    for (const [x, y] of [[262, 96], [482, 70], [712, 104], [70, 120]]) { rect(g, x, y, 5, 2, C.bananaDeep); px(g, x + 1, y - 2, C.jacaHi); px(g, x + 3, y - 3, C.pipBody); px(g, x + 4, y - 1, C.jacaHi); px(g, x - 1, y + 2, C.banana); px(g, x + 5, y + 3, C.banana); }   // orchids, up the trunks
+    rect(g, 84, 38, 60, 2, C.am2); rect(g, 84, 38, 60, 1, C.am3);                                                                                // a bough, and what hangs from it
+    rect(g, 318, FLOOR_Y - 7, 52, 7, C.am2); rect(g, 318, FLOOR_Y - 7, 52, 1, C.am3); kitDisc(g, 318, FLOOR_Y - 4, 3, C.am3); for (const x of [330, 344, 356]) { rect(g, x, FLOOR_Y - 9, 5, 2, C.aur0); px(g, x + 2, FLOOR_Y - 10, C.aur1); }   // a fallen log, lit by what grows on it
+    for (const x of [120, 300, 520, 660]) { kitEllipse(g, x, FLOOR_Y - 5, 9, 4, C.bananaDeep); kitEllipse(g, x + 8, FLOOR_Y - 8, 7, 3, C.banana); rect(g, x + 3, FLOOR_Y - 14, 1, 10, C.bananaDeep); kitEllipse(g, x + 3, FLOOR_Y - 16, 5, 3, C.banana); }   // big leaves, low down
+    for (let i = 0; i < 5; i++) rect(g, 538 + (i % 2) * 4, FLOOR_Y - 44 + i * 6, 5, 5, i % 2 ? C.geranium : C.dende); rect(g, 541, FLOOR_Y - 50, 1, 50, C.bananaDeep);                       // a heliconia
+    rect(g, 769, FLOOR_Y - 30, 3, 30, C.shelfDark); rect(g, 766, FLOOR_Y - 32, 9, 2, C.shelfWood);                                               // a post at the foot of the steps, for a lamp
+    for (let i = 0; i < 30; i++) { const k = i / 29; px(g, 822 + i * 2, FLOOR_Y - 44 + Math.round(Math.sin(k * Math.PI) * 12), C.twine); px(g, 822 + i * 2, FLOOR_Y - 43 + Math.round(Math.sin(k * Math.PI) * 12), C.sack); }   // a hammock, slung under the house
+    ['plant', 'post', 'plant'].forEach((k, i) => nearShape(L.near, 150 + i * 420, k));
     for (const x of [200, 640, 1100]) outBigTree(L.fore, x, 44, r);
     for (let x = 0; x < L.near.canvas.width; x += 6) rect(L.near, x, 258 - ((x * 13) % 14), 2, 12 + ((x * 13) % 14), C.dcDark);
   },
   onEnter() { actor('capuchin').hidden = !!G.done.ch7_capuchin; },
   light: { dark: 0.5, aura: 72, lights: (camX) => TREES7.map(([x, w]) => [x + w / 2 - camX, FLOOR_Y - 8, 34, 0.5, 0.2]).concat([[894 - camX, FLOOR_Y - 84, 90, 0.85, 0.2], [824 - camX, FLOOR_Y - 96, 40, 0.6, 0.2]]) },
+  live(camX, t) { for (let i = 0; i < 10; i++) { const sx = Math.round(664 + ((t * 9 + i * 9.6) % 96) - camX); px(ctx, sx, FLOOR_Y + 2, C.frameOuter); px(ctx, sx, FLOOR_Y, C.banana); px(ctx, sx + 1, FLOOR_Y - 1, C.bananaHi); } },   // leaf-cutters, crossing the path
   glow(camX, t) {
-    fungiGlow(camX, t, TREES7.map(([x, w]) => x + w / 2));
+    fungiGlow(camX, t, TREES7.map(([x, w]) => x + w / 2)); for (const x of [330, 344, 356]) softGlow(x + 2 - camX, FLOOR_Y - 9, 8, C.aur0, 0.14 + 0.06 * Math.sin(t * 1.3 + x));
     softGlow(894 - camX, FLOOR_Y - 84, 46, C.dcWarm, 0.2);
     for (let i = 0; i < 12; i++) { const x = (i * 83 + Math.sin(t * 0.5 + i) * 20) % 960, y = 60 + (i * 37) % 90 + Math.sin(t * 0.8 + i * 2) * 8; if (Math.sin(t * 1.4 + i * 1.7) > 0.2) px(ctx, Math.round(x - camX), Math.round(y), C.aur1); }   // fireflies
   },
@@ -14658,7 +14698,10 @@ room({
     { id: 'fp-liana', x: 380, y: 60, text: D7.fpLiana },
     { id: 'fp-fork', x: 590, y: 168, text: D7.fpFork },
     { id: 'fp-house', x: 824, y: 66, text: D7.fpHouse },
+    { id: 'fp-ants', x: 690, y: 174, text: D7.fpAnts },
+    { id: 'fp-orchid', x: 484, y: 70, text: D7.fpOrchid },
   ],
+  possess: [toy('rope', 'fp-nest', 128, 84, { hookY: 40, body: C.twine, reach: 30 }), toy('lantern', 'fp-lamp', 770, FLOOR_Y - 40, { reach: 24 })],
   treats: [{ id: 'pacoca', x: 716, y: FLOOR_Y - 8, name: 'Paçoca', note: D7.treatPacoca, kind: 'bar', a: C.potato, b: C.paper }],
   triggers: [{ scene: 'ch7_capuchin', x0: 330, x1: 960 }],
 });
@@ -14841,13 +14884,19 @@ room({
     rect(g, 236, FLOOR_Y - 38, 26, 4, C.shelfHi); for (let i = 0; i < 7; i++) { rect(g, 238 + i * 3, FLOOR_Y - 44 - (i % 3), 2, 6 + (i % 3), C.leaf); px(g, 238 + i * 3, FLOOR_Y - 45 - (i % 3), C.dill); }   // cilantro, on a board
     rect(g, 280, FLOOR_Y - 48, 7, 14, C.dende); rect(g, 281, FLOOR_Y - 52, 5, 4, C.dende); rect(g, 281, FLOOR_Y - 54, 5, 2, C.cork); px(g, 281, FLOOR_Y - 46, C.dendeHi);     // the dendê oil
     for (let i = 0; i < 3; i++) kitDisc(g, 300 + i * 7, FLOOR_Y - 37, 3, i % 2 ? C.lime : C.geranium);
-    kitHangingPots(g, 150, 250, 40);
+    kitHangingPots(g, 176, 250, 40); rect(g, 150, 40, 26, 2, C.kRail);
     kitShelf(g, 250, 84, 70); kitJarRow(g, 254, 84, 8, r);
     kitTable(g, 392, FLOOR_Y, 100); kitStool(g, 360, FLOOR_Y); kitStool(g, 426, FLOOR_Y);
     rect(g, 390, FLOOR_Y - 33, 5, 3, C.brassBell);                                                                                                         // the candlestick; the candle itself is drawn live
     for (let i = 0; i < 40; i++) { const k = i / 39; px(g, 336 + i * 3, 50 + Math.round(Math.sin(k * Math.PI) * 26), C.twine); if (i % 3 === 0) px(g, 336 + i * 3, 51 + Math.round(Math.sin(k * Math.PI) * 26), C.geraniumHi); }   // a hammock, slung in the corner
     kitFrame(g, 200, 56, 26, 20, (gg, x, y, w, h) => { rect(gg, x, y, w, h, C.paper); rect(gg, x + 6, y + 6, 6, 12, C.geranium); rect(gg, x + 14, y + 5, 6, 13, C.printSky); px(gg, x + 9, y + 4, C.jSkin); px(gg, x + 17, y + 3, C.jSkin); });   // the two of them, younger
     kitPendantLamp(g, 240, 16);
+    // Sprint 55: a kitchen two people share
+    kitFruitCrate(g, 136, FLOOR_Y, C.lime); kitBoots(g, 52, FLOOR_Y, C.frameOuter); kitRug(g, 346, 448, C.runner, C.runnerEdge, C.runnerMotif);
+    rect(g, 466, FLOOR_Y - 70, 2, 70, C.shelfWood); rect(g, 464, FLOOR_Y - 86, 6, 18, C.shelfHi); rect(g, 464, FLOOR_Y - 86, 1, 18, C.kCopperHi);          // a paddle, in the corner
+    rect(g, 138, 58, 3, 3, C.kRail); kitEllipse(g, 140, 68, 9, 2, C.twine); rect(g, 136, 63, 8, 5, C.sackHi); kitEllipse(g, 140, 63, 9, 2, C.sack); rect(g, 136, 58, 8, 5, C.twine); rect(g, 136, 61, 8, 1, C.geranium);   // two hats, one peg
+    kitPepperString(g, 328, 44, 6); rect(g, 320, FLOOR_Y - 29, 12, 1, C.kRail); kitCup(g, 370, FLOOR_Y - 30); kitCup(g, 414, FLOOR_Y - 30);
+    nearShape(L.near, 300, 'plant'); nearShape(L.near, 430, 'chair');
     softGlowOn(g, 190, FLOOR_Y - 40, 80, C.dcWarm, 0.14); softGlowOn(g, 392, FLOOR_Y - 50, 80, C.dcWarm, 0.10);
     kitFloorFade(g, 0, 480);
     rect(L.near, 0, 248, 90, 22, C.gal0); rect(L.near, 0, 248, 90, 1, C.gal3);
@@ -14869,7 +14918,9 @@ room({
     { id: 'h7-hammock', x: 420, y: 60, text: D7.h7Hammock },
     { id: 'h7-photo', x: 196, y: 50, text: D7.h7Photo },
     { id: 'h7-window', x: 97, y: 42, text: D7.h7Window },
+    { id: 'h7-hats', x: 140, y: 62, text: D7.h7Hats },
   ],
+  possess: [toy('pot', 'h7-pot', 162, 54, { reach: 26 }), toy('cloth', 'h7-towel', 326, FLOOR_Y - 20, { w: 10, h: 16, body: C.paper, reach: 18 })],
   treats: [{ id: 'beijinho', x: 446, y: FLOOR_Y - 36, name: 'Beijinho', note: D7.treatBeij, kind: 'twist', a: C.pipBody, b: C.paper }],
   triggers: [{ scene: 'ch7_arrival', x0: 0, x1: 480 }],
 });
@@ -14896,24 +14947,109 @@ scene('ch7_cook', function* () {                           // cooking, and what 
   G.flags.cooked7 = true;
   setMusic('chefs');   // AUDIO: M-ch7_cook
 });
+/* Chapter 7's meal memory (Sprint 55): one clay pot, five kitchens, side by side like rooms in one long house. A stage.
+   The scene goes along it with the close camera, then pulls back and runs the whole chain. */
+const CHAIN = { bw: 192, pots: [96, 272, 454, 672, 868] };
+function chainPan(i, sec) {                                // a scene step: the close camera and the stage's own camera go to kitchen i together
+  const c0 = CAM.lock, v0 = VIEW.x, cx = i * CHAIN.bw + 96, c1 = clamp(cx - 240, 0, 480);
+  return S.timed(sec, (t) => { const k = easeIO(clamp(t / sec, 0, 1)); CAM.lock = CAM.x = Math.round(c0 + (c1 - c0) * k); VIEW.x = v0 + (cx - v0) * k; });
+}
+stage({ id: 'mem7_chain', w: 960,
+  paint(L) {
+    const g = L.wall, r = mulberry(1907), B = CHAIN.bw, fw = L.far.canvas.width;
+    outSky(L.far, fw, [C.tw0, C.tw1, C.tw2, C.tw3, C.tw4], 40);
+    for (let i = 0; i < 60; i++) px(L.far, Math.floor(r() * fw), Math.floor(r() * 80), i % 4 ? C.jacaHi : C.paper);
+    outSea(L.far, fw, 110, C.tw1, C.tw4);
+    // 1: a kitchen by the sea, generations ago
+    kitInterior(g, 0, B, PAL.shore, { seed: 91, cover: 'paper', floor: 'boards', wear: 0.5 });
+    kitWindow(g, 134, 48, 40, 44, PAL.shore);
+    rect(g, 62, FLOOR_Y - 26, 68, 26, C.m3); rect(g, 62, FLOOR_Y - 26, 68, 2, C.mHi); for (let x = 62; x < 130; x += 17) rect(g, x, FLOOR_Y - 24, 1, 24, C.m1); rect(g, 78, FLOOR_Y - 18, 36, 18, C.frameOuter); rect(g, 82, FLOOR_Y - 8, 28, 4, C.dcWarm); rect(g, 86, FLOOR_Y - 11, 20, 3, C.dende);   // a stone hearth
+    kitFishLine(g, 12, 66, 58); kitAmphora(g, 152, FLOOR_Y); kitAmphora(g, 166, FLOOR_Y); kitBasket(g, 30, FLOOR_Y, C.tinHi); kitNetPile(g, 170, FLOOR_Y - 1);
+    kitShelf(g, 16, 104, 40); rect(g, 24, 90, 7, 14, C.dende); rect(g, 25, 86, 5, 4, C.dende); rect(g, 25, 84, 5, 2, C.cork); px(g, 25, 92, C.dendeHi); rect(g, 38, 96, 10, 8, C.kCopperRim); rect(g, 38, 96, 10, 1, C.kCopperHi);   // the palm oil
+    // 2: a neighbour's door, in a difficult week
+    outGround(g, B, 2 * B, PAL.veld, 93);
+    outOchreWall(g, B + 60, 132, 108, { windows: [[14, 30, true]], door: 74 });
+    rect(g, B + 126, FLOOR_Y - 2, 40, 2, C.ochreHi); kitPot(g, B + 72, FLOOR_Y, 'flower'); kitPot(g, B + 176, FLOOR_Y, 'herb'); kitBoots(g, B + 180, FLOOR_Y - 12, C.frameOuter);
+    for (let i = 0; i < 9; i++) { rect(g, B + 62 + i * 14, FLOOR_Y - 112 - (i % 3), 10, 8, C.leafDark); px(g, B + 66 + i * 14, FLOOR_Y - 114 - (i % 3), i % 2 ? C.geranium : C.jacaHi); }   // something flowering along the roof
+    // 3: a wartime kitchen
+    kitInterior(g, 2 * B, 3 * B, PAL.ship, { seed: 95, cover: 'plate', floor: 'boards', wear: 0.7 });
+    rect(g, 2 * B + 14, 46, 44, 46, C.dcIron4); rect(g, 2 * B + 16, 48, 40, 42, C.frameOuter); for (let i = 0; i < 40; i += 8) px(g, 2 * B + 17 + i, 49, C.dcIron2);   // the window, blacked out
+    rect(g, 2 * B + 56, FLOOR_Y - 30, 30, 30, C.neutralBase); rect(g, 2 * B + 56, FLOOR_Y - 30, 30, 1, C.tin); rect(g, 2 * B + 62, FLOOR_Y - 20, 18, 4, C.dcWarm); rect(g, 2 * B + 82, FLOOR_Y - 90, 3, 60, C.neutralBase);   // a small stove and its pipe
+    kitTable(g, 2 * B + 138, FLOOR_Y, 96); for (let i = 0; i < 12; i++) kitEllipse(g, 2 * B + 98 + (i % 6) * 16, FLOOR_Y - 32 - (i < 6 ? 0 : 4), 5, 2, C.ringWhite);                              // twelve bowls
+    rect(g, 2 * B + 18, FLOOR_Y - 40, 26, 3, C.shelfHi); rect(g, 2 * B + 22, FLOOR_Y - 43, 13, 3, C.tinHi); px(g, 2 * B + 36, FLOOR_Y - 44, C.tinHi); px(g, 2 * B + 36, FLOOR_Y - 41, C.tinHi); px(g, 2 * B + 23, FLOOR_Y - 43, C.frameOuter);   // one fish
+    rect(g, 2 * B + 112, 20, 1, 18, C.frameOuter); kitDisc(g, 2 * B + 112, 40, 2, C.dcWarm);                                                         // a bare bulb
+    kitPaper(g, 2 * B + 150, 70, 12, 16, (gg, x, y) => { for (let i = 0; i < 4; i++) rect(gg, x + 2, y + 3 + i * 3, 8 - (i % 2) * 3, 1, C.paperInk); });
+    // 4: a celebration, outside, in the dark, under hung lights
+    outGround(g, 3 * B, 4 * B, PAL.jungle, 97);
+    outPalm(g, 3 * B + 22, 116); outPalm(g, 3 * B + 168, 104);
+    for (let x = 3 * B + 6; x < 4 * B - 6; x++) { const k = (x - 3 * B) / B, y = 44 + Math.round(Math.sin(k * Math.PI) * 14); px(g, x, y, C.twine); if ((x - 3 * B) % 18 === 9) { kitDisc(g, x, y + 3, 2, [C.dcWarm, C.geranium, C.lime, C.printSky][Math.floor((x - 3 * B) / 18) % 4]); } }
+    kitBench(g, 3 * B + 46, FLOOR_Y); kitBench(g, 3 * B + 150, FLOOR_Y);
+    // 5: a kitchen now
+    kitInterior(g, 4 * B, 5 * B, PAL.galley, { seed: 99, cover: 'panel', floor: 'boards', wear: 0.1 });
+    kitCounter(g, 4 * B + 50, 4 * B + 170, FLOOR_Y);
+    rect(g, 4 * B + 80, FLOOR_Y - 44, 40, 10, C.neutralBase); rect(g, 4 * B + 80, FLOOR_Y - 44, 40, 1, C.tin); rect(g, 4 * B + 88, FLOOR_Y - 37, 24, 3, C.dcWarm);
+    rect(g, 4 * B + 134, FLOOR_Y - 48, 7, 14, C.dende); rect(g, 4 * B + 135, FLOOR_Y - 52, 5, 4, C.dende); rect(g, 4 * B + 135, FLOOR_Y - 54, 5, 2, C.cork); for (let i = 0; i < 3; i++) kitDisc(g, 4 * B + 150 + i * 6, FLOOR_Y - 37, 3, i % 2 ? C.lime : C.geranium);
+    kitShelf(g, 4 * B + 56, 84, 70); kitJarRow(g, 4 * B + 60, 84, 8, r); kitPendantLamp(g, 4 * B + 100, 16); kitWindow(g, 4 * B + 140, 44, 40, 44, PAL.galley);
+    // the posts between them: one long house, many kitchens
+    for (let i = 1; i < 5; i++) { rect(g, i * B - 4, 0, 8, FLOOR_Y, C.shelfDark); rect(g, i * B - 4, 0, 2, FLOOR_Y, C.shelfWood); rect(g, i * B - 6, 20, 12, 4, C.shelfWood); rect(g, i * B - 6, FLOOR_Y - 6, 12, 6, C.shelfWood); }
+    kitFloorFade(g, 0, 960);
+  },
+  light: { dark: 0.2, aura: 0, lights: (camX, t) => CHAIN.pots.map((x, i) => [x - camX, FLOOR_Y - 34, 100, 0.92 * flick(t, i + 2), 0.2]) },
+  live(camX, t) {
+    const X = x => Math.round(x - camX), fl = FLOOR_Y, P = CHAIN.pots;
+    drawClayPot(X(P[0]), fl - 26, t); drawClayPot(X(P[1]), fl - 24, t); drawClayPot(X(P[2]), fl - 30, t); drawClayPot(X(P[4]), fl - 44, t);   // on a hearth, in two hands, on a small stove, on a ring
+    const sx = X(P[3]);                                                                                                                  // and one the size of a child, on an open fire
+    for (let i = 0; i < 6; i++) rect(ctx, sx - 18 + i * 6, fl - 5 - ((Math.floor(t * 9) + i) % 3), 5, 5 + ((Math.floor(t * 9) + i) % 3), i % 2 ? C.dcWarm : C.dende);
+    kitEllipse(ctx, sx, fl - 22, 26, 16, C.ochre); kitEllipse(ctx, sx - 6, fl - 26, 14, 8, C.ochreHi); kitEllipse(ctx, sx + 4, fl - 20, 22, 13, C.ochre);
+    rect(ctx, sx - 27, fl - 38, 54, 5, C.ochreHi); rect(ctx, sx - 23, fl - 37, 46, 2, C.dende); rect(ctx, sx - 27, fl - 38, 54, 1, C.dendeHi);
+    for (let i = 0; i < 6; i++) { const u = (t * 0.4 + i / 6) % 1; px(ctx, sx - 12 + i * 5 + Math.round(Math.sin(u * 6 + i) * 3), Math.round(fl - 42 - u * 26), ca(C.paper, 0.4 * (1 - u))); }
+  },
+  glow(camX, t) {
+    CHAIN.pots.forEach((x, i) => softGlow(x - camX, FLOOR_Y - 30, i === 3 ? 50 : 30, C.dende, 0.2 * flick(t, i + 2)));
+    const a = ctx.globalAlpha; ctx.globalAlpha = a * 0.24; drawMemoryMist(t * 1000); ctx.globalAlpha = a;
+  },
+  actors: [
+    { id: 'c0', x: 124, face: -1, draw: (g, cx, fl, t) => drawMemAdult(g, cx, fl, t, { top: C.paper, hi: C.ringWhite, low: C.m3, long: true, scarf: C.ringWhite, reach: 2 }) },
+    { id: 'c1', x: 252, draw: (g, cx, fl, t) => drawMemAdult(g, cx, fl, t, { top: C.runner, hi: C.runnerEdge, low: C.bCoat, long: true, bun: true, hair: C.boyHair, reach: 0 }) },
+    { id: 'c1b', x: 344, face: -1, draw: (g, cx, fl, t) => drawMemAdult(g, cx, fl, t + 1, { top: C.sack, hi: C.sackHi, low: C.shelfDark, hair: C.boyHairSh }) },
+    { id: 'c2', x: 482, face: -1, draw: (g, cx, fl, t) => drawMemAdult(g, cx, fl, t, { top: C.cloth, hi: C.paper, low: C.m2, long: true, apron: true, scarf: C.m4, reach: 2 }) },
+    { id: 'c3a', x: 632, draw: (g, cx, fl, t) => drawMemAdult(g, cx, fl, t, { top: C.geranium, hi: C.geraniumHi, low: C.runner, long: true, bun: true, hair: C.frameOuter, reach: 2 }) },
+    { id: 'c3b', x: 712, face: -1, draw: (g, cx, fl, t) => drawMemAdult(g, cx, fl, t + 1, { top: C.paper, hi: C.ringWhite, low: C.shelfDark, hair: C.frameOuter, reach: 1 }) },
+    { id: 'c3c', x: 604, draw: (g, cx, fl, t) => drawMemChild(g, cx, fl, t + 2, { coat: C.lime, hi: C.paper, hat: C.frameOuter, bare: true }) },
+    { id: 'c3d', x: 738, face: -1, draw: (g, cx, fl, t) => drawMemChild(g, cx, fl, t + 3, { coat: C.printSky, hi: C.paper, hat: C.frameOuter, bare: true, thin: true }) },
+    { id: 'c3e', x: 588, draw: (g, cx, fl, t) => drawMemAdult(g, cx, fl, t + 4, { top: C.kCopper, hi: C.kCopperHi, low: C.kCopperRim, hair: C.paper, beard: C.paper }) },
+    { id: 'c3f', x: 756, face: -1, draw: (g, cx, fl, t) => drawMemAdult(g, cx, fl, t + 5, { top: C.leaf, hi: C.dill, low: C.leafDark, long: true, scarf: C.dcWarm }) },
+    { id: 'c4a', draw: drawBeatriz, x: 840 }, { id: 'c4b', draw: drawJoana, x: 898, face: -1 },
+  ],
+});
 scene('ch7_meal', function* () {
+  yield S.view({ z: 2, x: 276, y: 124, bars: 16 }, 0.9);     // the two of them, the pot, the bowl
   yield S.say(['BEATRIZ| "Try the broth."', 'She lifts the wooden spoon from the pot, blows on it, and brings it close to Pip.']);
   vigTo((g, t) => dishView(g, t, foodMoqueca, true));
   yield S.wait(0.9);
   yield S.press('ArrowDown', D1.hintBite);
   playEatSfx();   // AUDIO: S-eat
-  yield S.fade(1, 0.4);
-  cine(drawMoquecaChainCinematic);
-  yield S.fade(0, 0.6);
-  yield S.say(['*The stew on the fire. A clay pot. The same stew, different hands, different kitchens — but the same pot.', '*An old woman in a coastal kitchen, generations ago. Fish from the morning catch, palm oil poured without measuring. She knows the color by feel.', '*A neighbor’s door, a difficult week. The stew arrives in a wrapped cloth. No words. Just the pot.']);
+  yield S.fade(1, 0.4); vigHide(); viewTo({ z: 2, x: 96, y: 122, bars: 16 }, 0); cutTo('mem7_chain'); yield S.fade(0, 0.6);
+  yield S.say(['*The stew on the fire. A clay pot. The same stew, different hands, different kitchens — but the same pot.']);
+  yield S.say(['*An old woman in a coastal kitchen, generations ago. Fish from the morning catch, palm oil poured without measuring. She knows the color by feel.']);
+  yield chainPan(1, 2.4);
+  yield S.say(['*A neighbor’s door, a difficult week. The stew arrives in a wrapped cloth. No words. Just the pot.']);
   yield S.press('ArrowDown', D1.hintBite);
   playEatSfx();   // AUDIO: S-eat
-  yield S.say(['*A wartime kitchen. One fish. The cook stretches it to feed twelve. Eats last. Does not count what is left.', '*A celebration — a pot the size of a child. A whole community around it, eating outside, in the dark, under hung lights.', '*A modern kitchen. Two women learning together. Both laugh at once at the same moment of too much dendê. The orange is right. It is exactly right.']);
+  yield chainPan(2, 2.4);
+  yield S.say(['*A wartime kitchen. One fish. The cook stretches it to feed twelve. Eats last. Does not count what is left.']);
+  yield chainPan(3, 2.4);
+  yield S.say(['*A celebration — a pot the size of a child. A whole community around it, eating outside, in the dark, under hung lights.']);
+  yield chainPan(4, 2.4);
+  yield S.say(['*A modern kitchen. Two women learning together. Both laugh at once at the same moment of too much dendê. The orange is right. It is exactly right.']);
   yield S.press('ArrowDown', D1.hintBite);
   playEatSfx();   // AUDIO: S-eat
+  yield S.view({ z: 1, bars: 16 }, 1.4);                     // out
   yield S.say(['*The gesture, traveling. The same arm. The same pour. The unbroken chain of it.']);
+  yield S.timed(5.2, (t) => { CAM.lock = CAM.x = Math.round(480 * (1 - easeIO(clamp(t / 5.2, 0, 1)))); });   // and back along the whole chain: the same arm, the same pour
+  yield S.wait(0.8);
   yield S.fade(1, 0.5);
-  vigHide();
+  cutBack(); viewReset();
   G.flags.meal7 = true;
   if (G.meals.indexOf(7) < 0) G.meals.push(7);
   gainStrength(100);
@@ -14957,7 +15093,10 @@ room({
     { id: 'g7-jar', x: 322, y: 126, text: D7.g7Jar },
     { id: 'g7-photo', x: 440, y: 150, when: () => !!G.done.ch7_erik, text: D7.g7Photo },
     { id: 'g7-chalk', x: 585, y: 48, text: D7.g7Chalk },
+    { id: 'g7-shelf', x: 500, y: 58, text: D7.g7Shelf },
+    { id: 'g7-ladles', x: 69, y: 92, text: D7.g7Ladles },
   ],
+  possess: [toy('kettle', 'g7-kettle', 166, 141, { reach: 20 }), toy('pot', 'g7-pot', 276, 56, { reach: 26 })],
   triggers: [{ scene: 'ch7_erik', x0: 0, x1: 720 }],
 });
 scene('ch7_erik', function* () {
@@ -14966,17 +15105,102 @@ scene('ch7_erik', function* () {
   yield S.press('ArrowUp', D7.hintLook);
   yield S.say(['Erik — eleven, alive-looking, blond hair, blue eyes, a gap between his front teeth — is standing behind Henrik with his hand resting on his father’s back. He looks up. Pip sees him.', 'The boy in the photograph.', 'ERIK| "Finally someone who can see me!"', 'PIP| "Erik?"']);
 });
+/* Erik's favourite memory (Sprint 55): a birthday, from the height of a boy of seven. A stage. Everything in it is big. */
+const MEM7 = { tear: 0 };
+function drawPapaLeaning(cx, t, tear) {                    // Henrik, years younger, leaning down with a parcel: how he looked from down there
+  const b = Math.round(Math.sin(t * 1.3)), fl = FLOOR_Y, sk = C.boySkin, sh = C.boySkinSh, hr = C.boyHair, hd = C.boyHairSh, jr = C.leafDark, jh = C.leaf;
+  rect(ctx, cx - 36, fl - 8, 28, 8, C.frameOuter); rect(ctx, cx + 8, fl - 8, 28, 8, C.frameOuter); rect(ctx, cx - 36, fl - 8, 28, 1, C.m3); rect(ctx, cx + 8, fl - 8, 28, 1, C.m3);   // shoes
+  rect(ctx, cx - 30, fl - 52, 22, 46, C.bCoat); rect(ctx, cx + 8, fl - 52, 22, 46, C.bCoat); rect(ctx, cx - 30, fl - 52, 3, 46, C.m2); rect(ctx, cx + 8, fl - 52, 3, 46, C.m2); rect(ctx, cx - 30, fl - 30, 22, 2, C.frameOuter); rect(ctx, cx + 8, fl - 30, 22, 2, C.frameOuter);   // legs, knees bent
+  const ty = fl - 108 + b;                                                                                                              // his jersey
+  rect(ctx, cx - 38, ty, 76, 60, jr); rect(ctx, cx - 38, ty, 3, 60, C.bananaDeep);
+  for (let y = 4; y < 60; y += 6) rect(ctx, cx - 38, ty + y, 76, 1, C.bananaDeep);
+  rect(ctx, cx - 38, ty + 10, 76, 2, jh); rect(ctx, cx - 38, ty + 24, 76, 2, jh);
+  for (let x = -34; x < 36; x += 8) { rect(ctx, cx + x, ty + 15, 4, 4, C.paper); px(ctx, cx + x + 5, ty + 14, C.paper); px(ctx, cx + x + 5, ty + 19, C.paper); }   // a band of white stitches across the chest
+  rect(ctx, cx - 38, ty + 56, 76, 4, jh); rect(ctx, cx - 14, ty - 4, 28, 6, jh);
+  const hy = ty - 44;                                                                                                                   // his head, leaning in
+  rect(ctx, cx - 6, hy + 36, 12, 8, sh);
+  rect(ctx, cx - 20, hy, 40, 40, sk); rect(ctx, cx - 20, hy, 3, 40, sh);
+  rect(ctx, cx - 22, hy - 4, 44, 11, hr); rect(ctx, cx - 22, hy - 4, 44, 2, C.boyHairHi); rect(ctx, cx - 22, hy + 6, 4, 12, hr); rect(ctx, cx + 18, hy + 6, 4, 12, hr);
+  rect(ctx, cx - 24, hy + 14, 3, 8, sh); rect(ctx, cx + 21, hy + 14, 3, 8, sh);
+  rect(ctx, cx - 13, hy + 11, 9, 2, hd); rect(ctx, cx + 4, hy + 11, 9, 2, hd);
+  rect(ctx, cx - 11, hy + 15, 6, 4, C.paper); rect(ctx, cx + 5, hy + 15, 6, 4, C.paper); rect(ctx, cx - 9, hy + 16, 3, 3, C.frameOuter); rect(ctx, cx + 7, hy + 16, 3, 3, C.frameOuter); px(ctx, cx - 8, hy + 16, C.pipBody); px(ctx, cx + 8, hy + 16, C.pipBody);   // his eyes, on you
+  rect(ctx, cx - 2, hy + 17, 4, 8, sh); px(ctx, cx + 1, hy + 24, C.boySkinHi);
+  rect(ctx, cx - 15, hy + 22, 4, 3, C.pipBlush); rect(ctx, cx + 11, hy + 22, 4, 3, C.pipBlush);
+  rect(ctx, cx - 20, hy + 24, 5, 12, hr); rect(ctx, cx + 15, hy + 24, 5, 12, hr); rect(ctx, cx - 18, hy + 28, 36, 14, hr); rect(ctx, cx - 14, hy + 42, 28, 3, hr); rect(ctx, cx - 10, hy + 26, 20, 3, hd);   // a beard, not grey yet
+  rect(ctx, cx - 7, hy + 31, 14, 4, C.boyLip); rect(ctx, cx - 5, hy + 31, 10, 2, C.paper);                                                 // and a grin in it
+  const py = fl - 64 + b, gap = Math.round(tear * 12), drop = Math.round(tear * 4);                                                      // the parcel: blue paper, a gold ribbon
+  if (tear > 0) { rect(ctx, cx - gap, py + 2, gap * 2, 36, C.dcFlameTip); rect(ctx, cx - gap, py + 2, gap * 2, 3, C.pipBody); }
+  for (const s of [-1, 1]) {
+    const x0 = s < 0 ? cx - 24 - gap : cx + gap;
+    rect(ctx, x0, py + drop, 24, 40, C.printSky); rect(ctx, x0, py + drop + 36, 24, 4, C.printSea); rect(ctx, x0, py + drop, 24, 1, C.pipBody);
+    for (let i = 0; i < 6; i++) px(ctx, x0 + 3 + (i % 3) * 8, py + drop + 6 + Math.floor(i / 3) * 22 + (i % 2) * 4, C.pipBody);
+    rect(ctx, x0, py + drop + 17, 24, 6, C.dcWarm); rect(ctx, x0, py + drop + 17, 24, 1, C.dcFlameTip);
+  }
+  if (tear < 0.12) { rect(ctx, cx - 3, py, 6, 40, C.dcWarm); kitDisc(ctx, cx - 7, py - 3, 5, C.dcWarm); kitDisc(ctx, cx + 7, py - 3, 5, C.dcWarm); rect(ctx, cx - 2, py - 5, 4, 5, C.dcFlameTip); }
+  for (let i = 0; i < 14 && tear > 0; i++) { const a = i * 0.9, d = tear * (18 + (i * 7) % 34); rect(ctx, Math.round(cx + Math.cos(a) * d), Math.round(py + 20 + Math.sin(a) * d * 0.6 + tear * tear * 26), 3, 2, i % 3 ? C.printSky : C.pipBody); }   // paper, everywhere
+  for (const s of [-1, 1]) {                                                                                                            // his arms, round it. E(off, w) is the left edge of a piece whose outer edge is off from his middle
+    const E = (off, w) => (s < 0 ? cx - off : cx + off - w), hx = E(38 + gap, 14);
+    rect(ctx, E(50, 14), ty + 2, 14, 40, jr); rect(ctx, E(48, 16), ty + 40, 16, 12, jr); rect(ctx, E(42, 14), ty + 50, 14, 10, jr); rect(ctx, E(50, 14) + (s < 0 ? 0 : 11), ty + 2, 3, 40, C.bananaDeep);
+    rect(ctx, E(40, 14), ty + 58, 14, 3, jh);
+    rect(ctx, hx, ty + 61, 14, 10, sk); rect(ctx, hx, ty + 61, 14, 1, C.boySkinHi); rect(ctx, s < 0 ? hx + 10 : hx - 2, ty + 63, 6, 2, sk); rect(ctx, s < 0 ? hx + 10 : hx - 2, ty + 67, 6, 2, sk);
+  }
+}
+stage({ id: 'mem7_birthday',
+  paint(L) {
+    const g = L.wall, r = mulberry(1987), fw = L.far.canvas.width;
+    for (let y = 0; y < 180; y += 6) rect(L.far, 0, y, fw, 6, y < 96 ? C.m1 : C.m2);
+    for (let i = 0; i < 90; i++) px(L.far, Math.floor(r() * fw), Math.floor(r() * 176), C.pipBody);                                                // snow, coming down outside
+    kitInterior(g, 0, 480, PAL.galley, { seed: 87, cover: 'panel', floor: 'boards', wear: 0 });
+    kitWindow(g, 26, 34, 96, 104, PAL.galley); kitCurtains(g, 26, 34, 96, 104, C.geranium, C.geraniumHi);                                         // a window as tall as a door
+    for (let x = 0; x < 480; x += 10) { const y = 22 + Math.round(Math.sin(x / 480 * Math.PI * 3) * 5 + 5); rect(g, x, y, 8, 5, [C.geranium, C.dcWarm, C.printSky, C.lime, C.paper][(x / 10) % 5]); px(g, x + 8, y + 2, C.twine); px(g, x + 9, y + 2, C.twine); }   // a paper chain
+    rect(g, 239, 0, 2, 20, C.frameOuter); rect(g, 214, 20, 52, 5, C.kCopper); rect(g, 214, 20, 52, 1, C.kCopperHi); rect(g, 220, 25, 40, 9, C.kCopperRim); rect(g, 226, 34, 28, 3, C.dcWarm);   // the lamp
+    rect(g, 350, 104, 130, 6, C.ringWhite); rect(g, 350, 110, 130, 34, C.paper); rect(g, 350, 110, 2, 34, C.ringWhite); for (let x = 350; x < 480; x += 16) rect(g, x, 142 + (((x - 350) / 16) % 2), 16, 3, C.cloth);   // the table, at eye level
+    rect(g, 362, 146, 9, 34, C.shelfDark); rect(g, 362, 146, 2, 34, C.shelfWood);
+    rect(g, 376, 100, 74, 4, C.kCopperHi); rect(g, 384, 78, 58, 22, C.paper); rect(g, 384, 78, 58, 4, C.ringWhite); rect(g, 384, 90, 58, 3, C.geranium); for (let i = 0; i < 8; i++) kitDisc(g, 388 + i * 7, 79, 1, C.geraniumHi);   // the cake
+    for (let i = 0; i < 7; i++) rect(g, 390 + i * 7, 68, 2, 10, i % 2 ? C.printSky : C.geraniumHi);                                                 // seven candles
+    rect(g, 456, 82, 14, 22, ca(C.dcGlass, 0.45)); rect(g, 456, 90, 14, 14, C.geranium); rect(g, 456, 82, 14, 1, C.pipBody); rect(g, 470, 86, 3, 10, ca(C.dcGlass, 0.45));   // a jug of something red
+    kitShelf(g, 150, 74, 60); rect(g, 158, 62, 22, 6, C.shelfHi); rect(g, 162, 68, 14, 6, C.shelfWood); rect(g, 168, 48, 1, 14, C.shelfWood); rect(g, 169, 50, 8, 9, C.paper); for (let i = 0; i < 4; i++) rect(g, 186 + i * 5, 60 + (i % 2), 4, 14 - (i % 2), [C.geranium, C.printSea, C.leafDark, C.kCopper][i]);   // a wooden boat, and books
+    kitRug(g, 130, 344, C.runner, C.runnerEdge, C.runnerMotif);
+    softGlowOn(g, 240, 70, 160, C.dcWarm, 0.12);
+    kitFloorFade(g, 0, 480);
+  },
+  light: { dark: 0.1, aura: 0, lights: (camX, t) => [[240 - camX, 70, 210, 0.95, 0.3], [412 - camX, 70, 80, 0.85 * flick(t, 4), 0.2]] },
+  live(camX, t) {
+    drawPapaLeaning(Math.round(236 - camX), t, MEM7.tear);
+    for (const [dx, ph] of [[-28, 0], [6, 1.6]]) {                                                                                       // your own shoes, at the bottom of everything, up on their toes
+      const sx = Math.round(236 - camX) + dx, y = 224 - Math.round(Math.abs(Math.sin(t * 6 + ph)) * 3);
+      rect(ctx, sx, y + 5, 22, 28, C.kotletDeep); rect(ctx, sx, y + 5, 2, 28, C.frameOuter); rect(ctx, sx + 20, y + 5, 2, 28, C.frameOuter);
+      rect(ctx, sx + 3, y, 16, 3, C.paper); rect(ctx, sx + 1, y + 2, 20, 8, C.paper); rect(ctx, sx + 3, y, 16, 1, C.ringWhite); rect(ctx, sx + 1, y + 9, 20, 1, C.cloth);   // the toe caps
+      for (let i = 0; i < 3; i++) { rect(ctx, sx + 6, y + 13 + i * 4, 10, 1, C.paper); px(ctx, sx + 5, y + 14 + i * 4, C.paper); px(ctx, sx + 16, y + 14 + i * 4, C.paper); }                         // laces
+    }
+  },
+  glow(camX, t) {
+    for (let i = 0; i < 7; i++) drawFlame(Math.round(391 + i * 7 - camX), 67, flick(t, i));
+    softGlow(412 - camX, 64, 30, C.dcWarm, 0.26); softGlow(240 - camX, 40, 44, C.dcWarm, 0.24);
+    if (MEM7.tear > 0) softGlow(236 - camX, FLOOR_Y - 44, 20 + 30 * MEM7.tear, C.dcFlameTip, 0.4 * MEM7.tear);
+    const a = ctx.globalAlpha; ctx.globalAlpha = a * 0.2; drawMemoryMist(t * 1000); ctx.globalAlpha = a;
+  },
+});
 scene('ch7_gift', function* () {                           // Erik's favourite memory, passed through Pip to his father
+  yield S.view({ z: 2, x: 396, y: 120, bars: 16 }, 0.9);     // Henrik, and Erik at his side
   yield S.say(['Erik blinks. Then his face changes. He understands.', 'He closes his eyes. The memory rises in him. Pip can see it — the way Pip’s gifted memories rose in Iris.', 'PIP| "Henrik. He’s giving you something. I’m going to pass it to you. Hold still."', 'Henrik nods, barely.']);
   yield S.press('ArrowDown', D7.hintPass);
   yield S.fade(1, 0.4);
-  cine(drawErikBirthdayMemoryCinematic);
+  MEM7.tear = 0;
+  viewTo({ z: 1, bars: 16 }, 0); cutTo('mem7_birthday');
   yield S.fade(0, 0.6);
-  yield S.say(['*Erik’s favorite memory: a birthday, when he was seven.', '*Seen through his eyes — looking up. His father leaning down, holding something wrapped in blue paper. His father’s face, alive and present and only for him.', '*The wrapping paper tears loudly. The thing inside doesn’t matter. What matters is the face leaning down.']);
+  yield S.say(['*Erik’s favorite memory: a birthday, when he was seven.']);                                     // the whole room, from down here: the cake, the paper chain, your own shoes
+  yield S.view({ z: 2, x: 236, y: 84 }, 2.4);                // and up, to who is leaning down
+  yield S.say(['*Seen through his eyes — looking up. His father leaning down, holding something wrapped in blue paper. His father’s face, alive and present and only for him.']);
+  yield S.tween(MEM7, 'tear', 1, 1.1);
+  yield S.say(['*The wrapping paper tears loudly. The thing inside doesn’t matter. What matters is the face leaning down.']);
   yield S.press('ArrowDown', D7.hintPass);
+  yield S.fade(1, 0.5);
+  cutBack(); viewTo({ z: 2, x: 396, y: 120, bars: 16 }, 0);
+  yield S.fade(0, 0.6);
   yield S.say(['*Henrik, receiving this memory, feels the weight of his son’s love for him — not grief. Love. Erik, in that kitchen, bouncing on his heels and so happy.', 'ERIK| "Papa,"']);
   yield S.fade(1, 0.5);
-  vigHide();
+  viewReset();
   G.flags.talkE = 5;
   yield S.fade(0, 0.6);
 });

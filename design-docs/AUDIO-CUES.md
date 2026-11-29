@@ -196,7 +196,7 @@ A scene with "no change" plays under whatever the room or an earlier scene set. 
 | `ch3_sandy` | `ch3_kitchen` | no change | — | — |
 | `ch3_cook` | `ch3_kitchen` | → chefs.mp3 (`M-ch3_cook`) | — | — |
 | `ch3_michel` | `ch3_kitchen` | no change | — | — |
-| `ch3_meal` | `ch3_kitchen` | no change | dishView foodCurry; drawCurryTasteMemoryCinematic | `S-eat` |
+| `ch3_meal` | `ch3_kitchen` | no change | dishView foodCurry | `S-eat` |
 | `ch3_after_taste` | `ch3_kitchen` | no change | — | — |
 | `ch3_farewell` | `ch3_kitchen` | no change | — | — |
 

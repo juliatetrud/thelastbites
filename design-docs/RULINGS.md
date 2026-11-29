@@ -363,6 +363,14 @@ New text is in `DRAFT_TEXT.ch3`. Old Chapter 3 lines are kept word for word wher
 | C3.14 | Notebook | `dish` "Sandy’s red curry"; `memory` "The kitchen through Sandy’s eyes: an earlier dinner, the family already gathered, and him the one who feeds them." | |
 | C3.15 | Who sees Pip | Sandy and Edie are ghosts themselves, so "Oh hello, mate. You’re new." already does the job of the half-line. The living family never see him | "Each cook gets half a line when first noticing Pip" |
 
+**Sprint 55 (Julia's proof-slice notes, 29 Nov 2026)**
+
+| # | What | Built as (DRAFT) | Why |
+|---|---|---|---|
+| C3.16 | **Ten more things to look at** | Lower deck: `l3Trolley` "Labelled for Southampton, in the hand of somebody who expected to be collecting it." · `l3Door` "Rain, coming in sideways and apologising to nobody." Docks: `dkNet` "Still wet. Whatever went out through that hole was in a hurry." · `dkPuddle` "The lamp is in it, upside down, and seems happier there." Gate: `gtHut` "Gone for his tea, by the look of it. About forty years ago." · `gtBike` "Somebody means to come back for this." Bevois Valley: `bvShop` "Dusty along the top shelf, and drunk from along the bottom." · `bvLamp` "Every moth in Southampton has heard about this lamp." Kitchen: `k3Spice` "Alphabetical, as far as cumin." · `k3Coats` "More coats than hooks. The loser is on the floor, as usual." | Five or more per room |
+| C3.17 | **Toys** | Lower deck: the ship's clock (wind), the bear on the trolley (wave). Docks: a barrel (wobble), the harbour bell (ring). Gate, once the Shuck has gone: the buoy on the crane's cable (swing), a barrel (wobble). Bevois Valley: the wine shop's hanging sign (swing), milk bottles on a step (clink). Kitchen: a hanging pot (clang), the wall clock (wind). Two new words: "wobble", "clink" | Two or more per room |
+| C3.18 | **The meal, staged at the table** | For the two lines before the plate the camera is on Archie, goes where his eyes go (the head of the table, where Sandy stands unseen), and comes back as Caitlin crosses to him. The memory is the same kitchen on an earlier Tuesday: Sandy solid at the stove, a bowl at every place, and the camera travels from the stove to the table as he would have looked up. Lines unchanged; the plate picture unchanged | Julia's note 8 |
+
 ### C4. Chapter 4, Istanbul (stage 5)
 
 New text is in `DRAFT_TEXT.ch4`. Old Chapter 4 lines are kept word for word wherever their scene survives.

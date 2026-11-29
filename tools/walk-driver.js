@@ -13,7 +13,8 @@
    meal is not in the notebook; a retry slower than two seconds; a save that does not resume. */
 
 const DT = 1 / 30;
-const WALK = { frames: 0, edges: {}, rooms: {}, epoch: {}, doors: {}, looked: 0, taken: 0, wayOut: 0, held: 0, requit: {}, possessed: 0, retries: 0, seals: 0, saves: 0, notes: [], gentle: false, sinceProgress: 0, sig: '' };
+const WALK_DENSE = 1;                                      // Sprint 55: the chapters whose rooms have had the denser pass. Raise it as each chapter is done
+const WALK = { frames: 0, edges: {}, rooms: {}, epoch: {}, doors: {}, looked: 0, taken: 0, wayOut: 0, held: 0, requit: {}, toyed: {}, possessed: 0, retries: 0, seals: 0, saves: 0, notes: [], gentle: false, sinceProgress: 0, sig: '' };
 
 function tick(n) {
   for (let i = 0; i < (n || 1); i++) {
@@ -189,17 +190,18 @@ function chores() {                                        // look at everything
     WALK.looked++;
     settle();
   }
-  if (!WALK.rooms[room.id + ':props']) {
-    WALK.rooms[room.id + ':props'] = true;
-    for (const p of PROPS.slice()) {
+  {
+    for (const p of PROPS.slice()) {                       // each thing that can be slipped into, once: in, its trick, out
       if (ROOM !== room || UI.mode !== 'play' || !isFree() || F.on) return;
-      if (p.locked || p.spent > 0) continue;
+      if (p.locked || p.spent > 0 || WALK.toyed[p.id]) continue;
+      WALK.toyed[p.id] = true;
       for (let k = 0; k < 4 && Math.abs(pip.x - p.x) > 4; k++) { walkTo(p.x); settle(); if (ROOM !== room || !isFree()) return; }
       POSS.cool = 0;
       pip.float.altitude = clamp(FLOOR_Y - p.y - 18, 0, floatCap());
       onKey('ArrowUp');
       if (POSS.prop !== p) throw new Error('In ' + room.id + ', prop ' + p.id + ' could not be possessed from the floor below it (' + where() + ')');
       tick(3); onKey('Space'); tick(20);
+      if (p.toy && !(p.n > 0)) throw new Error('The toy ' + p.id + ' in ' + room.id + ' did nothing when tricked');
       if (POSS.prop) onKey('ArrowDown');
       WALK.possessed++;
       tick(5); settle();
@@ -287,7 +289,7 @@ function sideChecks() {
 /* ---- the run ---- */
 function fullRun(gentle) {
   WALK.gentle = gentle;
-  WALK.rooms = {}; WALK.epoch = {}; WALK.edges = {}; WALK.doors = {}; WALK.sig = ''; WALK.sinceProgress = 0;   // each run starts knowing nothing
+  WALK.rooms = {}; WALK.epoch = {}; WALK.edges = {}; WALK.doors = {}; WALK.toyed = {}; WALK.sig = ''; WALK.sinceProgress = 0;   // each run starts knowing nothing
   STORE = {};
   SET.gentle = gentle;
   for (const k in FOUGHT) delete FOUGHT[k];
@@ -313,6 +315,12 @@ function fullRun(gentle) {
     }
     for (const id in ROOMS) {
       if ((ROOMS[id].props || []).length < 3) throw new Error('Room ' + id + ' has fewer than three things to look at');
+      if (ROOMS[id].ch <= WALK_DENSE) {                    // Sprint 55, chapter by chapter: five things to look at, two toys to slip into
+        const looks = ROOMS[id].props.filter(p => !p.go).length, toys = (ROOMS[id].possess || []).filter(p => p.toy).length;
+        if (looks < 5) throw new Error('Room ' + id + ' has ' + looks + ' things to look at; Sprint 55 asks for five');
+        if (toys < 2) throw new Error('Room ' + id + ' has ' + toys + ' toys to slip into; Sprint 55 asks for two');
+        for (const t of ROOMS[id].possess.filter(p => p.toy)) if (!WALK.toyed[t.id]) throw new Error('The toy ' + t.id + ' in ' + id + ' was never slipped into and tricked');
+      }
       for (const p of ROOMS[id].props) if (!G.seen[p.id]) WALK.notes.push('Never looked at: ' + p.id + ' in ' + id);
     }
     for (const id in TREATS) if (G.treats.indexOf(id) < 0) WALK.notes.push('Never taken: ' + id);

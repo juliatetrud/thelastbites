@@ -856,6 +856,12 @@ const DRAFT_TEXT = {
   /* DRAFT */ titleNew:     'Start over',
   /* DRAFT */ titleAbout:   'About',
   /* DRAFT */ recipeLink:   'the recipe',
+  toys: {                                                 // what the hint line calls each toy's trick: "space: swing · ↓ slip out"
+    /* DRAFT */ wave: 'wave',     /* DRAFT */ wind: 'wind',     /* DRAFT */ shake: 'shake',   /* DRAFT */ flap: 'flap',
+    /* DRAFT */ open: 'open',     /* DRAFT */ rattle: 'rattle', /* DRAFT */ spin: 'spin',     /* DRAFT */ turn: 'turn',
+    /* DRAFT */ swing: 'swing',   /* DRAFT */ clang: 'clang',   /* DRAFT */ boil: 'boil',     /* DRAFT */ ring: 'ring',
+    /* DRAFT */ light: 'light',   /* DRAFT */ thump: 'thump',
+  },
   ch1: {
     /* DRAFT */ cardSub:        'cabin 646',
     /* DRAFT */ dish:           'Lefse and gravlaks',
@@ -897,6 +903,21 @@ const DRAFT_TEXT = {
     /* DRAFT */ henrikCause:    ['PIP| “Henrik. What happened to me?”', 'HENRIK| “Your heart stopped in your sleep. Nobody knew it was weak. Nobody did this to you.”', 'Pip puts a hand where his heart used to go. It is very quiet in there.', 'HENRIK| “There is a Bamsemums on the counter. Take it. Then come back to me. I have a story for you.”'],
     /* DRAFT */ deckTelescope:  ['A brass telescope, pointed at nothing in particular.', '*Somebody was looking for something. I hope they found it.'],
     /* DRAFT */ deckRing:       ['A life ring. It says MNEMOSYNE, and under that, BERGEN.', '*A bit late for me.'],
+    /* DRAFT */ hallPlan:       ['A deck plan under glass. Somebody has pencilled “YOU ARE HERE” on it in three different places.'],
+    /* DRAFT */ hallShoes:      ['Put out to be polished by morning. Nobody has told them about mornings on this ship.'],
+    /* DRAFT */ hallHose:       ['The brass plate says IN CASE. It does not say of what.'],
+    /* DRAFT */ gpKnit:         ['Wool the colour of porridge, and four needles stuck in it like a dare.'],
+    /* DRAFT */ gpTea:          ['Neither cup has been touched. They have gone cold together.'],
+    /* DRAFT */ cabinDrawing:   ['Every porthole counted, in pencil. One of them is coloured in.'],
+    /* DRAFT */ cabinShoes:     ['Toes together, the way Babcia likes them left.'],
+    /* DRAFT */ corrPorthole:   ['Black water, close enough to knock on the glass.'],
+    /* DRAFT */ corrCandle:     ['It has burned exactly this far down for as long as anyone on the service deck can remember.'],
+    /* DRAFT */ junctionTally:  ['Chalk, in fives. Somebody has been keeping score, and lately losing count.'],
+    /* DRAFT */ junctionMop:    ['As far from the web as the room allows.'],
+    /* DRAFT */ kKnife:         ['One knife, one board, and a groove in the board where the knife always lands.'],
+    /* DRAFT */ kJars:          ['Labelled in a hand that gave up on vowels years ago.'],
+    /* DRAFT */ deckBlanket:    ['Folded, and still holding the shape of whoever sat here last.'],
+    /* DRAFT */ deckChart:      ['The whole voyage on one sheet. The pin at Bergen has been pushed in so hard the cork has cracked.'],
   },
   ch2: {
     /* DRAFT */ handoff:        ['HENRIK| “Käsmu, Pip. The captains’ village. Leida’s cottage is the one with the geraniums.”', 'HENRIK| “Her old pan is somewhere below decks. I borrowed it nine winters ago. Take it home to her.”', 'HENRIK| “One taste of eight. Go and find the second.”'],
@@ -2695,6 +2716,8 @@ function sceneTick(dt) {
     if (r.done) {
       const id = RUN.id, cb = RUN.onEnd;
       RUN.it = null; RUN.id = null; RUN.onEnd = null;
+      if (CUT.on) cutBack();                             // a scene never leaves a stage up, or the camera close
+      if (VIEW.z !== 1 || VIEW.bars > 0) viewTo({ z: 1, bars: 0 }, 0.5);
       G.done[id] = true;
       saveGame();
       if (cb) cb();
@@ -2744,6 +2767,13 @@ const S = {
       return false;
     };
   },
+  view(o, sec) { let on = false; return () => { if (!on) { on = true; viewTo(o, sec); } return !VIEW.b; }; },   // move the close camera, and wait until it is there
+  cut(id) { return () => { cutTo(id); return true; }; },                                                // to a stage
+  back() { return () => { cutBack(); return true; }; },                                                 // and to the room again
+  tween(obj, key, to, sec) {                           // ease one number on anything (an actor's x, a prop's lid) to a new value
+    let t = 0, from = null;
+    return (dt) => { if (from === null) from = obj[key]; t += dt; obj[key] = from + (to - from) * easeIO(clamp(t / sec, 0, 1)); return t >= sec; };
+  },
   rise(alt, rate) {                                    // Pip floats to an altitude without the player
     return (dt) => {
       const d = alt - pip.float.altitude, step = (rate || 50) * dt;
@@ -2780,6 +2810,10 @@ function useProp(p) {
   const sc = typeof p.scene === 'function' ? p.scene() : p.scene;       // a prop may play a scene at one point in the story and be a plain line at others
   if (sc) playScene(sc);
   else say('look-' + p.id, typeof p.text === 'function' ? p.text() : p.text, p.onEnd || null);
+}
+function lookFirst() {                                     // a toy and a thing to look at, both in reach: Up goes to the nearer. Anything that is not a toy keeps first claim
+  const p = propInReach(), l = p && p.toy ? nearestProp(lookables(false), 22) : null;
+  return !!l && Math.abs(pip.x - l.x) < Math.abs(pip.x - p.x);
 }
 function inspectTry() {
   const p = nearestProp(lookables(false), 22);
@@ -2971,6 +3005,42 @@ function hitPossessed(x, y, r) {
   if (!p) return false;
   if (Math.abs(x - p.x) < r + p.w / 2 && Math.abs(y - p.y) < r + p.h / 2) { possEject(); return true; }
   return false;
+}
+/* ---- toys: things to slip into for the fun of it (Sprint 55) ----
+   Every room keeps at least two outside its fight. A toy is an ordinary prop whose trick does nothing but please:
+   it swings, rattles, rings or pops, makes its sound and goes back to how it was. toy(kind, id, x, y, extra) makes
+   one. Its drawing is PROP_ART[kind], which reads p.k (0 to 1 while the trick plays) and p.n (times it has played). */
+function sfxCreak()   { fxTone('sawtooth', 180, 120, 0.35, 0.05); fxTone('sawtooth', 130, 190, 0.3, 0.04, 0.3); }   // AUDIO: S-creak (definition)
+function sfxRattle()  { for (let i = 0; i < 5; i++) fxNoise(0.04, 0.14, 1800 + i * 300, 4, i * 0.06); }   // AUDIO: S-rattle (definition)
+function sfxFlutter() { for (let i = 0; i < 4; i++) fxNoise(0.05, 0.08, 2600, 2, i * 0.09); }   // AUDIO: S-flutter (definition)
+function sfxTick()    { for (let i = 0; i < 6; i++) fxTone('square', 1400, 1400, 0.02, 0.05, i * 0.12); fxTone('triangle', 990, 990, 0.5, 0.12, 0.8); }   // AUDIO: S-tick (definition)
+function sfxDing()    { fxTone('triangle', 1560, 1560, 0.6, 0.14); fxTone('sine', 3120, 3120, 0.3, 0.05); }   // AUDIO: S-ding (definition)
+function sfxSwish()   { fxNoise(0.3, 0.07, 1000, 1); }   // AUDIO: S-swish (definition)
+function sfxBoil()    { fxNoise(0.9, 0.06, 3200, 3); fxTone('sine', 1700, 2300, 0.8, 0.05, 0.3); }   // AUDIO: S-boil (definition)
+function sfxSqueak()  { fxTone('sine', 1500, 2100, 0.09, 0.07); fxTone('sine', 1500, 2100, 0.09, 0.07, 0.16); }   // AUDIO: S-squeak (definition)
+const TV = DRAFT_TEXT.toys;
+const TOY = {                                              // kind: what the hint calls its trick, how long it plays, its size, its sound
+  bear:    { verb: TV.wave,   sec: 1.4, w: 12, h: 18, sound: sfxSqueak },
+  clock:   { verb: TV.wind,   sec: 1.8, w: 16, h: 30, sound: sfxTick },
+  globe:   { verb: TV.shake,  sec: 2.4, w: 10, h: 12, sound: sfxSwish },
+  book:    { verb: TV.flap,   sec: 1.4, w: 12, h: 8,  sound: sfxFlutter },
+  door:    { verb: TV.open,   sec: 1.8, w: 16, h: 70, sound: sfxCreak },
+  drawer:  { verb: TV.rattle, sec: 1.0, w: 18, h: 9,  sound: sfxRattle },
+  hoop:    { verb: TV.spin,   sec: 1.6, w: 20, h: 20, sound: sfxSwish },
+  valve:   { verb: TV.turn,   sec: 1.5, w: 14, h: 14, sound() { sfxSqueak(); sfxSteam(); } },   // AUDIO: S-squeak, S-steam
+  lamp:    { verb: TV.swing,  sec: 2.4, w: 12, h: 14, sound: sfxCreak, tick(p) { p.ang = p.busy > 0 ? Math.sin(p.k * Math.PI * 5) * (1 - p.k) * 0.55 : 0; } },
+  pot:     { verb: TV.clang,  sec: 0.9, w: 14, h: 12, sound: sfxClank },
+  kettle:  { verb: TV.boil,   sec: 1.8, w: 14, h: 12, sound: sfxBoil },
+  bell:    { verb: TV.ring,   sec: 1.4, w: 12, h: 14, sound: sfxDing },
+  lantern: { verb: TV.light,  sec: 0.3, w: 10, h: 16, sound: sfxMatch, start(p) { p.lit = !p.lit; } },
+  crate:   { verb: TV.thump,  sec: 1.1, w: 22, h: 16, sound: sfxLand },
+};
+function toy(kind, id, x, y, o) {
+  const T = TOY[kind];
+  if (!T) throw new Error('No such toy: ' + kind);
+  return Object.assign({ id, kind, x, y, w: T.w, h: T.h, reach: 28, trick: T.verb, toy: true, k: 0, n: 0,
+    onTrick(p) { p.busy = T.sec; p.k = 0; p.n++; T.sound(p); if (T.start) T.start(p); },
+    tick(p) { p.k = p.busy > 0 ? clamp(1 - p.busy / T.sec, 0, 1) : 0; if (T.tick) T.tick(p); } }, o || {});
 }
 function drawProps(camX, t) {
   for (const p of PROPS) {
@@ -3629,6 +3699,7 @@ function sceneStop() {                                    // leaving for the tit
   dialogue.active = false; dialogue.closing = false; dialogue.node = null;
   RUN.it = null; RUN.id = null; RUN.cur = null; F.on = false; F.retry = null; F.hurtT = 0; F.slowT = 0; SEAL.on = false; FREEZE.on = false; TRANS.on = false;
   LATER.length = 0; TREATFX.t = -1; POSS.prop = null; VIG.paint = null; UI.wantKey = null; UI.textRun = 0;
+  viewReset(); CUT.on = false; CUT.keep = null;
 }
 function restartChapter() {
   pauseClose();
@@ -3689,6 +3760,58 @@ function cine(draw, state) {
   vigShow(() => draw((UI.clock - t0) * 1000));
 }
 
+/* ---- the close camera: a held moment looks at the room itself, from nearer ----
+   viewTo({ z, x, y, bars }, sec) eases there: z is the zoom (1 is the whole frame), x a world x, y a screen y,
+   bars the height of two black bands. Scenes use S.view(). Whole-number zooms keep every art pixel square; a move
+   between two of them passes through sizes that are not, for a few frames. Nothing is drawn specially for a close
+   view: it is the same room, the same people and the same Pip, so a held picture is as full as the room is. */
+const VIEW = { z: 1, x: 0, y: H / 2, bars: 0, a: null, b: null, t: 0, dur: 0 };
+function easeIO(k) { return k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; }
+function viewTo(o, sec) {
+  if (VIEW.z === 1 && !VIEW.b) { VIEW.x = CAM.x + W / 2; VIEW.y = H / 2; }     // a push in starts from the middle of what is on screen
+  VIEW.a = { z: VIEW.z, x: VIEW.x, y: VIEW.y, bars: VIEW.bars };
+  VIEW.b = Object.assign({}, VIEW.a, o);
+  VIEW.t = 0; VIEW.dur = sec || 0;
+  if (!VIEW.dur) viewTick(0);
+}
+function viewTick(dt) {
+  if (!VIEW.b) return;
+  VIEW.t += dt;
+  const k = VIEW.dur > 0 ? easeIO(clamp(VIEW.t / VIEW.dur, 0, 1)) : 1, a = VIEW.a, b = VIEW.b;
+  VIEW.z = a.z * Math.pow(b.z / a.z, k); VIEW.x = a.x + (b.x - a.x) * k; VIEW.y = a.y + (b.y - a.y) * k; VIEW.bars = a.bars + (b.bars - a.bars) * k;
+  if (k >= 1) { VIEW.z = b.z; VIEW.b = null; }
+}
+function viewReset() { VIEW.z = 1; VIEW.bars = 0; VIEW.b = null; }
+
+/* ---- a stage: somewhere a scene can cut to that Pip does not walk into (a memory, the quay seen from the rail) ----
+   stage({ id, w, paint(L), light, live, glow, actors, camX, pip }) is a room without doors, built from the same
+   painters. S.cut(id) shows it in place of the room, with its own people; S.back() returns to the room exactly as it
+   was. Pip is not drawn on a stage unless it says pip: true. Nothing is saved while a stage is up. */
+const STAGES = {}, CUT = { on: false, keep: null };
+function stage(def) {
+  STAGES[def.id] = Object.assign({ w: W, minX: -1e6, maxX: 1e6, noPatu: true, exits: {}, entry: {}, props: [], stage: true }, def);
+  if (!def.pip) STAGES[def.id].pipAlpha = () => 0;
+}
+function cutTo(id) {
+  const def = STAGES[id];
+  if (!def) throw new Error('No such stage: ' + id);
+  if (!CUT.on) CUT.keep = { room: ROOM, layers: Object.assign({}, LAYERS), actors: ACTORS, props: PROPS, cam: CAM.x, lock: CAM.lock, glide: CAM.glide };
+  CUT.on = true;
+  ROOM = def; PROPS = [];
+  ACTORS = (def.actors || []).map(a => Object.assign({ y: FLOOR_Y, face: 1, glow: false, hidden: false, alpha: 1, speaking: false }, a));
+  roomPaint(def);
+  CAM.lock = def.camX || 0; CAM.glide = false; CAM.x = CAM.lock;
+  if (def.onEnter) def.onEnter();
+}
+function cutBack() {
+  if (!CUT.on) return;
+  const k = CUT.keep;
+  CUT.on = false; CUT.keep = null;
+  ROOM = k.room; ACTORS = k.actors; PROPS = k.props;
+  for (const n in k.layers) LAYERS[n] = k.layers[n];
+  CAM.x = k.cam; CAM.lock = k.lock; CAM.glide = k.glide;
+}
+
 /* ---- the hint line under the picture, and what it says right now ---- */
 function hintTick() {
   let h = '';
@@ -3698,7 +3821,7 @@ function hintTick() {
     else if (dialogue.active) h = DRAFT_TEXT.hintTalk;
     else if (POSS.prop) h = DRAFT_TEXT.hintInside.replace('{trick}', POSS.prop.trick);
     else if (isFree()) {
-      if (propInReach()) h = DRAFT_TEXT.hintPossess;
+      if (propInReach() && !lookFirst()) h = DRAFT_TEXT.hintPossess;
       else if (nearestProp(lookables(true), 22)) h = DRAFT_TEXT.hintTake;
       else if (nearestProp(lookables(false), 22)) h = DRAFT_TEXT.hintLook;
       else if (nearestProp(treatsHere(), 18)) h = DRAFT_TEXT.hintTake;
@@ -3761,7 +3884,7 @@ function onKey(code) {
     else if (code === 'ArrowDown' || code === 'KeyS') possLeave(false);
     return;
   }
-  if (code === 'ArrowUp' || code === 'KeyW') { if (!possTry()) inspectTry(); }
+  if (code === 'ArrowUp' || code === 'KeyW') { if (lookFirst()) inspectTry(); else if (!possTry()) inspectTry(); }
   else if (code === 'ArrowDown' || code === 'KeyS') collectTry();
 }
 document.addEventListener('keydown', (e) => {
@@ -3817,6 +3940,7 @@ function update(dt) {
   if (ROOM.tick) ROOM.tick(dt);
   patuTick(dt);
   camTick(dt);
+  viewTick(dt);
   if (SHAKE.t > 0) {                                       // 1 to 2 px, whole pixels
     SHAKE.t -= dt;
     SHAKE.x = SHAKE.t > 0 ? Math.round((Math.random() * 2 - 1) * SHAKE.mag) : 0;
@@ -3828,7 +3952,12 @@ function render(stamp) {
   ctx.clearRect(0, 0, W, H);
   if (UI.mode === 'gate' || UI.mode === 'title' || !ROOM) { drawTitleScene(ctx, t); return; }
   const camX = Math.round(CAM.x);                          // the camera is rounded once, here
+  ctx.imageSmoothingEnabled = false;                       // a closer view keeps hard pixels
   ctx.save();
+  if (VIEW.z !== 1) {                                      // the close camera: the same room, nearer, held on (x, y)
+    const z = VIEW.z, fx = clamp(VIEW.x - camX, W / (2 * z), W - W / (2 * z)), fy = clamp(VIEW.y, H / (2 * z), H - H / (2 * z));
+    ctx.translate(Math.round(W / 2 - fx * z), Math.round(H / 2 - fy * z)); ctx.scale(z, z);
+  }
   ctx.translate(SHAKE.x, SHAKE.y);
   for (const k of ['far', 'deep', 'wall']) ctx.drawImage(LAYERS[k], -Math.round(camX * LAYER_F[k]), 0);
   if (ROOM.live) ROOM.live(camX, t);                       // what moves on the wall plane, under the dark
@@ -3854,8 +3983,9 @@ function render(stamp) {
   }
   fightDrawFront(camX, t);
   drawCues(camX);
-  for (const k of ['fore', 'near']) ctx.drawImage(LAYERS[k], -Math.round(camX * LAYER_F[k]), 0);
+  for (const k of VIEW.z > 1.2 ? ['fore'] : ['fore', 'near']) ctx.drawImage(LAYERS[k], -Math.round(camX * LAYER_F[k]), 0);   // the nearest silhouettes would only be in the way of a close view
   ctx.restore();
+  if (VIEW.bars > 0.5) { const b = Math.round(VIEW.bars); rect(ctx, 0, 0, W, b, C.uiInk); rect(ctx, 0, H - b, W, b, C.uiInk); }
   sealDraw(t);
   if (VIG.paint) VIG.paint(ctx, t, UI.clock - VIG.t0);
   drawHud(t);
@@ -4203,14 +4333,25 @@ const PROP_ART = {
     rect(ctx, lx - 5, ly + 5, 11, 2, C.kRail);
     if (p.lit) { rect(ctx, lx - 1, ly, 2, 3, C.dcFlame); px(ctx, lx, ly - 1, C.dcFlameTip); }
   },
-  crate(p, sx) { kitCrate(ctx, sx - Math.round(p.w / 2), Math.round(p.y + p.h / 2 + (p.drop || 0)), p.w, p.h); },
+  crate(p, sx, t) {
+    const hop = p.toy && p.busy > 0 ? Math.round(Math.abs(Math.sin(p.k * Math.PI * 2)) * 4) : 0;        // as a toy it jumps, and whoever lives in it looks out
+    kitCrate(ctx, sx - Math.round(p.w / 2), Math.round(p.y + p.h / 2 + (p.drop || 0)) - hop, p.w, p.h);
+    if (hop) { rect(ctx, sx - Math.round(p.w / 2) + 2, Math.round(p.y - p.h / 2) - hop - 2, p.w - 4, 2, C.m0); px(ctx, sx - 3, Math.round(p.y - p.h / 2) - hop - 1, C.echoEye); px(ctx, sx + 2, Math.round(p.y - p.h / 2) - hop - 1, C.echoEye); }
+  },
   candle(p, sx, t) {                                     // a candle on a saucer
     const y = Math.round(p.y + 6);
     rect(ctx, sx - 4, y, 9, 2, C.brassBell); rect(ctx, sx - 4, y, 9, 1, C.frameCorner);
     rect(ctx, sx - 1, y - 9, 3, 9, C.dcWax); rect(ctx, sx - 1, y - 9, 1, 9, C.paper);
     if (p.lit) drawFlame(sx, y - 10, flick(t, p.x)); else px(ctx, sx, y - 10, C.uiInk);
   },
-  valve(p, sx) { kitValve(ctx, sx, Math.round(p.y) - 3); },
+  valve(p, sx, t) {
+    kitValve(ctx, sx, Math.round(p.y) - 3);
+    if (p.toy && p.busy > 0) {                             // as a toy the wheel goes round and the pipe lets off steam
+      const y = Math.round(p.y) - 3;
+      if (Math.floor(p.k * 12) % 2) { px(ctx, sx - 3, y - 3, C.frameCorner); px(ctx, sx + 3, y + 3, C.frameCorner); px(ctx, sx + 3, y - 3, C.frameCorner); px(ctx, sx - 3, y + 3, C.frameCorner); }
+      for (let i = 0; i < 7; i++) { const u = (p.k * 2.5 + i * 0.14) % 1; rect(ctx, sx + 6 + Math.round(u * 22), y - 2 - Math.round(u * u * 14 + Math.sin(i * 2.1) * 2), 1 + (i % 2), 1 + (i % 2), ca(C.paper, 0.7 * (1 - u))); }
+    }
+  },
   pot(p, sx) {                                           // a hanging pot; it tips when tricked
     const y = Math.round(p.y), tip = p.busy > 0 ? 3 : 0;
     rect(ctx, sx, y - 12, 1, 6, C.dcIron4);
@@ -4243,6 +4384,84 @@ const PROP_ART = {
   },
   wire(p, sx, t) {                                       // Chapter 1's fallen sconce: it is painted into the wall; only its sparks move
     if (corrSpark(t)) { px(ctx, sx - 1, 167, C.dcGlass); px(ctx, sx, 168, C.dcFlameTip); px(ctx, sx + 1, 166, C.dcGlass); }
+  },
+  /* ---- toys (Sprint 55): each reads p.k, 0 to 1 while its trick plays ---- */
+  bear(p, sx, t) {                                       // the bear on the luggage trolley (the trolley and the bear are painted; this is his arm, and his nod)
+    const y = Math.round(p.y), up = p.busy > 0 && Math.sin(p.k * Math.PI * 6) > 0;
+    if (up) { rect(ctx, sx - 7, y - 8, 2, 6, C.bBrown); px(ctx, sx - 7, y - 9, C.sackHi); }
+    else rect(ctx, sx - 6, y - 2, 2, 5, C.bBrown);
+    if (p.busy > 0) { px(ctx, sx - 2, y - 5, C.paper); px(ctx, sx, y - 5, C.paper); }
+  },
+  clock(p, sx, t) {                                      // a wall clock in a wooden case, with a pendulum
+    const y = Math.round(p.y) - 6, fast = p.busy > 0, a = fast ? p.k * Math.PI * 8 + p.n : p.n * 1.3, sw = Math.round(Math.sin(t * (fast ? 14 : 2.6)) * (fast ? 3 : 2));
+    rect(ctx, sx - 8, y - 10, 16, 20, C.shelfWood); rect(ctx, sx - 8, y - 10, 16, 1, C.shelfHi); rect(ctx, sx - 8, y - 10, 1, 20, C.shelfHi); rect(ctx, sx + 7, y - 10, 1, 20, C.shelfDark);
+    rect(ctx, sx - 6, y - 12, 12, 2, C.shelfDark); rect(ctx, sx - 4, y - 14, 8, 2, C.shelfWood);
+    kitDisc(ctx, sx, y, 6, C.paper); kitDisc(ctx, sx, y, 5, C.dcWax);
+    for (let i = 0; i < 4; i++) px(ctx, sx + Math.round(Math.cos(i * Math.PI / 2) * 4), y + Math.round(Math.sin(i * Math.PI / 2) * 4), C.frameOuter);
+    for (let i = 1; i <= 4; i++) px(ctx, sx + Math.round(Math.cos(a) * i), y + Math.round(Math.sin(a) * i), C.frameOuter);
+    for (let i = 1; i <= 2; i++) px(ctx, sx + Math.round(Math.cos(a / 12 - 1) * i), y + Math.round(Math.sin(a / 12 - 1) * i), C.ringRed);
+    rect(ctx, sx - 5, y + 10, 10, 14, C.shelfDark); rect(ctx, sx - 4, y + 10, 8, 13, C.m0);
+    rect(ctx, sx + Math.round(sw / 2), y + 10, 1, 8, C.kRail); kitDisc(ctx, sx + sw, y + 19, 2, C.brassBell); px(ctx, sx + sw - 1, y + 18, C.frameCorner);
+  },
+  globe(p, sx, t) {                                      // a snow globe
+    const y = Math.round(p.y) + 5;
+    rect(ctx, sx - 5, y - 3, 10, 3, C.shelfWood); rect(ctx, sx - 5, y - 3, 10, 1, C.brassBell);
+    kitDisc(ctx, sx, y - 8, 5, ca(C.dcGlass, 0.28)); px(ctx, sx - 2, y - 11, ca(C.paper, 0.8));
+    rect(ctx, sx - 2, y - 6, 4, 3, C.ringRed); rect(ctx, sx - 3, y - 7, 6, 1, C.paper); px(ctx, sx, y - 8, C.paper); rect(ctx, sx - 4, y - 4, 8, 1, C.paper);   // a red house under snow
+    const fall = p.busy > 0 ? p.k : 1;
+    for (let i = 0; i < 7; i++) {
+      const a = i * 0.9 + p.n, sw = p.busy > 0 ? (1 - p.k) : 0;
+      const fx = Math.round(Math.sin(a + t * 6 * sw) * 3 * Math.max(0.3, sw) + ((i * 3) % 7 - 3) * (1 - sw) * 0.9), fy = Math.round(-12 + ((i * 5) % 7) + (8 - (i * 5) % 7) * Math.min(1, fall * 1.2));
+      if (fx * fx + (fy + 8) * (fy + 8) <= 22) px(ctx, sx + fx, y + fy, C.paper);
+    }
+  },
+  book(p, sx, t) {                                       // a book lying on something; it opens, and flaps like a startled pigeon
+    const hop = p.busy > 0 ? Math.round(Math.sin(p.k * Math.PI) * 12) : 0, y = Math.round(p.y) + 3 - hop, col = p.body || C.printSea;
+    if (!(p.busy > 0)) { rect(ctx, sx - 5, y - 3, 10, 3, col); rect(ctx, sx - 5, y - 3, 10, 1, C.printSky); rect(ctx, sx - 5, y - 1, 9, 1, C.paper); return; }
+    const up = Math.sin(p.k * Math.PI * 7) > 0 ? 1 : -1;
+    for (let i = 0; i < 6; i++) { rect(ctx, sx - 1 - i, y - 2 - Math.round(i * 0.6 * up), 1, 2, i % 2 ? C.paper : col); rect(ctx, sx + i, y - 2 - Math.round(i * 0.6 * up), 1, 2, i % 2 ? C.paper : col); }
+    px(ctx, sx - 1, y, col); px(ctx, sx, y, col);
+  },
+  door(p, sx, t) {                                       // a cupboard or wardrobe door: it swings open on what is inside, and something small gets out
+    if (!(p.busy > 0)) return;                             // shut, it is the door painted on the wall
+    const w = p.w, h = p.h, x0 = sx - Math.round(w / 2), y0 = Math.round(p.y - h / 2), o = Math.sin(Math.min(1, p.k * 1.15) * Math.PI);
+    rect(ctx, x0, y0, w, h, C.m0);
+    if (p.inside) p.inside(x0, y0, w, h, t);
+    else { rect(ctx, x0 + 1, y0 + 4, w - 2, 1, C.kRail); rect(ctx, x0 + 3, y0 + 5, 4, 26, C.bCoat); rect(ctx, x0 + 8, y0 + 5, 4, 20, C.printSea); rect(ctx, x0 + 12, y0 + 5, 2, 30, C.cloth); }
+    const dw = Math.max(2, Math.round(w * (1 - o * 0.8)));
+    rect(ctx, x0 + w - dw, y0, dw, h, C.shelfWood); rect(ctx, x0 + w - dw, y0, 1, h, C.shelfHi); rect(ctx, x0 + w - dw, y0, dw, 1, C.shelfHi);
+    if (p.k > 0.15 && p.k < 0.9) {                         // a moth
+      const u = (p.k - 0.15) / 0.75, mx = x0 + 6 - Math.round(u * 46 + Math.sin(u * 20) * 4), my = y0 + 20 - Math.round(u * 40 + Math.cos(u * 17) * 5), f = Math.sin(t * 40) > 0;
+      px(ctx, mx, my, ca(C.paper, 1 - u)); px(ctx, mx + (f ? -1 : 1), my - 1, ca(C.dcWax, 1 - u));
+    }
+  },
+  drawer(p, sx, t) {                                     // a drawer: it jumps open, and what was in it has a look round
+    if (!(p.busy > 0)) return;
+    const y = Math.round(p.y), o = Math.sin(p.k * Math.PI), pop = Math.round(o * 6);
+    rect(ctx, sx - 9, y - 4, 18, 9, C.shelfHi); rect(ctx, sx - 9, y + 4, 18, 1, C.frameOuter); rect(ctx, sx - 8, y - 3, 16, 7, C.shelfWood); px(ctx, sx, y, C.brassBell);
+    rect(ctx, sx - 8, y - 5, 16, 1, C.m0);
+    rect(ctx, sx - 4, y - 5 - pop, 4, pop, p.body || C.ringRed); if (pop > 2) { rect(ctx, sx - 4, y - 4 - pop + 2, 4, 1, C.paper); px(ctx, sx - 3, y - 5 - pop, C.dark); px(ctx, sx - 1, y - 5 - pop, C.dark); }
+    if (pop > 3) rect(ctx, sx + 2, y - 3 - Math.round(pop * 0.6), 3, Math.round(pop * 0.6), C.printSky);
+  },
+  hoop(p, sx, t) {                                       // a hoop of rope on a peg: it spins and settles
+    const y = Math.round(p.y), a = p.busy > 0 ? (1 - Math.pow(1 - p.k, 2)) * Math.PI * 5 : 0;
+    kitRing(ctx, sx, y, 9, C.rope, C.twine, C.shelfDark);
+    for (let i = 0; i < 4; i++) { const b = a + p.n * 0.8 + i * Math.PI / 2; rect(ctx, sx + Math.round(Math.cos(b) * 9) - 1, y + Math.round(Math.sin(b) * 9) - 1, 3, 3, C.ringRed); }
+    px(ctx, sx, y - 11, C.kRail); px(ctx, sx, y - 10, C.brassBell);
+  },
+  kettle(p, sx, t) {                                     // a kettle: the lid dances, and it tells everyone
+    const y = Math.round(p.y) + 5, hop = p.busy > 0 ? Math.round(Math.abs(Math.sin(p.k * Math.PI * 7)) * 2) : 0;
+    rect(ctx, sx - 6, y - 8, 12, 8, C.tin); rect(ctx, sx - 6, y - 8, 12, 1, C.tinHi); rect(ctx, sx - 6, y - 1, 12, 1, C.neutralDeep); rect(ctx, sx + 6, y - 6, 3, 2, C.tin); px(ctx, sx + 9, y - 7, C.tin);
+    rect(ctx, sx - 4, y - 10 - hop, 8, 2, C.tin); px(ctx, sx, y - 11 - hop, C.neutralDeep);
+    rect(ctx, sx - 5, y - 13, 1, 4, C.neutralDeep); rect(ctx, sx - 5, y - 14, 9, 1, C.neutralDeep); rect(ctx, sx + 3, y - 13, 1, 3, C.neutralDeep);
+    if (p.busy > 0) for (let i = 0; i < 5; i++) { const u = (p.k * 2 + i * 0.2) % 1; px(ctx, sx + 10 + Math.round(u * 6 + Math.sin(u * 9 + i) * 2), y - 8 - Math.round(u * 16), ca(C.paper, 0.8 * (1 - u))); }
+  },
+  bell(p, sx, t) {                                       // a brass bell on a bracket
+    const y = Math.round(p.y), s = p.busy > 0 ? Math.round(Math.sin(p.k * Math.PI * 6) * (1 - p.k) * 3) : 0;
+    rect(ctx, sx - 6, y - 9, 12, 2, C.kRail); rect(ctx, sx, y - 7, 1, 2, C.kRail);
+    rect(ctx, sx - 2 + s, y - 5, 5, 2, C.brassBell); rect(ctx, sx - 3 + s, y - 3, 7, 4, C.brassBell); rect(ctx, sx - 4 + s, y + 1, 9, 2, C.frameGild); rect(ctx, sx - 3 + s, y - 3, 1, 4, C.frameCorner);
+    px(ctx, sx - s, y + 4, C.kRail); px(ctx, sx - s, y + 3, C.kRail);
+    if (p.busy > 0 && p.k < 0.8) { const side = Math.sin(p.k * Math.PI * 6) > 0 ? 1 : -1, a = ca(C.dcWax, 0.7 * (1 - p.k)); px(ctx, sx + side * 8, y - 2, a); px(ctx, sx + side * 9, y, a); px(ctx, sx + side * 8, y + 2, a); px(ctx, sx + side * 11, y - 3, a); px(ctx, sx + side * 12, y, a); px(ctx, sx + side * 11, y + 3, a); }
   },
   /* @@PROP-ART@@ — chapters add kinds above this line */
 };
@@ -6736,6 +6955,119 @@ function kitTelescope(g, x, y) {
 }
 
 /* ---------------------------------------------------------------------
+   More to put in a room (Sprint 55). Each of these paints one small thing, once, into a layer. They are what
+   brings every room up to the corridor's density; rooms after Chapter 1 use them too.
+   --------------------------------------------------------------------- */
+function kitRug(g, x0, x1, a, b, c) {                      // a rug on the floor in front of the wall: field, border, figure
+  const y = FLOOR_Y + 9, h = 20;
+  rect(g, x0, y, x1 - x0, h, a); rect(g, x0, y, x1 - x0, 2, b); rect(g, x0, y + h - 2, x1 - x0, 2, b); rect(g, x0, y, 2, h, b); rect(g, x1 - 2, y, 2, h, b);
+  for (let x = x0 + 9; x < x1 - 9; x += 14) { rect(g, x, y + 9, 5, 1, c); rect(g, x + 1, y + 8, 3, 3, c); px(g, x + 2, y + 9, a); }
+  for (let yy = y + 1; yy < y + h; yy += 2) { rect(g, x0 - 2, yy, 2, 1, b); rect(g, x1, yy, 2, 1, b); }
+}
+function kitHooks(g, x, y, things) {                       // a rail of brass hooks; things is one [colour, length, hat?] per hook (length 0 for a bare hook)
+  rect(g, x - 3, y, things.length * 10 + 4, 2, C.shelfWood); rect(g, x - 3, y, things.length * 10 + 4, 1, C.shelfHi);
+  things.forEach(([col, len, hat], i) => {
+    const hx = x + i * 10 + 2;
+    rect(g, hx, y + 2, 1, 3, C.brassBell);
+    if (hat) { rect(g, hx - 4, y + 4, 9, 2, col); rect(g, hx - 2, y + 1, 5, 3, col); }
+    else if (len) { rect(g, hx - 3, y + 5, 7, len, col); rect(g, hx - 3, y + 5, 1, len, C.m0); rect(g, hx - 1, y + 4, 3, 2, col); rect(g, hx - 5, y + 7, 2, Math.round(len * 0.6), col); rect(g, hx + 4, y + 7, 2, Math.round(len * 0.6), col); }
+  });
+}
+function kitBooks(g, x, y, n, r) {                         // n books standing on a shelf whose top is y
+  const cols = [C.printSea, C.ringRed, C.herbDark, C.sack, C.bCoat, C.frameGild];
+  let bx = x;
+  for (let i = 0; i < n; i++) {
+    const w = 2 + Math.floor(r() * 2), h = 7 + Math.floor(r() * 4), c = cols[Math.floor(r() * cols.length)];
+    if (r() < 0.14) { rect(g, bx, y - 3, h, 3, c); rect(g, bx, y - 3, h, 1, C.paper); bx += h + 1; continue; }   // one lying down
+    rect(g, bx, y - h, w, h, c); px(g, bx, y - h + 2, C.paper); bx += w + (r() < 0.2 ? 2 : 0);
+  }
+}
+function kitPot(g, x, y, kind) {                           // a plant in a pot standing on y: 'fern', 'flower' or 'herb'
+  rect(g, x - 5, y - 8, 10, 8, C.kCopperRim); rect(g, x - 6, y - 9, 12, 2, C.kCopper); rect(g, x - 5, y - 8, 1, 8, C.kCopperHi);
+  if (kind === 'flower') { for (const [dx, dy] of [[-4, -17], [0, -20], [4, -16]]) { rect(g, x + dx, y + dy, 1, -dy - 9, C.herbDark); rect(g, x + dx - 1, y + dy - 2, 3, 3, C.ringRed); px(g, x + dx, y + dy - 1, C.dcWax); } }
+  else { for (let i = -3; i <= 3; i++) { const h = kind === 'fern' ? 18 - Math.abs(i) * 3 : 10 + (i * i % 4); for (let k = 0; k < h; k++) px(g, x + Math.round(i * k / (kind === 'fern' ? 5 : 9)), y - 9 - k, k % 3 ? C.herb : C.herbDark); } }
+}
+function kitTrunk(g, x, y, w, col) {                       // a steamer trunk; x is its middle, y the floor
+  const x0 = x - Math.round(w / 2);
+  rect(g, x0, y - 18, w, 18, col || C.crate); rect(g, x0, y - 18, w, 1, C.crateHi); rect(g, x0, y - 12, w, 1, C.shelfDark); rect(g, x0, y - 1, w, 1, C.shelfDark);
+  rect(g, x0 + 5, y - 18, 3, 18, C.shelfDark); rect(g, x0 + w - 8, y - 18, 3, 18, C.shelfDark);
+  rect(g, x - 2, y - 13, 4, 4, C.brassBell); px(g, x0, y - 18, C.brassBell); px(g, x0 + w - 1, y - 18, C.brassBell); px(g, x0, y - 1, C.brassBell); px(g, x0 + w - 1, y - 1, C.brassBell);
+}
+function kitShoes(g, x, y, col) {                          // a pair of shoes on the floor
+  rect(g, x - 6, y - 3, 5, 3, col || C.bgShadow); rect(g, x - 6, y - 1, 6, 1, C.m0); px(g, x - 5, y - 3, C.mHi);
+  rect(g, x + 1, y - 3, 5, 3, col || C.bgShadow); rect(g, x + 1, y - 1, 6, 1, C.m0); px(g, x + 2, y - 3, C.mHi);
+}
+function kitTableLamp(g, x, y) {                           // a small shaded lamp standing on y; its light is drawn live
+  rect(g, x - 3, y - 2, 7, 2, C.brassBell); rect(g, x, y - 9, 1, 7, C.brassBell);
+  rect(g, x - 4, y - 16, 9, 2, C.sackHi); rect(g, x - 5, y - 14, 11, 5, C.sack); rect(g, x - 5, y - 14, 11, 1, C.sackHi); rect(g, x - 5, y - 10, 11, 1, C.twine);
+}
+function kitCup(g, x, y) { rect(g, x - 2, y - 4, 5, 4, C.paper); rect(g, x - 2, y - 4, 5, 1, C.ringWhite); px(g, x + 3, y - 3, C.paper); px(g, x + 3, y - 2, C.paper); rect(g, x - 4, y, 9, 1, C.cloth); }
+function kitChart(g, x, y, w, h) {                         // a framed chart: sea, a coast, a course in red
+  kitFrame(g, x, y, w, h, (gg, cx, cy, cw, ch) => {
+    rect(gg, cx, cy, cw, ch, C.dcWax);
+    for (let i = 0; i < cw; i++) { const c = Math.round(ch * 0.35 + Math.sin(i * 0.5) * 2 + Math.sin(i * 0.17) * 3); rect(gg, cx + i, cy, 1, c, C.sack); px(gg, cx + i, cy + c, C.twine); }
+    for (let i = 3; i < cw - 3; i += 3) px(gg, cx + i, cy + Math.round(ch * 0.7 + Math.sin(i * 0.3) * 2), C.ringRed);
+    for (let i = 4; i < cw; i += 9) rect(gg, cx + i, cy, 1, ch, ca(C.frameOuter, 0.18));
+  });
+}
+function kitHoseReel(g, x, y) {                            // a fire hose on its reel, in a shallow brass box
+  rect(g, x - 11, y - 12, 22, 24, C.kRail); rect(g, x - 10, y - 11, 20, 22, C.m0);
+  kitRing(g, x, y, 8, C.sackHi, C.sack, C.twine); kitRing(g, x, y, 5, C.sack, C.twine, C.shelfDark); kitDisc(g, x, y, 2, C.brassBell);
+  rect(g, x + 6, y + 6, 2, 6, C.sack); rect(g, x + 5, y + 11, 4, 2, C.brassBell);
+  rect(g, x - 11, y - 15, 22, 3, C.brassBell); rect(g, x - 11, y - 15, 22, 1, C.frameCorner);
+}
+function kitBasket(g, x, y, fill) {                        // a basket on the floor with something in it
+  rect(g, x - 8, y - 9, 16, 9, C.twine); rect(g, x - 9, y - 10, 18, 2, C.sackHi); for (let i = -7; i < 8; i += 3) rect(g, x + i, y - 8, 1, 8, C.shelfDark);
+  kitDisc(g, x - 2, y - 12, 4, fill || C.dcWax); kitDisc(g, x + 4, y - 11, 3, C.cloth); px(g, x - 3, y - 14, C.paper);
+  rect(g, x + 1, y - 19, 1, 8, C.tinHi); rect(g, x + 3, y - 18, 1, 7, C.tinHi);
+}
+function kitHandrail(g, x0, x1, y, gaps) {                 // a brass handrail along a wall; gaps is a list of [from, to] where a door interrupts it
+  let x = x0;
+  for (const [a, b] of (gaps || []).concat([[x1, x1]])) {
+    if (a > x) { rect(g, x, y, a - x, 2, C.brassBell); rect(g, x, y, a - x, 1, C.frameCorner); rect(g, x, y + 2, a - x, 1, C.kRail); for (let bx = x + 6; bx < a - 2; bx += 38) rect(g, bx, y + 2, 2, 4, C.kRail); }
+    x = b;
+  }
+}
+function kitVent(g, x, y, w, h) { rect(g, x, y, w, h, C.kRail); for (let yy = y + 2; yy < y + h - 1; yy += 3) rect(g, x + 2, yy, w - 4, 1, C.m0); px(g, x + 1, y + 1, C.dcRivet); px(g, x + w - 2, y + 1, C.dcRivet); px(g, x + 1, y + h - 2, C.dcRivet); px(g, x + w - 2, y + h - 2, C.dcRivet); }
+function kitPaper(g, x, y, w, h, paint) {                  // a sheet taped to the wall
+  rect(g, x, y, w, h, C.paper); rect(g, x, y + h - 1, w, 1, C.cloth); rect(g, x + 1, y - 1, 3, 2, C.dcWax); rect(g, x + w - 4, y - 1, 3, 2, C.dcWax);
+  if (paint) paint(g, x, y, w, h);
+}
+function kitDesk(g, x, y, w) {                             // a small writing desk with a drawer; x is its middle
+  const x0 = x - Math.round(w / 2);
+  rect(g, x0 - 1, y - 28, w + 2, 3, C.shelfHi); rect(g, x0 - 1, y - 28, w + 2, 1, C.kCopperHi); rect(g, x0, y - 25, w, 8, C.shelfWood); rect(g, x0 + 3, y - 23, w - 6, 5, C.shelfDark); px(g, x, y - 21, C.brassBell);
+  rect(g, x0 + 1, y - 17, 3, 17, C.shelfWood); rect(g, x0 + w - 4, y - 17, 3, 17, C.shelfWood); rect(g, x0 + 4, y - 6, w - 8, 1, C.shelfDark);
+}
+function kitChair(g, x, y, face) {                         // a wooden chair seen from the side; face is the way its seat points (1 or -1)
+  const f = face || 1;
+  rect(g, x - 6, y - 16, 12, 2, C.shelfHi); rect(g, x - 6, y - 14, 2, 14, C.shelfWood); rect(g, x + 4, y - 14, 2, 14, C.shelfWood); rect(g, x - 4, y - 7, 9, 1, C.shelfDark);
+  rect(g, x - 6 * f - (f > 0 ? 0 : 2), y - 34, 2, 18, C.shelfWood); rect(g, x - 6 * f - (f > 0 ? 0 : 2), y - 34, 2, 1, C.shelfHi); rect(g, x - 6 * f - (f > 0 ? 0 : 2), y - 28, 2, 1, C.shelfDark);
+}
+function kitCurtains(g, x, y, w, h, col, hi) {             // a pair of curtains drawn back at the sides of a window (x, y, w, h is the window)
+  rect(g, x - 8, y - 7, w + 16, 2, C.brassBell); rect(g, x - 8, y - 7, w + 16, 1, C.frameCorner);
+  for (const sx of [x - 7, x + w - 5]) {
+    rect(g, sx, y - 5, 12, h + 14, col); for (let i = 1; i < 12; i += 3) rect(g, sx + i, y - 5, 1, h + 14, hi);
+    rect(g, sx, y + Math.round(h * 0.62), 12, 2, C.brassBell); rect(g, sx + 2, y + Math.round(h * 0.62) + 2, 8, h + 9 - Math.round(h * 0.62), col);
+  }
+}
+function kitUmbrellas(g, x, y) {                           // a stand with two umbrellas in it
+  rect(g, x - 6, y - 14, 12, 14, C.kRail); rect(g, x - 6, y - 14, 12, 1, C.brassBell); rect(g, x - 6, y - 6, 12, 1, C.brassBell); rect(g, x - 5, y - 13, 10, 12, C.m0);
+  rect(g, x - 3, y - 30, 2, 20, C.bCoat); rect(g, x - 5, y - 32, 4, 2, C.shelfHi); px(g, x - 5, y - 30, C.shelfHi);
+  rect(g, x + 2, y - 26, 2, 16, C.ringRed); rect(g, x + 2, y - 29, 2, 3, C.shelfWood); px(g, x + 4, y - 29, C.shelfWood);
+}
+function kitBackpack(g, x, y, col) { rect(g, x - 6, y - 14, 12, 14, col || C.printSea); rect(g, x - 6, y - 14, 12, 1, C.printSky); rect(g, x - 4, y - 8, 8, 6, C.m1); rect(g, x - 4, y - 8, 8, 1, C.printSky); rect(g, x - 3, y - 17, 6, 3, col || C.printSea); px(g, x, y - 5, C.brassBell); }
+/* A dark shape at the very front of the frame (the near layer, which slides fastest): 'luggage', 'chair', 'plant', 'crate', 'post' or 'pot'. */
+function nearShape(g, x, kind) {
+  const D = C.dcDark, E = C.m1;
+  if (kind === 'chair') { rect(g, x, 232, 34, 38, D); rect(g, x, 232, 34, 1, E); rect(g, x + 2, 200, 4, 32, D); rect(g, x + 28, 200, 4, 32, D); rect(g, x + 2, 200, 30, 4, D); rect(g, x + 2, 200, 30, 1, E); rect(g, x + 2, 214, 30, 3, D); }
+  else if (kind === 'plant') { rect(g, x + 8, 250, 22, 20, D); rect(g, x + 6, 248, 26, 3, D); rect(g, x + 6, 248, 26, 1, E); for (let i = -4; i <= 4; i++) for (let k = 0; k < 34 - Math.abs(i) * 4; k++) rect(g, x + 19 + Math.round(i * k / 4.5), 248 - k, 2, 1, D); }
+  else if (kind === 'crate') { rect(g, x, 240, 52, 30, D); rect(g, x, 240, 52, 1, E); rect(g, x + 6, 240, 2, 30, E); rect(g, x + 44, 240, 2, 30, E); }
+  else if (kind === 'post') { rect(g, x, 196, 6, 74, D); rect(g, x, 196, 1, 74, E); rect(g, x - 3, 192, 12, 5, D); rect(g, x - 3, 192, 12, 1, E); }
+  else if (kind === 'pot') { rect(g, x, 244, 30, 26, D); rect(g, x - 3, 240, 36, 5, D); rect(g, x - 3, 240, 36, 1, E); rect(g, x + 33, 246, 9, 3, D); }
+  else { rect(g, x, 246, 46, 24, D); rect(g, x, 246, 46, 1, E); rect(g, x + 10, 236, 20, 10, D); rect(g, x + 10, 236, 20, 1, E); rect(g, x + 30, 252, 24, 18, D); rect(g, x + 30, 252, 24, 1, E); }
+}
+
+/* ---------------------------------------------------------------------
    CHAPTER 1 — Bergen / the ship
    Dialogue follows design-docs/ch01-playscript.docx line for line. What is new (the fight, the
    goal and cause-of-death lines, the parents' photograph, the extra things to look at, the gate
@@ -6795,6 +7127,16 @@ room({
     kitTrolley(L.wall, 1040, FLOOR_Y);
     kitFrame(L.wall, 380, 54, 30, 22, (g, x, y, w, h) => { rect(g, x, y, w, h, C.printSky); rect(g, x, y + 12, w, h - 12, C.printSea); rect(g, x + 8, y + 7, 12, 5, C.printSail); rect(g, x + 13, y + 3, 1, 5, C.frameOuter); });
     kitFrame(L.wall, 772, 56, 20, 20, (g, x, y, w, h) => { rect(g, x, y, w, h, C.paper); kitRing(g, x + 9, y + 9, 6, C.brassBell, C.frameGild, C.kRail); rect(g, x + 9, y + 5, 1, 5, C.frameOuter); });   // a barometer
+    // Sprint 55: more along the wall. A handrail between the doors, things people have left, something on every stretch
+    kitHandrail(L.wall, 24, 1330, 150, HALL_DOORS.map(([n, x]) => [x - 4, x + 36]).concat([[1018, 1062]]).sort((a, b) => a[0] - b[0]));
+    kitUmbrellas(L.wall, 116, FLOOR_Y);
+    kitHoseReel(L.wall, 480, 96);
+    kitChart(L.wall, 652, 50, 36, 26);
+    kitShoes(L.wall, 754, FLOOR_Y);
+    rect(L.wall, 866, FLOOR_Y - 16, 10, 16, C.shelfWood); rect(L.wall, 864, FLOOR_Y - 18, 14, 2, C.shelfHi); kitPot(L.wall, 871, FLOOR_Y - 18, 'fern');
+    kitFrame(L.wall, 972, 52, 30, 24, (g, x, y, w, h) => { rect(g, x, y, w, h, C.printSky); rect(g, x, y + 15, w, h - 15, C.printSea); rect(g, x + 18, y + 6, 4, 10, C.paper); rect(g, x + 17, y + 4, 6, 2, C.ringRed); px(g, x + 19, y + 3, C.dcWax); rect(g, x + 2, y + 13, 12, 3, C.sack); });   // a lighthouse
+    kitTable(L.wall, 1238, FLOOR_Y, 34); kitPot(L.wall, 1238, FLOOR_Y - 30, 'flower'); rect(L.wall, 1224, FLOOR_Y - 33, 8, 3, C.printSea); rect(L.wall, 1224, FLOOR_Y - 33, 8, 1, C.paper);
+    kitVent(L.wall, 250, 30, 18, 8); kitVent(L.wall, 820, 30, 18, 8); kitVent(L.wall, 1290, 30, 18, 8);
     // the stairs down, at the far end: an opening, steps, a brass plate with an arrow
     rect(L.wall, 1336, 70, 84, 110, C.m4); rect(L.wall, 1340, 74, 76, 106, C.m0);
     for (let i = 0; i < 8; i++) { rect(L.wall, 1340 + i * 9, 120 + i * 7, 76 - i * 9, 2, C.m3); rect(L.wall, 1340 + i * 9, 122 + i * 7, 76 - i * 9, 5, C.m1); }
@@ -6802,7 +7144,7 @@ room({
     rect(L.wall, 1366, 54, 24, 11, C.kRail); rect(L.wall, 1367, 55, 22, 9, C.brassBell); rect(L.wall, 1377, 57, 2, 4, C.frameOuter); rect(L.wall, 1375, 60, 6, 1, C.frameOuter); px(L.wall, 1377, 62, C.frameOuter); px(L.wall, 1378, 62, C.frameOuter);
     kitFloorFade(L.wall, 0, 1440);
     for (let x = 150; x < L.fore.canvas.width; x += 380) { rect(L.fore, x, 0, 1, 16, C.kRail); rect(L.fore, x - 5, 16, 11, 5, C.m0); rect(L.fore, x - 5, 16, 11, 1, C.m2); }   // ceiling lamps, near the camera
-    for (let x = 200; x < L.near.canvas.width; x += 520) { rect(L.near, x, 246, 46, 24, C.dcDark); rect(L.near, x, 246, 46, 1, C.m1); rect(L.near, x + 10, 236, 20, 10, C.dcDark); }   // luggage in the foreground
+    ['luggage', 'plant', 'crate', 'luggage', 'post', 'plant', 'luggage', 'crate'].forEach((k, i) => nearShape(L.near, 120 + i * 290, k));   // things in the foreground: the near layer slides past fastest
   },
   light: { dark: 0.42, aura: 72, lights: (camX, t) => HALL_SCONCES.map(x => [x - camX, 80, 62, 0.75 * flick(t, x), 0.2]).concat([[85 - camX, 70, 24, 0.5, 0.3], [1100 - camX, 70, 24, 0.5, 0.3], [1378 - camX, 130, 50, 0.4, 0.2]]) },
   glow(camX, t) {
@@ -6812,11 +7154,15 @@ room({
   actors: [{ id: 'passenger', name: 'PASSENGER', draw: drawPassenger, x: 1500, hidden: true }],
   props: [
     { id: 'hall-bulletin', x: 610, y: 52, text: ['A bulletin board says, “The Mnemosyne (Nem-OSS-uh-nee) welcomes you aboard. Today’s port: Bergen.”'] },
-    { id: 'hall-luggage', x: 1040, y: 138, text: ['*That looks just like the bear Babcia gave me…'] },
+    { id: 'hall-luggage', x: 1030, y: 138, text: ['*That looks just like the bear Babcia gave me…'] },
+    { id: 'hall-plan', x: 670, y: 44, text: D1.hallPlan },
+    { id: 'hall-shoes', x: 754, y: 168, text: D1.hallShoes },
+    { id: 'hall-hose', x: 480, y: 74, text: D1.hallHose },
     { id: 'hall-sconce', x: 820, y: 56, text: ['An oil lamp flickers, not quite in time with itself.'] },
     { id: 'hall-gpdoor', x: 920, y: 100, scene: 'ch1_gp_door', again: () => !G.flags.bed || !G.flags.radio },   // worth going in again: the way to Cabin 646 is through their wall, and the radio is in there
     { id: 'hall-646door', x: 1180, y: 100, go: { to: 'ch1_cabin', entry: 'door' }, gate: () => (G.flags.bed ? null : D1.gateCabinDoor) },
   ],
+  possess: [toy('clock', 'hall-clock', 198, 116, { reach: 34 }), toy('bear', 'hall-bear', 1052, FLOOR_Y - 12, { reach: 18 })],
   triggers: [{ scene: 'ch1_wake', x0: 0, x1: 1440 }],
 });
 const WAKE = { a: 0 };
@@ -6861,11 +7207,21 @@ room({
     kitArmchair(L.wall, 196, FLOOR_Y);
     rect(L.wall, 184, 148, 22, 6, C.bCoat); rect(L.wall, 184, 148, 22, 1, C.bgShadow);   // Dziadek's coat (the radio in its pocket is drawn live, until Pip takes it)
     kitSuitcase(L.wall, 410, FLOOR_Y);
+    // Sprint 55: a room two people have been living in for a day
+    kitCurtains(L.wall, 60, 44, 96, 62, C.runner, C.runnerEdge);
+    kitRug(L.wall, 150, 336, C.runner, C.runnerEdge, C.runnerMotif);
+    kitBasket(L.wall, 166, FLOOR_Y, C.dcWax);
+    kitTable(L.wall, 232, FLOOR_Y, 22); kitCup(L.wall, 227, FLOOR_Y - 30); kitCup(L.wall, 237, FLOOR_Y - 30);
+    kitHooks(L.wall, 22, 96, [[C.bCoat, 34], [C.bKerchief, 0, true]]);
+    kitShoes(L.wall, 262, FLOOR_Y, C.bCoat); kitShoes(L.wall, 356, FLOOR_Y, C.frameOuter);
+    kitShelf(L.wall, 384, 96, 64); kitBooks(L.wall, 388, 96, 9, mulberry(644)); kitJarRow(L.wall, 426, 96, 2, mulberry(3));
+    kitStool(L.wall, 452, FLOOR_Y);
+    kitVent(L.wall, 200, 28, 18, 8);
     kitFrame(L.wall, 273, 68, 26, 20, (g, x, y, w, h) => { rect(g, x, y, w, h, C.paper); rect(g, x + 9, y + 5, 6, 7, C.jSkin); rect(g, x + 8, y + 12, 8, 6, C.printSky); rect(g, x + 15, y + 8, 7, 5, C.hApron); });   // the sixth birthday: Pip and a pierogi as big as his face
     kitFrame(L.wall, 345, 72, 14, 12, (g, x, y, w, h) => { rect(g, x, y, w, h, C.paper); rect(g, x + 2, y + 3, 3, 7, C.bCoat); rect(g, x + 7, y + 3, 3, 7, C.bKerchief); px(g, x + 3, y + 2, C.jSkin); px(g, x + 8, y + 2, C.jSkin); });   // a smaller one: a man and a woman
     kitWeb(L.wall, 476, 24, 14, -1, 0.14);
     kitFloorFade(L.wall, 0, 480);
-    rect(L.near, 0, 250, 70, 20, C.dcDark); rect(L.near, 0, 250, 70, 1, C.m1);
+    rect(L.near, 0, 250, 70, 20, C.dcDark); rect(L.near, 0, 250, 70, 1, C.m1); nearShape(L.near, 300, 'chair'); nearShape(L.near, 420, 'luggage');
     softGlowOn(L.wall, 108, 150, 70, C.dcMoon, 0.06);
   },
   light: { dark: 0.36, aura: 72, lights: (camX) => [[108 - camX, 76, 90, 0.7, 0.3], [118 - camX, 170, 80, 0.4, 0.2], [472 - camX, 110, 40, 0.4, 0.2]] },
@@ -6883,7 +7239,10 @@ room({
     { id: 'gp-parents', x: 352, y: 66, text: D1.parentsPhoto },
     { id: 'gp-suitcase', x: 410, y: 148, text: ['The suitcase is open. His favorite shirt is on top — the one with the boat on it.'] },
     { id: 'gp-babcia', x: 318, y: 100, when: () => !G.flags.bed, text: ['PIP| “Babciu, jestem tutaj.”'] },
+    { id: 'gp-knit', x: 166, y: 150, text: D1.gpKnit },
+    { id: 'gp-tea', x: 232, y: 136, text: D1.gpTea },
   ],
+  possess: [toy('globe', 'gp-globe', 238, FLOOR_Y - 44, { reach: 20 }), toy('book', 'gp-book', 452, FLOOR_Y - 22, { body: C.ringRed })],
   triggers: [{ scene: 'ch1_gp_first', x0: 0, x1: 480, when: () => !G.flags.bed }, { scene: 'ch1_gp_call', x0: 96, x1: 480, when: () => !G.flags.bed && !!G.done.ch1_gp_first }],
 });
 scene('ch1_gp_first', function* () {                       // the playscript's five lines, in two breaths: he sees them, then he steps in and calls
@@ -6924,9 +7283,18 @@ room({
     kitWardrobe(L.wall, 30, FLOOR_Y);
     kitShelf(L.wall, SHELF_646.x - 4, SHELF_646.y, 72);     // the shelf the jars will stand on
     kitShelf(L.wall, SHELF_646.x - 4, SHELF_646.y - 26, 72);
+    // Sprint 55: a boy's cabin on the first night of a holiday
+    kitRug(L.wall, 176, 330, C.printSea, C.printSky, C.dcWax);
+    kitDesk(L.wall, 200, FLOOR_Y, 46); kitChair(L.wall, 240, FLOOR_Y, -1);
+    rect(L.wall, 188, FLOOR_Y - 30, 14, 2, C.paper); rect(L.wall, 190, FLOOR_Y - 30, 6, 1, C.printSky); rect(L.wall, 208, FLOOR_Y - 34, 5, 6, C.tin); rect(L.wall, 209, FLOOR_Y - 38, 1, 4, C.ringRed); rect(L.wall, 211, FLOOR_Y - 37, 1, 3, C.dcWax);   // the drawing, and a tin of pencils
+    kitPaper(L.wall, 246, 60, 16, 13, (g, x, y) => { rect(g, x + 3, y + 7, 10, 3, C.printSea); rect(g, x + 7, y + 3, 1, 4, C.frameOuter); rect(g, x + 8, y + 3, 4, 3, C.ringRed); rect(g, x + 1, y + 10, 14, 1, C.printSky); });
+    kitBackpack(L.wall, 86, FLOOR_Y, C.ringRed);
+    kitShoes(L.wall, 306, FLOOR_Y, C.paper);
+    kitHooks(L.wall, 434, 92, [[C.dcWarm, 16]]);            // a life jacket on a hook
+    kitVent(L.wall, 300, 28, 18, 8);
     kitFloorFade(L.wall, 0, 480);
     softGlowOn(L.wall, 192, 150, 70, C.dcMoon, 0.06);
-    rect(L.near, 400, 248, 80, 22, C.dcDark); rect(L.near, 400, 248, 80, 1, C.m1);
+    rect(L.near, 400, 248, 80, 22, C.dcDark); rect(L.near, 400, 248, 80, 1, C.m1); nearShape(L.near, 18, 'chair'); nearShape(L.near, 250, 'luggage');
   },
   light: { dark: 0.36, aura: 72, lights: (camX) => [[192 - camX, 76, 86, 0.7, 0.3], [200 - camX, 170, 80, 0.4, 0.2]] },
   live(camX, t) {                                          // the jars sealed so far, two shelves of them
@@ -6941,7 +7309,10 @@ room({
       text: () => (G.flags.bed ? ['*Hmm, my old bed.'] : ['*I wonder what that lump is. Maybe I don’t want to know…']) },
     { id: 'cabin-mirror', x: 280, y: 120, again: () => !!G.flags.mirror && !G.done.ch1_mirror_after, scene: () => (G.flags.mirror ? 'ch1_mirror_after' : 'ch1_mirror') },
     { id: 'cabin-shelf', x: 128, y: 86, text: () => (G.jars.length ? D1.shelfJars : D1.shelfEmpty) },
+    { id: 'cabin-desk', x: 198, y: 138, text: D1.cabinDrawing },
+    { id: 'cabin-shoes', x: 306, y: 168, text: D1.cabinShoes },
   ],
+  possess: [toy('door', 'cabin-wardrobe', 61, FLOOR_Y - 47, { w: 15, h: 76, reach: 26 }), toy('drawer', 'cabin-drawer', 332, FLOOR_Y - 15, { reach: 18 })],
   treats: [{ id: 'smorbukk', x: 332, y: FLOOR_Y - 27, name: 'Smørbukk', note: 'Smørbukk — on the nightstand in cabin 646.', kind: 'twist', a: C.dcWarm, b: C.paper }],
 });
 scene('ch1_mirror', function* () {
@@ -7354,7 +7725,8 @@ room({
     if (!G.flags.foreseen && pip.x >= 700) { FORE1.t0 = UI.clock; G.flags.foreseen = true; }   // she is seen once, well before the fight
   },
   actors: [{ id: 'janitor', name: 'JANITOR', draw: drawJanitor, x: -30, hidden: true }],
-  possess: [{ id: 'wire', kind: 'wire', x: 420, y: 172, w: 18, h: 10, reach: 26, trick: 'spark', when: () => !G.flags.sconce, onTrick() { playScene('ch1_wire_shock'); } }],
+  possess: [{ id: 'wire', kind: 'wire', x: 420, y: 172, w: 18, h: 10, reach: 26, trick: 'spark', when: () => !G.flags.sconce, onTrick() { playScene('ch1_wire_shock'); } },
+    toy('hoop', 'dc-hoop', 200, 132, { reach: 26 }), toy('valve', 'dc-steam', 560, 150, { reach: 22 })],
   props: [
     { id: 'dc-cart', x: 805, y: 140, when: () => !G.flags.janitor, onEnd() { G.flags.cart = true; saveGame(); }, text: CART_LOOK,
       scene: () => (G.flags.radio && !G.flags.paged ? 'ch1_radio_page' : null), again: () => !!G.flags.radio && !G.flags.paged },   // with the radio in his pocket he calls from here
@@ -7362,6 +7734,8 @@ room({
     { id: 'dc-notice', x: 750, y: 62, text: D1.corrNotice },
     { id: 'dc-crates', x: 634, y: 150, text: D1.corrCrates },
     { id: 'dc-valve', x: 300, y: 50, text: D1.corrValve },
+    { id: 'dc-porthole', x: 660, y: 72, text: D1.corrPorthole },
+    { id: 'dc-candle', x: 148, y: 108, text: D1.corrCandle },
   ],
   treats: [{ id: 'skillingsboller', x: 822, y: FLOOR_Y - 30, name: 'Skillingsboller', note: 'Skillingsboller — half a cinnamon bun, someone forgot it on the cart.', kind: 'bun', a: C.kCopper, b: C.paper }],
   triggers: [
@@ -7434,6 +7808,10 @@ room({
     L.wall.translate(-JUNCTION_X, 0); ch1CorridorWall(L.wall);
     L.fore.translate(-1200, 0); ch1CorridorFore(L.fore);
     L.near.translate(-1536, 0); ch1CorridorNear(L.near);
+    L.wall.setTransform(1, 0, 0, 1, 0, 0);                 // Sprint 55: two things of the crew's on the landing
+    for (let i = 0; i < 9; i++) { if (i % 5 === 4) { for (let k = 0; k < 9; k++) px(L.wall, 286 + (i - 4) * 3 + k, 112 - Math.round(k * 0.8), C.chalk); } else rect(L.wall, 288 + i * 3, 104, 1, 8, C.chalk); }
+    rect(L.wall, 362, FLOOR_Y - 11, 14, 11, C.tin); rect(L.wall, 361, FLOOR_Y - 12, 16, 2, C.tinHi); rect(L.wall, 362, FLOOR_Y - 1, 14, 1, C.neutralDeep);
+    rect(L.wall, 372, FLOOR_Y - 48, 2, 40, C.shelfWood); rect(L.wall, 368, FLOOR_Y - 12, 10, 4, C.sackHi); for (let i = 0; i < 5; i++) rect(L.wall, 368 + i * 2, FLOOR_Y - 8, 1, 3, C.sack);
   },
   light: { dark: 0.65, aura: 72, lights: () => [[240, 70, 120, 0.5, 0.2], [240, 160, 190, 0.55, 0.3]] },   // moonlight falling into the junction
   live(camX) { if (F.on && F.v.vent > 0) rect(ctx, JV.x - camX, JV.y, JV.w, Math.round(JV.h * F.v.vent), C.dcDark); },
@@ -7454,7 +7832,10 @@ room({
     { id: 'jn-web', x: 150, y: 60, text: D1.junctionWeb },
     { id: 'jn-drain', x: 240, y: 196, text: D1.junctionDrain },
     { id: 'jn-vent', x: 418, y: 140, text: () => (G.done['fight-spider'] ? D1.junctionVentAfter : D1.junctionVent) },
+    { id: 'jn-tally', x: 300, y: 98, text: D1.junctionTally },
+    { id: 'jn-mop', x: 370, y: 150, text: D1.junctionMop },
   ],
+  possess: [120, 235, 350].map((x, i) => toy('lamp', 'jn-lamp' + i, x, 78, { hookY: 21, reach: 30, when: () => !!G.done['fight-spider'] })),   // her lamps, to swing for the fun of it once she has gone
   triggers: [{ fight: 'spider', x0: 60, x1: 480 }],
 });
 
@@ -9665,6 +10046,15 @@ room({
     rect(g, 634, 120, 3, 16, C.dcIron2); rect(g, 634, 120, 8, 3, C.dcIronHi);
     for (let x = 632; x < 668; x += 6) px(g, x, 66, C.dcIron3);
     rect(g, 20, 60, 6, 120, C.gal0); rect(g, 26, 60, 2, 120, C.shelfWood);                                                                             // the stair door's frame
+    // Sprint 55: a working kitchen at the end of a shift
+    for (let i = 0; i < 7; i++) { kitDisc(g, 306 + (i % 2), 46 + i * 4, 2, i % 3 ? C.paper : C.dcWax); } rect(g, 306, 40, 1, 6, C.twine);                // a braid of garlic
+    rect(g, 316, 138, 16, 4, C.sackHi); rect(g, 316, 138, 16, 1, C.paper); rect(g, 318, 136, 12, 2, C.sack);                                             // a loaf under a cloth
+    rect(g, 338, 132, 3, 14, C.cloth); rect(g, 338, 132, 3, 1, C.paper);                                                                                 // a towel over the counter's edge
+    rect(g, 534, 136, 16, 10, C.shelfDark); rect(g, 535, 137, 14, 8, C.shelfWood); kitDisc(g, 539, 141, 2, C.sack); rect(g, 543, 139, 5, 1, C.brassBell); rect(g, 543, 142, 5, 1, C.brassBell); rect(g, 548, 126, 1, 10, C.kRail);   // the kitchen radio
+    rect(g, 578, FLOOR_Y - 18, 22, 18, C.sack); rect(g, 578, FLOOR_Y - 18, 22, 2, C.sackHi); rect(g, 584, FLOOR_Y - 12, 10, 5, C.paper); rect(g, 596, FLOOR_Y - 26, 18, 26, C.sackHi); rect(g, 600, FLOOR_Y - 29, 10, 3, C.twine);   // flour
+    rect(g, 612, FLOOR_Y - 52, 2, 52, C.shelfWood); rect(g, 608, FLOOR_Y - 8, 10, 8, C.twine);                                                           // a broom
+    for (let i = 0; i < 6; i++) rect(g, 60 + i * 3, 86 + (i % 2), 2, 14 - (i % 3) * 2, i % 2 ? C.tin : C.tinHi); rect(g, 58, 84, 22, 2, C.kRail);        // ladles and a whisk on a rail by the range
+    kitVent(g, 96, 30, 22, 9);
     softGlowOn(g, KIT.plate, 120, 110, C.dcWarm, 0.10); softGlowOn(g, KIT.bamse, 120, 90, C.dcWarm, 0.07);
     kitFloorFade(g, 0, 720);
     for (let x = 60; x < L.fore.canvas.width; x += 210) {                                                                                              // a rail of ladles, near the camera
@@ -9690,8 +10080,11 @@ room({
     { id: 'k-stove', x: 105, y: 124, text: D1.kStove },
     { id: 'k-dill', x: 200, y: 118, text: D1.kDill },
     { id: 'k-chalk', x: 585, y: 48, text: D1.kChalk },
+    { id: 'k-knife', x: 398, y: 132, text: D1.kKnife },
+    { id: 'k-jars', x: 474, y: 58, text: D1.kJars },
     { id: 'k-freezer', x: 650, y: 58, text: () => (G.flags.meal ? D1.kFreezerAfter : D1.kFreezer) },
   ],
+  possess: [toy('kettle', 'k-kettle', 166, 141, { reach: 20 }), toy('pot', 'k-pot', 276, 56, { reach: 26 })],
   treats: [{ id: 'bamsemums', x: KIT.bamse, y: 140, name: 'Bamsemums', note: 'Bamsemums — from Henrik, in the kitchen.', kind: 'bun', a: C.bBrown, b: C.paper }],
   triggers: [{ scene: 'ch1_plate', x0: 236, x1: 340, when: () => !G.flags.meal }],
 });
@@ -9771,6 +10164,13 @@ room({
     kitBench(g, 200, FLOOR_Y);
     kitLifeRing(g, 405, 76);
     kitRailing(g, 590, 720, FLOOR_Y);
+    // Sprint 55: somewhere people sit to look at the sky
+    kitChart(g, 10, 58, 40, 28);
+    kitChair(g, 306, FLOOR_Y, 1); kitTable(g, 334, FLOOR_Y, 20); kitCup(g, 334, FLOOR_Y - 30); kitChair(g, 362, FLOOR_Y, -1);
+    rect(g, 468, FLOOR_Y - 14, 10, 14, C.shelfWood); rect(g, 466, FLOOR_Y - 16, 14, 2, C.shelfHi); kitPot(g, 473, FLOOR_Y - 16, 'fern');
+    for (let i = 0; i < 4; i++) { rect(g, 566 - i, FLOOR_Y - 3 - i * 3, 18 + i * 2, 3, i % 2 ? C.twine : C.rope); }                                       // a coil of rope by the rail
+    kitHandrail(g, 60, 570, 132, []);
+    kitVent(g, 300, 28, 18, 8);
     rect(g, 600, 44, 96, 136, C.m4); rect(g, 604, 48, 88, 132, C.m3);        // the open gangway door, and the grey first light on the quay
     for (let y = 48; y < 180; y++) rect(g, 604, y, 88, 1, ca(C.dcMoon, 0.10 + 0.34 * (y - 48) / 132));
     rect(g, 604, 118, 88, 10, C.m2); for (let x = 608; x < 690; x += 14) rect(g, x, 110 + (x % 5), 9, 8 - (x % 5), C.m2);   // sheds along the quay
@@ -9796,8 +10196,11 @@ room({
     { id: 'deck-aurora', x: 315, y: 36, text: ['Pip has never seen the northern lights before. He wonders if he would have, had things gone differently.'] },
     { id: 'deck-telescope', x: 120, y: 138, text: D1.deckTelescope },
     { id: 'deck-ring', x: 405, y: 62, text: D1.deckRing },
+    { id: 'deck-blanket', x: 186, y: 150, text: D1.deckBlanket },
+    { id: 'deck-chart', x: 34, y: 50, text: D1.deckChart },
     { id: 'deck-henrik', x: 500, y: 112, when: () => !!G.flags.glimpse, scene: 'ch1_offer' },
   ],
+  possess: [toy('bell', 'deck-bell', 225, 122, { reach: 26 }), toy('lantern', 'deck-lantern', 583, 136, { reach: 20 })],
   treats: [{ id: 'kvikklunsj', x: 212, y: FLOOR_Y - 20, name: 'Kvikk Lunsj', note: 'Kvikk Lunsj — left by a stargazer.', kind: 'bar', a: C.ringRed, b: C.dcFlame }],
   triggers: [{ scene: 'ch1_farewell', x0: 596, x1: 720 }],
 });

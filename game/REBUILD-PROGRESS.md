@@ -39,11 +39,31 @@ win every fight. **Protect:** the spider's look, the foreshadow, the tells, all 
 | A2 | The hand radio goes into Pip's pocket, shows in the notebook, is used from the pocket at the cart | **Done** |
 | A3 | `design-docs/AUDIO-CUES.md` and `// AUDIO:` comments in the code | **Done** |
 | D9 | Open question in `RULINGS.md`: options for extra fight controls (log only) | **Done** (question 33; done early because it is small and stands alone) |
-| B4 | Chapter 1 rooms: denser art, at least 5 things to look at, at least 2 things to slip into outside the fight | Next |
-| B5 | The mirror cinematic redone | — |
+| B4 | Chapter 1 rooms: denser art, at least 5 things to look at, at least 2 things to slip into outside the fight | **Done** (committed; RULINGS rows still to write, with B5 and B6) |
+| B5 | The mirror cinematic redone | Next |
 | B6 | The other Chapter 1 cinematics | — |
 | B7 | Before and after pictures and a contact sheet in `tools/shots/review-ch1/` | — |
 | C | The same pass for Chapters 2 to 8, one commit each, contact sheet in `tools/shots/review-chN/` | — |
+
+### Part B: how it is being done (read this before going on)
+- **Before pictures.** The game as it stood before the art pass is commit `3a124ec`. For a chapter's "before" set:
+  `git show 3a124ec:game/index.html > <tmp>/old.html` then `jsc tools/shot.js -- <tmp>/before tools/shots/review-chN.js <tmp>/old.html`.
+  "After" is the same spec with no third argument. Then `python3 tools/contact.py <before> <after> tools/shots/review-chN "Chapter N"`.
+  `tools/shots/review-ch1.js` is the model: `view()` for each room, `storyboard()` for each scene that holds a picture.
+- **Toys** (things to slip into for fun): `toy(kind, id, x, y, extra)` in a room's `possess: [...]`. Kinds and their sounds are the
+  `TOY` table; drawings are `PROP_ART[kind]` and read `p.k` (0 to 1 while the trick plays). The word the hint shows is in
+  `DRAFT_TEXT.toys`. A toy must be reachable with the float Pip has in that room (the bot checks). `↑` goes to the nearer of a
+  toy and a thing to look at (`lookFirst()`).
+- **Dressing painters** (new in the art kit, before the Chapter 1 banner): `kitRug, kitHooks, kitBooks, kitPot, kitTrunk, kitShoes,
+  kitTableLamp, kitCup, kitChart, kitHoseReel, kitBasket, kitHandrail, kitVent, kitPaper, kitDesk, kitChair, kitCurtains,
+  kitUmbrellas, kitBackpack, nearShape`.
+- **Cinematics** are restaged with two new engine pieces, not drawn as separate pictures:
+  the close camera (`S.view({ z, x, y, bars }, sec)`: the same room, nearer, eased; whole-number zooms keep pixels square) and
+  stages (`stage({...})`, `S.cut(id)`, `S.back()`: a place built from the room painters that Pip does not walk into, for
+  memories and the quay). `S.tween(obj, key, to, sec)` eases any number. A scene that ends puts the camera and the room back.
+- **The bot's rule**: `WALK_DENSE` in `tools/walk-driver.js` is the number of chapters whose rooms must have five things to look at
+  and two toys. Raise it as each chapter is finished.
+- After any new sound: `python3 tools/audio-cues.py`.
 
 ### Part A: what was done
 - **A1.** The game never had the key. In the slice: the handler, the words in the hint line and the "To the fight" button are gone.

@@ -1,17 +1,20 @@
 /* tools/shot.js — pictures of the game with no browser (Sprint 54).
 
-     jsc tools/shot.js -- <out-dir> <spec.js>          (from the repo root; jsc is the Mac's JavaScript shell)
+     jsc tools/shot.js -- <out-dir> <spec.js> [game.html]   (from the repo root; jsc is the Mac's JavaScript shell)
+
+   The third argument is for before-and-after pictures: it names another copy of the game to photograph
+   (for example one written out with `git show <commit>:game/index.html`). Left out, it is game/index.html.
 
    It gives the game a small software canvas (rectangles, paths, gradients, layer blits: the
    features the game uses), runs <spec.js> in the game's own scope, and writes each picture the
    spec asks for as <out-dir>/<name>.png at twice size. tools/shot-lib.js holds what a spec can
-   call: place(room, entry, {flags, done, x, alt}), tick(n), snap(name), paint(name, fn).
+   call: place(room, entry, {flags, done, x, alt}), tick(n), snap(name), paint(name, fn), view(...), storyboard(...).
 
    This is a check on layout, not on look: edges are not smoothed, glows are approximate and
    text is not drawn. A real browser is still the test (CLAUDE.md). No dependencies. */
 
-var OUT = arguments[0], SPEC_PATH = arguments[1];
-var HTML = readFile('game/index.html');
+var OUT = arguments[0], SPEC_PATH = arguments[1], GAME_PATH = arguments[2] || 'game/index.html';
+var HTML = readFile(GAME_PATH);
 var SCRIPT_AT = HTML.indexOf('<script>') + 8;
 var GAME_SRC = HTML.slice(SCRIPT_AT, HTML.lastIndexOf('</script>'));
 var PAGE_IDS = {}, PAGE_SIZE = {};

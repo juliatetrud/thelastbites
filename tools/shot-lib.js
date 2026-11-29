@@ -32,3 +32,26 @@ function runOn(n) {
   }
   render(NOW);
 }
+/* One picture of a room: view(name, room, entry, opts) is place() and snap() together. */
+function view(name, roomId, entry, opts) { place(roomId, entry, opts); snap(name); }
+/* A scene as a strip of pictures, for before-and-after sheets: place() Pip first, then storyboard(name, sceneId, max).
+   A frame is taken each time the scene stops for the player (a finished line of text, a key it asks for) and about
+   once a second while a picture is held over the room. A frame that matches the one before it is dropped. It names
+   no drawing function, so the same spec photographs the game before and after a cinematic is redrawn. */
+function frameSig() { const b = document.getElementById('canvas')._buf; let h = 7; for (let i = 0; i < b.length; i += 61) h = (h * 31 + b[i]) | 0; return h; }
+function storyboard(name, sceneId, max) {
+  let n = 0, last = null, since = 9;
+  const take = () => { render(NOW); const s = frameSig(); since = 0; if (s === last) return; last = s; n++; SHOT(name + '-' + String(n).padStart(2, '0')); };
+  const room = ROOM;
+  playScene(sceneId);
+  for (let i = 0; i < 9000 && n < (max || 12) && UI.mode === 'play' && ROOM === room && (RUN.it || dialogue.active || TRANS.on); i++) {
+    if (dialogue.active && !dialogue.closing) {
+      if (dialogue.showingChoices) { take(); confirmChoice(0); }
+      else if (!dialogue.lineComplete) onKey('Space');
+      else { take(); onKey('Space'); }
+    } else if (UI.wantKey) { take(); onKey(UI.wantKey); }
+    else if (since >= 0.9 && VIG.paint) take();
+    advanceTimers(SHOT_DT * 1000); update(SHOT_DT); since += SHOT_DT;
+  }
+  render(NOW);
+}

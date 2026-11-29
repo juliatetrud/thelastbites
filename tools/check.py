@@ -77,7 +77,7 @@ if r.returncode != 0: bad((r.stderr or r.stdout).strip())
 # 8. DRAFT_TEXT entries nothing uses
 block = script[script.index('const DRAFT_TEXT = {'):script.index('/* @@DRAFT-TEXT@@')]
 for key in re.findall(r'/\* (?:DRAFT|RULED) \*/ (\w+):', block):
-    if not re.search(r'DRAFT_TEXT\.(?:\w+\.)?%s\b' % key, script) and not re.search(r'\bD\d?\.%s\b' % key, script): bad('DRAFT_TEXT.%s is never used' % key)
+    if not re.search(r'DRAFT_TEXT\.(?:\w+\.)?%s\b' % key, script) and not re.search(r'\b(?:D\d?|TV)\.%s\b' % key, script): bad('DRAFT_TEXT.%s is never used' % key)
 
 # 9. Chapter 1 follows Julia's playscript line for line (design-docs/ch01-playscript-extracted.md)
 PLAYSCRIPT_NOT_BUILT = {

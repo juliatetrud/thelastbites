@@ -410,6 +410,7 @@ All of these are made in the browser from tones and filtered noise. None is an a
 | Cue | Function | What it is made of | Where it is played |
 |---|---|---|---|
 | `S-bark` | `sfxBark` | sawtooth tone, 150 to 80 Hz, 0.16 s; noise around 500 Hz, 0.1 s | `skFetch()`; fight `shuck` · `finish`; fight `shuck` · `happy` |
+| `S-boil` | `sfxBoil` | sine tone, 1700 to 2300 Hz, 0.8 s, after 0.3 s; noise around 3200 Hz, 0.9 s | **nowhere: defined but never played** |
 | `S-bonk` | `sfxBonk` | sine tone, 140 to 50 Hz, 0.18 s; noise around 400 Hz, 0.08 s | fight `spider` · `p1_charge` |
 | `S-breath` | `sfxBreath` | noise around 700 Hz, 0.6 s | fight `kara` · `p0_idle`; fight `kara` · `p0_tell_gust`; fight `kara` · `p0_tell_sweep`; fight `kara` · `p0_hide`; fight `kara` · `p0_tell_lurk` |
 | `S-chantmiss` | `sfxChantMiss` | square tone, 160 to 110 Hz, 0.18 s | `sealMiss()` |
@@ -419,10 +420,13 @@ All of these are made in the browser from tones and filtered noise. None is an a
 | `S-chitter` | `sfxChitter` | four quick clicks of high noise | fight `spider` · `tick`; fight `spider` · `intro_look` |
 | `S-clank` | `sfxClank` | square tone, 90 to 70 Hz, 0.1 s; noise around 500 Hz, 0.12 s | fight `spider` · `exit_scuttle`; room `ch2_lower`; `mlSlam()` |
 | `S-collect` | `playCollectSfx` | two rising sine notes (the old game's pick-up chime) | `collectTry()`; scene `ch1_radio` |
+| `S-creak` | `sfxCreak` | sawtooth tone, 180 to 120 Hz, 0.35 s; sawtooth tone, 130 to 190 Hz, 0.3 s, after 0.3 s | **nowhere: defined but never played** |
 | `S-cup` | `sfxCup` | sine tone, 300 to 260 Hz, 0.2 s | fight `kara` · `onTrick` |
+| `S-ding` | `sfxDing` | triangle tone, 1560 Hz, 0.6 s; sine tone, 3120 Hz, 0.3 s | **nowhere: defined but never played** |
 | `S-eat` | `playEatSfx` | a soft low "mm" swallow | scene `ch1_meal`; scene `ch2_meal`; scene `ch3_meal`; scene `ch4_meal`; scene `ch5_send`; scene `ch5_meal`; scene `ch6_meal`; scene `ch7_meal`; scene `ch8_last_bite` |
 | `S-eject` | `sfxEject` | square tone, 300 to 120 Hz, 0.12 s; noise around 900 Hz, 0.12 s | `possEject()` |
 | `S-fade` | `sfxFade` | sine tone, 500 to 160 Hz, 0.4 s | `fightRetry()` |
+| `S-flutter` | `sfxFlutter` | for (let i = 0; i < 4; i++) fxNoise(0.05, 0.08, 2600, 2, i * 0.09); } | **nowhere: defined but never played** |
 | `S-growl` | `sfxGrowl` | sawtooth tone, 70 to 55 Hz, 0.5 s; noise around 200 Hz, 0.4 s | fight `shuck` · `intro_wait`; fight `shuck` · `p0_idle`; fight `kara` · `p0_idle`; fight `mamlambo` · `p0_rest`; fight `mamlambo` · `p0_tell_eye`; fight `boitata` · `p0_rest` |
 | `S-gust` | `sfxGust` | sine tone, 300 to 900 Hz, 0.5 s; noise around 1200 Hz, 0.5 s | fight `haldjas` · `onTrick`; fight `haldjas` · `p0_rest`; fight `haldjas` · `p0_tell_rain` |
 | `S-hop` | `sfxHop` | sine tone, 110 to 60 Hz, 0.14 s; noise around 400 Hz, 0.06 s | fight `pocong` · `p0_tell` |
@@ -441,6 +445,7 @@ All of these are made in the browser from tones and filtered noise. None is an a
 | `S-phase` | `playPhaseSfx` | a falling sine, 600 to 160 Hz (the old game's walk-through-a-wall sound) | **nowhere: defined but never played** |
 | `S-pop` | `sfxPop` | sine tone, 500 to 900 Hz, 0.12 s; noise around 1500 Hz, 0.1 s | fight `spider` · `tangle` |
 | `S-possess` | `sfxPossess` | sine tone, 420 to 980 Hz, 0.22 s; noise around 4200 Hz, 0.18 s | `possTry()`; `sealStart()` |
+| `S-rattle` | `sfxRattle` | for (let i = 0; i < 5; i++) fxNoise(0.04, 0.14, 1800 + i * 300, 4, i * 0.06); } | **nowhere: defined but never played** |
 | `S-reform` | `sfxReform` | sine tone, 300 to 900 Hz, 0.4 s | `fightRetryTick()` |
 | `S-roar` | `sfxRoar` | sawtooth tone, 90 to 50 Hz, 0.6 s; noise around 500 Hz, 0.5 s | fight `boitata` · `phaseStart`; fight `boitata` · `p0_rest` |
 | `S-rush` | `sfxRush` | noise around 900 Hz, 0.45 s | fight `spider` · `p1_tell`; fight `shuck` · `p0_tell_charge` |
@@ -451,11 +456,14 @@ All of these are made in the browser from tones and filtered noise. None is an a
 | `S-snuff` | `sfxSnuff` | sine tone, 400 to 150 Hz, 0.2 s; noise around 1500 Hz, 0.15 s | `kkGustLands()`; fight `kara` · `p0_tell_gust`; fight `kara` · `p0_lurk_blow` |
 | `S-spit` | `sfxSpit` | square tone, 500 to 200 Hz, 0.08 s; noise around 1800 Hz, 0.12 s | `spSpitFrom()` |
 | `S-splat` | `sfxSplat` | noise around 700 Hz, 0.14 s | `spBlobTick()` |
+| `S-squeak` | `sfxSqueak` | sine tone, 1500 to 2100 Hz, 0.09 s; sine tone, 1500 to 2100 Hz, 0.09 s, after 0.16 s | `sfxSqueak()` |
 | `S-static` | `sfxStatic` | square tone, 60 to 58 Hz, 0.5 s; noise around 3200 Hz, 0.5 s | fight `shadow` · `begin`; fight `shadow` · `p0_rest` |
-| `S-steam` | `sfxSteam` | noise around 2600 Hz, 0.5 s | `btTip()`; fight `boitata` · `p0_lunge` |
+| `S-steam` | `sfxSteam` | noise around 2600 Hz, 0.5 s | `sfxSqueak()`; `btTip()`; fight `boitata` · `p0_lunge` |
 | `S-stun` | `sfxStun` | sine tone, 700 to 350 Hz, 0.5 s; sine tone, 760 to 380 Hz, 0.5 s, after 0.12 s | `spSwing()`; fight `spider` · `p1_charge` |
+| `S-swish` | `sfxSwish` | noise around 1000 Hz, 0.3 s | **nowhere: defined but never played** |
 | `S-tangle` | `sfxTangle` | five falling triangle notes, then one rising sine | `spTangle()` |
 | `S-tap` | `sfxTap` | square tone, 180 to 120 Hz, 0.04 s; noise around 2600 Hz, 0.05 s | fight `spider` · `p1_tell`; fight `shuck` · `p0_tell_charge` |
+| `S-tick` | `sfxTick` | triangle tone, 990 Hz, 0.5 s, after 0.8 s | **nowhere: defined but never played** |
 | `S-trick` | `sfxTrick` | triangle tone, 300 to 520 Hz, 0.12 s; noise around 1400 Hz, 0.1 s | `possTrick()` |
 | `S-warm` | `sfxWarm` | sine tone, 440 to 660 Hz, 0.4 s; sine tone, 660 to 880 Hz, 0.5 s, after 0.12 s | `shRight()`; scene `ch8_well`; scene `ch8_gift` |
 | `S-whistle` | `sfxWhistle` | sine tone, 1900 to 900 Hz, 0.45 s; noise around 5000 Hz, 0.3 s, after 0.05 s | fight `spider` · `p3_crawl` |

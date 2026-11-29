@@ -7,7 +7,7 @@ moving, is tagged `DRAFT` in `game/index.html`, and stays a draft until Julia ru
 Every DRAFT line of text in the game lives in one table, `DRAFT_TEXT`, near the top of the script, keyed by
 the ids used below, so a ruling is a one-line edit.
 
-Sprint 54 (issue #148). Last updated: stage 8 (Chapter 7), 2026-11-28.
+Sprint 54 (issue #148). Last updated: stage 9 (Chapter 8), 2026-11-28.
 
 ## A. Whole game
 
@@ -15,7 +15,7 @@ Sprint 54 (issue #148). Last updated: stage 8 (Chapter 7), 2026-11-28.
 |---|---|---|---|
 | A1 | Henrik's rule | "Taste the world properly, and stand up to what stands between you and each cook, and the door will open." | The spec's wording, marked DRAFT there |
 | A2 | Cause of death, said once in Ch1 | Henrik: "Your heart stopped in your sleep. Nobody knew it was weak. Nobody did this to you." | The bible has the heart condition; no line existed |
-| A3 | The Shadow's "murdered" line (old game line 23318) | Replaced; the new line is written in stage 9 and listed under Chapter 8 | It contradicted the bible |
+| A3 | The Shadow's "murdered" line (old game line 23318) | Now: "I can’t answer this one. There is no chef-memory for a heart that stops in the night." (`ch8.shadowNoMemory`) | It contradicted the bible |
 | A4 | Henrik's dates | Henrietta and Erik drowned 31 years ago, in July. Erik was 11. Henrik went to sea the next spring and has cooked on ships for 30 years. Erik's birthday falls in Chapter 7 | The old game said "eleven years", "decades", "last birthday" and "when he was seven" in different places |
 | A5 | Possession controls | ↑ slips into a cool-glowing prop in reach, Space does its trick, ↓ slips out. On a phone: ▲, the round button, ▼ | The addendum names the power, not the keys |
 | A6 | Thrown out of an object | When a possessed prop is hit, Pip is thrown out and cannot possess again for one second. He takes no damage | "His ghost form is safe but the object can be hit, which throws him out" |
@@ -233,4 +233,40 @@ New text is in `DRAFT_TEXT.ch7`. Old Chapter 7 lines are kept word for word wher
 | C7.13 | Treats (three, all new) | Brigadeiro (lower deck) · Paçoca (the forest path) · Beijinho (the house) | Ordinary Brazilian sweets |
 | C7.14 | Gate lines and things to look at | Gates: `gateUp7`, `gateDock`, `gateHouse`, `gateHouseAfter`. Lower deck: `l7Mosq`, `l7Porthole`, `l7Seam`, `l7Trolley`. Dock: `dk7Boats`, `dk7Hoist`, `dk7Water`, `dk7WaterAfter`. Forest: `fpFungi`, `fpLiana`, `fpFork`, `fpHouse`. House: `h7Women`, `h7Candle`, `h7Hammock`, `h7Photo`, `h7Window`. Kitchen: `g7Jar`, `g7Photo`, `g7Chalk` | |
 | C7.15 | Notebook | `dish` "Joana and Beatriz’s Bahian moqueca" (the old name); `memory` "One clay pot in many kitchens: a coast, a neighbour’s door, a war, a feast. The same arm, the same pour."; jar `jarName`, `jarNote` | |
+
+### C8. Chapter 8, Greenpoint (stage 9)
+
+New text is in `DRAFT_TEXT.ch8`. Old Chapter 8 lines are kept word for word wherever their scene survives, with the slips the spec lists corrected.
+
+**Corrections the spec asked for**
+
+| # | What | Was | Now |
+|---|---|---|---|
+| C8.1 | Cause of death (A3) | "There is no chef-memory for being murdered." | "There is no chef-memory for a heart that stops in the night." |
+| C8.2 | Pip is 11 | "His face — twelve years old, frightened —" and "sobbing — twelve years old and home" | "eleven years old" in both (`shadowFace`, `sobbing`) |
+| C8.3 | Design labels in narration | "his own melting face from the Ch1 mirror"; "in seven chapters"; "the first laugh he has made in this chapter"; "warmer than at any moment in the game"; "The screen holds on them for a long beat." "Fade out." | "from the cabin mirror"; "since he woke on the ship"; "in a long while"; "warmer than it has ever been"; the last two are cut (they were stage directions) |
+| C8.4 | "Six chairs" | "All six chairs filled", three times, each listing Babcia, Dziadek, Pip's mother and father, and small Pip in the high chair | "All five chairs filled" (`tableChairs`, `giftGather`, `babciaTable`) |
+| C8.5 | Riddle answers that misdescribed earlier chapters | "Gravlaks in Cabin 646"; "Sandy and **her** family"; "Tirta… **He** wraps lemper for children **he** will never meet… I taught Henrik the fold tonight." | "Lefse and gravlaks" in Henrik's kitchen; "**his** family"; "**She** wraps lemper for children **she** will never meet" with the last sentence cut, since Pip has not taught Henrik yet (`riddle1`, `riddle3`, `riddle6`) |
+| C8.6 | Two of the shadow's throws | "You infected someone else with my grief. You spread the dark into the Pocong." and "The Mamlambo saw what I am. **She** tried…" | `pong6` "The one in the grave-cloth put his grief in you, and you kept it. You carry sickness." (it was the Pocong's grief that went into Pip) and `pong5` with "It" |
+| C8.7 | Retired names | Babcia: "Jan." Dziadek: "He’s here, Marta." | `babciaCalls` "Dziadku." and `dziadekKnows` "He’s here, Babciu." **These two are my choice of words; please check them** |
+| C8.8 | Who takes the last bite | Henrik ate; Pip said the line | Henrik tries one, as before ("Babcia would be proud."). Then `lastOne`: Henrik: "And the last one is yours, Pip." / "He holds out the fork. Pip has not been able to hold a fork since Bergen. He holds this one." The game asks for **↓ take the last bite**. Then the old lines, and the locked line unchanged: "Mmmm. That was a perfect last bite." |
+
+**Built as (DRAFT)**
+
+| # | What | Built as | Why it needed a ruling |
+|---|---|---|---|
+| C8.9 | **The Shadow fight** | It stands across Pip's kitchen in its wires. Before each exchange it lashes out along the floor (float over) or high (keep down). Phase 1, the old "pong": it throws three dark memories (Chapter 7's, 6's, 5's); each drifts toward Pip; **↑ reach into the journal**, and choose the warmth that answers it from three. Phases 2 and 3, the old riddle of the chefs: seven things it says about him, each with a true answer and a way of giving up. A wrong choice costs nothing but a repeat; an unanswered dark memory hurts. Gentle mode plays the pong and the first four riddles. It is not sealed and not possessed | The spec: "each joyful memory Pip lands overrides a painful one; the final dissolve is into Pip" |
+| C8.10 | Answers are no longer always first | The true answer's place varies from question to question | As C6.5 |
+| C8.11 | The memory labels | The old journal labels, except Chapter 7's, which quoted the line trimmed in C7.2. Now `mem7`: "The same arm. The same pour. The unbroken chain of it." — Joana and Beatriz, the moqueca kitchen | |
+| C8.12 | One line smoothed | "…it dissolves. N wires fall away from the shadow." is `pongHit` "…A wire falls away from the shadow." | The old sentence counted wires with a number |
+| C8.13 | The bottom of the well | All old lines, in runs, with **↑ look up**, **↓ stay in it** (twice), the old choice "It’s not fair.", and **↓ let it come** before the wires fall and he is whole | |
+| C8.14 | **The Pocong is let out** | After Pip is whole, the pickle jar is on the kitchen table. ↑ opens it. `releaseOpen`: "Pip takes the lid off the pickle jar. Three unfinished things rise out of it, one at a time." Then the old Phase 3 fragments (the cloth, the mother's hand, the empty chair), each finished with **→ finish it for him**, using the old completion lines. `releaseFree`: "The Pocong stands in the kitchen, unbound. Under the cloth there was only ever a tired man." / "Thank you." / "He bows his head. He walks — walks, not hops — to the window over the sink, and through it, and is gone." The notebook's jar entry changes to "Let out at last, at peace." | The spec: "released at peace in Ch8". The old tracing mini-game is one key press per fragment now. Not used: the three "let it stay frozen" choices and their line |
+| C8.15 | Old lines not shown | The four lines of the parents-through-the-veil cinematic (the picture is shown; the reunion's own first lines say the same). Instructions: "Walk right toward home.", "Leave the apartment. Find Babcia and Dziadek two blocks away.", "Walk back to your apartment. They’re waiting." | |
+| C8.16 | **After the locked line** | As in the old game, two short passages follow it: Pip steps through and the veil closes; Henrik alone with another pierogi; Babcia, two blocks away, "Filipek." Then the credits | The spec calls the line "locked final line". I kept the old order because the plan only asked to change who eats. If it should be the very last words on screen, the passages after it can move into the credits: say so |
+| C8.17 | Henrik's hand-off | "Greenpoint, Pip. Brooklyn. The ship was never meant to come here. It has come for you." / "Seven tastes of eight. The last one nobody can cook for you." / "Take the pickle jar, the one that glows. You will know when to open it." / "Go on. I will be at the gangway." | New |
+| C8.18 | The credits | "The Last Bites" / `creditsLine` "Cook what Pip tasted." / the eight dishes, each with its recipe link / "Made by" and the old credit lines / the old folklore list / "For everyone who was fed, and everyone who feeds." Finishing the game clears the save, so the title offers Play again | The recipe links are still the placeholders of A12 |
+| C8.19 | Treats (three, all new) | Pączek (the deli's windowsill) · Krówka (on the mailbox) · Sernik (the kitchen counter) | Ordinary Polish sweets |
+| C8.20 | Keys the game asks for | ↓ let it come · ↑ look at it · ↑ reach into the journal · ↑ look up · ↓ stay in it · → finish it for him · ← turn to him · ↓ another one · → go to them · ← look back · ↓ give it to her · ↑ stay with her · ↑ look at the plate · ↓ take the last bite · → go with her · → step through · ↓ stay a while | All in `DRAFT_TEXT.ch8` as `hint…` |
+| C8.21 | Gate lines and things to look at | Gates: `gatePier`, `gateStreetEnd`, `gateHomeFirst`, `gateBabciaEarly`, `gateBabciaAfter`, `gateBabciaRoom`, `gateDoor2B`, `gateKitchen8`. Street: `stDeli`, `stLaundry`, `stGargoyle`. Hallway: `hlStairs`, `hlNeighbour`, `hlMat`. Kitchen: `ktFridge`, `ktWindow`, `ktPhoto`. Babcia's: `bbPhoto`, `bbTv`, `bbWindow`, `bbAfter` | |
+| C8.22 | Notebook | `dish` "Babcia’s pierogi"; `memory` "A kitchen table with every chair filled. Babcia’s hands over small hands, showing the fold." | |
 

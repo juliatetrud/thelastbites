@@ -16,8 +16,14 @@ addendum at its end), not from memory. Update this file after every stage.
 | 6 | Chapter 5, Saldanha Bay | **Done** 2026-11-28 |
 | 7 | Chapter 6, Kolonodale | **Done** 2026-11-28 |
 | 8 | Chapter 7, Alter do Chão | **Done** 2026-11-28 |
-| 9 | Chapter 8, Greenpoint | Next |
-| 10 | Whole-game pass | — |
+| 9 | Chapter 8, Greenpoint | **Done** 2026-11-28 |
+| 10 | Whole-game pass | Next |
+
+## Stage 9: what was done
+- Chapter 8: rooms `ch8_street`, `ch8_hall`, `ch8_kitchen` (the fight and everything after), `ch8_babcia`; fight `shadow` (answers
+  chosen through dialogue opened from fight states; `need` is a getter: 3, 4, 3); the Pocong's release sets `G.flags['free-pocong']`;
+  3 treats; `CREDITS` filled. Finishing clears the save. Rulings: C8 (the spec's corrections are C8.1 to C8.8).
+- The game is whole: title → eight chapters → credits. `python3 tools/check.py` walks all of it in both modes.
 
 ## Stage 8: what was done
 - Chapter 7: rooms `ch7_lower`, `ch7_dock` (the fight), `ch7_forest`, `ch7_house`, `ch7_galley`; fight `boitata` (sealed, dark jar);

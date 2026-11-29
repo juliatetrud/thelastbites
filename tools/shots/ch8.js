@@ -1,0 +1,14 @@
+const F8 = { float: 2, patu: true, meal: true, blade: true };
+G.jars = ['mamlambo', 'pocong', 'boitata'];
+place('ch8_street', 'start', { done: { ch8_opening: true, ch8_street2: true }, flags: F8, jars: ['mamlambo', 'pocong', 'boitata'], x: 250 }); snap('801-street-a');
+place('ch8_street', 'home', { done: { ch8_opening: true, ch8_street2: true, ch8_stoop: true }, flags: F8, x: 660 }); snap('802-street-home');
+place('ch8_hall', 'left', { done: { ch8_hallway: true }, flags: F8, x: 330 }); snap('803-hall');
+place('ch8_kitchen', 'left', { done: { ch8_kitchen_in: true }, flags: F8, jars: ['mamlambo', 'pocong', 'boitata'], x: 60, ticks: 2 });
+pip.x = 130; tick(4); runOn(10); tick(20); fightSet('p0_rest'); F.t = 5; tick(10); snap('804-shadow-tell');
+tick(12); snap('805-shadow-lash');
+runOn(3); tick(40); snap('806-shadow-blob');
+place('ch8_kitchen', 'left', { done: { ch8_kitchen_in: true, 'fight-shadow': true, ch8_well: true, ch8_release: true, ch8_henrik: true, ch8_cook: true, ch8_veil: true }, flags: Object.assign({ whole: true, 'free-pocong': true, pierogi: true, veil: true }, F8), x: 300 }); snap('807-kitchen-veil');
+place('ch8_babcia', 'left', { done: { ch8_babcia_in: true, ch8_babcia_look: true }, flags: Object.assign({ whole: true, oneMore: true }, F8), x: 200 }); snap('808-babcia');
+paint('809-dish-pierogi', (g) => dishView(g, 2.0, foodPierogi));
+paint('810-cine-table', () => drawPierogiTableCinematic(2500));
+place('ch1_cabin', 'left', { flags: Object.assign({ bed: true }, F8), jars: ['mamlambo', 'pocong', 'boitata'], x: 200 }); snap('811-cabin-shelf');

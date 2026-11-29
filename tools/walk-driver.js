@@ -146,6 +146,15 @@ function progressSig() {
 }
 function chores() {                                        // look at everything, take every treat, try every prop
   const room = ROOM;
+  for (const tr of treatsHere().slice()) {
+    if (ROOM !== room || UI.mode !== 'play') return;
+    for (let k = 0; k < 4 && Math.abs(pip.x - tr.x) > 16; k++) { walkTo(tr.x); settle(); if (ROOM !== room || UI.mode !== 'play') return; }
+    if (!isFree() || Math.abs(pip.x - tr.x) > 16) continue;
+    onKey('ArrowDown');
+    if (G.treats.indexOf(tr.id) < 0) throw new Error('Taking ' + tr.id + ' in ' + room.id + ' did nothing');
+    WALK.taken++;
+    tick(50); settle();
+  }
   for (const p of (room.props || []).slice()) {
     if (ROOM !== room || UI.mode !== 'play') return;
     if (p.when && !p.when()) continue;
@@ -164,15 +173,6 @@ function chores() {                                        // look at everything
     if (!dialogue.active && !RUN.it) throw new Error('Looking at ' + p.id + ' in ' + room.id + ' did nothing (' + where() + '; free ' + isFree() + ', gentle ' + WALK.gentle + ')');
     WALK.looked++;
     settle();
-  }
-  for (const tr of treatsHere().slice()) {
-    if (ROOM !== room || UI.mode !== 'play') return;
-    for (let k = 0; k < 4 && Math.abs(pip.x - tr.x) > 16; k++) { walkTo(tr.x); settle(); if (ROOM !== room || UI.mode !== 'play') return; }
-    if (!isFree() || Math.abs(pip.x - tr.x) > 16) continue;
-    onKey('ArrowDown');
-    if (G.treats.indexOf(tr.id) < 0) throw new Error('Taking ' + tr.id + ' in ' + room.id + ' did nothing');
-    WALK.taken++;
-    tick(50); settle();
   }
   if (!WALK.rooms[room.id + ':props']) {
     WALK.rooms[room.id + ':props'] = true;

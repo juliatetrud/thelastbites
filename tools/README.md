@@ -1,0 +1,34 @@
+# tools/
+
+Everything here runs from the repo root with what the Mac already has: `python3` and the built-in
+JavaScript shell `jsc` (`/System/Library/Frameworks/JavaScriptCore.framework/Versions/Current/Helpers/jsc`).
+Nothing is installed and nothing outside the repo is needed.
+
+## Checking the game
+
+| File | What it is |
+|---|---|
+| `check.py` | **The one command: `python3 tools/check.py`.** Static checks on `game/index.html` (syntax, duplicate functions, external URLs, raw colours, debug switches, retired names, unused text, Chapter 1 against the playscript), then the headless walk. Must end `WALK OK` |
+| `walk.js` | The headless walk's harness: stub canvas, DOM, audio and storage, then loads the game. Run by `check.py` |
+| `walk-driver.js` | The bot that plays the game, title to credits, in Normal and Gentle mode. What it tests is listed at its top |
+| `jsc-probe.js` | Prints what this Mac's `jsc` offers (`readFile`, generators, `eval`). Run it with `jsc tools/jsc-probe.js` if the walk stops working after a system update |
+
+## Pictures of rooms
+
+| File | What it is |
+|---|---|
+| `shot.js`, `shot-lib.js` | A software canvas that renders the game to PNG files at 2×: `jsc tools/shot.js -- <an empty folder for the pictures> tools/shots/ch3.js`. For checking layout without a browser |
+| `shots/ch1.js` … `ch8.js`, `ch1-cinematics.js` | What to photograph in each chapter |
+
+## Carrying code in
+
+| File | What it is |
+|---|---|
+| `port.py`, `chunks.py` | Copy named functions verbatim from `archive/game-v1/index.html` and the character gallery into the game at a marker line, tagged with where they came from |
+| `closure.py` | Lists what a function from the old game would bring with it, before you port it |
+| `insert-parts.sh` | Inserts a batch of part files at the game's markers and runs the check |
+
+## From the old game
+
+`art-lint.js` and `gallery-render-test.js` need Node, which is not on this Mac, and were written for the
+game before the Sprint 54 rebuild. They are kept, not used.

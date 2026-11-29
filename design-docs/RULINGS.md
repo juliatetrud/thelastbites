@@ -455,6 +455,14 @@ New text is in `DRAFT_TEXT.ch6`. Old Chapter 6 lines are kept word for word wher
 | C6.15 | Notebook | `dish` "Tirta’s lemper ayam" (the old name); `memory` "A courtyard under hanging lamps. A family of eight wrapping hundreds of lemper for an orphanage." | |
 | C6.16 | One more line reworded (stage 10) | The first line Pip sees through the Pocong's eyes began "The screen darkens at the edges." It now begins "Everything darkens at the edges." | A stage direction inside narration, as C8.3 |
 
+**Sprint 55 (Julia's proof-slice notes, 29 Nov 2026)**
+
+| # | What | Built as (DRAFT) | Why |
+|---|---|---|---|
+| C6.17 | **Nine more things to look at** | Lower deck: `l6Hose` "Checked on the first of every month. The card says so, in eleven different hands." · `l6Mop` "The deck sweats faster than anyone can mop it." Grove: `gvFruit` "Not ripe. Somebody has counted them anyway." · `gvJar` "Kept full. Somebody walks out here to do it." Town: `knCoconuts` "Stacked like cannonballs, by someone with no enemies." · `knFish` "Yesterday’s catch, on its way to being next month’s." Warung: `w6Sacks` "Rice. The scoop inside is older than the warung." Henrik's kitchen: `g6Stove` "Banked low. It has not been cold since Bergen." · `g6Broom` "Worn down on one side. Somebody sweeps the same way every night." | Five or more per room |
+| C6.18 | **Toys** | Lower deck: the deck bell (ring), a hoop of rope on a peg (spin). Grove, once the Pocong is soothed: two of the three bamboo chimes (shake; a new toy kind, `chime`, using the fight's own chime drawing and sound). Town: a sarong on a line (flap), a lantern on the boat rack (light). Warung: a hanging pot (clang), the wall clock (wind). Henrik's kitchen: the kettle (boil), a hanging pot (clang) | Two or more per room |
+| C6.19 | **The courtyard is a place now** | Night, a line of lamps from the house to a pole, a long low table covered end to end in banana leaves; eight of the family sitting behind it, parcels passed down the line from hand to hand, the pile and the baskets at the far end where the grandmother sits. Tirta is the thin child in teal. The camera goes down the table and stops on the grandmother for her line. New small figures, never a face in full. Lines unchanged; the plate picture unchanged | Julia's note 8 |
+
 ### C7. Chapter 7, Alter do Chão (stage 8)
 
 New text is in `DRAFT_TEXT.ch7`. Old Chapter 7 lines are kept word for word wherever their scene survives.

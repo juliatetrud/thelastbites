@@ -43,7 +43,7 @@ win every fight. **Protect:** the spider's look, the foreshadow, the tells, all 
 | B5 | The mirror cinematic redone | **Done** |
 | B6 | The other Chapter 1 cinematics | **Done** |
 | B7 | Before and after pictures and a contact sheet in `tools/shots/review-ch1/` | **Done** |
-| C | The same pass for Chapters 2 to 8, one commit each, contact sheet in `tools/shots/review-chN/` | **Next: Chapter 6.** Done so far: Chapters 2, 3, 4, 5 |
+| C | The same pass for Chapters 2 to 8, one commit each, contact sheet in `tools/shots/review-chN/` | **Next: Chapter 7.** Done so far: Chapters 2, 3, 4, 5, 6 |
 
 ### Part C: the pass for one chapter (do these in order, then commit)
 1. Write `tools/shots/review-chN.js` (copy `review-ch1.js`: every room with `view()`, every scene that holds a picture with
@@ -81,6 +81,11 @@ win every fight. **Protect:** the spider's look, the foreshadow, the tells, all 
   draws a memory figure in a stage's `live` (so it can stand behind furniture drawn after it); `drawMemChild` takes `ground`.
   `ch5_hold` and `ch5_send` restaged on one stage, `mem5_dining` (`MEM5.real` switches it from memory to the real room, with
   Pip and Iris in it); `ch5_meal` restaged, stage `mem5_veld` (C5.18, C5.19). Review: `tools/shots/review-ch5/`.
+
+- **Chapter 6.** Rooms dressed; 9 new lines; 10 toys. New toy kind `chime` (the grove's chimes, after the fight; the room's
+  `live` stops drawing those two once they are toys). New painters `kitCoconuts, kitFishLine, kitHen, kitSandals,
+  kitBananaHand, kitLemper`. `ch6_meal` restaged; stage `mem6_yard` (w 720; people drawn in `live` behind the table, clipped
+  at its top; the scene pans with `S.timed`, moving `CAM.lock` and `VIEW.x` together). Review: `tools/shots/review-ch6/`.
 
 ### Part B: what was done in Chapter 1
 - Rooms: 15 new things to look at, 15 toys, new dressing in all seven rooms (RULINGS C1.27, C1.28).

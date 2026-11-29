@@ -314,7 +314,7 @@ A scene with "no change" plays under whatever the room or an earlier scene set. 
 | `ch6_flash` | `ch6_kolonodale` | no change | — | — |
 | `ch6_tirta` | `ch6_warung` | no change | — | — |
 | `ch6_cook` | `ch6_warung` | → chefs.mp3 (`M-ch6_cook`) | — | — |
-| `ch6_meal` | `ch6_warung` | no change | dishView foodLemper; drawLemperFamilyCourtyardCinematic | `S-eat` |
+| `ch6_meal` | `ch6_warung` | no change | dishView foodLemper | `S-eat` |
 | `ch6_after_taste` | `ch6_warung` | no change | — | — |
 | `ch6_farewell` | `ch6_warung` | no change | — | — |
 | `ch6_photo` | `ch6_galley` | no change | — | — |

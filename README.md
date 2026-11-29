@@ -8,7 +8,7 @@ Pip is an 11-year-old from Greenpoint who dies in his sleep on the first night o
 
 ## Where things stand (29 Nov 2026)
 
-The whole game was rebuilt in Sprint 54 (issue #148): title → eight chapters → credits, all in `game/index.html`. Sprint 55 (issue #150) applied Julia's notes from the proof slice to every chapter: denser rooms, more to look at, toys, and the cinematics restaged. It passes the headless walk in Normal and Gentle mode. **Nobody has played the rebuilt game in a browser yet.**
+The whole game was rebuilt in Sprint 54 (issue #148): title → eight chapters → credits, all in `game/index.html`. Sprint 55 (issue #150) applied Julia's notes from the proof slice to every chapter: denser rooms, more to look at, toys, and the cinematics restaged. Sprint 56 (issue #151) wired the music map and gave the departure a ship's horn. It passes the headless walk in Normal and Gentle mode. **Nobody has played the rebuilt game in a browser yet.**
 
 Next, in this order:
 1. Julia plays it, on desktop and phone, with `design-docs/PLAYTEST.md`.
@@ -26,6 +26,8 @@ Next, in this order:
   - Chapters 5–7: he wears the creature down with object tricks, possesses it for a few seconds and sees through its eyes, says the chant, and seals it in a container from Henrik's galley. The three containers sit on the shelf in Cabin 646.
   - Chapter 8: he answers the Shadow with the memories of the meals.
 - **Treats** (three per chapter, four in Chapter 1). In every room, at least five things to look at and two things to slip into just for fun, each with one small harmless trick (Sprint 55). Never more than four lines of text before the player does something.
+- **Music follows one table.** `const MUSIC` in `game/index.html` maps twelve slots (main, chefs, the two fight pieces, memory, shadow, ending, seal, resolved, ashore, dark, intro) to files. Six are stand-ins waiting for their own tracks: change the file name on a slot's line to give it one. `design-docs/AUDIO-CUES.md` opens with the map (Sprint 56, issue #151).
+- **The ship's horn** in the cold open is made in the browser, with no audio file. To hear it alone, open `game/index.html?horn`, press a key at the gate, then press H.
 - **The cinematics are played in the rooms themselves** with a close camera, and each memory is a place built like a room (Sprint 55, issue #150). Before-and-after pictures of every room and scene are in `tools/shots/review-ch1/` to `review-ch8/`; open `contact-sheet.png` in each.
 
 ### The creatures, and how each fight ends
@@ -70,7 +72,7 @@ From the repo root, with nothing installed:
 python3 tools/check.py
 ```
 
-It runs the static checks and then plays the whole game headlessly, title to credits, in both modes. It must end with `WALK OK`. It cannot judge how anything looks, sounds or feels: that is the playtest.
+It runs the static checks and a test of the music engine, and then plays the whole game headlessly, title to credits, in both modes. It must end with `WALK OK`. It cannot judge how anything looks, sounds or feels: that is the playtest.
 
 ## Folders
 

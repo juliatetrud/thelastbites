@@ -1,6 +1,6 @@
 # Rulings wanted from Julia
 
-Last updated 29 Nov 2026. Sprint 54 (issues #148, #149) and Sprint 55 (issue #150).
+Last updated 29 Nov 2026. Sprint 54 (issues #148, #149), Sprint 55 (issue #150) and Sprint 56 (issue #151).
 
 **What this file is.** Everything in the rebuilt game that the spec and the older docs did not settle. I wrote each one so the build could keep moving. None of them is decided. They are yours.
 
@@ -8,7 +8,7 @@ Last updated 29 Nov 2026. Sprint 54 (issues #148, #149) and Sprint 55 (issue #15
 
 **Where the detail is.** Each question names its rows (A1, C7.2 and so on) in the tables further down, which quote the exact words. Every new line of text sits in one table in the game, `DRAFT_TEXT`, near the top of `game/index.html`, so most answers are a one-line edit.
 
-## Still open: 34 questions, most important first
+## Still open: 35 questions, most important first
 
 ### Newest: the next design step (logged 29 Nov 2026, nothing built)
 
@@ -27,6 +27,17 @@ Last updated 29 Nov 2026. Sprint 54 (issues #148, #149) and Sprint 55 (issue #15
 - **Suggested:** look at the contact sheets first (`tools/shots/review-ch1/contact-sheet.png`, then each later chapter's), then play Chapter 1 and say what to keep.
 - **If you choose differently:** any line, toy or close view can be changed or taken out on its own. The older separate pictures are still in the file if you want one back.
 - **Four places where I had to choose, and you may want the other way:** the storage room's toys are there before the Mamlambo, not after (C5.17) · younger Henrik has a full face at Erik's birthday, the only new one (C7.19) · Pip's kitchen has toys only before the Shadow, and Babcia's only until the gift (C8.24) · small wordless things in the Greenpoint rooms that imply a little (C8.25).
+
+**35. The music map: six places your table did not cover, where I chose** (Sprint 56; D16 to D19, and `AUDIO-CUES.md`: the Music section at its top, and section 3)
+- **Now:** the map is wired as you wrote it. Where it was silent, this is what I did:
+  - **Which rooms are `dark`.** The dark corridor and the stair landing under it (the spider's room); the hold and its storage room in Chapter 5; Pip's kitchen before the Shadow. The lower decks of Chapters 2, 3, 6 and 7 play `main`, although three of them are as dim as the hold.
+  - **Greenpoint.** The street and the hallway play `ashore`.
+  - **Henrik's kitchen in Chapter 1** plays `chefs` from the moment Pip walks in (it used to wait for the meal), and `main` once Henrik has told his story.
+  - **Five silences are kept:** every chapter card; Henrik's kitchen after his story, until Pip leaves; the Chapter 7 galley (Erik's birthday); Pip's kitchen between the Shadow and the cooking; Babcia's kitchen until the epilogue.
+  - **The credits** let the ending piece finish; they do not start the theme over it.
+  - **The cold open** holds on the ship about three seconds longer than it did, so the first blast has room. The second blast finishes after the cut, over Pip appearing, and the theme comes in once he is there.
+- **Suggested:** play Chapter 1 and one port with the sound on, then say which of these to change.
+- **If you choose differently:** each one is a single word on a single line (`music:` on a room, or one `setMusic` line). `title.mp3` is no longer played by anything; say if you want it back on the title, or gone.
 
 ### First: two things only you can supply or settle
 
@@ -196,13 +207,14 @@ Last updated 29 Nov 2026. Sprint 54 (issues #148, #149) and Sprint 55 (issue #15
 - **Suggested:** leave them for now.
 - **If you choose differently:** say "retire them" and they move to the archive.
 
-## Ruled: 3
+## Ruled: 4
 
 | Row | Ruling (Julia) | Date | Done |
 |---|---|---|---|
 | C3.1 | **The Chapter 3 cook is Sandy Duncan.** Not "Dundee". Changed everywhere | 2026-11-29 | The dedication reads "In memory of Sandy Duncan and his wife Caitlin and children Robert, Archie, Max, Gus, and Bibi." The Duncan house, the Duncan kitchen and the Duncan table in the game, the design docs, the galleries and this file. `tools/check.py` fails if the old spelling comes back |
 | C8.7 | **Keep "Dziadku" and "Babciu".** Marta and Jan stay retired | 2026-11-29 | No change to the game. The two lines are tagged `RULED` in `DRAFT_TEXT`. `08-character-reference-sheets.md` and the Chapter 8 outline no longer use the first names |
 | C8.16 | **Keep the epilogue after the final line** (Henrik alone, then Babcia's "Filipek.") | 2026-11-29 | No change to the game |
+| D16 | **The music map.** Twelve slots, with stand-ins for the six that have no track yet. It replaces the spec's "silence on wordless walks" | 2026-11-29 | Sprint 56, issue #151. One table in the game, `const MUSIC`. The map as wired is at the top of `design-docs/AUDIO-CUES.md`. What it did not cover is question 35 |
 
 ## A. Whole game
 
@@ -555,11 +567,15 @@ New text is in `DRAFT_TEXT.ch8`. Old Chapter 8 lines are kept word for word wher
 | D8 | Saves | A save made as Pip leaves a room is already in the room he is going to. "Back to the title" in the middle of a scene keeps the last save, not half a scene | Either could strand a player after Continue |
 | D9 | The title | Only the menu's items answer to a click. A click elsewhere on the picture does nothing | A stray click could pick the highlighted item, and that item could be "Start over" |
 | D10 | The Chapter I card | It goes on by itself after four seconds, and the hint line says what skips it | It has no hand-off to read, so nothing said what to press |
-| D11 | Music on iPhone and iPad | The music now stops on a timer of its own | Silence relied on the volume, which iOS ignores. **Not tested on a device** |
+| D11 | Music on iPhone and iPad | The music now stops on a timer of its own. *Sprint 56: replaced. A page cannot set volume there, so a change of music is a clean cut and the Music row can only switch it off (D17)* | Silence relied on the volume, which iOS ignores. **Not tested on a device** |
 | D12 | The Boitatá's buckets | A bucket hums only while tipping it would really count (his head is close), not through the whole tell | Tipping at the start of the hum always missed |
 | D13 | Small ones | The Shadow's ↑ prompt no longer sticks after a retry. The hurt flicker and the web's slowness cannot outlive a fight. Each foreshadow shows again after Restart Chapter. The Shuck barks once whatever the frame rate | |
 | D14 | The independent review | A second reader went through the engine and all eight chapters for things the walk cannot see and reported 14. All 14 are fixed (D1 to D13). The walk now also leans on the edge of every fight, checks every save made on the way out of a room, and checks that no save is left after the credits | The spec's "correctness review of the full file" |
 | D15 | The "F = fight" key (Sprint 55) | Removed from `demos/proof-slice-v2.html`: the key, the words in its hint line, and its "To the fight" button. The rebuilt game never had it, and `tools/check.py` now fails if a `KeyF` handler appears in the game. The slice's end-of-fight menu still offers "Fight again"; that is a menu choice after a win, not a key | Julia's note 1 |
+| D16 | The music map (Sprint 56) | Julia's table of 29 Nov 2026, in one table in the game. Every room names a slot; a memory place plays `memory`; a fight plays its piece, then `seal` at the chant (Chapters 5 to 7), then `resolved`, then the room's slot again. Pieces cross over in 1.2 seconds; two slots on one file play straight on | **Ruled.** The old default was silence: the rebuild had the old player but not the old map, which is why there was no music |
+| D17 | Unlocking sound (Sprint 56) | Every real key, click and lifted finger wakes the sound context, opens each music player once and retries a start the browser refused. The gate starts the title's music inside its own gesture | A touch button opens the gate on `touchstart`, which browsers do not count as a gesture. On an iPhone that could leave the whole visit silent, and nothing retried. **Not tested on a device** |
+| D18 | One dev switch (Sprint 56) | `game/index.html?horn`: the title stays silent, and H (or a click on the picture) sounds the ship's horn by itself | Julia asked for a way to judge the horn alone. D5 otherwise stands: there is no other switch |
+| D19 | The ship's horn and the cold open (Sprint 56) | The rebuilt cold open had no horn, no engines and no smoke; the 148 Hz horn was the old game's. It now has engines and water for twelve seconds, two long blasts made in the browser, and smoke from both funnels on the first. The picture holds about three seconds longer; the second blast ends after the cut to the hallway | Julia's request. No audio file |
 
 ## E. Where a doc still disagrees with the spec (found 29 Nov 2026; listed, not changed)
 

@@ -20,10 +20,41 @@ addendum at its end), not from memory. Update this file after every stage.
 | 10 | Whole-game pass | **Done** 2026-11-28 |
 | — | Julia's first rulings (#149) | **Done** 2026-11-29 |
 | — | Tidy pass before the first playtest | **Done** 2026-11-29 |
+| — | Sprint 55: denser rooms, toys, cinematics in the rooms (#150) | **Done** 2026-11-29 |
+| — | Sprint 56: the music map and the ship's horn (#151) | **Done** 2026-11-29 |
 
 **The build is finished and waiting for Julia's playthrough in a browser.** Nothing here has been seen on a real screen or a phone.
 
-**Next:** Julia plays it with `design-docs/PLAYTEST.md`, then rules on the questions at the top of `design-docs/RULINGS.md` (32 open, 3 ruled). Issue #148 stays open until then.
+**Next:** Julia plays it with `design-docs/PLAYTEST.md`, then rules on the questions at the top of `design-docs/RULINGS.md` (35 open, 4 ruled). Issue #148 stays open until then.
+
+## Sprint 56: music and a new ship horn (29 Nov 2026, issue #151)
+
+The request is saved verbatim as `design-docs/sprint-56-music-and-horn.md`. The cue sheet, `design-docs/AUDIO-CUES.md`, opens with the music map.
+
+**Why there was no music.** The four mp3s were present, tracked and correctly named. The music *player* had been carried into the rebuild, but the old game's music *map* had not: the old game played the polka in every room by default, and the rebuild followed one spec line ("silence on wordless walks") and made silence the default. The polka was asked for only by the credits; the title played `title.mp3`. A second fault could silence a phone altogether: a touch button opens the gate inside `touchstart`, which browsers do not count as a gesture, and the unlock ran once and never again.
+
+**What was built**
+
+| Thing | Where |
+|---|---|
+| The music map | `const MUSIC` in `game/index.html`: twelve slots, one line each. Six are stand-ins (`standIn: true`). To give a slot its own track, change the file name on its line |
+| The engine | `setMusic(slot)` names what is wanted; `musicTick(dt)` moves toward it with two players. A different file crosses over in 1.2 s; the same file under another slot plays straight on; a player that still holds a piece resumes it; `loop: false` plays once; `then: 'room'` hands back to `roomMusic()` |
+| Every room names a slot | `music:` on each room; `validateRooms()` refuses to boot without one. `'none'` is silence and is used on purpose in five places (cue sheet, section 3) |
+| Memory places | a stage whose id starts `mem` plays `memory`; `cutBack()` restores what was playing |
+| Fights | `fightStart` sets the fight's slot, the chant sets `seal`, `fightWin` sets `resolved` |
+| The `dark` slot | `droneSet(level)`: a Web Audio drone on the music volume |
+| The unlock | `audioWake()` runs on every real key, click and lifted finger: wakes the sound context, opens each player once, retries a refused start. The gate starts the title's music inside its own gesture |
+| The ship's horn | `sfxShipHorn()` and `sfxDeparture(sec)` in the sound building blocks; played by `ch1_wake`. Smoke is drawn by `drawTitleScene` from `HORN.t0`. The cold open's picture holds about 3 s longer than before |
+| The horn alone | open `game/index.html?horn`, pass the gate, press **H** or click the picture. The title is silent in that mode. This is the one dev switch in the game, added at Julia's request |
+| Removed | the carried-over `playMusic`, `resolveSrc`, `MUSIC_TRACKS`, `MONSTER_TRACKS`, and the unused `<audio id="title-track">`, which made every visitor download `title.mp3` |
+
+**How it is checked**
+
+- `tools/music-test.js` (run by `check.py`): the engine's own code against two stand-in players that behave like a browser's. Fourteen checks, among them a refused start and its retry, a piece that plays once, a phone's hard cut.
+- `tools/walk-driver.js`, `musicCheck()`: every frame of the walk, the wanted slot's file is on the player that should be sounding; and every slot must be asked for at least once in a playthrough.
+- `tools/audio-cues.py` rebuilds the sheet's Music section from `const MUSIC` and fails if the table and its descriptions name different slots.
+
+**Not checked.** Nothing has been heard. The horn, the drone, every fade, and the phone unlock need Julia's ears, in a browser and on her phone.
 
 ## Sprint 55: Julia's proof-slice notes (started 29 Nov 2026, issue #150)
 

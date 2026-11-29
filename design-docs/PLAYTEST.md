@@ -19,6 +19,8 @@ Nobody has seen or heard this game yet. A robot has walked it from title to cred
 - **Reload on purpose, twice:** once in the middle of a conversation and once in the middle of a fight, reload the page and choose **Continue**. You should be back in the same room, just before that scene or at the start of that fight, with nothing skipped and nothing lost.
 - **Toys (new in Sprint 55):** in every room at least two ordinary things glow cold when Pip is close. Slip in (↑), press Space, slip out (↓). Each does one small trick and nothing else. Try a few and say which are fun and which are noise. In four rooms they are only there at certain times: the Chapter 5 storage room and Pip's kitchen before their fights, the other fight rooms after theirs, Babcia's until Pip has given his memory.
 - **The scenes are played in the rooms now**, with the camera moving in close, and the memories are places. Say where a close-up cuts something off, lingers too long, or moves when you wanted it still.
+- **Music (new in Sprint 56):** there should be music almost everywhere now. The polka on the title, on the ship and ashore; a low drone in the unlit rooms; a monster tune in each fight; the cooks' tune in the kitchens and at meals, and the same tune quieter inside a memory. Each change should cross over in about a second. Five tunes are stand-ins until the new tracks exist (`design-docs/AUDIO-CUES.md`, at the top). **If you hear no music at all,** tell me the browser, and whether you pressed a key, clicked, or tapped an on-screen button at "Press any key to begin".
+- **The horn alone:** open https://juliatetrud.github.io/thelastbites/game/index.html?horn, press a key at "Press any key to begin", then press **H** (or click the picture). The title is silent in that mode so nothing covers it. Press H again when it has finished to hear it again.
 - **On the phone** the line of words under the picture is hidden. You get an arrow on the picture when the game wants a key, but not the words. Note every place that left you unsure what to press.
 
 ## In every chapter, the things only you can judge
@@ -26,7 +28,7 @@ Nobody has seen or heard this game yet. A robot has walked it from title to cred
 - [ ] **Look:** does each room read at a glance? Anything floating, cut off, too dark, or text too small?
 - [ ] **Pacing:** a walk too long, a scene too wordy, a key press that breaks the mood?
 - [ ] **The fight:** can you see and hear each attack coming? Is it fair? Too easy, too hard? Is it clear what to slip into?
-- [ ] **Sound:** quiet on the walk, a monster tune in the fight, the cooks' tune at the meal? A sound on every warning and hit?
+- [ ] **Sound:** is the music right for each place, and does each change come in gently? Is there a place where it should be silent, or a silence that should have music? A sound on every warning and hit?
 - [ ] **Touch (phone):** can your thumbs reach everything? Do the buttons cover anything? Does holding ● to float while pressing ◀ ▶ work?
 - [ ] **Three feelings:** one moment that scared, one that amused, one that warmed.
 
@@ -35,7 +37,7 @@ Nobody has seen or heard this game yet. A robot has walked it from title to cred
 **I · Bergen, aboard the ship.** Hallway → the cabins → the dark corridor → Henrik's kitchen → the deck.
 **Fight:** the mother spider, on the stair landing below the dark corridor (mend the lights at the fallen lamp first, then "Go down."). Float up, slip into a hanging lamp, swing it when two of her silk lines are near. Three knots a round.
 **Lose on purpose:** stay on the floor when she rears up and taps twice.
-**Also:** the card moves on by itself after four seconds · four treats · the notebook says 1 of 8 at the end · the hand radio goes into Pip's pocket when he takes it (the notebook has a line for it) and is used from the pocket at the cart in the dark corridor · there is no F key any more.
+**Also:** the card moves on by itself after four seconds · the ship's horn sounds twice as she leaves, over engines and water, with smoke from both funnels on the first blast; the second blast ends after the picture has gone · four treats · the notebook says 1 of 8 at the end · the hand radio goes into Pip's pocket when he takes it (the notebook has a line for it) and is used from the pocket at the cart in the dark corridor · there is no F key any more.
 Notes: ______________________________________________________________
 ______________________________________________________________________
 
@@ -92,7 +94,7 @@ ______________________________________________________________________
 
 - [ ] Could someone who has read none of the notes say what Pip is trying to do, how he died, why Henrik can see him, what happened to his parents, and what the title means?
 - [ ] Which fight was the best, and which the worst?
-- [ ] On the phone, did the music stop when it should? (An iPhone fix is in and has never been tried on one.)
+- [ ] On the phone, did the music start, and did it stop when it should? (The phone unlock was rebuilt in Sprint 56 and has never been tried on one. A phone cannot fade: changes of music are clean cuts there.)
 - [ ] Then open `design-docs/RULINGS.md`. The open questions are at the top, most important first.
 
 Anything that looks broken: tell me the chapter, the room and what you pressed. If a dark red bar appears that starts "Game error:", copy that line.

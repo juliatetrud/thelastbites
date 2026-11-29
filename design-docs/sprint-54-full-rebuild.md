@@ -81,7 +81,7 @@ Creature visuals and colours: `08-character-reference-sheets.md` and `character-
 ### Gameplay rules carried over from the plan
 - ≥3 inspectables per room, hung on drawn props; inspect text is where the narrator's humour lives. 3–6 treats per chapter, with the wrapper flash and horn.
 - Each chapter runs wordless walk → creature → cook → meal → Henrik.
-- Music: silence on wordless walks, a monster track for fights, the chef track for meals.
+- Music: silence on wordless walks, a monster track for fights, the chef track for meals. **(Replaced by Julia's music map of 29 Nov 2026, Sprint 56: see the Music section at the top of `design-docs/AUDIO-CUES.md`.)**
 - Show each creature once before the fight (foreshadow).
 - No more than 4 lines of text before the player moves or chooses. Narration advances on Space, click or tap.
 - Warm-amber glow means Pip can pass through; no glow means inert.

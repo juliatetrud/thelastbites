@@ -1,0 +1,17 @@
+const DONE = { ch1_wake: true };
+place('ch1_hall', 'start', { done: DONE, x: 300 }); snap('01-hall-start');
+place('ch1_hall', 'gp', { done: DONE, x: 1000 }); snap('02-hall-doors');
+place('ch1_hall', 'right', { done: DONE, flags: { bed: true, float: 1 } }); snap('03-hall-stairs');
+place('ch1_gp', 'left', { done: { ch1_gp_first: true, ch1_gp_call: true }, x: 230 }); snap('04-gp');
+place('ch1_cabin', 'left', { x: 240 }); snap('05-cabin');
+place('ch1_corridor', 'left', { done: { ch1_corr_nudge: true, ch1_sconce_pre: true }, flags: { bed: true, float: 1 }, x: 330 }); snap('06-corridor-dark');
+place('ch1_corridor', 'left', { done: { ch1_corr_nudge: true, ch1_sconce_pre: true }, flags: { bed: true, float: 2, sconce: true }, x: 720 }); snap('07-corridor-lit-cart');
+place('ch1_junction', 'left', { flags: { bed: true, float: 2, sconce: true, janitor: true }, x: 50, ticks: 0 });
+pip.x = 70; tick(150); runOn(4); tick(40); snap('08-fight-intro');
+tick(120); snap('09-fight-p1');
+pip.float.altitude = 70; pip.x = 235; FIGHTS.spider.cheat(); tick(6); snap('10-fight-knot');
+place('ch1_kitchen', 'left', { flags: { float: 2 }, done: { 'fight-spider': true }, x: 200 }); snap('11-kitchen');
+place('ch1_kitchen', 'left', { flags: { float: 2, meal: true, talk: 2 }, done: { 'fight-spider': true, ch1_plate: true, ch1_meal: true }, x: 300 }); snap('12-kitchen-henrik');
+paint('13-dish', (g, t) => dishView(g, 2.0, foodLefse));
+place('ch1_deck', 'left', { flags: { float: 2, meal: true, story: true }, x: 300 }); snap('14-deck');
+place('ch1_deck', 'left', { flags: { float: 2, meal: true, story: true, glimpse: true }, done: { ch1_farewell: true }, x: 560 }); snap('15-deck-henrik');

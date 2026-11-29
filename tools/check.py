@@ -6,7 +6,8 @@
 Checks that need no run: the script parses; every element the script asks for by id is in the page;
 no function is defined twice; no external address except the recipe links; new draw code names colour
 tokens and never a raw colour; no debug switch; retired names and known slips do not appear; every
-DRAFT_TEXT entry is used. Then it runs the headless walk (tools/walk.js).
+DRAFT_TEXT entry is used; every line of the Chapter 1 playscript is in the game word for word.
+Then it runs the headless walk (tools/walk.js).
 No dependencies. Python 3 and the Mac's built-in JavaScript shell."""
 import os, re, subprocess, sys, tempfile
 
@@ -72,12 +73,23 @@ for word, why in [(r'\bMarta\b', 'retired name'), (r'\bJan\b', 'retired name'), 
 # 8. DRAFT_TEXT entries nothing uses
 block = script[script.index('const DRAFT_TEXT = {'):script.index('/* @@DRAFT-TEXT@@')]
 for key in re.findall(r'/\* DRAFT \*/ (\w+):', block):
-    if not re.search(r'DRAFT_TEXT\.(?:\w+\.)?%s\b' % key, script) and not re.search(r'\bD\.%s\b' % key, script): bad('DRAFT_TEXT.%s is never used' % key)
+    if not re.search(r'DRAFT_TEXT\.(?:\w+\.)?%s\b' % key, script) and not re.search(r'\bD\d?\.%s\b' % key, script): bad('DRAFT_TEXT.%s is never used' % key)
+
+# 9. Chapter 1 follows Julia's playscript line for line (design-docs/ch01-playscript-extracted.md)
+PLAYSCRIPT_NOT_BUILT = {
+    'Henrik stands quietly on the deck. He looks out at the water.',   # RULINGS C1: the chapter ends on the line before it
+}
+md = open(os.path.join(ROOT, 'design-docs', 'ch01-playscript-extracted.md'), encoding='utf-8').read()
+for m in re.finditer(r'^- \*\*(.+?)\*\* (.*)$', md, re.M):
+    text = m.group(2).strip()
+    if text in PLAYSCRIPT_NOT_BUILT: continue
+    if text.replace('Tallinn', 'Käsmu') not in script:                # RULINGS C1: the port is Käsmu
+        bad('Playscript line not in the game word for word: ' + text[:90])
 
 for p in problems: print('PROBLEM: ' + p)
 print('check.py: %d static problem(s) in %d script lines' % (len(problems), len(lines)))
 
-# 9. the headless walk
+# 10. the headless walk
 r = subprocess.run([JSC, 'tools/walk.js'], capture_output=True, text=True, cwd=ROOT)
 print(r.stdout.rstrip())
 if r.stderr.strip(): print(r.stderr.strip()[:2000])

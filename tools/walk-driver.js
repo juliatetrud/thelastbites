@@ -13,7 +13,7 @@
    meal is not in the notebook; a retry slower than two seconds; a save that does not resume. */
 
 const DT = 1 / 30;
-const WALK = { frames: 0, edges: {}, rooms: {}, looked: 0, taken: 0, possessed: 0, retries: 0, seals: 0, saves: 0, notes: [], gentle: false, sinceProgress: 0, sig: '' };
+const WALK = { frames: 0, edges: {}, rooms: {}, epoch: {}, doors: {}, looked: 0, taken: 0, possessed: 0, retries: 0, seals: 0, saves: 0, notes: [], gentle: false, sinceProgress: 0, sig: '' };
 
 function tick(n) {
   for (let i = 0; i < (n || 1); i++) {
@@ -101,6 +101,7 @@ function settle() {
       continue;
     }
     if (UI.mode === 'card') { if (CARD.said) onKey('Space'); tick(2); continue; }
+    if (UI.wantKey) { if (!UI.wantHint) throw new Error('A scene waits for ' + UI.wantKey + ' without a hint'); onKey('Space'); if (!UI.wantKey) throw new Error('Space answered a wait for ' + UI.wantKey); onKey(UI.wantKey); tick(1); continue; }
     if (SEAL.on) {
       if (SEAL.step === 'chant') {
         if (!missed && SEAL.idx === 1) { missed = true; onKey(ARROWS[(SEAL.seq[1] + 1) % 4]); if (SEAL.idx !== 0) throw new Error('A wrong arrow did not restart the chant'); }
@@ -128,26 +129,33 @@ function walkTo(x) {
   keysHeld[key] = false;
 }
 function progressSig() {
-  return Object.keys(G.done).length + '/' + Object.keys(G.flags).length + '/' + G.meals.length + '/' + G.treats.length + '/' + G.jars.length + '/' + G.chapter + '/' + Object.keys(G.seen).length;
+  return Object.keys(G.done).length + '/' + JSON.stringify(G.flags) + '/' + G.meals.length + '/' + G.treats.length + '/' + G.jars.length + '/' + G.chapter + '/' + Object.keys(G.seen).length;
 }
 function chores() {                                        // look at everything, take every treat, try every prop
   const room = ROOM;
   for (const p of (room.props || []).slice()) {
     if (ROOM !== room || UI.mode !== 'play') return;
-    if (G.seen[p.id] || (p.when && !p.when())) continue;
-    walkTo(p.x); settle();
-    if (ROOM !== room || UI.mode !== 'play' || !isFree()) return;
-    if (Math.abs(pip.x - p.x) > 22) continue;              // something stopped Pip short; he will be back
-    onKey('ArrowUp');
+    if (p.when && !p.when()) continue;
+    const more = p.again && p.again();
+    if (G.seen[p.id] && !more && !p.go) continue;
+    if ((p.go || p.down || more) && WALK.epoch[room.id + p.id] === WALK.sig) continue;     // doors, plates and long stories: once per step of progress
+    WALK.epoch[room.id + p.id] = WALK.sig;
+    for (let k = 0; k < 4 && Math.abs(pip.x - p.x) > 20; k++) {   // a scene on the way stops Pip short; he carries on after it
+      walkTo(p.x); settle();
+      if (ROOM !== room || UI.mode !== 'play' || !isFree()) return;
+    }
+    if (Math.abs(pip.x - p.x) > 20) continue;              // something still stands in the way; he will be back
+    onKey(p.down ? 'ArrowDown' : 'ArrowUp');
+    if (p.go) { settle(); if (ROOM !== room) { WALK.doors[room.id + ':' + p.id] = true; return; } continue; }
     if (POSS.prop) { onKey('Space'); tick(10); if (POSS.prop) onKey('ArrowDown'); settle(); WALK.notes.push('In ' + room.id + ', looking at ' + p.id + ' slipped into a prop first'); continue; }
-    if (!dialogue.active && !RUN.it) throw new Error('Looking at ' + p.id + ' in ' + room.id + ' did nothing');
+    if (!dialogue.active && !RUN.it) throw new Error('Looking at ' + p.id + ' in ' + room.id + ' did nothing (' + where() + '; free ' + isFree() + ', gentle ' + WALK.gentle + ')');
     WALK.looked++;
     settle();
   }
   for (const tr of treatsHere().slice()) {
     if (ROOM !== room || UI.mode !== 'play') return;
-    walkTo(tr.x); settle();
-    if (ROOM !== room || UI.mode !== 'play' || !isFree() || Math.abs(pip.x - tr.x) > 18) continue;
+    for (let k = 0; k < 4 && Math.abs(pip.x - tr.x) > 16; k++) { walkTo(tr.x); settle(); if (ROOM !== room || UI.mode !== 'play') return; }
+    if (!isFree() || Math.abs(pip.x - tr.x) > 16) continue;
     onKey('ArrowDown');
     if (G.treats.indexOf(tr.id) < 0) throw new Error('Taking ' + tr.id + ' in ' + room.id + ' did nothing');
     WALK.taken++;
@@ -158,12 +166,11 @@ function chores() {                                        // look at everything
     for (const p of PROPS.slice()) {
       if (ROOM !== room || UI.mode !== 'play' || !isFree() || F.on) return;
       if (p.locked || p.spent > 0) continue;
-      walkTo(p.x); settle();
-      if (ROOM !== room || !isFree()) return;
+      for (let k = 0; k < 4 && Math.abs(pip.x - p.x) > 4; k++) { walkTo(p.x); settle(); if (ROOM !== room || !isFree()) return; }
       POSS.cool = 0;
       pip.float.altitude = clamp(FLOOR_Y - p.y - 18, 0, floatCap());
       onKey('ArrowUp');
-      if (POSS.prop !== p) { WALK.notes.push('In ' + room.id + ', prop ' + p.id + ' could not be reached from the floor below it'); continue; }
+      if (POSS.prop !== p) throw new Error('In ' + room.id + ', prop ' + p.id + ' could not be possessed from the floor below it (' + where() + ')');
       tick(3); onKey('Space'); tick(20);
       if (POSS.prop) onKey('ArrowDown');
       WALK.possessed++;
@@ -190,7 +197,8 @@ function playThrough() {
     const tr = (room.triggers || []).find(t => !tries['t' + room.id + t.x0] && (t.scene ? !G.done[t.scene] : t.fight ? !G.done['fight-' + t.fight] : false) && (!t.when || t.when()));
     if (!fresh.length && tr) { tries['t' + room.id + tr.x0] = true; walkTo((tr.x0 + tr.x1) / 2); tick(2); continue; }
     if (!sides.length) throw new Error('Room ' + room.id + ' has nothing left to do and no way out (' + where() + ')');
-    sides.sort((a, b) => ((WALK.edges[room.id + ':' + a] ? 1 : 0) - (WALK.edges[room.id + ':' + b] ? 1 : 0)) || ((tries[room.id + a] || 0) - (tries[room.id + b] || 0)));
+    const shut = s => (room.exits[s].gate && room.exits[s].gate() ? 1 : 0);                 // an open way first, then the one tried least
+    sides.sort((a, b) => (shut(a) - shut(b)) || ((tries[room.id + a] || 0) - (tries[room.id + b] || 0)));
     const side = fresh.length ? fresh[0] : sides[0], key = side === 'left' ? 'ArrowLeft' : 'ArrowRight';
     tries[room.id + side] = (tries[room.id + side] || 0) + 1;
     walkTo(side === 'left' ? room.minX + 20 : room.maxX - 20);
@@ -230,86 +238,15 @@ function sideChecks() {
   if (UI.mode !== 'play' || ROOM.id !== room) throw new Error('Continue did not come back to room ' + room + ' (' + where() + ')');
   WALK.saves++;
   restartChapter();                                        // Restart Chapter, in place
+  if (G.chapter !== 1 || Object.keys(G.done).length || Object.keys(G.flags).length) throw new Error('Restart Chapter did not put the chapter back to its start (' + where() + ')');
   settle();
-  if (UI.mode !== 'play' || G.chapter !== 1 || Object.keys(G.done).length) throw new Error('Restart Chapter did not put the chapter back to its start (' + where() + ')');
-}
-
-/* ---- stage 1 only: with no chapter built yet, a small fixture exercises every part of the engine ---- */
-function fixture() {
-  JARS.testjar = { name: 'Test jar', note: 'A fixture.', freed: 'Empty.', dark: true };
-  room({
-    id: 'fx_a', ch: 1, w: 960, minX: 30, maxX: 930, entry: { left: 60, right: 900, start: 80 },
-    exits: { right: { to: 'fx_b', entry: 'left', gate: () => (G.done.fx_scene ? null : '*Not yet.') } },
-    paint(L) { kitInterior(L.wall, 0, 960, PAL.ship, { seed: 3, cover: 'paper' }); kitInterior(L.deep, 0, 900, PAL.ship, { seed: 4, cover: 'plate', floor: 'plates' }); kitPipe(L.wall, 0, 960, 28, 7, mulberry(1)); kitPorthole(L.wall, 300, 72, 9); kitDoor(L.wall, 400, PAL.ship, '646'); kitSconce(L.wall, 200, 70); kitNiche(L.wall, 500, PAL.ship); kitCrate(L.wall, 600, FLOOR_Y, 28, 24); kitFrame(L.wall, 700, 60, 30, 22, null); kitShelf(L.wall, 760, 90, 40); kitRunner(L.wall, 30, 900, mulberry(2), C.runner, C.runnerEdge, C.runnerMotif, C.dcRunnerShade, C.dcBoard2); kitFloorFade(L.wall, 0, 960); kitWeb(L.fore, 10, 0, 30, 1, 0.2); kitDrape(L.near, 100, 0, 60, 20, 0.2); kitDownpipe(L.wall, 96, 35, 168); kitValve(L.wall, 150, 41); },
-    light: { dark: 0.65, aura: 72, lights: (camX, t) => [[200 - camX, 70, 40, 0.6 * flick(t, 1), 0.2]] },
-    live(camX, t) { drawJar(ctx, 760 - camX + 10, 90, JARS.testjar, G.jars.length ? 1 : 0, t); },
-    glow(camX, t) { drawFlame(200 - camX, 70, flick(t, 1)); },
-    props: [{ id: 'fx_p1', x: 300, y: 72, text: ['A porthole.', '*Round.'] }, { id: 'fx_p2', x: 700, y: 60, text: () => ['A frame.'] }, { id: 'fx_p3', x: 600, y: 150, text: ['A crate.'] }],
-    treats: [{ id: 'fx_t1', x: 500, name: 'Fixture sweet', note: 'For the walk only.', kind: 'twist' }, { id: 'fx_t2', x: 540, name: 'Fixture bar', note: 'For the walk only.', kind: 'bar' },
-             { id: 'fx_t3', x: 560, name: 'Bun', note: '.', kind: 'bun' }, { id: 'fx_t4', x: 580, name: 'Tin', note: '.', kind: 'tin' }, { id: 'fx_t5', x: 620, name: 'Cone', note: '.', kind: 'cone' }],
-    possess: [{ id: 'fx_lamp', kind: 'lamp', x: 420, y: 90, trick: 'swing', onTrick(p) { p.busy = 0.4; p.ang = 0.3; } }, { id: 'fx_candle', kind: 'candle', x: 250, y: 168, trick: 'light', onTrick(p) { p.lit = !p.lit; p.busy = 0.2; } },
-              { id: 'fx_crate', kind: 'crate', x: 660, y: 166, w: 20, h: 20, trick: 'slam', onTrick(p) { p.busy = 0.3; } }, { id: 'fx_valve', kind: 'valve', x: 150, y: 44, trick: 'turn', onTrick(p) { p.busy = 0.3; } },
-              { id: 'fx_pot', kind: 'pot', x: 340, y: 100, trick: 'spill', onTrick(p) { p.busy = 0.3; } }, { id: 'fx_lantern', kind: 'lantern', x: 380, y: 168, trick: 'light', onTrick(p) { p.lit = true; p.busy = 0.2; } },
-              { id: 'fx_hatch', kind: 'hatch', x: 820, y: 176, trick: 'slam', onTrick(p) { p.busy = 0.3; } }, { id: 'fx_rope', kind: 'rope', x: 860, y: 100, trick: 'swing', onTrick(p) { p.busy = 0.3; p.ang = -0.4; } },
-              { id: 'fx_barrel', kind: 'barrel', x: 890, y: 170, trick: 'roll', onTrick(p) { p.busy = 0.3; } }],
-    actors: [{ id: 'cat', name: 'CAT', draw: (g, cx, fl, t) => { g.save(); g.translate(cx, fl); drawPatu(g, t); g.restore(); }, x: 800 }],
-    triggers: [{ scene: 'fx_scene', x0: 700, x1: 760 }],
-  });
-  room({
-    id: 'fx_b', ch: 1, w: 480, minX: 30, maxX: 450, entry: { left: 60, right: 420 },
-    exits: { left: { to: 'fx_a', entry: 'right' } },
-    paint(L) { kitInterior(L.wall, 0, 480, PAL.ship, { seed: 5, cover: 'panel', floor: 'tiles' }); },
-    props: [{ id: 'fx_q1', x: 70, y: 100, text: ['One.'] }, { id: 'fx_q2', x: 110, y: 100, text: ['Two.'] }, { id: 'fx_q3', x: 150, y: 100, text: ['Three.'] }],
-    triggers: [{ fight: 'fx_fight', x0: 200, x1: 300 }, { scene: 'fx_end', x0: 100, x1: 400, when: () => G.done.fx_after }],
-  });
-  scene('fx_scene', function* () {
-    G.flags.float = true;
-    yield S.say(['A fixture line.', '*A thought.', 'CAT| "Mrow."']);
-    yield S.wait(0.3);
-    yield S.walk(pip.x - 40);
-    yield S.move(actor('cat'), 760, 80);
-    yield S.rise(20); yield S.rise(0);
-    yield S.fade(0.5, 0.2); yield S.fade(0, 0.2);
-    yield S.until(() => true);
-  });
-  fight({
-    id: 'fx_fight', ch: 1, arena: { camX: 0, minX: 40, maxX: 440, start: 80 }, phases: 2, need: 2,
-    boss: () => ({ x: 380, y: 150, vis: true }),
-    props: () => [{ id: 'fx_fl', kind: 'lamp', x: 240, y: 90, trick: 'swing', onTrick(p) { p.busy = 0.3; if (FIGHTS.fx_fight.cheat()) p.spent = 1; } }],
-    begin(resume) { fightSet('p1_idle'); },
-    states: {
-      p1_idle(dt, t) { if (t > 0.6) fightSet('p1_hit'); },
-      p1_hit(dt, t) { F.B.x = 240 + Math.cos(t * 2) * 140; if (touchesPip(F.B.x, F.B.y, 14)) fightHurt(); hitPossessed(F.B.x, 90, 20); if (t > 3) fightSet('p1_idle'); },
-      stagger(dt, t) { if (t > 0.5) fightNextPhase(); },
-    },
-    cheat() { if (!/^p1/.test(F.state)) return false; if (fightMark()) fightSet('stagger'); return true; },
-    phaseStart(n) { fightSet('p1_idle'); },
-    finish() {
-      fightSet('sealing');
-      sealStart({ x: F.B.x, y: F.B.y, eyes: { tint: C.bloodIron, lines: ['Through its eyes: a fixture.'] }, count: 4, jar: Object.assign({ id: 'testjar' }, JARS.testjar),
-        drawCreature(sx, sy, k, a, t) { softGlow(sx, sy, Math.max(2, Math.round(20 * k)), C.bloodIron, a); }, onDone: fightWin });
-    },
-    drawBoss(camX, t) { softGlow(Math.round(F.B.x - camX), F.B.y, 20, C.bloodIron, 0.8); },
-    lights(camX, L) { L.push([F.B.x - camX, F.B.y, 30, 0.5, 0.2]); },
-    after: 'fx_after',
-  });
-  scene('fx_after', function* () { yield S.say(['The fixture fight is over.']); });
-  scene('fx_end', function* () {
-    vigShow((g, t, age) => { rect(g, 100, 60, 280, 120, ca(C.uiInk, 0.8)); drawTreat(g, 240, 120, TREATS.fx_t1, 4); });
-    yield S.say(['The fixture meal.']);
-    vigHide();
-    sealStart({ practice: true, count: 3, onDone: null });
-    yield S.until(() => !SEAL.on);
-    G.meals.push(1);
-    endChapter();
-  });
-  chapter({ n: 1, num: 'I', place: 'FIXTURE', sub: 'the engine, exercised', room: 'fx_a', entry: 'start', handoff: ['HENRIK| "A hand-off line."'], dish: 'Fixture stew', recipe: 'recipe-lefse-gravlaks', memory: 'A fixture memory.' });
-  validateRooms();
+  if (UI.mode !== 'play') throw new Error('Restart Chapter did not come back to play (' + where() + ')');
 }
 
 /* ---- the run ---- */
 function fullRun(gentle) {
   WALK.gentle = gentle;
+  WALK.rooms = {}; WALK.epoch = {}; WALK.edges = {}; WALK.doors = {}; WALK.sig = ''; WALK.sinceProgress = 0;   // each run starts knowing nothing
   STORE = {};
   SET.gentle = gentle;
   for (const k in FOUGHT) delete FOUGHT[k];
@@ -346,7 +283,7 @@ function fullRun(gentle) {
   if (UI.mode !== 'title') throw new Error('The last card did not return to the title');
 }
 
-if (CHAPTERS.length === 1) { print('No chapter is built yet: walking the engine fixture.'); fixture(); }
+if (CHAPTERS.length === 1) throw new Error('No chapter is built');
 fullRun(false);
 const first = { frames: WALK.frames, rooms: Object.keys(ROOMS).length };
 fullRun(true);

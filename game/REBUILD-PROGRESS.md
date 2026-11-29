@@ -9,8 +9,8 @@ addendum at its end), not from memory. Update this file after every stage.
 |---|---|---|
 | 0 | Canon and setup | **Done** 2026-11-28 |
 | 1 | Engine, title screen, credits shell | **Done** 2026-11-28 |
-| 2 | Chapter 1, Bergen / the ship | Next |
-| 3 | Chapter 2, Käsmu | — |
+| 2 | Chapter 1, Bergen / the ship | **Done** 2026-11-28 |
+| 3 | Chapter 2, Käsmu | Next |
 | 4 | Chapter 3, Southampton | — |
 | 5 | Chapter 4, Istanbul, and the chant | — |
 | 6 | Chapter 5, Saldanha Bay | — |
@@ -18,6 +18,19 @@ addendum at its end), not from memory. Update this file after every stage.
 | 8 | Chapter 7, Alter do Chão | — |
 | 9 | Chapter 8, Greenpoint | — |
 | 10 | Whole-game pass | — |
+
+## Stage 2: what was done
+- Chapter 1 is in `game/index.html` (now about 7,600 lines): rooms `ch1_hall`, `ch1_gp`, `ch1_cabin`, `ch1_corridor`, `ch1_junction`
+  (the fight), `ch1_kitchen`, `ch1_deck`; 20 scenes; fight `spider`; 4 treats. Play runs title → card → Chapter 1 → "to be continued".
+- Every playscript line is in the game word for word (`tools/check.py` step 9 checks all 110). Exceptions and all new text: RULINGS C1.
+- Carried over verbatim: the gallery's Henrik, Babcia, Dziadek, janitor, passenger and echo-spider; the old game's eight Chapter 1
+  cinematic drawings (1,499 lines); the Sprint 53 corridor art and mother spider.
+- New for every chapter to reuse: `dishView(g, t, food)` (the meal close-up; each chapter writes one `foodX(g, cx, cy, t)`),
+  `kitEllipse`, `softGlowOn`, furniture painters (`kitWindow, kitBed, kitArmchair, kitSuitcase, kitNightstand, kitWardrobe, kitMirror,
+  kitTable, kitStool, kitCounter, kitStove, kitHangingPots, kitJarRow, kitPendantLamp, kitTrolley, kitBoard, kitRailing, kitBench,
+  kitLifeRing, kitTelescope`), palettes `PAL.cabin` and `PAL.galley`.
+- `tools/shot.js` added: pictures of any room or painter with no browser (see "How to check a stage").
+- The chapter was assembled from part files in the scratchpad; they are gone after this stage. `game/index.html` is the only source.
 
 ## Stage 1: what was done
 - `game/index.html` is the new engine (about 3,800 lines): the old game's core carried over verbatim (Pip, dialogue, strength meter, sound, the `C` table), then save, rooms, scenes, possession, the fight framework, chant and seal, treats, notebook, pause menu, title, chapter cards, credits shell, and the art kit.
@@ -54,8 +67,15 @@ python3 tools/check.py        # static checks, then the headless walk; must end 
 `tools/walk.js` + `tools/walk-driver.js` play the game in the Mac's JavaScript shell (`jsc`). The bot looks at
 everything, takes every treat, possesses every prop, crosses every edge, times one retry per fight, leaves and
 resumes mid-fight, wins each fight through the fight's own `cheat()`, and repeats the run in Gentle mode.
-While no chapter exists the driver registers a small fixture (rooms `fx_a`, `fx_b`); it disappears on its own
-once `CHAPTERS[1]` is real.
+The driver's stage-1 fixture (rooms `fx_a`, `fx_b`) is no longer used now that `CHAPTERS[1]` is real.
+
+To look at a room without a browser:
+```
+JSC=/System/Library/Frameworks/JavaScriptCore.framework/Versions/Current/Helpers/jsc
+$JSC tools/shot.js -- <out-dir> tools/shots/ch1.js       # writes <out-dir>/<name>.png at twice size
+```
+A spec (`tools/shots/*.js`) calls `place(room, entry, {flags, done, x, alt})`, `tick(n)`, `runOn(n)`, `snap(name)`, `paint(name, fn)`.
+It is a software canvas: layout is right, edges are not smoothed, text is not drawn. It is not the browser check.
 
 ## How code gets into the game
 `game/index.html` is the one source. Markers in it take new blocks:
@@ -92,6 +112,17 @@ A part file may hold `@@GALLERY drawHenrik drawLeida@@` (gallery drawings, with 
   `practice: true` runs the chant alone. `JARS[id] = { name, note, freed, dark, glow }`.
 - **Chapters:** `chapter({ n, num, place, sub, room, entry, handoff: [lines], dish, recipe, memory })`. A chapter's last scene
   pushes its number onto `G.meals` and calls `endChapter()`, which opens the next card, or "to be continued", or the credits.
+- **Added in stage 2:**
+  - A room may also have `music` (id or function; silence otherwise), `pipAlpha()`, `blocked: {left|right: () => line}` (a wall the
+    art shows as a way), named entries beyond left/right (`entry: {left, right, door: 60}`).
+  - Props: `go: {to, entry}` + `gate()` makes a door (↑ uses it). `down: true` answers to ↓ (a plate). `again()` true keeps a prop
+    bright and lets it be used again. `scene` may be a function returning a scene id or null (then `text` is used).
+  - Scenes: `S.ask(lines, options)` → `S.answer`; `S.press(code, hint)` waits for one key and restarts the text count;
+    `S.timed(sec, fn(t, dt))`. `cine(draw, state)` holds an old cinematic drawing; `vigTo(paint, sec)` cross-fades to the next picture.
+  - **The four-line rule is enforced across a whole scene**: lines are counted from the last moment the player had the controls,
+    chose, or pressed a key a scene asked for. A fifth line throws.
+  - Nothing can be looked at during a fight. `sceneStop()` is the one teardown used by the title and Restart Chapter.
+  - `fight.states` are called without `this`: a state that reuses another calls `FIGHTS.id.states.name(dt, t)`.
 - **Art kit (section 4):** `PAL.ship`, `kitInterior(g, x0, x1, PAL, {cover: paper|panel|plate, floor: boards|plates|tiles, seed, wear})`,
   `kitPipe, kitDownpipe, kitValve, kitPorthole, kitSconce, kitNiche, kitCrate, kitDoor, kitFrame, kitShelf, kitRunner, kitWeb,
   kitDrape, kitRing, kitDisc, kitFloorFade, drawFlame, flick, softGlow, glyph, drawTreat, drawJar`.

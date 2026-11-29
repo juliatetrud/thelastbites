@@ -1,6 +1,6 @@
 # Rulings wanted from Julia
 
-Last updated 29 Nov 2026. Sprint 54, issues #148 and #149.
+Last updated 29 Nov 2026. Sprint 54 (issues #148, #149) and Sprint 55 (issue #150).
 
 **What this file is.** Everything in the rebuilt game that the spec and the older docs did not settle. I wrote each one so the build could keep moving. None of them is decided. They are yours.
 
@@ -8,7 +8,19 @@ Last updated 29 Nov 2026. Sprint 54, issues #148 and #149.
 
 **Where the detail is.** Each question names its rows (A1, C7.2 and so on) in the tables further down, which quote the exact words. Every new line of text sits in one table in the game, `DRAFT_TEXT`, near the top of `game/index.html`, so most answers are a one-line edit.
 
-## Still open: 32 questions, most important first
+## Still open: 33 questions, most important first
+
+### Newest: the next design step (logged 29 Nov 2026, nothing built)
+
+**33. More to do in the later fights** (your note after the proof slice; numbered 33 so the other questions keep their numbers)
+- **Now:** in every fight Pip has the same five things: move, float (hold Space), slip into a thing that glows cold (↑), do its trick (Space), slip out (↓). Chapters 5 to 7 add the chant's arrows at the end. You said the Chapter 1 spider fight is right as it is, and that later fights should give him more.
+- **Three options.** Each keeps the rule that Pip never hurts anything directly: every opening still comes from an object, a memory or the seal. They can be taken singly or stacked, one new thing every couple of chapters.
+  - **A. The slip (a phase-through dodge).** A quick double press of ← or → (on a phone: a double tap on ◀ or ▶) sends Pip a short way sideways, and for a third of a second nothing can touch him: he passes straight through the creature or its attack. Then a second and a half before he can do it again. It makes him a ghost in the fight and not just a boy who floats. *Would start in Chapter 3,* where the Black Shuck's pounce and charge are made for it; the Chapter 2 fight stays as built.
+  - **B. The cold push.** Space, when Pip is not inside anything, sends a small shove of cold air ahead of him, using the knock-back the game already has (the "boop" the little spiders give Pip). It nudges loose things without slipping into them: a barrel rolls a step, a bucket swings, a crate slides, a lamp starts to sway. It can make a creature take one step back; it never harms it and never counts as an opening by itself. It lets him set one thing up and then slip into another. *Would start in Chapter 5,* with the sliding crates in the Mamlambo's hold.
+  - **C. The held trick (a charged possession).** Inside a thing, holding Space winds the trick up before letting go: a wider swing, a longer ring, a bigger splash. A held trick reaches further or lasts longer, but the thing glows brighter while he holds, and the creature turns toward it. *Would start in Chapter 6 or 7,* with the chimes and the buckets, where reach and timing already matter.
+- **Suggested:** A first, from Chapter 3, because it gives him something to do in the moments he now only waits or floats; then judge B and C after playing a fight with A in it. This is a suggestion only.
+- **If you choose differently:** whichever you pick, the creature, the phases and the way each fight ends stay as they are, and Chapter 1 is not touched. Each option means re-timing the tells of the fights it reaches, in both Normal and Gentle, a new hint line (DRAFT) and, for A, deciding what the phone gesture is. Taking none leaves the fights as built.
+
 
 ### First: two things only you can supply or settle
 

@@ -38,8 +38,8 @@ win every fight. **Protect:** the spider's look, the foreshadow, the tells, all 
 | A1 | Remove the "F = fight" key and its hint (game and `demos/proof-slice-v2.html`) | **Done** |
 | A2 | The hand radio goes into Pip's pocket, shows in the notebook, is used from the pocket at the cart | **Done** |
 | A3 | `design-docs/AUDIO-CUES.md` and `// AUDIO:` comments in the code | **Done** |
-| D9 | Open question in `RULINGS.md`: options for extra fight controls (log only) | Next |
-| B4 | Chapter 1 rooms: denser art, at least 5 things to look at, at least 2 things to slip into outside the fight | — |
+| D9 | Open question in `RULINGS.md`: options for extra fight controls (log only) | **Done** (question 33; done early because it is small and stands alone) |
+| B4 | Chapter 1 rooms: denser art, at least 5 things to look at, at least 2 things to slip into outside the fight | Next |
 | B5 | The mirror cinematic redone | — |
 | B6 | The other Chapter 1 cinematics | — |
 | B7 | Before and after pictures and a contact sheet in `tools/shots/review-ch1/` | — |

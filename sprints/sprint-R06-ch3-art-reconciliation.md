@@ -17,7 +17,7 @@ from the approved galleries, and get Ch3 its first in-browser verification.
   kitchen → curry taste → dedication card); no beat broken.
 - Julia checks off the Ch3 block of **#78** in-browser: lower deck (crimson carpet,
   sea-blue portholes, fish echoes); dockyard (streetlamp pool, cranes, moored boat, wine
-  shop); Bevois Street (row houses, echo deer, Dundee glow, newsstand); kitchen (yellow
+  shop); Bevois Street (row houses, echo deer, Duncan glow, newsstand); kitchen (yellow
   walls, range, fridge drawing, hoodie on chair); drawSandy, drawCaitlin, drawRobert,
   drawArchie (incl. looking-shift when `archieShiver3` active), drawBibi, drawMaxGus,
   drawEdie, drawMichelPair, drawBlackShuck, drawFishEcho, drawEchoDeer; Shuck mini-game

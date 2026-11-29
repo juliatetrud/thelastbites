@@ -1173,8 +1173,8 @@ const DRAFT_TEXT = {
     /* DRAFT */ sobbing:        'He floats toward them, sobbing — eleven years old and home. His mother kneels and gathers him in. His father wraps his arms around them both. They are not solid, but they are close. They have been waiting.',
     /* DRAFT */ giftGather:     'He gathers the deepest memory he has — the one from the bottom of the well. The kitchen table with all five chairs filled. Babcia at the head. Small-Pip in the high chair. His mother’s smile. His father’s lifted glass. His grandfather’s joke. Babcia kissing the top of his head.',
     /* DRAFT */ babciaTable:    'She is at the kitchen table. All five chairs filled. Her son alive, across from her, lifting his glass. Her grandson in the high chair, three years old, hands on dough she is teaching him to fold. Her husband beside her saying the thing that always made everyone laugh. She is teaching her grandson the pierogi her own grandmother taught her.',
-    /* DRAFT */ babciaCalls:    'BABCIA| "Dziadku."',
-    /* DRAFT */ dziadekKnows:   'DZIADEK| "He’s here, Babciu."',
+    /* RULED */ babciaCalls:    'BABCIA| "Dziadku."',
+    /* RULED */ dziadekKnows:   'DZIADEK| "He’s here, Babciu."',
     /* DRAFT */ walkBack:       'Pip and Pätu walk the two blocks back. Pip’s outline is bright now — warmer than it has ever been. Pätu trots ahead, chest puffed out, escorting him.',
     /* DRAFT */ lastOne:        ['HENRIK| “And the last one is yours, Pip.”', 'He holds out the fork. Pip has not been able to hold a fork since Bergen. He holds this one.'],
     /* DRAFT */ stDeli:         ['The deli with the good pierogi. The sign in the window says ZAMKNIĘTE. Closed.', '*They put the chairs up on the tables the same way every night.'],
@@ -10833,7 +10833,7 @@ room({
     rect(g, 480, FLOOR_Y - 14, 84, 2, C.shelfHi); rect(g, 512, FLOOR_Y - 18, 9, 4, C.dcFlame); rect(g, 512, FLOOR_Y - 18, 9, 1, C.geranium);              // the counter, and a box of matches on it
     rect(g, 610, FLOOR_Y - 40, 16, 40, C.geranium); rect(g, 608, FLOOR_Y - 44, 20, 5, C.geranium); rect(g, 610, FLOOR_Y - 40, 2, 40, C.geraniumHi); rect(g, 612, FLOOR_Y - 30, 12, 2, C.sl0); rect(g, 606, FLOOR_Y - 2, 24, 2, C.sl0);   // a pillar box
     outBrickRow(g, 650, 110, 100, [false, true, false]);
-    outBrickRow(g, 780, 150, 110, [true, true, true], 40);                                                                                             // the Dundee house: every window lit
+    outBrickRow(g, 780, 150, 110, [true, true, true], 40);                                                                                             // the Duncan house: every window lit
     outGeraniums(g, 790, FLOOR_Y - 34, 20);
     rect(g, 700, FLOOR_Y - 110, 3, 110, C.sl4); rect(g, 692, FLOOR_Y - 118, 19, 9, C.sl3); rect(g, 695, FLOOR_Y - 116, 13, 6, C.foam); rect(g, 695, FLOOR_Y - 116, 13, 1, C.pipBody);
     for (const [x, w] of [[140, 34], [440, 26], [730, 40]]) { rect(g, x, FLOOR_Y + 7, w, 2, C.sl3); rect(g, x + 4, FLOOR_Y + 7, w - 12, 1, C.slHi); }
@@ -10843,7 +10843,7 @@ room({
   light: { dark: 0.42, aura: 72, lights: (camX) => [[701 - camX, FLOOR_Y - 112, 90, 0.75, 0.2], [854 - camX, FLOOR_Y - 70, 110, 0.85, 0.3], [270 - camX, FLOOR_Y - 36, 50, 0.5, 0.2], [339 - camX, FLOOR_Y - 78, 34, 0.5, 0.2]] },
   live(camX, t) {
     if (G.done.ch3_farewell && !G.flags.matches) drawPatuAt(BV.news + 18 - camX, FLOOR_Y, t, -1);            // Pätu, patting at something on the newsstand
-    else if (G.flags.patuAway && G.done.ch3_shuck_after) drawPatuAt(BV.door + 40 - camX, FLOOR_Y - 5, t, -1);   // or waiting on the Dundees' step
+    else if (G.flags.patuAway && G.done.ch3_shuck_after) drawPatuAt(BV.door + 40 - camX, FLOOR_Y - 5, t, -1);   // or waiting on the Duncans' step
   },
   glow(camX, t) { softGlow(701 - camX, FLOOR_Y - 112, 40, C.foam, 0.2); softGlow(854 - camX, FLOOR_Y - 70, 70, C.dcWarm, 0.16); rainOver(camX, t); },
   actors: [{ id: 'edie', name: 'EDIE', draw: drawEdie, x: 269, alpha: 0.75 }],
@@ -10867,11 +10867,11 @@ scene('ch3_matches', function* () {
 scene('ch3_end', function* () {                            // back toward the ship; the chapter closes on its dedication
   yield S.fade(1, 0.8);
   yield S.wait(0.5);
-  yield S.say(['In memory of Sandy Dundee and his wife Caitlin and children Robert, Archie, Max, Gus, and Bibi.']);
+  yield S.say(['In memory of Sandy Duncan and his wife Caitlin and children Robert, Archie, Max, Gus, and Bibi.']);
   endChapter();
 });
 
-/* ---- THE DUNDEE KITCHEN ---- */
+/* ---- THE DUNCAN KITCHEN ---- */
 /* ── archive/game-v1/index.html:16622-16692 ── */
 function drawCurryTasteMemoryCinematic(now) {
   const t = now / 1000;
@@ -13682,7 +13682,7 @@ const KT = { shadowX: 356, tableX: 190, pantryX: 436, stoveX: 300 };
 const SH_MEM = {
   1: '"Food carries the story of the person who made it." — Henrik, the first taste.',
   2: '"Kodused kotletid — homemade. A kitchen that remembers you." — Leida, Käsmu.',
-  3: '"The Dundee table. Nine chairs. A family that stayed loud and warm." — Sandy.',
+  3: '"The Duncan table. Nine chairs. A family that stayed loud and warm." — Sandy.',
   4: '"A grandmother’s hands teaching two boys in the orchard." — Muhittin, the walnuts.',
   5: '"Eat well, friend." — Johannes at the fire, Saldanha Bay. The slow pot.',
   6: '"In case you meet another chef. Pass it on." — Tirta, the lemper, the long table.',

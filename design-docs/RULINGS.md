@@ -7,26 +7,31 @@ moving, is tagged `DRAFT` in `game/index.html`, and stays a draft until Julia ru
 Every DRAFT line of text in the game lives in one table, `DRAFT_TEXT`, near the top of the script, keyed by
 the ids used below, so a ruling is a one-line edit.
 
-Sprint 54 (issue #148). Last updated: stage 10 (whole-game pass), 2026-11-28.
+Sprint 54 (issue #148). Last updated: 2026-11-29, after Julia's first three rulings (issue #149).
 
-## Start here: the twelve that matter most
+## Ruled
+
+| Row | Ruling (Julia) | Date | Done |
+|---|---|---|---|
+| C3.1 | **The Chapter 3 cook is Sandy Duncan.** Not "Dundee". Changed everywhere | 2026-11-29 | The dedication reads "In memory of Sandy Duncan and his wife Caitlin and children Robert, Archie, Max, Gus, and Bibi." The Duncan house, the Duncan kitchen and the Duncan table in the game, the design docs, the galleries and this file. `tools/check.py` fails if the old spelling comes back |
+| C8.7 | **Keep "Dziadku" and "Babciu".** Marta and Jan stay retired | 2026-11-29 | No change to the game. The two lines are tagged `RULED` in `DRAFT_TEXT`. `08-character-reference-sheets.md` and the Chapter 8 outline no longer use the first names |
+| C8.16 | **Keep the epilogue after the final line** (Henrik alone, then Babcia's "Filipek.") | 2026-11-29 | No change to the game |
+
+## Start here: the nine that matter most
 
 Everything below this list is detail. If you rule on nothing else, rule on these.
 
 | # | Row | The question |
 |---|---|---|
 | 1 | A12 | **The eight recipe links are placeholders.** The credits and the notebook link to `https://REPLACE-WITH-RECIPE-SITE-HOME/#…`. I need your eight real addresses (one string each, in `RECIPE_URLS`) |
-| 2 | C3.1 | **The Chapter 3 dedication** now reads "Sandy Dundee". The old line said "Sandy Duncan". It names a real family, so please confirm the spelling you want there |
-| 3 | C8.16 | **What follows the last line.** "Mmmm. That was a perfect last bite." is said exactly; then, as in the old game, Pip steps through, Henrik eats another pierogi, and Babcia says "Filipek." If the line must be the very last words on screen, I move those passages |
-| 4 | C8.7 | **What Babcia and Dziadek call each other** in the last chapter, now that "Jan" and "Marta" are retired: I used "Dziadku" and "Babciu" |
-| 5 | C7.1 | **Why Henrik can see the dead** (he searched for Henrietta and Erik so long that "something in me stayed open… every one of them but mine"). My invention; the spec asked for an answer in Chapter 7 |
-| 6 | C6.1, C8.14 | **The Pocong is sealed in Chapter 6** (as rest, in a jar that glows) and **let out in Chapter 8**, where the old game freed him at once and had him walk away |
-| 7 | C2.5 | **The three-doors sincerity test in Chapter 2 is cut.** The Haldjas fight is now her test of Pip |
-| 8 | C2.1, A11 | **Henrik borrowed Leida's pan** (that is why it is on the ship), and **all three seal containers are from Henrik's galley**: jam jar, pickle jar, oil bottle |
-| 9 | C7.2, C7.7 | **What was cut in Chapter 7** so the finale's answer is only hinted, and whether the card should still say "the fire that guards the forest" now that the Boitatá is evil |
-| 10 | C1.15, C1.16, C1.17, C5.8 | **The new story lines:** Henrik's rule and goal, how Pip died, the parents' photograph, and the mid-game mention of his parents |
-| 11 | C4.1, C4.9 | **Two of Henrik's Chapter 4 lines changed for the dates** ("thirty-one years", "I had a—"), and **the lines with which he teaches the chant** |
-| 12 | C2.12 … C8.19 | **Twenty-one new treats** (three per chapter from Chapter 2 on), each an ordinary sweet of its port |
+| 2 | C7.1 | **Why Henrik can see the dead** (he searched for Henrietta and Erik so long that "something in me stayed open… every one of them but mine"). My invention; the spec asked for an answer in Chapter 7 |
+| 3 | C6.1, C8.14 | **The Pocong is sealed in Chapter 6** (as rest, in a jar that glows) and **let out in Chapter 8**, where the old game freed him at once and had him walk away |
+| 4 | C2.5 | **The three-doors sincerity test in Chapter 2 is cut.** The Haldjas fight is now her test of Pip |
+| 5 | C2.1, A11 | **Henrik borrowed Leida's pan** (that is why it is on the ship), and **all three seal containers are from Henrik's galley**: jam jar, pickle jar, oil bottle |
+| 6 | C7.2, C7.7 | **What was cut in Chapter 7** so the finale's answer is only hinted, and whether the card should still say "the fire that guards the forest" now that the Boitatá is evil |
+| 7 | C1.15, C1.16, C1.17, C5.8 | **The new story lines:** Henrik's rule and goal, how Pip died, the parents' photograph, and the mid-game mention of his parents |
+| 8 | C4.1, C4.9 | **Two of Henrik's Chapter 4 lines changed for the dates** ("thirty-one years", "I had a—"), and **the lines with which he teaches the chant** |
+| 9 | C2.12 … C8.19 | **Twenty-one new treats** (three per chapter from Chapter 2 on), each an ordinary sweet of its port |
 
 ## A. Whole game
 
@@ -150,13 +155,13 @@ New text is in `DRAFT_TEXT.ch3`. Old Chapter 3 lines are kept word for word wher
 
 | # | What | Built as (DRAFT) | Why it needed a ruling |
 |---|---|---|---|
-| C3.1 | **The dedication. Please check this one.** | The chapter closes on: "In memory of Sandy Dundee and his wife Caitlin and children Robert, Archie, Max, Gus, and Bibi." The old game's line said "Sandy Duncan" | The spec says "Sandy Dundee everywhere" and the plan lists this very line as the slip. But it is a dedication to real people, so I want your eyes on the name before it ships. It is one string: search for "In memory of" |
+| C3.1 | The dedication | **RULED 2026-11-29: Sandy Duncan.** The chapter closes on: "In memory of Sandy Duncan and his wife Caitlin and children Robert, Archie, Max, Gus, and Bibi." | The spec had said "Sandy Dundee everywhere"; that was the slip, and the old game's line was right. Corrected everywhere, and the checker now guards it |
 | C3.2 | The Black Shuck's trick | He is playing, and plays hard. Pip gives him something better to chase; one thing glows cold in each phase. Phase 1: the buoy on the crane's cable (float up, slip in, swing) and he leaps and hangs off it. Phase 2: a barrel (roll) and he runs it down. Phase 3: a stick of driftwood (throw) and he catches it out of the air. Three each. It counts only while he is watching, and the thing hums when he is. Gentle mode plays 1 and 2 | The addendum: "a thrown or swinging object he chases" |
 | C3.3 | His moves | The pounce: he bows, a shadow marks where he will land (in the air too, if Pip is floating): be somewhere else. The charge, from phase 2: he paws the ground twice and a dotted line runs along it: float over him. Both are aimed at wherever Pip is, including inside a thing | Tells of 0.6 s, seen and heard |
 | C3.4 | The old feeding game is gone | Not used: "You feed an omen-dog to pass him. The dock is covered in scraps.", the line of key instructions, and "The Shuck catches the third piece of meat and chews, slowly, with enormous dignity." In its place, `shuckAfter`: "The Shuck stands a moment longer, with enormous dignity, as if none of that had been his idea." The other two lines of that moment are kept | Pip no longer throws meat; he possesses things |
 | C3.5 | He is shown before the fight | On the lower deck, something very large pads past the open gangway door. No sound, no words | "Show each creature once" |
-| C3.6 | Where things are | Lower deck → the docks (the man from the sea) → Dock Gate 4 (the Shuck) → Bevois Valley (Edie's wine shop, the newsstand, the Dundees' door) → the kitchen. Edie was on the dock in the old game | One street for everything after the gate |
-| C3.7 | Pätu | She runs ahead after the man from the sea, as the old lines say. She watches the fight from the gatepost, waits on the Dundees' step, and after dinner sits patting the matches on the newsstand. Pip cannot go back to the ship without them (`gateMatches`) | The matches are needed in Chapter 4 |
+| C3.6 | Where things are | Lower deck → the docks (the man from the sea) → Dock Gate 4 (the Shuck) → Bevois Valley (Edie's wine shop, the newsstand, the Duncans' door) → the kitchen. Edie was on the dock in the old game | One street for everything after the gate |
+| C3.7 | Pätu | She runs ahead after the man from the sea, as the old lines say. She watches the fight from the gatepost, waits on the Duncans' step, and after dinner sits patting the matches on the newsstand. Pip cannot go back to the ship without them (`gateMatches`) | The matches are needed in Chapter 4 |
 | C3.8 | How the chapter ends | After Sandy's farewell Pip is back on the street; he takes the matches and walks left toward the ship; the dedication shows; Chapter 4's card follows | Not used: "Walk left to return to the docks." and "Pip already has the matches." |
 | C3.9 | The kitchen's long scenes, in runs of four or fewer | Keys the game asks for: **↓ hand him the bottle**, **↓ stir** (twice), **→ come to the table**, **↓ take a bite** (twice). The four cooking questions are the old ones, with the old wrong answers | Hints: `hintGive`, `hintStir`, `hintTable` |
 | C3.10 | Henrik's hand-off | "Southampton. Rain, cranes, and a street called Bevois Valley." / "There is a Scotsman there who cooks for his family every Tuesday. He has been dead a while. Nobody has told the curry." / "Two tastes of eight. And mind the dog. They say it is all teeth and no harm. They say." | New |
@@ -268,7 +273,7 @@ New text is in `DRAFT_TEXT.ch8`. Old Chapter 8 lines are kept word for word wher
 | C8.4 | "Six chairs" | "All six chairs filled", three times, each listing Babcia, Dziadek, Pip's mother and father, and small Pip in the high chair | "All five chairs filled" (`tableChairs`, `giftGather`, `babciaTable`) |
 | C8.5 | Riddle answers that misdescribed earlier chapters | "Gravlaks in Cabin 646"; "Sandy and **her** family"; "Tirta… **He** wraps lemper for children **he** will never meet… I taught Henrik the fold tonight." | "Lefse and gravlaks" in Henrik's kitchen; "**his** family"; "**She** wraps lemper for children **she** will never meet" with the last sentence cut, since Pip has not taught Henrik yet (`riddle1`, `riddle3`, `riddle6`) |
 | C8.6 | Two of the shadow's throws | "You infected someone else with my grief. You spread the dark into the Pocong." and "The Mamlambo saw what I am. **She** tried…" | `pong6` "The one in the grave-cloth put his grief in you, and you kept it. You carry sickness." (it was the Pocong's grief that went into Pip) and `pong5` with "It" |
-| C8.7 | Retired names | Babcia: "Jan." Dziadek: "He’s here, Marta." | `babciaCalls` "Dziadku." and `dziadekKnows` "He’s here, Babciu." **These two are my choice of words; please check them** |
+| C8.7 | Retired names | Babcia: "Jan." Dziadek: "He’s here, Marta." | **RULED 2026-11-29: keep.** `babciaCalls` "Dziadku." and `dziadekKnows` "He’s here, Babciu." |
 | C8.8 | Who takes the last bite | Henrik ate; Pip said the line | Henrik tries one, as before ("Babcia would be proud."). Then `lastOne`: Henrik: "And the last one is yours, Pip." / "He holds out the fork. Pip has not been able to hold a fork since Bergen. He holds this one." The game asks for **↓ take the last bite**. Then the old lines, and the locked line unchanged: "Mmmm. That was a perfect last bite." |
 
 **Built as (DRAFT)**
@@ -282,7 +287,7 @@ New text is in `DRAFT_TEXT.ch8`. Old Chapter 8 lines are kept word for word wher
 | C8.13 | The bottom of the well | All old lines, in runs, with **↑ look up**, **↓ stay in it** (twice), the old choice "It’s not fair.", and **↓ let it come** before the wires fall and he is whole | |
 | C8.14 | **The Pocong is let out** | After Pip is whole, the pickle jar is on the kitchen table. ↑ opens it. `releaseOpen`: "Pip takes the lid off the pickle jar. Three unfinished things rise out of it, one at a time." Then the old Phase 3 fragments (the cloth, the mother's hand, the empty chair), each finished with **→ finish it for him**, using the old completion lines. `releaseFree`: "The Pocong stands in the kitchen, unbound. Under the cloth there was only ever a tired man." / "Thank you." / "He bows his head. He walks — walks, not hops — to the window over the sink, and through it, and is gone." The notebook's jar entry changes to "Let out at last, at peace." | The spec: "released at peace in Ch8". The old tracing mini-game is one key press per fragment now. Not used: the three "let it stay frozen" choices and their line |
 | C8.15 | Old lines not shown | The four lines of the parents-through-the-veil cinematic (the picture is shown; the reunion's own first lines say the same). Instructions: "Walk right toward home.", "Leave the apartment. Find Babcia and Dziadek two blocks away.", "Walk back to your apartment. They’re waiting." | |
-| C8.16 | **After the locked line** | As in the old game, two short passages follow it: Pip steps through and the veil closes; Henrik alone with another pierogi; Babcia, two blocks away, "Filipek." Then the credits | The spec calls the line "locked final line". I kept the old order because the plan only asked to change who eats. If it should be the very last words on screen, the passages after it can move into the credits: say so |
+| C8.16 | After the locked line | **RULED 2026-11-29: keep the epilogue.** As in the old game, two short passages follow the line: Pip steps through and the veil closes; Henrik alone with another pierogi; Babcia, two blocks away, "Filipek." Then the credits | The spec calls the line "locked final line"; the plan only asked to change who eats |
 | C8.17 | Henrik's hand-off | "Greenpoint, Pip. Brooklyn. The ship was never meant to come here. It has come for you." / "Seven tastes of eight. The last one nobody can cook for you." / "Take the pickle jar, the one that glows. You will know when to open it." / "Go on. I will be at the gangway." | New |
 | C8.18 | The credits | "The Last Bites" / `creditsLine` "Cook what Pip tasted." / the eight dishes, each with its recipe link / "Made by" and the old credit lines / the old folklore list / "For everyone who was fed, and everyone who feeds." Finishing the game clears the save, so the title offers Play again | The recipe links are still the placeholders of A12 |
 | C8.19 | Treats (three, all new) | Pączek (the deli's windowsill) · Krówka (on the mailbox) · Sernik (the kitchen counter) | Ordinary Polish sweets |

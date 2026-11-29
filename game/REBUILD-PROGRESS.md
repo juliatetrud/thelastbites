@@ -21,6 +21,11 @@ addendum at its end), not from memory. Update this file after every stage.
 
 **The build is finished and waiting for Julia's playthrough in a browser.** Nothing here has been seen on a real screen or a phone.
 
+## After stage 10: Julia's rulings of 29 Nov 2026 (issue #149)
+- Sandy **Duncan** everywhere (game, dedication, docs, galleries, checker). `tools/check.py` now fails on the old spelling.
+- "Dziadku" / "Babciu" kept (C8.7 closed; tagged `RULED` in `DRAFT_TEXT`). The epilogue after the last line kept (C8.16 closed).
+- The rulings are appended to the spec as Addendum 2. Closed rows are listed at the top of `RULINGS.md` under "Ruled".
+
 ## Stage 10: what was done
 - Walked title → credits in both modes; no debug switch exists; the archive is not linked; the locked last line is exact.
 - An independent review of the engine and all chapters found 14 defects the walk could not see; all are fixed (RULINGS D1 to D14):
@@ -131,7 +136,7 @@ addendum at its end), not from memory. Update this file after every stage.
 - One file for the game. No installs, no frameworks, no Node. Commit and push to `main` after every stage.
 - Don't stop for story gaps: write it, tag it `DRAFT`, list it in `RULINGS.md`.
 - Ch1 dialogue follows `design-docs/ch01-playscript.docx` verbatim (text copy: `design-docs/ch01-playscript-extracted.md`).
-- Babcia and Dziadek only. Pip is 11. Sandy Dundee. Käsmu.
+- Babcia and Dziadek only. Pip is 11. Sandy Duncan (never "Dundee": Julia, 29 Nov 2026). Käsmu.
 - Pip's art is the unchanged smooth ghost (`drawPip`). New draw code names `C` tokens only. Ported gallery draws keep their own colours.
 - Run `tools/walk.js` after every stage.
 

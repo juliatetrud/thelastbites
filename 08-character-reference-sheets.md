@@ -144,11 +144,11 @@ The three Henriks must read as the same man aging. The continuity tells (beard c
 
 ---
 
-## Babcia (Marta)
+## Babcia
 
 **Canonical description.** Pip's grandmother — *Pip's mother's mother*. Elderly Polish woman. Soft features. A kerchief. A dark coat. Carries grief in her shoulders. The cook of pierogi and gołąbki and Sunday meals. Her love language is food. She has been mourning Pip for almost a year by Ch8.
 
-Her name **Marta** is locked (Decisions Log, 2026-05). *Babcia* is the Polish for grandmother; the family uses both. Dziadek calls her Marta when speaking to her in Ch8.
+She is only ever **Babcia**, the Polish for grandmother. Her first name was retired (Decisions Log, 2026-11-28; confirmed by Julia 2026-11-29) and does not appear anywhere in the game. In Ch8 Dziadek calls her *Babciu*.
 
 **Wardrobe detail (locked 2026-05-13, Q1):** Babcia wears **quilted clothing — patterns in squares.** This is her signature textile. Carries through into her coat, her apron, the dress under it. Her hands have done the patching for both her own clothes and Dziadek's; the quilted-square pattern repeats across both of them as family-textile continuity.
 
@@ -175,17 +175,17 @@ The Ch8 cinematic is older Babcia — a year more tired. Same kerchief, same sof
 
 ---
 
-## Dziadek (Jan)
+## Dziadek
 
 **Canonical description.** Pip's grandfather — *Pip's mother's father*. Elderly Polish man. Wool flat cap. Beard. Stooped slightly. Quiet partner to Babcia. Taught Pip to whittle a stick into a whistle. Saved for years with Babcia to take Pip on the cruise of a lifetime.
 
-His name **Jan** is locked (Decisions Log, 2026-05).
+He is only ever **Dziadek**, the Polish for grandfather. His first name was retired (Decisions Log, 2026-11-28; confirmed by Julia 2026-11-29) and does not appear anywhere in the game. In Ch8 Babcia calls him *Dziadku*.
 
 **Wardrobe detail (locked 2026-05-13, Q1):** Dziadek wears **patches sewn into his vest and pants in material matching Babcia's quilted-square pattern.** Babcia patches his clothes. The patches read at cinematic scale as warm-square shapes against his darker base wool — the visual echo of the family bond, his wife's hand on him every day.
 
 **Register A (gameplay sprite, per `art-asset-list.md`):** Small elderly figure. Wool flat cap. Beard. Stooped. Quiet posture. Visible patches on vest and pants in quilted-square pattern. Door-fraction 0.55–0.65 per Scale Anchor.
 
-**Register B (cinematic):** Appears in Ch1's grandparents'-cabin (at the window, back to camera, shoulders shaking — *we never see his face crying*). Ch1 dock farewell (walking away with Babcia, carrying the small wooden box). Ch8 grandparents'-apartment scene (at the kitchen table beside Babcia; the *He's here, Marta* line is his deepest beat in the game).
+**Register B (cinematic):** Appears in Ch1's grandparents'-cabin (at the window, back to camera, shoulders shaking — *we never see his face crying*). Ch1 dock farewell (walking away with Babcia, carrying the small wooden box). Ch8 grandparents'-apartment scene (at the kitchen table beside Babcia; the *He's here, Babciu* line is his deepest beat in the game).
 
 The Ch8 Dziadek is older than Ch1 Dziadek by a year of grief. Same flat cap, same beard, same patched clothes, more worn.
 
@@ -848,7 +848,7 @@ This document captures the canon as of 2026-05-13. The Q1–Q12 review locked th
 
 1. **Asset-list rows still missing.** For art commissioning, these characters need rows added to `art-asset-list.md` when their chapters are commissioned: `sprite-leida-idle.png` (Ch2), the full Ch3 cast (Sandy with updated description, Caitlin, Robert, Archie, Max, Gus, Bibi, Edie, Michel, Michel's wife), `sprite-pocong.png` (Ch6), `sprite-tirta-idle.png` (Ch6), `sprite-joana-idle.png` and `sprite-beatriz-idle.png` (Ch7), `sprite-capuchin-idle.png` (Ch7), `sprite-boitata.png` (Ch7), `sprite-black-shuck.png` (Ch3), `sprite-haldjas.png` (Ch2). Plus updated prompts for `sprite-karakoncolos.png` (Ch4 — folkloric-hairy direction) and `sprite-sandy-idle.png` (Ch3 — brown hair, beer belly, very tall, Scottish-looking). Plus a sprite row for Ch7 ghost-form Erik.
 
-2. **Ch8 grandparents-apartment cinematics in `art-asset-list.md`.** The Ch8 grandparents-apartment scene has no filenames yet. Likely two cinematics: Babcia receiving the gifted memory; Babcia and Dziadek hands-joined at the table with the *He's here, Marta* beat.
+2. **Ch8 grandparents-apartment cinematics in `art-asset-list.md`.** The Ch8 grandparents-apartment scene has no filenames yet. Likely two cinematics: Babcia receiving the gifted memory; Babcia and Dziadek hands-joined at the table with the *He's here, Babciu* beat.
 
 3. **Ch6 photograph cinematic.** Confirm whether `cin-ch06-erik-photograph.png` (or similar) exists in the asset list. If not, add when Ch6 is commissioned.
 

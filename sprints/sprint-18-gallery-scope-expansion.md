@@ -107,7 +107,7 @@ The fields to populate for each new entry are below.
 - `colorSig`: 'blond pixie cut / kitchen apron'
 - `tells`: 'middle-aged woman, short blond pixie haircut, apron, in motion'
 
-**Robert** (section: 'chefs' — he's part of the Dundee family ensemble; the existing Sandy's-family placeholder Sprint 14.5 created was a single entry. Replace that single "Sandy's Family" entry with the individual family members, OR keep it as a group entry and add individuals alongside — see "Sandy's Family entry resolution" below):
+**Robert** (section: 'chefs' — he's part of the Duncan family ensemble; the existing Sandy's-family placeholder Sprint 14.5 created was a single entry. Replace that single "Sandy's Family" entry with the individual family members, OR keep it as a group entry and add individuals alongside — see "Sandy's Family entry resolution" below):
 - `id`: 'robert'
 - `name`: 'Robert'
 - `chapterTag`: 'Ch 3'
@@ -169,7 +169,7 @@ The current gallery has a single entry called "Sandy's Family" as a group placeh
 
 The new Ghosts section sits where Ghost-Children currently sits in the section render order — no change to overall section sequence. Within the Ghosts section, entries can be left in their current order; placement of Sandy alongside Pip/Iris/Erik is fine.
 
-Within the Chefs section, place the six Dundee family members together (Caitlin first, then Robert, Archie, Max, Gus, Bibi in that order). Existing chef entries stay where they are.
+Within the Chefs section, place the six Duncan family members together (Caitlin first, then Robert, Archie, Max, Gus, Bibi in that order). Existing chef entries stay where they are.
 
 ### Character reference sheet (`08-character-reference-sheets.md`)
 

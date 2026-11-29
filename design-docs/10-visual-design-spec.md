@@ -296,11 +296,11 @@ No chapter outline cinematics specified beyond the taste-memory sequence and the
 
 **Southampton dockyard at night.** Slate-blue and damp. Modern container cranes silhouetted. Moored boats. Small wine shop on the pier (Edie's place). Working pub at the docks. Single warm-amber streetlamp pool in rain. *(`visual-research-tracker.md` Ch3)*
 
-**Bevois Street.** Narrow residential street rising from harbor. Brick terraced houses on both sides, parked cars, occasional streetlamp. Damp. Echo-deer cross at intervals. Dundee house midway: white walls, big amber windows — the warmest pool on the street. *(`visual-research-tracker.md` Ch3; `ch03-southampton-outline.md`)*
+**Bevois Street.** Narrow residential street rising from harbor. Brick terraced houses on both sides, parked cars, occasional streetlamp. Damp. Echo-deer cross at intervals. Duncan house midway: white walls, big amber windows — the warmest pool on the street. *(`visual-research-tracker.md` Ch3; `ch03-southampton-outline.md`)*
 
-**The Dundee kitchen.** Yellow-warm painted walls. Long pine table seats nine (Sandy's chair always at head). Range cooker. Spice jars on shelf. Sandy's traces: YoYo Games hoodie on chair, handwritten recipe card on counter, photograph on fridge (present but not zoomed-in), worn cookbook with marginalia, child's drawing of a dragon on fridge. *(`ch03-southampton-outline.md`)*
+**The Duncan kitchen.** Yellow-warm painted walls. Long pine table seats nine (Sandy's chair always at head). Range cooker. Spice jars on shelf. Sandy's traces: YoYo Games hoodie on chair, handwritten recipe card on counter, photograph on fridge (present but not zoomed-in), worn cookbook with marginalia, child's drawing of a dragon on fridge. *(`ch03-southampton-outline.md`)*
 
-**Palette.** Regional: slate-blue base with sea-foam accent. Southampton is cool-wet-urban. The Dundee house is the chapter's one warm-amber pool — its windows pour amber into the cool blue street.
+**Palette.** Regional: slate-blue base with sea-foam accent. Southampton is cool-wet-urban. The Duncan house is the chapter's one warm-amber pool — its windows pour amber into the cool blue street.
 
 **Ship (lower decks).** Brief traversal. Echo-fish drift through the corridor air — warm-amber glowing mid-air fish shapes. Atlantic cod (large, sleek), haddock (black side stripe), plaice (flatfish, broad). Ghostly residue of fish that died for fish-and-chips. *(`ch03-southampton-outline.md`; `visual-research-tracker.md` Ch3)*
 
@@ -308,7 +308,7 @@ No chapter outline cinematics specified beyond the taste-memory sequence and the
 
 ### Characters introduced this chapter
 
-**Sandy Dundee (ghost form).** Very tall (~0.65 H), beer belly, brown hair (`#5a3820`), warm-amber translucent glow (`#ffc868`). Casual rumpled clothes. Stands like he owns the room — slow rocking heel-to-toe idle. Large gestures when speaking. Brighter and fuller than Pip. Translucent like Pip but more present. *(`08-character-reference-sheets.md`; `ch03-southampton-outline.md`)*
+**Sandy Duncan (ghost form).** Very tall (~0.65 H), beer belly, brown hair (`#5a3820`), warm-amber translucent glow (`#ffc868`). Casual rumpled clothes. Stands like he owns the room — slow rocking heel-to-toe idle. Large gestures when speaking. Brighter and fuller than Pip. Translucent like Pip but more present. *(`08-character-reference-sheets.md`; `ch03-southampton-outline.md`)*
 
 **Sandy (arrival form, from sea).** Same Sandy, ghost-translucent, walking up out of the water onto the dock with paper grocery bag. Purposeful, unhurried. *(`visual-research-tracker.md` Ch3)*
 

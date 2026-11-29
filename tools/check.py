@@ -65,14 +65,14 @@ for n, ln in enumerate(lines):
         bad('Debug switch, game/index.html:%d: %s' % (n + first_line, ln.strip()[:90]))
 
 # 7. retired names and known slips, in anything the player can read
-for word, why in [(r'\bMarta\b', 'retired name'), (r'\bJan\b', 'retired name'), (r'Sandy Duncan', 'it is Sandy Dundee'), (r'\bTallinn\b', 'the port is Käsmu'),
+for word, why in [(r'\bMarta\b', 'retired name'), (r'\bJan\b', 'retired name'), (r'Dundee', 'the Chapter 3 family is Duncan (Julia, 29 Nov 2026)'), (r'\bTallinn\b', 'the port is Käsmu'),
                   (r'\btwelve years old\b|\bwas twelve\b|\bis twelve\b', 'Pip is 11'), (r'murdered', 'the cause of death is his heart')]:
     for n, ln in enumerate(lines):
         if re.search(word, ln) and not re.match(r'\s*(//|/\*|\*)', ln): bad('%s (%s), game/index.html:%d: %s' % (re.sub(r'\\b', '', word), why, n + first_line, ln.strip()[:80]))
 
 # 8. DRAFT_TEXT entries nothing uses
 block = script[script.index('const DRAFT_TEXT = {'):script.index('/* @@DRAFT-TEXT@@')]
-for key in re.findall(r'/\* DRAFT \*/ (\w+):', block):
+for key in re.findall(r'/\* (?:DRAFT|RULED) \*/ (\w+):', block):
     if not re.search(r'DRAFT_TEXT\.(?:\w+\.)?%s\b' % key, script) and not re.search(r'\bD\d?\.%s\b' % key, script): bad('DRAFT_TEXT.%s is never used' % key)
 
 # 9. Chapter 1 follows Julia's playscript line for line (design-docs/ch01-playscript-extracted.md)

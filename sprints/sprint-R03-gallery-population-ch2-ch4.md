@@ -40,7 +40,7 @@ art-reconciliation sprints (R05–R07) derive from.
   apron, headscarf), **Michel pair**, **Black Shuck** (massive, glowing red eyes),
   **fish-echo**, **echo-deer**.
 - Environments: Ch3 lower deck (crimson carpet, sea-blue portholes); dockyard (streetlamp
-  amber, cranes, moored boat, Edie's wine shop); Bevois Street (row houses, Dundee house
+  amber, cranes, moored boat, Edie's wine shop); Bevois Street (row houses, Duncan house
   glow, newsstand); Sandy's kitchen (yellow walls, range, pine table, fridge drawing,
   hoodie on chair).
 - Cinematic frame: curry-taste-memory (warm yellow POV, family at table, Sandy ghost).

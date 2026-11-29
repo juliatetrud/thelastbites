@@ -365,7 +365,7 @@ The mechanic: the infected memory plays on a small frame. It stops on a still im
 
 *Her eyes open. She turns to Dziadek.*
 
-> BABCIA: "Jan."
+> BABCIA: "Dziadku."
 
 *Dziadek looks at her. He has felt something too — he is less sure what. Babcia's face is wet.*
 
@@ -375,7 +375,7 @@ The mechanic: the infected memory plays on a small frame. It stops on a still im
 
 *Dziadek looks around the kitchen. He sees nothing. But —*
 
-> DZIADEK: "He's here, Marta."
+> DZIADEK: "He's here, Babciu."
 
 *He says it not as a hope but as a knowing. He says it the way you say something you have just been told.*
 

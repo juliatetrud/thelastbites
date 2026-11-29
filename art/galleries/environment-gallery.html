@@ -1332,7 +1332,7 @@ function drawCh2CottageCell(ctx, t) {
 /* =============================================================
    CH3 — SOUTHAMPTON, ENGLAND  (R03 gallery population)
    Purpose-built 200×113 cell illustrations from the ch03 outline. No black outlines;
-   warm interior light via glows; slate-blue exteriors, warm Dundee-kitchen interior.
+   warm interior light via glows; slate-blue exteriors, warm Duncan-kitchen interior.
    ============================================================= */
 
 /* CH3-ROOM-01 — Mnemosyne lower decks (Ch3): cramped submerged-feeling corridor, crimson
@@ -1351,9 +1351,9 @@ function drawCh3LowerDeckCell(ctx, t) {
   _lbl(ctx, 'Lower Decks (Ch3)');
 }
 
-/* CH3-ROOM-02 — The Dundee / Sandy's kitchen: warm yellow walls, Aga range with glow, long
+/* CH3-ROOM-02 — The Duncan / Sandy's kitchen: warm yellow walls, Aga range with glow, long
    pine table, fridge with a child's drawing, Sandy's chair at the head with a hoodie draped. */
-function drawCh3DundeeKitchenCell(ctx, t) {
+function drawCh3DuncanKitchenCell(ctx, t) {
   _cellBg(ctx, {sky1:'#3a2e10', sky2:'#443614', sky3:'#3a2c10', floor:'#4a3818'});
   ctx.fillStyle='rgba(220,180,70,0.10)'; ctx.fillRect(0, 0, 200, FY);
   _r(ctx, 14, 54, 40, 46, '#2a2018'); _r(ctx, 14, 54, 40, 2, '#3a2e18');
@@ -1381,7 +1381,7 @@ function drawCh3DockyardCell(ctx, t) {
 }
 
 /* CH3-BG-02 — Bevois Street approach: residential row houses receding, warm amber glow from
-   the Dundee kitchen window at the far end, a newsstand, an echo-deer on the pavement. */
+   the Duncan kitchen window at the far end, a newsstand, an echo-deer on the pavement. */
 function drawCh3BevoisCell(ctx, t) {
   _cellBg(ctx, {sky1:'#101622', sky2:'#161e2c', sky3:'#121a26', floor:'#161a1e'});
   for (let i=0;i<5;i++){ const hh=50-i*4; _r(ctx,4+i*8,FY-hh,14,hh,'#1a1e26'); _r(ctx,182-i*8,FY-hh,14,hh,'#1a1e26'); const wa=(0.20+Math.sin(t*0.7+i)*0.06).toFixed(2); _r(ctx,8+i*8,FY-hh+8,4,4,'rgba(255,170,60,'+wa+')'); }
@@ -2193,7 +2193,7 @@ const DRAW_FNS = {
   'CH2-ROOM-02': drawCh2CottageCell,
   'CH2-BG-01':   drawCh2KasmuCell,
   'CH3-ROOM-01': drawCh3LowerDeckCell,
-  'CH3-ROOM-02': drawCh3DundeeKitchenCell,
+  'CH3-ROOM-02': drawCh3DuncanKitchenCell,
   'CH3-BG-01':   drawCh3DockyardCell,
   'CH3-BG-02':   drawCh3BevoisCell,
   'CH3-BG-03':   drawCh3EdieShopCell,
@@ -2533,7 +2533,7 @@ const ASSETS = [
     source: 'ch03-southampton-outline.md',
   },
   {
-    id: 'CH3-ROOM-02', name: 'The Dundee kitchen', type: 'ROOM',
+    id: 'CH3-ROOM-02', name: 'The Duncan kitchen', type: 'ROOM',
     chapter: 3, section: 'ch3-room', designed: true,
     desc: 'Warm, large; pine table seating 9; Sandy\'s chair at the head; wood-burning Aga range; family gathered.',
     alsoAppears: null,
@@ -2551,7 +2551,7 @@ const ASSETS = [
   {
     id: 'CH3-BG-02', name: 'Bevois Street approach', type: 'BG',
     chapter: 3, section: 'ch3-bg', designed: true,
-    desc: 'Residential Southampton street; amber glow from the Dundee kitchen window at far end; echo-deer on pavement.',
+    desc: 'Residential Southampton street; amber glow from the Duncan kitchen window at far end; echo-deer on pavement.',
     alsoAppears: null,
     source: 'ch03-southampton-outline.md',
   },
@@ -2574,7 +2574,7 @@ const ASSETS = [
   {
     id: 'CH3-PROP-02', name: "Sandy's handwritten recipe card", type: 'PROP',
     chapter: 3, section: 'ch3-prop', designed: true,
-    desc: 'On the Dundee kitchen counter; central prop for the chef encounter arc.',
+    desc: 'On the Duncan kitchen counter; central prop for the chef encounter arc.',
     alsoAppears: null,
     source: 'ch03-southampton-outline.md',
   },

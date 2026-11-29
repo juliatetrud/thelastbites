@@ -72,7 +72,7 @@ Creature visuals and colours: `08-character-reference-sheets.md` and `character-
 - Henrik's loss: settle the dates once, and let him say plainly in Ch7 that they drowned. DRAFT; list the chosen dates in RULINGS.
 - In the finale, Pip takes the last bite (the bible).
 - Remove design labels leaking into narration ("the matches from Ch3", "the boy from Ch6", "the Ch1 mirror").
-- Fix the small slips: Pip is 11 everywhere; Sandy Dundee everywhere; the port is Käsmu (the chapter is Estonia); "six chairs" matches the people listed; the Ch8 riddle answers describe the real earlier chapters.
+- Fix the small slips: Pip is 11 everywhere; Sandy Duncan everywhere *[as pasted this said "Sandy Dundee everywhere"; corrected by Julia's ruling of 29 Nov 2026, see the end of this file]*; the port is Käsmu (the chapter is Estonia); "six chairs" matches the people listed; the Ch8 riddle answers describe the real earlier chapters.
 - Names: Babcia and Dziadek are canonical. Marta and Jan are retired and must not appear.
 - Ch1 dialogue follows `ch01-playscript.docx` verbatim, except the new fight, the goal line and the cause-of-death line, which are DRAFT additions listed in RULINGS. Don't reword Julia's lines.
 - Pacing: Henrik hand-off line at each chapter's start (port, cook, what Pip is still missing), and the notebook count on every chapter card ("3 of 8").
@@ -135,7 +135,7 @@ Rooms storing one entry point while the code reads a left/right pair; Ch2 and Ch
 1. **Engine.** Everything under "Engine" above, plus the title screen and credits shell. Push.
 2. **Chapter 1, Bergen / the ship.** Cabin 646 (bed reveal non-skippable), grandparents' cabin (parents' photo), hallway, mirror cinematic, dark corridor with the mother echo-spider fight, Henrik's kitchen (lefse and gravlaks), observation deck.
 3. **Chapter 2, Käsmu.** Haldjas fight; Leida; kodused kotletid.
-4. **Chapter 3, Southampton.** Black Shuck fight; Sandy Dundee; red curry.
+4. **Chapter 3, Southampton.** Black Shuck fight; Sandy Duncan; red curry.
 5. **Chapter 4, Istanbul.** Karakoncolos fight; Muhittin; muhammara. Then Henrik teaches the chant.
 6. **Chapter 5, Saldanha Bay.** Mamlambo fight and first seal; Johannes Delport; potjiekos; Iris subplot.
 7. **Chapter 6, Kolonodale.** Pocong fight and seal; Tirta; lemper.
@@ -209,3 +209,17 @@ Rules:
 - Teach possession in Ch1 before the spider fight, at the broken glass or an earlier prop, with no text beyond one DRAFT hint line.
 - Every possessable object in a fight room must be readable at a glance.
 - Log any per-creature trick you invent as DRAFT in RULINGS.md.
+
+---
+
+## Addendum 2 — rulings from Julia (29 Nov 2026), Sprint 54 follow-up
+
+Verbatim. These override the spec above where they differ.
+
+1. Marta and Jan stay retired. Keep "Dziadku" and "Babciu" in the Ch8 kitchen scene and close that ruling in RULINGS.md. Where 08-character-reference-sheets.md or the Ch8 outline still call the grandparents Marta and Jan, update them to match.
+
+2. The Ch3 cook is Sandy Duncan, not Sandy Dundee. Change it everywhere: game text, the Ch3 dedication, the "Dundee house" and "Dundee kitchen" names, RULINGS.md and the design docs.
+
+3. Keep the epilogue after the final line (Henrik alone, then Babcia's "Filipek."). Close that ruling.
+
+Run the headless walk and check.py, commit, push.

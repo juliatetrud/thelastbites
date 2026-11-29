@@ -387,7 +387,7 @@ Older, jolly, chaotic — sings while he cooks, talks to himself and the cat. Ca
 
 #### Sandy's Family
 
-**Role:** Sandy Dundee's family. He comes home Tuesdays to cook for them.
+**Role:** Sandy Duncan's family. He comes home Tuesdays to cook for them.
 **Chapter:** Ch3 (Southampton).
 **Door-fraction:** Group. Household palette `#ffc868` warm-amber kitchen.
 **Silhouette tell:** Multiple figures in a warm kitchen. Warm amber light source.
@@ -412,7 +412,7 @@ Erik moved on long ago. He returns on his birthday because love reaches across. 
 
 ---
 
-#### Sandy Dundee (ghost form)
+#### Sandy Duncan (ghost form)
 
 **Role:** Ghost-chef. Scottish. Comes home Tuesdays to cook for his family. The first ghost Pip meets who has moved on and chosen to come back.
 **Chapter:** Ch3 (Southampton).

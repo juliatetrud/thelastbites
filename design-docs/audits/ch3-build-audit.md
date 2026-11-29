@@ -42,7 +42,7 @@ All Ch3 outline beats have implementations. Expected gap: Ch3→Ch4 transition.
 |---------|------|--------|
 | object-memory | optional on Sandy's recipe card (not yet wired as inspectable; flagged) | PARTIAL |
 | taste-memory | curry-taste-memory cinematic, `triggerCh3TasteMemory` | built / reachable |
-| walk-through-walls | Beat 4 (entering Dundee house) — transition happens automatically at ch3BevoisStreet right edge | built / reachable |
+| walk-through-walls | Beat 4 (entering Duncan house) — transition happens automatically at ch3BevoisStreet right edge | built / reachable |
 | float | Space bar in Shuck mini-game | built / reachable |
 
 ---
@@ -100,7 +100,7 @@ All Ch3 outline beats have implementations. Expected gap: Ch3→Ch4 transition.
 
 - [ ] Ch3 Lower Deck: crimson carpet, sea-blue portholes, fish echoes drifting
 - [ ] Ch3 Dockyard: streetlamp amber pool, cranes, moored boat, Edie's wine shop
-- [ ] Ch3 Bevois Street: row houses, echo deer, Dundee house warm glow, newsstand
+- [ ] Ch3 Bevois Street: row houses, echo deer, Duncan house warm glow, newsstand
 - [ ] Ch3 Kitchen: yellow walls, range, pine table, fridge with child drawing, hoodie on chair
 - [ ] drawSandy: brash ghost-translucent, Scottish, brighter than Pip
 - [ ] drawCaitlin: blond pixie cut, at range

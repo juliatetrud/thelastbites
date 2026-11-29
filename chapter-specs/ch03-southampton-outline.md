@@ -56,9 +56,9 @@ The chapter's emotional center is the moment Pip tastes the curry and briefly *b
 
 **Southampton dockyard at night.** Slate-blue and damp. Real Southampton textures — cranes, a wine shop on the pier (Edie's place), a working pub, moored boats, a single streetlamp throwing a warm-amber pool in the rain. The cool-base palette holds; the regional shadow note is teal-green sea-shadow.
 
-**Bevois Street.** A residential street rising from the docks. Narrow roads. Echo-deer cross at intervals. The Dundee house sits midway up — white, big windows pouring amber into the cool blue street. The warmest pool on the street.
+**Bevois Street.** A residential street rising from the docks. Narrow roads. Echo-deer cross at intervals. The Duncan house sits midway up — white, big windows pouring amber into the cool blue street. The warmest pool on the street.
 
-**The Dundee kitchen.** Yellow-warm walls. A long pine table that seats nine when needed (Sandy's chair always at the head). A range cooker. Spice jars on a shelf. Sandy's traces visible if you look — a YoYo Games hoodie hanging on a chair, a handwritten recipe card on the counter, a photograph on the fridge present but not zoomed-in, a worn cookbook with marginalia in two handwritings, a child's drawing of a dragon on the fridge.
+**The Duncan kitchen.** Yellow-warm walls. A long pine table that seats nine when needed (Sandy's chair always at the head). A range cooker. Spice jars on a shelf. Sandy's traces visible if you look — a YoYo Games hoodie hanging on a chair, a handwritten recipe card on the counter, a photograph on the fridge present but not zoomed-in, a worn cookbook with marginalia in two handwritings, a child's drawing of a dragon on the fridge.
 
 ---
 
@@ -119,9 +119,9 @@ Edie's register is brash, English-coastal, kind. She and Sandy are a matched pai
 
 ## Beat 4 — The walk up Bevois Street
 
-Pip and Pätu traverse the narrow streets up to the Dundee house. Echo-deer cross between buildings at intervals — translucent, warm-amber, gone in a moment. They're not threats; they're texture. Southampton at night, full of small ghosts moving through.
+Pip and Pätu traverse the narrow streets up to the Duncan house. Echo-deer cross between buildings at intervals — translucent, warm-amber, gone in a moment. They're not threats; they're texture. Southampton at night, full of small ghosts moving through.
 
-The Dundee house comes into view — white walls, big windows, amber light pouring into the cool blue street. Pip can hear voices through the door from a block away. A girl laughing. A boy shouting about a fish. A brash Scottish voice mid-laugh.
+The Duncan house comes into view — white walls, big windows, amber light pouring into the cool blue street. Pip can hear voices through the door from a block away. A girl laughing. A boy shouting about a fish. A brash Scottish voice mid-laugh.
 
 Pip walks through the front wall. Pätu trots around the side of the house — *to be seen again later, in her own time*.
 
@@ -248,7 +248,7 @@ As the kids clear their plates and start washing up, Pip says thank you to Sandy
 
 > SANDY: *Right then. On you go, ghost-boy. And listen — you're not actually gone if you just keep showing up. Doesn't matter how. Just show up. Life's short, mate.*
 
-Pip walks out the door. Pätu is waiting on the front step, meowing — she's been there for a while, knew when to come back. The two of them walk down Bevois Street toward the docks. The Dundee house glows warm behind them.
+Pip walks out the door. Pätu is waiting on the front step, meowing — she's been there for a while, knew when to come back. The two of them walk down Bevois Street toward the docks. The Duncan house glows warm behind them.
 
 **On the walk back to the ship:** Pätu pauses at a small newsstand near the harbor — closed for the night, shutters down — and meows, sharp and intentional, at a small box of matches sitting on a wooden crate by the door. *(Pattern callback: Pätu's meow-at-objects. She did it in Ch2 with the Haldjas's altar; she does it now.)* Pip pockets the matches. *(He doesn't know yet what they're for. The candle from Henrik has been in his pocket since Ch1; matches finish the pair. Both are load-bearing for Ch4's Karakoncolos puzzle.)*
 
@@ -277,7 +277,7 @@ Holds for 4-5 seconds. Then fades into the porthole transition to Ch4. *Life goe
 
 - **Object-memory** — used optionally on Sandy's recipe card on the counter (one-second flash, no narration override; the player catches it if they want to).
 - **Taste-memory** — used in Beat 8, when Pip eats the curry and briefly sees through Sandy's eyes. This is the chapter's most powerful use of the ability so far. Worth noting: *taste-memory triggered by another ghost's cooking* is a new wrinkle — Pip isn't tasting Sandy's grief, he's tasting Sandy's *joy of feeding*.
-- **Walk-through-walls** — Beat 4, entering the Dundee house.
+- **Walk-through-walls** — Beat 4, entering the Duncan house.
 - **Float** — Beat 2, dodging obstacles in the Black Shuck puzzle.
 
 ---

@@ -1,0 +1,11 @@
+const F7 = { float: 2, patu: true, meal: true, blade: true, matches: true };
+place('ch7_dock', 'left', { done: { ch7_dock_in: true }, flags: Object.assign({ match: true }, F7), x: 60, ticks: 2 });
+pip.x = 100; tick(4); runOn(8); tick(40); fightSet('p0_rest'); F.t = 5; F.v.n = 0; tick(12); snap('701-boitata-spit-tell');
+tick(40); F.v.burn = [0.6, 0.3, 0]; tick(3); snap('702-boitata-fires');
+F.phase = 2; F.v.burn = [0, 0, 0]; fightSet('p0_tell_lunge'); tick(20); snap('703-boitata-lunge-tell');
+fightSet('p0_lunge'); tick(24); snap('704-boitata-lunge');
+place('ch7_forest', 'left', { flags: F7, done: { 'fight-boitata': true, ch7_boitata_after: true }, x: 300 }); snap('705-forest');
+place('ch7_forest', 'left', { flags: F7, done: { 'fight-boitata': true, ch7_boitata_after: true, ch7_capuchin: true }, x: 760 }); snap('706-forest-house');
+place('ch7_house', 'left', { flags: Object.assign({ talk7: true }, F7), done: { ch7_arrival: true }, x: 330 }); snap('707-house');
+paint('708-dish-moqueca', (g) => dishView(g, 2.0, foodMoqueca, true));
+place('ch7_galley', 'left', { flags: F7, done: { ch7_erik: true, ch1_meal: true }, x: 300 }); snap('709-galley-erik');

@@ -15,9 +15,20 @@ addendum at its end), not from memory. Update this file after every stage.
 | 5 | Chapter 4, Istanbul, and the chant | **Done** 2026-11-28 |
 | 6 | Chapter 5, Saldanha Bay | **Done** 2026-11-28 |
 | 7 | Chapter 6, Kolonodale | **Done** 2026-11-28 |
-| 8 | Chapter 7, Alter do Chão | Next |
-| 9 | Chapter 8, Greenpoint | — |
+| 8 | Chapter 7, Alter do Chão | **Done** 2026-11-28 |
+| 9 | Chapter 8, Greenpoint | Next |
 | 10 | Whole-game pass | — |
+
+## Stage 8: what was done
+- Chapter 7: rooms `ch7_lower`, `ch7_dock` (the fight), `ch7_forest`, `ch7_house`, `ch7_galley`; fight `boitata` (sealed, dark jar);
+  `JARS.boitata`; 3 treats. Henrik's answer and "they drowned" are here (C7.1). The finale's answer is trimmed to a hint (C7.2).
+- Engine fix found by the walk: a fight's after-scene now waits until the player is free (it could start on top of a prop the
+  player had just looked at). The four-line error now says how many lines and whether the player was free.
+- New for the last chapter: `outBigTree`, `fungiGlow`, palette `PAL.amazon`.
+- Chapter 8 must: fight the Shadow by throwing joyful memories (the eight meals' memories exist as `CHAPTERS[n].memory` and the old
+  cinematics); let the Pocong out (`G.flags['free-pocong'] = true`, Iris's switchblade is `G.flags.blade`); cook pierogi with Henrik;
+  Pip takes the last bite; the locked last line is "Mmmm. That was a perfect last bite."; then `showCredits()` (fill `CREDITS.line`
+  and `CREDITS.blocks`; the eight recipe links come from each chapter's `recipe`).
 
 ## Stage 7: what was done
 - Chapter 6: rooms `ch6_lower`, `ch6_grove` (the fight), `ch6_kolonodale`, `ch6_warung`, `ch6_galley`; fight `pocong` (three

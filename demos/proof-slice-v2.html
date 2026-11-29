@@ -413,8 +413,12 @@
     <button type="button" id="btn-fight">To the fight · F</button>
   </span>
   <span class="slice-group">
+    <button type="button" id="btn-gentle"></button>
     <button type="button" id="btn-track"></button>
     <span id="slice-audio-note" hidden>Music files not found beside this page, so the fight is silent apart from its effects.</span>
+  </span>
+  <span class="slice-group">
+    <button type="button" id="btn-panel">Feedback · Tab</button>
   </span>
   <span class="slice-group">
     <button type="button" id="btn-light"></button>
@@ -446,7 +450,7 @@
   </div>
 </div>
 
-<div id="slice-hint">← → move · hold Space to float · Space, click or tap: next line · F: to the fight · T: music track · L: lighting · R: restart</div>
+<div id="slice-hint">← → move · hold Space to float · Space, click or tap: next line · D: Normal / Gentle · T: music track · L: lighting · F: to the fight · R: restart · Tab: feedback</div>
 
 <!-- game/index.html:1246-1253 and :1256 — the game's touch controls, verbatim. The notebook and
      pause buttons (:1254-1255) are left out: the slice has neither. -->
@@ -460,6 +464,19 @@
     <button class="touch-btn" id="touch-action"   data-key="Space">●</button>
   </div>
 
+<div id="rec-panel" role="dialog" aria-modal="true" aria-labelledby="rec-title" hidden>
+  <div id="rec-head">
+    <h1 id="rec-title">Sprint 53 — what Julia is judging</h1>
+    <button type="button" id="btn-panel-close">Back to the slice · Esc</button>
+  </div>
+  <p id="rec-intro">Mark each row Keep, Change or Drop (the button cycles), add a note if you like, then copy the notes back to the planning project. The game is paused while this panel is open.</p>
+  <div id="rec-rows"></div>
+  <div id="rec-actions">
+    <button type="button" id="btn-copy">Copy notes</button>
+    <span id="rec-status" role="status"></span>
+  </div>
+  <textarea id="rec-text" readonly aria-label="Notes as plain text"></textarea>
+</div>
 
 <script>
 /* =====================================================================
@@ -505,10 +522,7 @@ const rooms = {                                 // game :2764 holds the Ch1 room
 const chapterState = { floatBoosted: true, floatUnlocked: true };   // game :1505 — Pip already has the full float (cap 75 px, :1514)
 function setControlsStrip() {}                  // the game's bottom hint strip; the slice shows one fixed hint under the frame
 function setRoomStrip() {}
-function triggerBlinkBack() {                   // game :13909 — the 4.6 s blink-back. Stage 3 has no retry yet: strength refills
-  pip.stomach.value = pip.stomach.max;
-  renderStomachIndicator();
-}
+function triggerBlinkBack() { fightRetry(); }   // game :13909 — the 4.6 s blink-back with its line of text. The spec's retry replaces it
 function boopPip() { fightHurt(); }             // game :10402 knocks Pip toward the corridor entrance. In a fight a baby's touch is a hit instead
 
 /* =====================================================================
@@ -2445,7 +2459,7 @@ const FIGHT = {
   hurtT: 0, webT: 0, ventOpen: 0,
   retry: null,
 };
-function tellK() { return 1; }
+function tellK() { return V2.gentle ? 1.5 : 1; }
 function fightSet(state) { FIGHT.state = state; FIGHT.t = 0; FIGHT.nagT = 2.5; }
 
 /* ---- sound: every tell, hit and tangle has one. Built on the game's sfx context (:3006). ---- */
@@ -2497,6 +2511,8 @@ function sfxTangle()   { for (let i = 0; i < 5; i++) fxTone('triangle', 1200 - i
 function sfxPop()      { fxNoise(0.1, 0.2, 1500, 1); fxTone('sine', 500, 900, 0.12, 0.1); }
 function sfxSheepish() { fxTone('sine', 600, 420, 0.3, 0.09); }
 function sfxVent()     { fxNoise(0.12, 0.16, 500, 2); fxTone('square', 90, 70, 0.1, 0.08); }
+function sfxFade()     { fxTone('sine', 500, 160, 0.4, 0.14); }
+function sfxReform()   { fxTone('sine', 300, 900, 0.4, 0.12); }
 
 /* ---- small helpers ---- */
 function fightShake(mag, dur) { V2.shakeMag = mag; V2.shakeT = dur; }
@@ -2655,9 +2671,33 @@ function fightWin() {
   v2Later(() => showSliceCard(DRAFT_TEXT.mealTitle, DRAFT_TEXT.mealBody, [
     ['Fight again', () => v2Start(true)],
     ['From the corridor', () => v2Start(false)],
+    ['Feedback', () => v2Panel(true)],
   ]), 900);
 }
 
+/* ---- the retry: no lives, no text, no lost progress. Under two seconds from 0 strength to play. ---- */
+function fightRetry() {                                        // reached through the game's own loseStrength() → triggerBlinkBack()
+  if (FIGHT.retry || !FIGHT.on) return;
+  FIGHT.retry = { t: 0, reset: false, alpha: 1 };
+  sfxFade();
+}
+function fightRetryUpdate(dt) {
+  const R = FIGHT.retry;
+  R.t += dt;
+  if (!R.reset) {
+    R.alpha = Math.max(0, 1 - R.t / 0.45);                     // Pip fades out
+    if (R.t >= 0.45) {
+      R.reset = true;
+      pip.x = AR.pipMin + 26; pip.float.altitude = 0; pip.float.vy = 0; pip.body.facing = 'right';
+      fightBegin(true);                                        // phase 1 from the top, strength full, the room cleared
+      FIGHT.retry = R;                                         // fightBegin() cleared it; the re-form is still running
+      sfxReform();
+    }
+  } else {
+    R.alpha = Math.min(1, (R.t - 0.45) / 0.55);                // and re-forms at the arena's entrance
+    if (R.t >= 1.0) FIGHT.retry = null;                        // one second in all; her first tell is about 0.7 s after that
+  }
+}
 
 /* ---- the fight, one frame at a time ---- */
 function fightUpdate(dt) {
@@ -2668,6 +2708,7 @@ function fightUpdate(dt) {
   for (const k of FIGHT.knotMarks) k.age += dt;
   for (const th of FIGHT.threads) th.age += dt;
   fightParticles(dt);
+  if (FIGHT.retry) { fightRetryUpdate(dt); return; }
   if (dialogue.active) return;                                 // the one narrator line holds the fight
   FIGHT.t += dt;
   const t = FIGHT.t, toPip = Math.sign(pip.x - B.x) || 1;
@@ -2857,7 +2898,7 @@ function fightUpdate(dt) {
       }
       if (t >= 2.6) {
         B.rot = 0; B.bundle = 0; B.y = AR.standY; B.pose = 'stand';
-        if (FIGHT.phase === 3) { sfxSheepish(); fightSet('exit_sheepish'); }
+        if (FIGHT.phase === 3 || (FIGHT.phase === 2 && V2.gentle)) { sfxSheepish(); fightSet('exit_sheepish'); }
         else fightPhase(FIGHT.phase + 1);
       }
       break;
@@ -3021,6 +3062,105 @@ function fightDrawFront(camX) {
   }
 }
 
+/* =====================================================================
+   8. PANEL — the 14 rows under "What Julia is judging", each Keep / Change / Drop with a note
+   ===================================================================== */
+const V2_ROWS = [
+  'Corridor art density (Owlboy-like) vs. the current game',
+  'Pip’s smooth silhouette against the detailed pixel world',
+  'The mother spider’s look: scary enough, mischievous enough',
+  'Foreshadow before the fight',
+  'Tells: readable and fair',
+  'Phase 1 (floor charges)',
+  'Phase 2 (ceiling drops / float timing)',
+  'Phase 3 (babies + webs)',
+  'Outwit-by-tangling as the way to win',
+  'Retry speed and feel',
+  'Difficulty on Normal; Gentle mode',
+  'Fight music (track A vs. B) and sound',
+  'Her exit (scuttling off) and the hand-off to the meal',
+  'Phone: controls and frame rate',
+];
+const V2_MARKS = ['—', 'Keep', 'Change', 'Drop'];
+const V2_STORE = 'tlb-proof-slice-53';
+let v2Votes = V2_ROWS.map(() => ({ mark: 0, note: '' }));
+try {                                                          // saved marks are a convenience; the page works without them
+  const saved = JSON.parse(localStorage.getItem(V2_STORE));
+  if (Array.isArray(saved) && saved.length === V2_ROWS.length) {
+    v2Votes = saved.map(v => ({
+      mark: Math.min(3, Math.max(0, Number(v && v.mark) | 0)),
+      note: String((v && v.note) || ''),
+    }));
+  }
+} catch (e) { /* private mode or blocked storage: start blank */ }
+function v2SaveVotes() {
+  try { localStorage.setItem(V2_STORE, JSON.stringify(v2Votes)); } catch (e) { /* not saved; the notes text still works */ }
+}
+
+function v2NotesText() {
+  const lines = ['The Last Bites — Sprint 53 proof slice v2 — notes', ''];
+  V2_ROWS.forEach((label, i) => {
+    const v = v2Votes[i];
+    lines.push((i + 1) + '. ' + label + ' — ' + (v.mark ? V2_MARKS[v.mark].toUpperCase() : 'not marked') + (v.note ? ' — ' + v.note : ''));
+  });
+  const text = lines.join('\n');
+  document.getElementById('rec-text').value = text;
+  return text;
+}
+
+function v2BuildPanel() {
+  const list = document.getElementById('rec-rows');
+  V2_ROWS.forEach((label, i) => {
+    const row  = document.createElement('div');    row.className = 'rec-row';
+    const name = document.createElement('div');    name.className = 'rec-name'; name.textContent = (i + 1) + '. ' + label;
+    const mark = document.createElement('button'); mark.type = 'button'; mark.className = 'rec-mark';
+    const note = document.createElement('input');  note.type = 'text';   note.className = 'rec-note';
+    note.placeholder = 'note (optional)';
+    note.value = v2Votes[i].note;
+    note.setAttribute('aria-label', 'Note for: ' + label);
+    const paint = () => {
+      mark.textContent = V2_MARKS[v2Votes[i].mark];
+      mark.dataset.mark = v2Votes[i].mark;
+      mark.setAttribute('aria-label', label + ': ' + (v2Votes[i].mark ? V2_MARKS[v2Votes[i].mark] : 'not marked') + '. Press to change.');
+    };
+    mark.addEventListener('click', () => { v2Votes[i].mark = (v2Votes[i].mark + 1) % 4; paint(); v2SaveVotes(); v2NotesText(); });
+    note.addEventListener('input', () => { v2Votes[i].note = note.value; v2SaveVotes(); v2NotesText(); });
+    paint();
+    row.append(name, mark, note);
+    list.appendChild(row);
+  });
+  v2NotesText();
+}
+
+function v2CopyNotes() {
+  const text = v2NotesText();
+  const status = document.getElementById('rec-status');
+  const ta = document.getElementById('rec-text');
+  const byHand = () => {
+    ta.focus(); ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    status.textContent = ok ? 'Copied.' : 'Copy is blocked here. The text below is selected: copy it by hand.';
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => { status.textContent = 'Copied.'; }, byHand);
+  } else {
+    byHand();
+  }
+}
+
+function v2Panel(open) {
+  V2.panelOpen = open;
+  document.getElementById('rec-panel').hidden = !open;
+  for (const k in keysHeld) keysHeld[k] = false;
+  if (_sfxWasMoving) { _sfxWasMoving = false; stopMoveSfx(); }
+  if (open) {
+    document.getElementById('btn-panel-close').focus();
+  } else {
+    lastTimestamp = null;                                      // the loop was paused: forget the old timestamp so nothing jumps ahead
+    document.getElementById('btn-panel').focus();
+  }
+}
 
 /* =====================================================================
    9. SLICE HARNESS — the page: state, loop, input, layout, cards
@@ -3133,6 +3273,18 @@ function v2ToggleTrack() {
   V2.track = 1 - V2.track;
   if (V2.wantTrack !== 'none') V2.wantTrack = V2.track ? 'monsterB' : 'monsterA';
   v2PaintTrack();
+}
+/* ---- difficulty: Gentle drops phase 3 and makes every tell half as long again.
+   Switching in the middle of a fight restarts the fight, so each setting is judged whole. ---- */
+function v2PaintGentle() {
+  const b = document.getElementById('btn-gentle');
+  b.textContent = 'Difficulty: ' + (V2.gentle ? 'GENTLE' : 'NORMAL') + ' · D';
+  b.classList.toggle('on', V2.gentle);
+}
+function v2ToggleGentle() {
+  V2.gentle = !V2.gentle;
+  v2PaintGentle();
+  if (FIGHT.on && /^p\d|tangle/.test(FIGHT.state)) fightRetry();
 }
 
 /* ---- lighting: the spec's dark, the game's present dark, or lit, so the art can be judged under each ---- */
@@ -3304,6 +3456,7 @@ function v2Advance() {
 function v2KeyAction(code) {
   if (code === 'Space' || code === 'Enter') { v2Advance(); return; }
   if (!V2.started) { v2Begin(); return; }
+  if (code === 'KeyD') { v2ToggleGentle(); return; }
   if (code === 'KeyT') { v2ToggleTrack(); return; }
   if (code === 'KeyF') { v2Start(true); return; }
   if (code === 'KeyL') { v2ToggleLight(); return; }
@@ -3311,6 +3464,8 @@ function v2KeyAction(code) {
 }
 document.addEventListener('keydown', (e) => {
   const typing = /^(INPUT|TEXTAREA)$/.test((e.target && e.target.tagName) || '');
+  if (e.code === 'Escape' && V2.panelOpen) { v2Panel(false); return; }
+  if (e.code === 'Tab' && !typing && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); v2Panel(!V2.panelOpen); return; }
   if (V2.panelOpen || typing) return;
   if (e.metaKey || e.ctrlKey || e.altKey) return;            // leave browser shortcuts alone
   if (/^(Arrow|Space)/.test(e.code)) e.preventDefault();     // no page scroll
@@ -3332,6 +3487,10 @@ document.getElementById('btn-restart').addEventListener('click', () => { if (V2.
 document.getElementById('btn-light').addEventListener('click', v2ToggleLight);
 document.getElementById('btn-fight').addEventListener('click', () => { if (!V2.started) { V2.started = true; unlockMusic(); v2PrimeAudio(); } v2Start(true); });
 document.getElementById('btn-track').addEventListener('click', v2ToggleTrack);
+document.getElementById('btn-gentle').addEventListener('click', v2ToggleGentle);
+document.getElementById('btn-panel').addEventListener('click', () => v2Panel(true));
+document.getElementById('btn-panel-close').addEventListener('click', () => v2Panel(false));
+document.getElementById('btn-copy').addEventListener('click', v2CopyNotes);
 // A clicked bar button would keep keyboard focus and swallow the next Space; hand focus back to the game.
 for (const b of document.querySelectorAll('#slice-bar button')) b.addEventListener('click', () => { if (!V2.panelOpen) b.blur(); });
 window.addEventListener('resize', v2Layout);
@@ -3342,6 +3501,8 @@ for (const el of [music.audioA, music.audioB]) {
   el.addEventListener('error', () => { document.getElementById('slice-audio-note').hidden = false; });
 }
 v2PaintTrack();
+v2BuildPanel();
+v2PaintGentle();
 v2PaintLight();
 try { artBuild(); } catch (err) { sliceShowError(err); }
 v2Layout();

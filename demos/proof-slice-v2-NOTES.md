@@ -206,7 +206,7 @@ the phase ends. Three diamonds on the deck show the count.
 | "Copy the game's mobile controls" | CSS, markup and `initTouchControls` copied; body classes set by new `v2Layout` | The game's `applyMobileLayout` (:14963) also resizes `#game` and moves the dialogue box for its own page, which has no button bar |
 | "Web blobs that slow Pip" | Slowed to 45% and unable to rise | Without that, a Pip who simply holds Space is safe from everything in phase 3 |
 | Phase 1 | She will not start a charge while Pip is more than 10 px up; she bounces and chitters | Same reason: hovering forever would win phase 1 with no timing |
-| Babies "skitter away toward the arena" | Three floor babies bolt when Pip is 74 px away. The game's two ceiling danglers are not placed | Their contact test hits Pip about 70 px below where they are drawn (issue filed). Unfair in a slice that is judged on fair tells |
+| Babies "skitter away toward the arena" | Three floor babies bolt when Pip is 74 px away. The game's two ceiling danglers are not placed | Their contact test hits Pip about 70 px below where they are drawn (issue #147). Unfair in a slice that is judged on fair tells |
 
 ## 6. Could not be done, or could not be checked
 
@@ -224,8 +224,8 @@ the phase ends. Three diamonds on the deck show the count.
 
 ## 7. Found while building
 
-- **Game bug, by reading:** `drawDarkOverlay()` (:10925) cuts Pip's aura with `destination-out` on the main canvas. That erases the wall and the props under the aura instead of revealing them. The slice builds its darkness on a separate layer. Issue filed.
-- **Game bug, by reading:** the ceiling danglers' contact test (:10455–10457) compares Pip's feet on screen with the spider's height above the floor. It fires when Pip is 24 to 64 px up, about 70 px below the drawn spider. Issue filed.
+- **Game bug, by reading:** `drawDarkOverlay()` (:10925) cuts Pip's aura with `destination-out` on the main canvas. That erases the wall and the props under the aura instead of revealing them. The slice builds its darkness on a separate layer. Issue #146.
+- **Game bug, by reading:** the ceiling danglers' contact test (:10455–10457) compares Pip's feet on screen with the spider's height above the floor. It fires when Pip is 24 to 64 px up, about 70 px below the drawn spider. Issue #147.
 - **Doc conflict:** `dark-corridor.md` says "No portholes" under Porthole scenes and "2 small service portholes always visible" under Ambient life. The slice has the two service portholes, as the spec lists.
 - **`About` text in the game** still says "no fail states and no combat" (:1156). Left alone; doc 06 and the game change in the rewrite.
 

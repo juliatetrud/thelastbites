@@ -1005,6 +1005,14 @@ const DRAFT_TEXT = {
     /* DRAFT */ treatFlapjack:  'Flapjack — oats and syrup in waxed paper, on a doorstep in Bevois Valley.',
   },
   ch4: {
+    /* DRAFT */ alWashing:      ['Frozen stiff on the line. The shirts are holding a pose.'],
+    /* DRAFT */ alSteps:        ['Worn into a dip by everyone who was ever late for something in the square.'],
+    /* DRAFT */ sqBench:        ['Nobody has sat here since the first frost. The snow has kept the place.'],
+    /* DRAFT */ sqTree:         ['Somebody tied a wish to it. The knot has frozen shut.'],
+    /* DRAFT */ k4Peppers:      ['Roasted until the skins gave up.'],
+    /* DRAFT */ k4Tiles:        ['Blue for the sea, red for the tulips, and one cracked tile for luck.'],
+    /* DRAFT */ g4Knife:        ['Scrubbed since Bergen. The groove is still where the knife left it.'],
+    /* DRAFT */ g4Jars:         ['One jar has come to the front since Bergen. It is the dill.'],
     /* DRAFT */ handoff:        ['HENRIK| “Istanbul. The longest night of the year, and the streets go up like stairs.”', 'HENRIK| “A young man called Muhittin makes his grandmother’s muhammara there. Bring me some, if he can spare it.”', 'HENRIK| “Three tastes of eight. You have my candle, and the cat’s matches. Light it if the cold comes close.”'],
     /* DRAFT */ dish:           'Muhittin’s grandmother’s muhammara',
     /* DRAFT */ memory:         'An autumn orchard. A grandmother cracks a walnut for the smaller of two boys.',
@@ -7219,6 +7227,39 @@ function kitBike(g, x, y) {                                // a bicycle leaning 
 function kitRailings(g, x0, x1, y) { rect(g, x0, y - 18, x1 - x0, 1, C.sl4); rect(g, x0, y - 4, x1 - x0, 1, C.sl4); for (let x = x0; x < x1; x += 5) { rect(g, x, y - 20, 1, 20, C.sl4); px(g, x, y - 21, C.slHi); } }
 function kitNetPile(g, x, y) { for (let i = 0; i < 26; i++) { const k = i / 25, h = Math.round(Math.sin(k * Math.PI) * 12); rect(g, x - 13 + i, y - h, 1, h, i % 2 ? C.m3 : C.m4); if (i % 4 === 1 && h > 3) px(g, x - 13 + i, y - h + 2, C.sl0); } for (const dx of [-8, 0, 7]) kitDisc(g, x + dx, y - 5 - Math.abs(dx) % 3, 2, C.cork); }
 
+/* ---- more (Sprint 55, from Chapter 4 on): markets, orchards, grown-ups in memories ---- */
+function kitAmphora(g, x, y) { rect(g, x - 4, y - 16, 8, 14, C.kCopperRim); rect(g, x - 5, y - 13, 10, 8, C.kCopperRim); rect(g, x - 2, y - 20, 4, 4, C.kCopperRim); rect(g, x - 3, y - 21, 6, 1, C.kCopper); rect(g, x - 4, y - 16, 1, 12, C.kCopper); rect(g, x - 2, y - 2, 4, 2, C.shelfDark); }
+function kitFruitCrate(g, x, y, col) { rect(g, x - 10, y - 9, 20, 9, C.shelfWood); rect(g, x - 10, y - 9, 20, 1, C.shelfHi); rect(g, x - 10, y - 4, 20, 1, C.shelfDark); for (let i = 0; i < 5; i++) { kitDisc(g, x - 8 + i * 4, y - 11, 2, col); px(g, x - 9 + i * 4, y - 12, C.paper); } }
+function kitCarpetRoll(g, x, y, col) { rect(g, x - 3, y - 40, 6, 40, col); rect(g, x - 3, y - 40, 1, 40, C.dcWax); for (let i = 4; i < 40; i += 7) rect(g, x - 3, y - 40 + i, 6, 1, C.runnerEdge); kitDisc(g, x, y - 41, 3, col); px(g, x, y - 41, C.dcWax); }
+function kitPepperString(g, x, y, n) { rect(g, x, y, 1, n * 4 + 2, C.twine); for (let i = 0; i < n; i++) { rect(g, x - 2 + (i % 2) * 2, y + 2 + i * 4, 3, 4, i % 3 ? C.geranium : C.geraniumHi); px(g, x - 1 + (i % 2) * 2, y + 2 + i * 4, C.leafDark); } }
+function outBareTree(g, x, h, col) {                        // a tree with its leaves down: trunk, forks, twigs
+  const c = col || C.iz0;
+  rect(g, x - 3, FLOOR_Y - h, 6, h, c); rect(g, x - 3, FLOOR_Y - h, 1, h, C.iz3);
+  for (const [dx, dy, len, s] of [[-1, 0.92, 34, -1], [1, 0.8, 30, 1], [-1, 0.66, 24, -1], [1, 0.56, 26, 1], [0, 1, 20, -1]]) {
+    const y0 = FLOOR_Y - Math.round(h * dy);
+    for (let i = 0; i < len; i++) { const bx = x + s * i, by = y0 - Math.round(i * 0.7); rect(g, bx, by, 1, i < len * 0.4 ? 2 : 1, c); if (i > 6 && i % 7 === 0) for (let k = 0; k < 6; k++) px(g, bx + s * k * (k % 2 ? 1 : -1), by - k, c); }
+  }
+}
+function outWalnut(g, x, h, r) {                           // a walnut tree in autumn
+  rect(g, x - 4, FLOOR_Y - h, 8, h, C.shelfDark); rect(g, x - 4, FLOOR_Y - h, 2, h, C.shelfWood); rect(g, x - 10, FLOOR_Y - h + 6, 20, 3, C.shelfDark);
+  const cols = [C.kCopper, C.dcWarm, C.sack, C.kCopperRim, C.twine];
+  for (let i = 0; i < 26; i++) { const a = r() * Math.PI * 2, d = r() * h * 0.42, cx = x + Math.round(Math.cos(a) * d * 1.3), cy = FLOOR_Y - h - 10 + Math.round(Math.sin(a) * d * 0.7); kitDisc(g, cx, cy, 6 + Math.floor(r() * 5), cols[Math.floor(r() * cols.length)]); }
+  for (let i = 0; i < 14; i++) px(g, x - 30 + Math.floor(r() * 60), FLOOR_Y - h - 30 + Math.floor(r() * 40), C.dcFlameTip);
+}
+function drawMemAdult(g, cx, fl, t, o) {                   // a grown-up in a memory, in the gallery's manner and never a face in full. o: { top, hi, low, long, hair, scarf, beard, apron, kneel, sit, reach, bun }
+  const drop = o.kneel ? 14 : o.sit ? 10 : 0, y = fl + Math.round(Math.sin(t * 1.2) * 0.6), skin = C.boySkin, r = o.reach ? Math.round(Math.sin(t * 2.6) * o.reach) : 0;
+  if (o.long) { rect(g, cx - 7, y - 24 + drop, 14, 24 - drop, o.low); rect(g, cx - 7, y - 24 + drop, 1, 24 - drop, ca(C.m0, 0.4)); if (o.kneel) { rect(g, cx - 10, y - 7, 22, 7, o.low); rect(g, cx - 10, y - 7, 22, 1, o.hi); } }
+  else { rect(g, cx - 5, y - 22 + drop, 4, 22 - drop, o.low); rect(g, cx + 1, y - 22 + drop, 4, 22 - drop, o.low); rect(g, cx - 6, y - 3, 5, 3, C.frameOuter); rect(g, cx + 1, y - 3, 5, 3, C.frameOuter); if (o.sit || o.kneel) rect(g, cx - 5, y - 13, 13, 4, o.low); }
+  const by = y - 44 + drop;
+  rect(g, cx - 7, by, 14, 22, o.top); rect(g, cx - 7, by, 14, 1, o.hi); rect(g, cx - 9, by + 1, 3, 14, o.top); rect(g, cx + 6, by + 1, 3, 14, o.top);
+  if (o.apron) { rect(g, cx - 4, by + 4, 9, 18, C.paper); rect(g, cx - 4, by + 4, 1, 18, C.cloth); }
+  rect(g, cx - 4, by - 11, 9, 11, skin); rect(g, cx - 4, by - 11, 1, 11, C.boySkinSh); px(g, cx + 2, by - 7, C.boyHairSh); px(g, cx + 3, by - 5, C.pipBlush); rect(g, cx + 5, by - 6, 1, 2, C.boySkinSh);
+  if (o.scarf) { rect(g, cx - 5, by - 13, 11, 5, o.scarf); rect(g, cx - 5, by - 9, 2, 9, o.scarf); rect(g, cx - 3, by - 1, 7, 2, o.scarf); }
+  else { rect(g, cx - 5, by - 13, 11, 4, o.hair || C.boyHair); rect(g, cx - 5, by - 10, 2, 5, o.hair || C.boyHair); if (o.bun) rect(g, cx - 8, by - 12, 4, 4, o.hair || C.boyHair); }
+  if (o.beard) rect(g, cx - 2, by - 4, 7, 4, o.beard);
+  if (o.reach !== undefined) { rect(g, cx + 6, by + 8, 7, 3, o.top); rect(g, cx + 12 + r, by + 9, 4, 3, skin); }
+}
+
 /* ---------------------------------------------------------------------
    CHAPTER 1 — Bergen / the ship
    Dialogue follows design-docs/ch01-playscript.docx line for line. What is new (the fight, the
@@ -10803,7 +10844,7 @@ function drawMemChild(g, cx, fl, t, o) {                   // a child in a memor
   if (sit > 0.5) { rect(g, cx - 4, y - 4, 9, 3, C.bCoat); }                                                              // knees, when sitting
   rect(g, cx - h2, y - 28, w, 16, o.coat); rect(g, cx - h2, y - 28, w, 1, o.hi); rect(g, cx - h2 - 2, y - 27, 3, 11, o.coat); rect(g, cx + h2 - 1, y - 27, 3, 11, o.coat);
   rect(g, cx - 4, y - 37, 8, 9, C.boySkin); rect(g, cx - 4, y - 37, 1, 9, C.boySkinSh); px(g, cx + 1, y - 33, C.boyHairSh); px(g, cx + 2, y - 31, C.pipBlush);
-  rect(g, cx - 5, y - 40, 10, 4, o.hat); rect(g, cx - 5, y - 37, 10, 1, C.paper); px(g, cx, y - 41, o.hat);
+  rect(g, cx - 5, y - 40, 10, 4, o.hat); if (!o.bare) { rect(g, cx - 5, y - 37, 10, 1, C.paper); px(g, cx, y - 41, o.hat); } else rect(g, cx - 5, y - 37, 2, 3, o.hat);   // a knitted hat, or (bare) just his hair
   if (o.hair) { rect(g, cx - 6, y - 35, 2, 9, o.hair); rect(g, cx + 4, y - 35, 2, 9, o.hair); px(g, cx - 6, y - 26, C.ringRed); px(g, cx + 5, y - 26, C.ringRed); }   // two plaits, tied
   rect(g, cx - 4, y - 29, 8, 2, o.hi);                                                                                   // a scarf
   if (o.pail) { rect(g, cx + h2 + 1, y - 15, 6, 6, C.tin); rect(g, cx + h2 + 1, y - 15, 6, 1, C.tinHi); for (let i = 0; i < 6; i++) px(g, cx + h2 + 1 + i, y - 17 - (i === 0 || i === 5 ? 0 : 1), C.kRail); }
@@ -12170,7 +12211,14 @@ room({
     outStoneHouse(g, 880, 130, 140, [false, false, false, false], 50);
     for (let i = 0; i < 9; i++) { rect(g, 1040 + i * 16, FLOOR_Y - 4 - i * 4, 160 - i * 16, 4, C.iz3); rect(g, 1040 + i * 16, FLOOR_Y - 4 - i * 4, 160 - i * 16, 1, C.izHi); }   // steps, going up to the square
     for (let x = 0; x < L.fore.canvas.width; x += 320) { rect(L.fore, x + 60, 30, 200, 1, C.iz0); for (let k = 0; k < 6; k++) { rect(L.fore, x + 80 + k * 30, 31, 9, 12 + (k % 3) * 4, k % 2 ? C.iz3 : C.iz4); } }   // washing lines across the alley
-    for (let x = 0; x < L.near.canvas.width; x += 460) { rect(L.near, x + 20, 232, 60, 38, C.dcDark); rect(L.near, x + 20, 232, 60, 1, C.iz2); }
+    // Sprint 55: a street that shut its doors an hour ago
+    rect(g, 198, FLOOR_Y - 98, 56, 1, C.twine); for (let i = 0; i < 3; i++) { rect(g, 204 + i * 16, FLOOR_Y - 97, 11, 14, i % 2 ? C.frost : C.pipBody); rect(g, 202 + i * 16, FLOOR_Y - 95, 3, 7, i % 2 ? C.frost : C.pipBody); rect(g, 213 + i * 16, FLOOR_Y - 95, 3, 7, i % 2 ? C.frost : C.pipBody); }   // washing, frozen on its line
+    kitAmphora(g, 212, FLOOR_Y); kitAmphora(g, 226, FLOOR_Y); kitFruitCrate(g, 700, FLOOR_Y, C.geranium); kitFruitCrate(g, 700, FLOOR_Y - 10, C.dcWarm); kitCarpetRoll(g, 1016, FLOOR_Y, C.runner); kitCarpetRoll(g, 1026, FLOOR_Y, C.printSea);
+    rect(g, 782, FLOOR_Y - 14, 18, 2, C.kCopper); rect(g, 790, FLOOR_Y - 12, 2, 12, C.kCopperRim); rect(g, 786, FLOOR_Y - 18, 3, 4, C.geranium); rect(g, 794, FLOOR_Y - 18, 3, 4, C.geranium); rect(g, 768, FLOOR_Y - 8, 8, 8, C.shelfWood); rect(g, 806, FLOOR_Y - 8, 8, 8, C.shelfWood);   // a tea table, two glasses, two stools
+    rect(g, 524, FLOOR_Y - 80, 34, 2, C.shelfWood); rect(g, 316, FLOOR_Y - 52, 2, 8, C.iz4); rect(g, 312, FLOOR_Y - 54, 10, 2, C.iz4);                                                           // a rail under a window, for airing a carpet; a hook by a door
+    for (const x of [60, 236, 452, 610, 846, 1030]) { kitEllipse(g, x, FLOOR_Y - 1, 14, 4, C.snow); kitEllipse(g, x - 3, FLOOR_Y - 3, 8, 2, C.pipBody); }                                         // snow, swept into heaps
+    for (const x of [96, 256, 476, 716, 886]) for (let i = 0; i < 9; i++) rect(g, x + 6 + i * 12, FLOOR_Y - 66 + ((i * 5) % 3), 1, 3 + ((i * 7) % 4), C.frost);                                   // icicles along the jetties
+    ['crate', 'pot', 'luggage', 'post', 'crate', 'pot'].forEach((k, i) => nearShape(L.near, 60 + i * 330, k));
   },
   light: { dark: 0.44, aura: 72, lights: (camX, t) => ALLEY_CATS.map(x => [x - camX, FLOOR_Y - 14, 26, 0.5, 0.2]).concat([[853 - camX, FLOOR_Y - 88, 80, 0.75 * flick(t, 4), 0.2], [130 - camX, 80, 50, 0.5, 0.2], [484 - camX, 70, 50, 0.5, 0.2]]) },
   live(camX) {
@@ -12190,7 +12238,10 @@ room({
     { id: 'al-fountain', x: 418, y: 78, text: D4.alFountain },
     { id: 'al-cart', x: 651, y: 112, text: D4.alCart },
     { id: 'al-lantern', x: 853, y: 78, text: D4.alLantern },
+    { id: 'al-washing', x: 226, y: 76, text: D4.alWashing },
+    { id: 'al-steps', x: 1100, y: 150, text: D4.alSteps },
   ],
+  possess: [toy('cloth', 'al-carpet', 541, FLOOR_Y - 68, { w: 28, h: 20, body: C.runner, reach: 30 }), toy('lantern', 'al-lamp', 317, FLOOR_Y - 42, { reach: 22 })],
   treats: [{ id: 'simit', x: 680, y: FLOOR_Y - 40, name: 'Simit', note: D4.treatSimit, kind: 'bun', a: C.kCopper, b: C.paper }, { id: 'lokum', x: 150, y: FLOOR_Y - 14, name: 'Lokum', note: D4.treatLokum, kind: 'twist', a: C.geraniumHi, b: C.pipBody }],
   triggers: [{ scene: 'ch4_opening', x0: 0, x1: 1200 }, { scene: 'ch4_bolt', x0: 200, x1: 1200 }],
 });
@@ -12229,12 +12280,17 @@ room({
     rect(g, 76, FLOOR_Y - 22, 28, 4, C.iz4); rect(g, 80, FLOOR_Y - 18, 3, 18, C.iz4); rect(g, 97, FLOOR_Y - 18, 3, 18, C.iz4); rect(g, 78, FLOOR_Y - 28, 24, 6, C.neutralBase); rect(g, 78, FLOOR_Y - 28, 24, 1, C.tin);   // the brazier
     outStoneHouse(g, 380, 120, 128, [true, true, false], 36);                                                                                       // the house up the slope, one window lit
     rect(g, 404, FLOOR_Y - 150, 12, 20, C.iz2); rect(g, 404, FLOOR_Y - 150, 12, 1, C.izHi);                                                         // its chimney
+    // Sprint 55: what a square has in it, under the snow
+    outBareTree(g, 140, 120, C.iz0); kitBench(g, 338, FLOOR_Y); rect(g, 316, FLOOR_Y - 29, 44, 3, C.snow); rect(g, 316, FLOOR_Y - 17, 44, 2, C.snow);
+    rect(g, 49, FLOOR_Y - 70, 3, 70, C.iz4); rect(g, 44, FLOOR_Y - 72, 13, 3, C.iz3); rect(g, 44, FLOOR_Y - 72, 13, 1, C.izHi);                              // a lamp post
+    for (const x of [30, 160, 318, 462]) { kitEllipse(g, x, FLOOR_Y - 1, 16, 5, C.snow); kitEllipse(g, x - 4, FLOOR_Y - 4, 9, 2, C.pipBody); }
     for (let x = 0; x < L.near.canvas.width; x += 6) rect(L.near, x, 264 - ((x * 13) % 4), 6, 6 + ((x * 13) % 4), C.snowShade);
   },
   onEnter() { actor('kk').hidden = !!G.done['fight-kara']; actor('muhittin').hidden = true; },
   light: { dark: 0.52, aura: 72, lights: (camX, t) => [[90 - camX, FLOOR_Y - 26, 44, 0.6 * flick(t, 5), 0.2], [400 - camX, FLOOR_Y - 106, 60, 0.7, 0.2]].concat(G.done['fight-kara'] ? [[KK.candleX - camX, KK.candleY, 60, 0.8 * flick(t, 9), 0.2]] : []) },
   live(camX, t) {
     for (let i = 0; i < 3; i++) rect(ctx, 82 + i * 6 - camX, FLOOR_Y - 30, 4, 2, i === Math.floor(t * 2) % 3 ? C.emberHi : C.ember);                 // the brazier's last embers
+    if (F.on || !G.done['fight-kara']) { PROP_ART.lantern({ x: 50, y: FLOOR_Y - 60, lit: false }, Math.round(50 - camX), t); PROP_ART.cloth({ w: 8, h: 10, y: FLOOR_Y - 84, body: C.geranium, busy: 0 }, Math.round(158 - camX), t); }   // the lamp and the wish on the tree: toys once he has been routed
     if (!F.on && !G.done['fight-kara']) drawSquarePatu(Math.round(KK.patuX - camX), t, G.done.ch4_square_in ? 0 : 2);
     if (!F.on && G.done['fight-kara']) PROP_ART.candle({ x: KK.candleX, y: KK.candleY, lit: true }, Math.round(KK.candleX - camX), t);
     if (G.done['fight-kara'] && !G.done.ch4_kara_after) { const sx = Math.round(340 - camX); rect(ctx, sx - 5, FLOOR_Y - 6, 10, 6, C.shelfWood); rect(ctx, sx - 3, FLOOR_Y - 8, 6, 2, C.twine); for (const ox of [-9, 8, 12]) kitDisc(ctx, sx + ox, FLOOR_Y - 2, 2, C.walnut); }   // the pouch he dropped
@@ -12245,7 +12301,10 @@ room({
     { id: 'sq-fountain', x: 240, y: 110, text: D4.sqFountain },
     { id: 'sq-brazier', x: 90, y: 142, text: D4.sqBrazier },
     { id: 'sq-window', x: 364, y: 56, text: D4.sqWindow },
+    { id: 'sq-bench', x: 338, y: 160, text: D4.sqBench },
+    { id: 'sq-tree', x: 140, y: 90, text: D4.sqTree },
   ],
+  possess: [toy('lantern', 'sq-lamp', 50, FLOOR_Y - 60, { reach: 24, when: () => !!G.done['fight-kara'] }), toy('cloth', 'sq-wish', 158, FLOOR_Y - 84, { w: 8, h: 10, body: C.geranium, reach: 22, when: () => !!G.done['fight-kara'] })],
   triggers: [
     { scene: 'ch4_square_in', x0: 0, x1: 480 },
     { fight: 'kara', x0: 86, x1: 480 },
@@ -12552,9 +12611,16 @@ room({
     kitWindow(g, 420, 50, 40, 44, PAL.galley);
     kitPendantLamp(g, 240, 18); kitPendantLamp(g, 392, 24);
     rect(g, 6, FLOOR_Y - 104, 34, 104, C.gal0); rect(g, 8, FLOOR_Y - 102, 30, 102, C.shelfDark); px(g, 34, FLOOR_Y - 50, C.brassBell);                    // the street door
+    // Sprint 55: a young man's kitchen with his grandmother's things in it
+    kitRug(g, 340, 446, C.runner, C.runnerEdge, C.runnerMotif); kitPepperString(g, 338, 40, 7); kitPepperString(g, 346, 40, 5); kitSack(g, 134, FLOOR_Y);
+    kitRing(g, 134, 62, 7, C.kCopperHi, C.kCopper, C.kCopperRim); kitDisc(g, 134, 62, 4, C.kCopper); kitRing(g, 138, 84, 5, C.kCopperHi, C.kCopper, C.kCopperRim);          // copper trays
+    kitDisc(g, 48, 70, 4, C.printSea); kitDisc(g, 48, 70, 2, C.paper); px(g, 48, 70, C.frameOuter); rect(g, 48, 62, 1, 4, C.twine);                                          // a blue bead by the door, against the eye
+    rect(g, 380, FLOOR_Y - 35, 3, 5, C.geranium); rect(g, 380, FLOOR_Y - 30, 3, 1, C.paper); rect(g, 400, FLOOR_Y - 35, 3, 5, C.geranium); rect(g, 400, FLOOR_Y - 30, 3, 1, C.paper);   // two glasses of tea
+    rect(g, 358, FLOOR_Y - 21, 12, 3, C.geranium); rect(g, 414, FLOOR_Y - 21, 12, 3, C.printSea); rect(g, 35, FLOOR_Y - 96, 8, 2, C.kRail);                                  // cushions; the door bell's bracket
+    kitVent(g, 300, 30, 18, 8);
     softGlowOn(g, 91, FLOOR_Y - 30, 90, C.dcWarm, 0.14); softGlowOn(g, 240, 110, 120, C.dcWarm, 0.08);
     kitFloorFade(g, 0, 480);
-    rect(L.near, 380, 246, 100, 24, C.gal0); rect(L.near, 380, 246, 100, 1, C.gal3);
+    rect(L.near, 380, 246, 100, 24, C.gal0); rect(L.near, 380, 246, 100, 1, C.gal3); nearShape(L.near, 40, 'pot'); nearShape(L.near, 220, 'chair');
   },
   onEnter() { actor('omer').hidden = actor('brian').hidden = !G.done.ch4_omer; },
   light: { dark: 0.24, aura: 72, lights: (camX, t) => [[91 - camX, FLOOR_Y - 30, 100, 0.85 * flick(t, 6), 0.2], [240 - camX, 70, 130, 0.85, 0.3], [392 - camX, 80, 100, 0.8, 0.3]] },
@@ -12573,7 +12639,10 @@ room({
     { id: 'k4-oven', x: 91, y: 96, text: D4.k4Oven },
     { id: 'k4-photo', x: 389, y: 52, text: D4.k4Photo },
     { id: 'k4-mortar', x: 160, y: 122, text: D4.k4Mortar },
+    { id: 'k4-peppers', x: 234, y: 132, text: D4.k4Peppers },
+    { id: 'k4-tiles', x: 284, y: 98, text: D4.k4Tiles },
   ],
+  possess: [toy('kettle', 'k4-kettle', 318, FLOOR_Y - 39, { reach: 20 }), toy('bell', 'k4-bell', 40, FLOOR_Y - 88, { reach: 24 })],
   treats: [{ id: 'baklava', x: 440, y: FLOOR_Y - 36, name: 'Baklava', note: D4.treatBaklava, kind: 'bun', a: C.kCopperHi, b: C.leaf }],
   triggers: [{ scene: 'ch4_walnuts', x0: 0, x1: 480 }],
 });
@@ -12592,22 +12661,60 @@ scene('ch4_cook', function* () {                           // four questions, as
   G.flags.cooked4 = true;
   setMusic('chefs');   // AUDIO: M-ch4_cook
 });
+/* Chapter 4's memory (Sprint 55): an orchard in autumn. A stage. */
+const MEM4 = { pass: 0 };
+stage({ id: 'mem4_orchard',
+  paint(L) {
+    const g = L.wall, r = mulberry(1962);
+    for (let y = 0; y < 120; y += 5) rect(L.far, 0, y, L.far.canvas.width, 5, y < 30 ? C.kCopperRim : y < 70 ? C.kCopper : C.sackHi);
+    kitDisc(L.far, 360, 76, 12, C.dcFlameTip);
+    for (let x = 0; x < L.far.canvas.width; x += 4) { const h = 16 + Math.round(Math.sin(x * 0.03) * 8 + Math.sin(x * 0.11) * 3); rect(L.far, x, 118 - h, 4, h, C.shelfDark); }
+    rect(L.far, 0, 118, L.far.canvas.width, 160, C.twine);
+    for (const x of [40, 150, 300, 410, 520]) outWalnut(L.deep, x, 70 + (x % 20), r);
+    rect(L.deep, 0, FLOOR_Y - 10, L.deep.canvas.width, 10, C.sack);
+    rect(g, 0, FLOOR_Y, 480, 90, C.sack); rect(g, 0, FLOOR_Y, 480, 2, C.sackHi);
+    for (let i = 0; i < 160; i++) { const x = Math.floor(r() * 480), y = FLOOR_Y + 1 + Math.floor(r() * 70); rect(g, x, y, 2, 1, [C.kCopper, C.dcWarm, C.kCopperRim, C.twine][i % 4]); }   // leaves, down
+    for (let x = 0; x < 480; x += 4) rect(g, x, FLOOR_Y - 1 - ((x * 7) % 3), 1, 2 + ((x * 7) % 3), C.twine);
+    outWalnut(g, 96, 110, r); outWalnut(g, 392, 120, r);
+    for (let x = 0; x < 80; x += 16) { rect(g, x, FLOOR_Y - 12, 15, 12, C.twine); rect(g, x, FLOOR_Y - 12, 15, 1, C.sackHi); rect(g, x + 8, FLOOR_Y - 6, 1, 6, C.shelfDark); }                // a dry-stone wall
+    kitBasket(g, 318, FLOOR_Y, C.shelfWood); kitBasket(g, 164, FLOOR_Y, C.shelfWood); rect(g, 404, FLOOR_Y - 96, 2, 96, C.shelfWood); rect(g, 416, FLOOR_Y - 96, 2, 96, C.shelfWood); for (let y = FLOOR_Y - 90; y < FLOOR_Y; y += 10) rect(g, 404, y, 14, 2, C.shelfHi);   // a ladder against the tree
+    rect(g, 196, FLOOR_Y - 2, 96, 3, C.paper); rect(g, 196, FLOOR_Y - 2, 96, 1, C.ringWhite); for (let i = 0; i < 12; i++) kitDisc(g, 204 + i * 7, FLOOR_Y - 3, 1, C.shelfWood);           // a cloth spread under the tree, and the day's walnuts on it
+    kitFloorFade(g, 0, 480);
+    outWalnut(L.fore, 520, 150, r);
+  },
+  light: { dark: 0.08, aura: 0, lights: () => [[360, 80, 240, 0.8, 0.2]] },
+  live(camX, t) {
+    if (MEM4.pass > 0) { const k = easeIO(MEM4.pass), x = Math.round(252 + k * 18), y = FLOOR_Y - 26 + Math.round(k * 4); kitDisc(ctx, x, y, 2, C.shelfWood); px(ctx, x, y - 1, C.sackHi); }   // the cracked walnut, handed over
+  },
+  glow(camX, t) {
+    for (let i = 0; i < 16; i++) { const u = (t * 0.12 * (1 + i % 3) + i * 0.37) % 1, x = (i * 67) % 480 + Math.sin(u * 9 + i) * 10; rect(ctx, Math.round(x), Math.round(20 + u * 170), 2, 1, i % 2 ? C.dcWarm : C.kCopper); }   // leaves coming down
+    const a = ctx.globalAlpha; ctx.globalAlpha = a * 0.24; drawMemoryMist(t * 1000); ctx.globalAlpha = a;
+  },
+  actors: [
+    { id: 'older', x: 206, draw: (g, cx, fl, t) => drawMemChild(g, cx, fl, t, { coat: C.printSea, hi: C.printSky, hat: C.boyHairSh, bare: true }) },
+    { id: 'gran', x: 240, draw: (g, cx, fl, t) => drawMemAdult(g, cx, fl, t, { top: C.bCoat, hi: C.m4, low: C.runner, long: true, scarf: C.geranium, kneel: true, reach: MEM4.pass > 0 ? 0 : 2 }) },
+    { id: 'younger', x: 278, face: -1, draw: (g, cx, fl, t) => drawMemChild(g, cx, fl + 1, t, { coat: C.sackHi, hi: C.paper, hat: C.boyHair, bare: true, thin: true }) },
+  ],
+});
 scene('ch4_meal', function* () {
+  yield S.view({ z: 2, x: 250, y: 126, bars: 16 }, 0.9);     // Muhittin, the counter, the bowl
   yield S.say(['MUHITTIN| "Tell me what you think, ghost-boy."', 'He scoops muhammara into a small bowl, tears off bread, holds it out.']);
   vigTo((g, t) => dishView(g, t, foodMuhammara, true));
   yield S.wait(0.9);
   yield S.press('ArrowDown', D1.hintBite);
   playEatSfx();   // AUDIO: S-eat
   yield S.say(['Pip takes a bite.']);
-  yield S.fade(1, 0.4);
-  cine(drawMuhamamaraOrchardCinematic);
-  yield S.fade(0, 0.6);
-  yield S.say(['*An autumn orchard. Walnut trees, leaves coming down.', '*A grandmother kneels between two boys. She cracks a walnut. Hands it over.']);
+  MEM4.pass = 0;
+  yield S.fade(1, 0.4); vigHide(); viewTo({ z: 1, bars: 16 }, 0); cutTo('mem4_orchard'); yield S.fade(0, 0.7);
+  yield S.say(['*An autumn orchard. Walnut trees, leaves coming down.']);
+  yield S.view({ z: 2, x: 242, y: 130 }, 2.4);               // in on the three of them, under the tree
+  yield S.say(['*A grandmother kneels between two boys. She cracks a walnut. Hands it over.']);
   yield S.press('ArrowDown', D1.hintBite);
   playEatSfx();   // AUDIO: S-eat
+  yield S.tween(MEM4, 'pass', 1, 1.2);
   yield S.say(['*The younger boy eats it without chewing properly. She doesn’t scold him.', '*Something about the taste. Something about the light. Something about being small and looked after.']);
   yield S.fade(1, 0.5);
-  vigHide();
+  cutBack(); viewReset();
   G.flags.meal4 = true;
   if (G.meals.indexOf(4) < 0) G.meals.push(4);
   gainStrength(100);
@@ -12653,7 +12760,10 @@ room({
     { id: 'g4-stove', x: 105, y: 124, text: D4.g4Stove },
     { id: 'g4-chalk', x: 585, y: 48, text: D4.g4Chalk },
     { id: 'g4-dill', x: 200, y: 118, text: D4.g4Dill },
+    { id: 'g4-knife', x: 398, y: 132, text: D4.g4Knife },
+    { id: 'g4-jars', x: 474, y: 58, text: D4.g4Jars },
   ],
+  possess: [toy('kettle', 'g4-kettle', 166, 141, { reach: 20 }), toy('pot', 'g4-pot', 276, 56, { reach: 26 })],
   triggers: [{ scene: 'ch4_photo', x0: 0, x1: 720 }],
 });
 scene('ch4_photo', function* () {

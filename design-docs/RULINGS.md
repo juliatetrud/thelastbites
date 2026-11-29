@@ -393,6 +393,14 @@ New text is in `DRAFT_TEXT.ch4`. Old Chapter 4 lines are kept word for word wher
 | C4.14 | Gate lines and things to look at | Gates: `gateHarbour`, `gateSquare`, `gateKitchen4`, `gateGalley`. Alley: `alCats`, `alFountain`, `alCart`, `alLantern`. Square: `sqFountain`, `sqBrazier`, `sqWindow`. Muhittin's kitchen: `k4Muhittin`, `k4Oven`, `k4Photo`, `k4Mortar`. Henrik's kitchen: `g4Stove`, `g4Chalk`, `g4Dill` | |
 | C4.15 | Notebook | `dish` "Muhittin’s grandmother’s muhammara" (the old name); `memory` "An autumn orchard. A grandmother cracks a walnut for the smaller of two boys." | |
 
+**Sprint 55 (Julia's proof-slice notes, 29 Nov 2026)**
+
+| # | What | Built as (DRAFT) | Why |
+|---|---|---|---|
+| C4.16 | **Eight more things to look at** | Alley: `alWashing` "Frozen stiff on the line. The shirts are holding a pose." · `alSteps` "Worn into a dip by everyone who was ever late for something in the square." Square: `sqBench` "Nobody has sat here since the first frost. The snow has kept the place." · `sqTree` "Somebody tied a wish to it. The knot has frozen shut." Muhittin's kitchen: `k4Peppers` "Roasted until the skins gave up." · `k4Tiles` "Blue for the sea, red for the tulips, and one cracked tile for luck." Henrik's kitchen: `g4Knife` "Scrubbed since Bergen. The groove is still where the knife left it." · `g4Jars` "One jar has come to the front since Bergen. It is the dill." | Five or more per room |
+| C4.17 | **Toys** | Alley: a carpet airing under a window (flap), a lantern by a door (light). Square, once the Karakoncolos has been routed: the lamp on its post (light), the wish tied to the tree (flap). Muhittin's kitchen: the kettle (boil), the door bell (ring). Henrik's kitchen: the kettle (boil), a hanging pot (clang) | Two or more per room |
+| C4.18 | **The orchard is a place now** | Walnut trees in autumn, a low sun, a cloth spread with the day's walnuts; the grandmother in a red headscarf kneeling between two boys, and the cracked walnut going from her hand to the younger one. New small figures, never a face in full. Before it, the close camera is on Muhittin and the bowl. Lines unchanged; the plate picture unchanged | Julia's note 8 |
+
 ### C5. Chapter 5, Saldanha Bay (stage 6)
 
 New text is in `DRAFT_TEXT.ch5`. Old Chapter 5 lines are kept word for word wherever their scene survives.

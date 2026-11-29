@@ -43,7 +43,7 @@ win every fight. **Protect:** the spider's look, the foreshadow, the tells, all 
 | B5 | The mirror cinematic redone | **Done** |
 | B6 | The other Chapter 1 cinematics | **Done** |
 | B7 | Before and after pictures and a contact sheet in `tools/shots/review-ch1/` | **Done** |
-| C | The same pass for Chapters 2 to 8, one commit each, contact sheet in `tools/shots/review-chN/` | **Next: Chapter 4.** Done so far: Chapters 2, 3 |
+| C | The same pass for Chapters 2 to 8, one commit each, contact sheet in `tools/shots/review-chN/` | **Next: Chapter 5.** Done so far: Chapters 2, 3, 4 |
 
 ### Part C: the pass for one chapter (do these in order, then commit)
 1. Write `tools/shots/review-chN.js` (copy `review-ch1.js`: every room with `view()`, every scene that holds a picture with
@@ -69,6 +69,12 @@ win every fight. **Protect:** the spider's look, the foreshadow, the tells, all 
   "wobble", "clink"); new painters `kitDustbin, kitBike, kitRailings, kitNetPile`. `ch3_meal` restaged at the table and on stage
   `mem3_dinner` (the kitchen's own paint, 720 wide: the camera pans by easing `CAM.lock` and `VIEW.x` together in an `S.timed`).
   Review: `tools/shots/review-ch3/`.
+
+- **Chapter 4.** Rooms dressed (the galley rooms of Chapters 4 to 7 reuse Chapter 1's kitchen painter, so they are already
+  dressed and only need their own lines and toys); 8 new lines (C4.16); 8 toys (C4.17); new painters `kitAmphora, kitFruitCrate,
+  kitCarpetRoll, kitPepperString, outBareTree, outWalnut`; `drawMemAdult` (grown-ups in memories) and a `bare` option on
+  `drawMemChild`. `ch4_meal` restaged; stage `mem4_orchard` (C4.18). Bot: walks right up to what it looks at.
+  Review: `tools/shots/review-ch4/`.
 
 ### Part B: what was done in Chapter 1
 - Rooms: 15 new things to look at, 15 toys, new dressing in all seven rooms (RULINGS C1.27, C1.28).

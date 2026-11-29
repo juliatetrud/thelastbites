@@ -13,7 +13,7 @@
    meal is not in the notebook; a retry slower than two seconds; a save that does not resume. */
 
 const DT = 1 / 30;
-const WALK_DENSE = 3;                                      // Sprint 55: the chapters whose rooms have had the denser pass. Raise it as each chapter is done
+const WALK_DENSE = 4;                                      // Sprint 55: the chapters whose rooms have had the denser pass. Raise it as each chapter is done
 const WALK = { frames: 0, edges: {}, rooms: {}, epoch: {}, doors: {}, looked: 0, taken: 0, wayOut: 0, held: 0, requit: {}, toyed: {}, possessed: 0, retries: 0, seals: 0, saves: 0, notes: [], gentle: false, sinceProgress: 0, sig: '' };
 
 function tick(n) {
@@ -198,7 +198,7 @@ function chores() {                                        // look at everything
     if (G.seen[p.id] && !more && !p.go) continue;
     if ((p.go || p.down || more) && WALK.epoch[room.id + p.id] === WALK.sig) continue;     // doors, plates and long stories: once per step of progress
     WALK.epoch[room.id + p.id] = WALK.sig;
-    for (let k = 0; k < 4 && Math.abs(pip.x - p.x) > 20; k++) {   // a scene on the way stops Pip short; he carries on after it
+    for (let k = 0; k < 4 && Math.abs(pip.x - p.x) > 3; k++) {    // right up to it (two things can stand close together, and Up goes to the nearer); a scene on the way stops Pip short, and he carries on after it
       walkTo(p.x); settle();
       if (ROOM !== room || UI.mode !== 'play' || !isFree() || afterOwed()) return;   // a fight on the way, and won: the main loop waits out the beat after it
     }

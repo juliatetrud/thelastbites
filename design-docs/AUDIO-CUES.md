@@ -237,7 +237,7 @@ A scene with "no change" plays under whatever the room or an earlier scene set. 
 | `ch4_door` | `ch4_square` | no change | — | — |
 | `ch4_walnuts` | `ch4_kitchen` | no change | — | — |
 | `ch4_cook` | `ch4_kitchen` | → chefs.mp3 (`M-ch4_cook`) | — | — |
-| `ch4_meal` | `ch4_kitchen` | no change | dishView foodMuhammara; drawMuhamamaraOrchardCinematic | `S-eat` |
+| `ch4_meal` | `ch4_kitchen` | no change | dishView foodMuhammara | `S-eat` |
 | `ch4_after_taste` | `ch4_kitchen` | no change | — | — |
 | `ch4_omer` | `ch4_kitchen` | no change | — | — |
 | `ch4_photo` | `ch4_galley` | no change | — | — |

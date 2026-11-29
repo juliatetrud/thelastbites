@@ -7,7 +7,7 @@ moving, is tagged `DRAFT` in `game/index.html`, and stays a draft until Julia ru
 Every DRAFT line of text in the game lives in one table, `DRAFT_TEXT`, near the top of the script, keyed by
 the ids used below, so a ruling is a one-line edit.
 
-Sprint 54 (issue #148). Last updated: stage 6 (Chapter 5), 2026-11-28.
+Sprint 54 (issue #148). Last updated: stage 7 (Chapter 6), 2026-11-28.
 
 ## A. Whole game
 
@@ -23,7 +23,7 @@ Sprint 54 (issue #148). Last updated: stage 6 (Chapter 5), 2026-11-28.
 | A8 | Hits and strength | A hit takes 25 of 100. One second of flicker after a hit. Every fight attempt starts at full strength | Carried from the Sprint 53 slice |
 | A9 | Gentle mode | In the pause menu. Drops the last phase of each fight and makes every tell half as long again. In Ch5–7 the possession and seal still happen | The spec's rule; the Ch5–7 detail is mine |
 | A10 | Dark rooms | 65% dark with a 72 px aura (the game's Sprint 50 setting), not the slice's 80% and 55 px | No slice notes were on record; the doc rule is "never frustrating-dark" |
-| A11 | Seal containers | Ch5 **Henrik's jam jar**, the one he teaches the chant on in Chapter 4 (changed in stage 6: the Mamlambo is fought aboard, before Pip ever reaches Johannes's kitchen). Ch6 Tirta's sambal jar. Ch7 Joana's dendê oil bottle | "A container from that chapter's kitchen (Claude Code chooses; DRAFT)" |
+| A11 | Seal containers | Ch5 **Henrik's jam jar**, the one he teaches the chant on in Chapter 4 (changed in stage 6: the Mamlambo is fought aboard, before Pip ever reaches Johannes's kitchen). Ch6 **Henrik's pickle jar** (changed in stage 7, for the same reason: the grove comes before the warung). Ch7 Joana's dendê oil bottle | "A container from that chapter's kitchen (Claude Code chooses; DRAFT)" |
 | A12 | Recipe links | The old game's eight placeholder addresses, unchanged | `recipes.md` says no real address was ever on record. **Needs Julia's eight real URLs** |
 | A13 | Notebook count on chapter cards | "Notebook · N of 8", counting meals eaten so far | The plan asks for the count; the wording is mine |
 | A14 | The four-line count and chapter cards | A chapter card is a break: the count of lines starts again when it appears, so Henrik's hand-off (up to three lines) can follow a chapter's last scene | The rule says "before the player moves or chooses"; a card is neither, but it is a full stop |
@@ -189,4 +189,26 @@ New text is in `DRAFT_TEXT.ch5`. Old Chapter 5 lines are kept word for word wher
 | C5.12 | Treats (three, all new) | Koeksister (in the hold) · Melktert (on a garden wall) · Beskuit (Johannes's table) | Ordinary South African sweets |
 | C5.13 | Gate lines and things to look at | Gates: `gateUp`, `gateShip5`, `gateYard5`; the old narration "Pip cannot leave the ship until the Mamlambo is gone." is the storage room's. Hold: `h5Rats`, `h5Crates`, `h5Porthole`, `h5Engine`. Storage: `s5Port`, `s5PortAfter`, `s5Crates`, `s5Gap`, `s5Door`. Saldanha: `sbBoat`, `sbTree`, `sbSign`, `sbArch`. Yard: `y5Johannes`, `y5Pot`, `y5Shelf`, `y5Lamps`. Kitchen: `g5Jar`, `g5Stove`, `g5Chalk` | |
 | C5.14 | Notebook | `dish` "Johannes Delport’s parents’ potjiekos" (the old name); `memory` "A clearing in the veld. A young couple at a black iron pot, and a small boy on a blanket, watching." | |
+
+### C6. Chapter 6, Kolonodale (stage 7)
+
+New text is in `DRAFT_TEXT.ch6`. Old Chapter 6 lines are kept word for word wherever their scene survives.
+
+| # | What | Built as (DRAFT) | Why it needed a ruling |
+|---|---|---|---|
+| C6.1 | **The Pocong is sealed, not sent away** | The old chapter: three riddles, three knots cut, he is freed, touches Pip (the "infection"), and walks off into the trees. Now: the same riddles and knots; he gives the banana leaves and lays his hand on Pip's shoulder; the game asks for **↑ look out through his eyes**; the old "infection" lines are what Pip sees there; then the chant, and he goes into the jar. `pocongSealed`: "He folds down into the jar the way a tired man lies down. The glass glows, faintly, like a night-light." | The spec: "Seen through his eyes during possession, the seal reads as rest. Released at peace in Ch8." |
+| C6.2 | Old lines not used | "He bows his head. He walks — walks, not hops — down the path toward the graves. Then between the trees. Then he is gone." | He is in the jar instead. Everything else of that moment is kept, including his apology and the dark pages in the journal |
+| C6.3 | One line reworded | "Pip presses space at the Pocong’s feet. The switchblade cuts clean. One cord falls." is now `pocongCut`: "At the Pocong’s feet, the switchblade cuts clean. One cord falls." The game asks for **↓ cut the knot** | A key name inside narration is a design label leaking (the spec asks for those to go) |
+| C6.4 | **The fight** | He is not attacking; he is panicking, and whatever is near gets knocked flat. Three bamboo chimes hang from a bough. Pip floats up, slips into one near him and shakes it (Space) between hops, and he stops to listen. Then he asks one of his three riddles, and the player answers with a memory (the old three choices each). The true one, and a knot can be cut. A false one, and the panic takes him again. Knot 1: one hop at wherever Pip is (smoke shows where he will land). Knot 2: two hops. Knot 3: a ring of smoke runs out along the ground from where he lands (float over it). Gentle mode plays two knots | "Weaken by object tricks", kept kind |
+| C6.5 | The riddles' answers are no longer always first | In the old game the true answer was always the top choice. It is now second, third and first | A puzzle should not have its answer in the same place every time |
+| C6.6 | The jar | Henrik's pickle jar (A11, changed). It glows: `jarName`, `jarNote`, and `jarFreed` "Let out at last, at peace." for Chapter 8. It shows on the Cabin 646 shelf and on Henrik's counter | A misguided creature's jar glows faintly |
+| C6.7 | He is shown before the fight | From the lower deck, through fogged glass: something white and upright going along the far shore in hops | |
+| C6.8 | The soothing choice is kept | After the seal, near the way out of the grove: "Pip sways…" and the old two choices of memory, with their old lines. Until then the way on says `gateGrove` | Old scene, kept |
+| C6.9 | Tirta | Her old lines, with **→ step into the doorway** before she sees Pip. Her own line does the noticing ("You’re a — okay. Okay! I have so many questions"). Three cooking questions as before; the first is asked with her longer line and, after a wrong answer, with the shorter one | |
+| C6.10 | How the chapter moves | Lower deck → the grove → Kolonodale → the warung → back along the street (the old flashback lines play on the way) → Henrik's kitchen. Dropped as an instruction: "Walk left to return to the ship." | |
+| C6.11 | Henrik and Erik's photograph | The old lines, with **↑ look at it** before "A boy of eleven…". "We had a —" is kept here: it is Henrik and Henrietta who had a son | Checked against A4 |
+| C6.12 | Henrik's hand-off | "Kolonodale. Sulawesi. It is so warm the ship is sweating." / "A young woman called Tirta makes lemper there by the hundred, and talks the whole time. You will like her." / "Five tastes of eight. Take the pickle jar, it is clean. And if you meet something that is frightened rather than wicked, be kind first." | New |
+| C6.13 | Treats (three, all new) | Klepon (lower deck) · Kue lapis (the bench outside the warung) · Pisang goreng (Tirta's table) | Ordinary Indonesian sweets |
+| C6.14 | Gate lines and things to look at | Gates: `gateUp6`, `gateGrove`, `gateWarung`, `gateWarungAfter`. Lower deck: `l6Tarsier`, `l6Porthole`, `l6Valve`, `l6Crate`. Grove: `gvGraves`, `gvChime`, `gvLeaves`. Town: `knBecak`, `knSign`, `knBoat`. Warung: `w6Tirta`, `w6Leaves`, `w6Photo`, `w6Calendar`, `w6Baskets`. Kitchen: `g6Jar`, `g6Drawer`, `g6Chalk` | |
+| C6.15 | Notebook | `dish` "Tirta’s lemper ayam" (the old name); `memory` "A courtyard under hanging lamps. A family of eight wrapping hundreds of lemper for an orphanage." | |
 

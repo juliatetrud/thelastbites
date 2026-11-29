@@ -14,10 +14,18 @@ addendum at its end), not from memory. Update this file after every stage.
 | 4 | Chapter 3, Southampton | **Done** 2026-11-28 |
 | 5 | Chapter 4, Istanbul, and the chant | **Done** 2026-11-28 |
 | 6 | Chapter 5, Saldanha Bay | **Done** 2026-11-28 |
-| 7 | Chapter 6, Kolonodale | Next |
-| 8 | Chapter 7, Alter do Chão | — |
+| 7 | Chapter 6, Kolonodale | **Done** 2026-11-28 |
+| 8 | Chapter 7, Alter do Chão | Next |
 | 9 | Chapter 8, Greenpoint | — |
 | 10 | Whole-game pass | — |
+
+## Stage 7: what was done
+- Chapter 6: rooms `ch6_lower`, `ch6_grove` (the fight), `ch6_kolonodale`, `ch6_warung`, `ch6_galley`; fight `pocong` (three
+  riddles answered through a dialogue choice opened from a fight state; then the seal); `JARS.pocong` (glows; `freed` text ready
+  for Chapter 8, which should set `G.flags['free-pocong']`); 3 treats. Rulings: C6.
+- New for later chapters: `outBanana`, `outPalm`, `hazeOver`, palette `PAL.jungle`, a `{ run, x0, x1, when }` trigger used to leave
+  a street for Henrik's kitchen.
+- What Pip carries into the last chapters: `G.flags.blade` (Iris's switchblade), `G.flags.matches`, `G.jars` = mamlambo, pocong.
 
 ## Stage 6: what was done
 - Chapter 5: rooms `ch5_lower`, `ch5_storage` (Iris, then the fight), `ch5_saldanha`, `ch5_courtyard`, `ch5_galley`; fight

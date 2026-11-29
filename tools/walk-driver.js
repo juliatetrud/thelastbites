@@ -47,6 +47,7 @@ function driveFight() {
     st.props = true;
     for (const p of PROPS.slice()) {
       if (!F.on || p.locked || p.spent > 0) continue;
+      if (!isFree() || !/^p\d/.test(F.state)) break;         // a trick has started something (a riddle, a stagger): the rest can wait
       POSS.cool = 0;
       pip.x = p.x; pip.float.altitude = clamp(FLOOR_Y - p.y - 18, 0, floatCap());
       onKey('ArrowUp');

@@ -1033,6 +1033,45 @@ const DRAFT_TEXT = {
     /* DRAFT */ treatMelk:      'Melktert — a small milk tart dusted with cinnamon, cooling on a garden wall.',
     /* DRAFT */ treatRusk:      'Beskuit — a hard, sweet rusk meant for dunking, from Johannes’s work table.',
   },
+  ch6: {
+    /* DRAFT */ handoff:        ['HENRIK| “Kolonodale. Sulawesi. It is so warm the ship is sweating.”', 'HENRIK| “A young woman called Tirta makes lemper there by the hundred, and talks the whole time. You will like her.”', 'HENRIK| “Five tastes of eight. Take the pickle jar, it is clean. And if you meet something that is frightened rather than wicked, be kind first.”'],
+    /* DRAFT */ dish:           'Tirta’s lemper ayam',
+    /* DRAFT */ memory:         'A courtyard under hanging lamps. A family of eight wrapping hundreds of lemper for an orphanage.',
+    /* DRAFT */ jarName:        'The Pocong',
+    /* DRAFT */ jarNote:        'Sealed in the banana grove at Kolonodale, in Henrik’s pickle jar. He was lost, not wicked, and for him the jar is rest. It glows like a night-light.',
+    /* DRAFT */ jarFreed:       'Let out at last, at peace.',
+    /* DRAFT */ hintCut:        '↓ cut the knot',
+    /* DRAFT */ hintEyes:       '↑ look out through his eyes',
+    /* DRAFT */ hintDoorway:    '→ step into the doorway',
+    /* DRAFT */ hintPhoto:      '↑ look at it',
+    /* DRAFT */ gateUp6:        '*The ship is an oven. I would rather be ashore.',
+    /* DRAFT */ gateGrove:      '*Not yet. My head is full of somebody else’s window.',
+    /* DRAFT */ gateWarung:     '*She has not stopped talking. It would be rude. Also I want the lemper.',
+    /* DRAFT */ gateWarungAfter: '*She said next time. I think she meant it.',
+    /* DRAFT */ pocongCut:      'At the Pocong’s feet, the switchblade cuts clean. One cord falls.',
+    /* DRAFT */ pocongSealed:   'He folds down into the jar the way a tired man lies down. The glass glows, faintly, like a night-light.',
+    /* DRAFT */ l6Tarsier:      ['A ghost tarsier the size of a fist, all eyes. It turns its head to watch Pip, and keeps turning it, further than a head should go.'],
+    /* DRAFT */ l6Porthole:     ['The glass is fogged from the inside. Somebody has drawn a fish in it with a finger.'],
+    /* DRAFT */ l6Valve:        ['A valve, dripping. Each drop takes its time, as if it has heard how hot it is outside.'],
+    /* DRAFT */ l6Crate:        ['A crate of coconuts, stamped KOLONODALE. One has been opened, neatly, by something with very small hands.'],
+    /* DRAFT */ gvGraves:       ['Old graves, swept clean. Someone has left a flower and a saucer of rice at the smallest one.'],
+    /* DRAFT */ gvChime:        ['A bamboo chime on a cord. The wind has not touched it in a long time.'],
+    /* DRAFT */ gvLeaves:       ['Banana leaves as long as a rowing boat, torn into ribbons by the weather.'],
+    /* DRAFT */ knBecak:        ['A becak, parked for the night. The driver has left his sandals on the seat to keep his place.'],
+    /* DRAFT */ knSign:         ['A painted sign: one enormous banana, and under it a price that has been crossed out and made smaller, twice.'],
+    /* DRAFT */ knBoat:         ['An outrigger canoe, pulled up above the tide. It smells of fish and diesel and being useful.'],
+    /* DRAFT */ w6Tirta:        ['Tirta is telling the rice a story about her cousin. The rice is a good listener.'],
+    /* DRAFT */ w6Leaves:       ['A pile of banana leaves gone dry and brittle. One has cracked exactly along the fold, out of spite.'],
+    /* DRAFT */ w6Photo:        ['A photograph of an old woman at a long table, surrounded by more children than chairs.'],
+    /* DRAFT */ w6Calendar:     ['A calendar with one day a month circled in red, going back years.'],
+    /* DRAFT */ w6Baskets:      ['Bamboo steamers, three high, breathing.'],
+    /* DRAFT */ g6Jar:          ['The pickle jar. Inside, a small steady glow, like a lamp left on in a hallway.', '*This one is resting. I’ll remember which is which.'],
+    /* DRAFT */ g6Drawer:       ['The drawer he put the photograph in. It is shut. It stays shut.'],
+    /* DRAFT */ g6Chalk:        ['The chalkboard: “Today — fish. Tomorrow — fish, with banana leaves.”'],
+    /* DRAFT */ treatKlepon:    'Klepon — a green rice-flour ball rolled in coconut, with palm sugar waiting inside.',
+    /* DRAFT */ treatLapis:     'Kue lapis — a slice of steamed cake in green and pink layers, on the bench outside the warung.',
+    /* DRAFT */ treatPisang:    'Pisang goreng — a fried banana fritter, still warm, from Tirta’s table.',
+  },
   /* @@DRAFT-TEXT@@ — chapter text is added above this line, one block per chapter */
 };
 
@@ -2246,6 +2285,11 @@ Object.assign(C, {
   veld0: '#120e1c', veld1: '#1c1628', veld2: '#2a2036', veldHi: '#4a3a52',
   // in the bowl: gravy and carrot
   stew: '#6a3418', stewHi: '#96542a', carrot: '#e07a28',
+  // Chapter 6, Kolonodale. Deep blue-green under smoke haze; banana leaf; the warm pool is the lemper on its fire
+  kg0: '#081c20', kg1: '#0e2a30', kg2: '#163a40', kg3: '#225258', kg4: '#347078', kgHi: '#5aa0a0',
+  banana: '#2e7a4a', bananaHi: '#58b070', bananaDeep: '#1a4a30', jg0: '#06140e', jg1: '#0c2018', jg2: '#143024', jgHi: '#2a5a40',
+  // the Pocong's own glow (docs 08: yellow whites, a soft yellow halo)
+  pocongGlow: '#ffd838',
   /* @@TOKENS@@ — chapter palettes are added above this line */
 });
 
@@ -3674,6 +3718,7 @@ const PAL = {
   dock:   { w0: C.sl0, w1: C.sl1, w2: C.sl2, w3: C.sl3, w4: C.sl4, hi: C.slHi, p0: C.sl1, p1: C.sl2, p2: C.sl3, pm: C.sl4, pp: C.slHi, f0: C.sl0, f1: C.sl1, f2: C.sl2, fh: C.sl4 },
   iznik:  { w0: C.iz0, w1: C.iz1, w2: C.iz2, w3: C.iz3, w4: C.iz4, hi: C.izHi, p0: C.iz1, p1: C.iz2, p2: C.iz3, pm: C.iz4, pp: C.izHi, f0: C.iz0, f1: C.iz1, f2: C.iz2, fh: C.iz4 },
   veld:   { w0: C.tw0, w1: C.tw1, w2: C.tw2, w3: C.tw3, w4: C.tw4, hi: C.jacaHi, p0: C.tw1, p1: C.tw2, p2: C.tw3, pm: C.tw4, pp: C.jacaHi, f0: C.veld0, f1: C.veld1, f2: C.veld2, fh: C.veldHi },
+  jungle: { w0: C.kg0, w1: C.kg1, w2: C.kg2, w3: C.kg3, w4: C.kg4, hi: C.kgHi, p0: C.kg1, p1: C.kg2, p2: C.kg3, pm: C.kg4, pp: C.kgHi, f0: C.jg0, f1: C.jg1, f2: C.jg2, fh: C.jgHi },
   /* @@PALETTES@@ — chapter palettes are added above this line */
 };
 
@@ -5669,6 +5714,266 @@ function drawEchoRat(ctx, _CX, _FLOOR, _T, _SP) {
   ctx.fillRect(6, -8, 2, 2);
   // Ears
   ctx.fillRect(-4, -7, 2, 2);
+
+  ctx.globalAlpha = 1.0;
+  ctx.restore();
+}
+/* ── art/galleries/character-gallery.html:409-421 ── */
+function drawGlowingEye(ctx, ex, ey, side) {
+  const midX = ex + 2, midY = ey + 1;
+  const g = ctx.createRadialGradient(midX, midY, 0, midX, midY, 6);
+  g.addColorStop(0, 'rgba(255,216,56,0.40)');
+  g.addColorStop(1, 'rgba(255,216,56,0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(ex - 4, ey - 3, 12, 9);
+  // Trapezoid whites: bottom row full (4px), top row outer 2px only — menacing slant
+  rect(ctx, ex,                         ey + 1, 4, 1, '#ffd838');
+  rect(ctx, side === 'L' ? ex : ex + 2, ey,     2, 1, '#ffd838');
+  // Dark pupil
+  rect(ctx, ex + 1, ey + 1, 2, 1, '#3a2818');
+}
+
+/* ── art/galleries/character-gallery.html:429 ── */
+let pocongPatches = null;
+
+/* ── art/galleries/character-gallery.html:430 ── */
+let pocongPrevT   = null;
+
+/* ── art/galleries/character-gallery.html:432-456 ── */
+function initPocongPatches() {
+  const BASE_ω = (Math.PI * 2) / 7;   // ~1 full orbit per 7 s baseline
+  pocongPatches = Array.from({ length: 15 }, (_, i) => {
+    // LCG seeded by patch index — deterministic, same values every page load
+    let s = ((i + 1) * 1664525 + 1013904223) >>> 0;
+    const rng = () => { s = ((s * 1664525 + 1013904223) | 0) >>> 0; return s / 0x100000000; };
+    const lifetime = 6 + rng() * 4;         // [6, 10] s
+    return {
+      angle:        rng() * Math.PI * 2,
+      angularVel:   BASE_ω * (0.7 + rng() * 0.6),   // ±30% variance → orbit 5.4–10 s
+      baseRadius:   6  + rng() * 19,                 // [6, 25] px orbital radius
+      wobbleAmp:    2  + rng() * 2,                  // [2, 4] px radial wobble
+      wobblePeriod: 2  + rng() * 2,                  // [2, 4] s
+      wobblePhase:  rng() * Math.PI * 2,
+      yOffset:      -30 + rng() * 80,                // [-30, 50] px from body center
+      yDriftAmp:    8  + rng() * 4,                  // [8, 12] px vertical drift
+      yDriftPeriod: 4  + rng() * 2,                  // [4, 6] s
+      yDriftPhase:  rng() * Math.PI * 2,
+      patchRadius:  5  + rng() * 3,                  // [5, 8] px visual patch size
+      baseAlpha:    0.40 + rng() * 0.15,             // [0.40, 0.55] per patch
+      lifetime,
+      age:          rng() * lifetime,                // staggered so patches don't all respawn together
+    };
+  });
+}
+
+/* ── art/galleries/character-gallery.html:459-508 ── */
+function drawPocongMist(ctx, cx, by, t) {
+  if (!pocongPatches) initPocongPatches();
+
+  // dt — capped at 100 ms to guard against tab-backgrounding spikes
+  const dt = pocongPrevT !== null ? Math.min(t - pocongPrevT, 0.1) : 0;
+  pocongPrevT = t;
+
+  const centerX = cx;
+  const centerY = by - 40;   // ~mid-body vertically (body spans by to by-80)
+
+  pocongPatches.forEach(p => {
+    // Advance age; respawn asynchronously when expired
+    p.age += dt;
+    if (p.age > p.lifetime) {
+      p.age      = 0;
+      p.angle    = Math.random() * Math.PI * 2;
+      p.baseRadius = 6 + Math.random() * 19;
+      p.yOffset  = -30 + Math.random() * 80;
+      p.lifetime = 6 + Math.random() * 4;
+    }
+
+    // Advance orbital angle
+    p.angle += p.angularVel * dt;
+
+    // Current radius with radial wobble
+    const wobble = Math.sin(t * (Math.PI * 2 / p.wobblePeriod) + p.wobblePhase) * p.wobbleAmp;
+    const radius = Math.max(1, p.baseRadius + wobble);
+
+    // Current vertical position with slow drift
+    const yDrift = Math.sin(t * (Math.PI * 2 / p.yDriftPeriod) + p.yDriftPhase) * p.yDriftAmp;
+    const px2 = centerX + Math.cos(p.angle) * radius;
+    const py2 = centerY + p.yOffset + yDrift;
+
+    // Depth-based alpha: patches behind the shroud (cos < 0) dim by ~30 %
+    const depthMult = Math.cos(p.angle) < 0 ? 0.70 : 1.00;
+
+    // Lifetime fade-in (first 0.3 s) and fade-out (last 0.5 s)
+    const fadeIn  = Math.min(1.0, p.age / 0.3);
+    const fadeOut = Math.min(1.0, (p.lifetime - p.age) / 0.5);
+    const finalAlpha = p.baseAlpha * depthMult * Math.min(fadeIn, fadeOut);
+    if (finalAlpha < 0.01) return;
+
+    const r = p.patchRadius;
+    const g = ctx.createRadialGradient(px2, py2, 0, px2, py2, r);
+    g.addColorStop(0, `rgba(106,106,120,${finalAlpha.toFixed(3)})`);
+    g.addColorStop(1, 'rgba(58,58,68,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(px2 - r, py2 - r, r * 2, r * 2);
+  });
+}
+
+/* ── art/galleries/character-gallery.html:893-942 ── */
+function drawPocong(ctx, cx, floor, t, speaking) {
+  const hopCycle = (t % 3.8) / 3.8;
+  const hopY = hopCycle < 0.12
+    ? -Math.round(Math.sin((hopCycle / 0.12) * Math.PI) * 3)
+    : 0;
+  const shimmer = speaking ? 0.12 + Math.sin(t * 9) * 0.08 : 0;
+  const by = floor + hopY;
+
+  // Drifting gray mist aura (rendered behind figure)
+  drawPocongMist(ctx, cx, by, t);
+
+  // Shadow on floor
+  ctx.fillStyle = 'rgba(0,0,0,0.2)';
+  ctx.fillRect(cx-8, floor-2, 16, 3);
+
+  // Shroud capsule body
+  rect(ctx, cx-3, by-80, 6,  2,  C.pShroud);
+  rect(ctx, cx-5, by-78, 10, 2,  C.pShroud);
+  rect(ctx, cx-6, by-76, 12, 56, C.pShroud);
+  rect(ctx, cx-5, by-20, 10, 2,  C.pShroud);
+  rect(ctx, cx-4, by-18, 8,  4,  C.pShroud);
+  rect(ctx, cx-3, by-14, 6,  6,  C.pShroud);
+  rect(ctx, cx-2, by-8,  4,  8,  C.pShroud);
+
+  // Three knot lines
+  rect(ctx, cx-5, by-10, 10, 1, C.pKnot);
+  rect(ctx, cx-5, by-7,  10, 1, C.pKnot);
+  rect(ctx, cx-5, by-4,  10, 1, C.pKnot);
+
+  // Angry eyebrows (angled inward-down toward center — menacing)
+  rect(ctx, cx-5, by-76, 2, 1, '#2a2030');  // left outer
+  rect(ctx, cx-3, by-75, 2, 1, '#2a2030');  // left inner (1px lower)
+  rect(ctx, cx+1, by-75, 2, 1, '#2a2030');  // right inner (1px lower)
+  rect(ctx, cx+3, by-76, 2, 1, '#2a2030');  // right outer
+
+  // Always-open glowing yellow eyes (trapezoid, inner corner angled down)
+  drawGlowingEye(ctx, cx-5, by-73, 'L');   // left eye
+  drawGlowingEye(ctx, cx+1, by-73, 'R');   // right eye
+
+  // Shroud shimmer (speaking) — edge alpha pulse
+  if (shimmer > 0.02) {
+    ctx.fillStyle = `rgba(255,253,240,${shimmer})`;
+    ctx.fillRect(cx-7, by-76, 1, 60);
+    ctx.fillRect(cx+6, by-76, 1, 60);
+    if (speaking) {
+      ctx.fillStyle = 'rgba(60,30,20,0.35)';
+      ctx.fillRect(cx-2, by-65, 4, 1);
+    }
+  }
+}
+
+/* ── art/galleries/character-gallery.html:2466-2519 ── */
+function drawTirta(ctx, _CX, _FLOOR, _T, _SP) {
+  const sx = _CX, sy = _FLOOR, groundY = _FLOOR, now = _T * 1000, speaking = _SP, looking = _SP, translucent = _SP, idx = 0, camX = 350 - _CX, W = CANVAS_W, phase = 1;
+  const t   = now / 1000;
+  const bob = speaking ? Math.round(Math.sin(t * 2.6) * 0.8) : 0;
+  const cx  = Math.round(sx);
+  const cy  = Math.round(groundY);
+  ctx.save();
+  ctx.translate(cx, cy);
+
+  // Legs
+  ctx.fillStyle = '#1a1208';
+  ctx.fillRect(-5, -26, 5, 26);
+  ctx.fillRect(0,  -26, 5, 26);
+
+  // Apron (chili-oil streaked)
+  ctx.fillStyle = '#e8e0c8';
+  ctx.fillRect(-7, -54, 14, 30);
+  ctx.fillStyle = '#c87030';
+  ctx.fillRect(-4, -48, 4, 3);   // chili streak
+  ctx.fillRect(2,  -40, 3, 4);
+
+  // Shirt (under apron)
+  ctx.fillStyle = '#3a3028';
+  ctx.fillRect(-9, -56, 18, 32);
+
+  // Arms
+  ctx.fillStyle = '#c89868';
+  ctx.fillRect(-12, -54, 4, 14);
+  ctx.fillRect(8,   -54, 4, 14);
+  // Dish towel on shoulder
+  ctx.fillStyle = '#c8c0a0';
+  ctx.fillRect(-14, -56, 4, 16);
+
+  // Neck
+  ctx.fillStyle = '#c89868';
+  ctx.fillRect(-2, -58, 4, 4);
+
+  const ht = -68 + bob;
+  ctx.fillStyle = '#c89868';
+  ctx.fillRect(-6, ht, 12, 12);
+  ctx.fillStyle = '#2a1808';
+  ctx.fillRect(-3, ht + 3, 2, 2);
+  ctx.fillRect(2,  ht + 3, 2, 2);
+  ctx.fillStyle = speaking ? '#7a2810' : '#6a4030';
+  ctx.fillRect(-2, ht + 7, 4, 1);
+
+  // Ponytail (dark hair, tied back)
+  ctx.fillStyle = '#1a0e06';
+  ctx.fillRect(-6, ht - 3, 14, 6);
+  ctx.fillRect(6,  ht - 1, 2, 14);   // ponytail
+  ctx.fillRect(6,  ht + 12, 4, 3);   // tie
+
+  ctx.restore();
+}
+
+/* ── art/galleries/character-gallery.html:2521-2571 ── */
+function drawEchoTarsier(ctx, _CX, _FLOOR, _T, _SP) {
+  const sx = _CX, sy = _FLOOR, groundY = _FLOOR, now = _T * 1000, speaking = _SP, looking = _SP, translucent = _SP, idx = 0, camX = 350 - _CX, W = CANVAS_W, phase = 1;
+  const t   = now / 1000;
+  const vis = 0.20 + Math.sin(t * 0.8 + idx * 2.5) * 0.12;
+  const cx  = Math.round(sx);
+  const cy  = Math.round(sy);
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.globalAlpha = Math.max(0.08, vis);
+  ctx.fillStyle = '#b8a868';
+
+  // Tiny body (8px)
+  ctx.fillRect(-3, -3, 6, 6);
+  ctx.fillRect(-2, -6, 4, 4);   // head
+
+  // HUGE eyes (the tarsier's signature)
+  const eyeG1 = ctx.createRadialGradient(-2, -5, 0, -2, -5, 3);
+  eyeG1.addColorStop(0, 'rgba(200,230,255,0.60)');
+  eyeG1.addColorStop(1, 'rgba(60,100,140,0.20)');
+  ctx.fillStyle = eyeG1;
+  ctx.beginPath();
+  ctx.arc(-2, -5, 3, 0, Math.PI * 2);
+  ctx.fill();
+  const eyeG2 = ctx.createRadialGradient(2, -5, 0, 2, -5, 3);
+  eyeG2.addColorStop(0, 'rgba(200,230,255,0.60)');
+  eyeG2.addColorStop(1, 'rgba(60,100,140,0.20)');
+  ctx.fillStyle = eyeG2;
+  ctx.beginPath();
+  ctx.arc(2, -5, 3, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Pupils (dark, blinking)
+  const blink = Math.sin(t * 0.4 + idx * 3) > 0.85;
+  if (!blink) {
+    ctx.fillStyle = '#0a0808';
+    ctx.beginPath();
+    ctx.arc(-2, -5, 1.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(2, -5, 1.5, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Long fingers (clinging)
+  ctx.fillStyle = '#b8a860';
+  ctx.fillRect(-5, -2, 2, 4);
+  ctx.fillRect(4,  -2, 2, 4);
 
   ctx.globalAlpha = 1.0;
   ctx.restore();
@@ -11472,6 +11777,555 @@ scene('ch5_henrik_talk', function* () {
 });
 
 chapter({ n: 5, num: 'V', place: 'SALDANHA BAY', sub: 'the river remembers', room: 'ch5_lower', entry: 'start', handoff: D5.handoff, dish: D5.dish, recipe: 'recipe-potjie', memory: D5.memory });
+
+/* ---------------------------------------------------------------------
+   CHAPTER 6 — Kolonodale
+   Old lines are kept word for word wherever their scene survives. New text is DRAFT_TEXT.ch6 (RULINGS C6).
+   --------------------------------------------------------------------- */
+const D6 = DRAFT_TEXT.ch6;
+JARS.pocong = { name: D6.jarName, note: D6.jarNote, freed: D6.jarFreed, dark: false, glow: C.pocongGlow };
+function ch6Far(g, w) {                                    // a bay under smoke haze: blue-green dusk, forested hills, a few fishing lamps
+  outSky(g, w, [C.kg0, C.kg1, C.kg1, C.kg2, C.kg3], 14);
+  rect(g, 0, 84, w, 26, ca(C.cloth, 0.10)); rect(g, 0, 96, w, 14, ca(C.cloth, 0.10));
+  const r = mulberry(66);
+  let h = 20;
+  for (let x = 0; x < w; x += 5) { h = clamp(h + Math.round((r() - 0.5) * 6), 10, 40); rect(g, x, 110 - h, 5, h, C.kg1); if (r() < 0.2) rect(g, x, 108 - h, 5, 2, C.bananaDeep); }
+  outSea(g, w, 110, C.kg1, C.kg4);
+  for (let i = 0; i < w / 60; i++) { px(g, 20 + i * 60 + (i % 3) * 9, 118 + (i % 4) * 5, C.dcWarm); rect(g, 19 + i * 60 + (i % 3) * 9, 120 + (i % 4) * 5, 3, 1, C.kg0); }
+}
+function outBanana(g, x, h, r) {                           // a banana plant: a fat stem and great torn leaves
+  rect(g, x - 3, FLOOR_Y - h, 7, h, C.bananaDeep); rect(g, x - 3, FLOOR_Y - h, 2, h, C.banana);
+  for (let i = 0; i < 6; i++) {
+    const dir = i % 2 ? 1 : -1, len = 26 + Math.floor(r() * 18), y0 = FLOOR_Y - h + 2 - i * 3;
+    for (let k = 0; k < len; k++) { const yy = y0 - Math.round(Math.sin(k / len * Math.PI * 0.9) * (14 - i)) + Math.round(k * k / len * 0.5), w = Math.max(1, Math.round(7 * Math.sin(k / len * Math.PI))); if (k % 7 === 6) continue; rect(g, x + dir * k, yy, 1, w, k % 2 ? C.banana : C.bananaDeep); px(g, x + dir * k, yy, C.bananaHi); }
+  }
+}
+function hazeOver(camX, t) { for (let i = 0; i < 9; i++) rect(ctx, Math.round(((i * 131 + t * (3 + i % 3)) % (W + 160)) - 80), 56 + (i * 17) % 90, 90 + (i % 4) * 30, 2, ca(C.cloth, 0.05)); }   // smoke haze, drifting
+
+/* ---- THE LOWER DECK, SWEATING ---- */
+const FORE6 = { t0: -1, dur: 3.0 };
+room({
+  id: 'ch6_lower', ch: 6, w: 720, minX: 30, maxX: 690, entry: { left: 60, right: 660, start: 70 },
+  exits: { right: { to: 'ch6_grove', entry: 'left' } },
+  blocked: { left: () => D6.gateUp6 },
+  paint(L) {
+    const r = mulberry(1001), g = L.wall;
+    ch6Far(L.far, L.far.canvas.width);
+    kitInterior(g, 0, 720, PAL.ship, { seed: 62, cover: 'plate', floor: 'plates', wear: 0.3 });
+    kitPipe(g, 0, 720, 28, 7, r); kitPipe(g, 0, 720, 46, 4, r);
+    for (const x of [140, 340, 560]) { kitPorthole(g, x, 80, 11); for (let k = 0; k < 9; k++) px(g, x - 6 + (k * 5) % 13, 94 + k * 4, ca(C.dcGlass, 0.5 - k * 0.04)); }   // condensation, running
+    for (const x of [60, 250, 450, 650]) kitNiche(g, x, PAL.ship);
+    kitDownpipe(g, 400, 35, 168); kitValve(g, 500, 44);
+    for (let i = 0; i < 70; i++) px(g, Math.floor(r() * 720), 30 + Math.floor(r() * 130), ca(C.dcGlass, 0.35));                                                     // beads of sweat on the plate
+    kitCrate(g, 290, FLOOR_Y, 30, 24); kitCrate(g, 590, FLOOR_Y, 26, 20);
+    rect(g, 664, 56, 56, 124, C.dcIron4); rect(g, 668, 60, 52, 120, C.kg2); for (let y = 60; y < 180; y++) rect(g, 668, y, 52, 1, ca(C.banana, 0.04 + 0.12 * (y - 60) / 120));   // the gangway door: green dusk outside
+    kitFloorFade(g, 0, 720);
+    for (let x = 80; x < L.near.canvas.width; x += 430) { rect(L.near, x, 244, 64, 26, C.dcDark); rect(L.near, x, 244, 64, 1, C.dcIron1); }
+  },
+  light: { dark: 0.6, aura: 72, lights: (camX, t) => [60, 250, 450, 650].map(x => [x - camX, 110, 28, 0.5 * flick(t, x) * (0.6 + 0.4 * Math.sin(t * 0.7 + x)), 0.15]).concat([140, 340, 560].map(x => [x - camX, 80, 20, 0.5, 0.3]), [[690 - camX, 130, 60, 0.5, 0.3]]) },
+  live(camX) {
+    if (FORE6.t0 < 0) return;                              // the foreshadow: on the far shore, through the glass, something white and upright goes by in hops
+    const t = UI.clock - FORE6.t0;
+    if (t > FORE6.dur) return;
+    const sx = Math.round(560 - camX - 8 + t * 5), hop = Math.round(Math.abs(Math.sin(t * 4.2)) * 3);
+    rect(ctx, sx, 80 - hop, 2, 6, C.pShroud); px(ctx, sx, 79 - hop, C.pShroud); px(ctx, sx + 1, 81 - hop, C.pocongGlow);
+  },
+  glow(camX, t) { for (const x of [60, 250, 450, 650]) { const f = flick(t, x) * (0.6 + 0.4 * Math.sin(t * 0.7 + x)); softGlow(x - camX, 108, 20, C.dcWarm, 0.3 * f); drawFlame(x - camX, 110, f); } },
+  tick() { if (FORE6.t0 < 0 && !G.flags.fore6 && pip.x >= 500) { FORE6.t0 = UI.clock; G.flags.fore6 = true; } },
+  actors: [{ id: 'tars1', draw: drawEchoTarsier, x: 200, y: 44, glow: true }, { id: 'tars2', draw: drawEchoTarsier, x: 420, y: 62, glow: true, face: -1 }, { id: 'tars3', draw: drawEchoTarsier, x: 610, y: 44, glow: true }],
+  props: [
+    { id: 'l6-tarsier', x: 200, y: 60, text: D6.l6Tarsier },
+    { id: 'l6-porthole', x: 340, y: 64, text: D6.l6Porthole },
+    { id: 'l6-valve', x: 500, y: 54, text: D6.l6Valve },
+    { id: 'l6-crate', x: 304, y: 140, text: D6.l6Crate },
+  ],
+  treats: [{ id: 'klepon', x: 602, y: FLOOR_Y - 27, name: 'Klepon', note: D6.treatKlepon, kind: 'twist', a: C.banana, b: C.pipBody }],
+  triggers: [{ scene: 'ch6_opening', x0: 0, x1: 720 }],
+});
+scene('ch6_opening', function* () {
+  yield S.wait(0.8);
+  yield S.say(['This latitude makes the lower deck sweat. Condensation on the brass. The lights flicker low.', 'Small shapes cluster on the pipes and ceiling beams. Pygmy tarsiers — translucent, glowing-eyed. They do not attack. They stare.', 'When Pip passes near one, it tilts its head and follows him with its gaze.', 'Pätu watches them without curiosity. She knows what can be ignored.']);
+});
+
+/* ---- THE BANANA GROVE: old graves, kept clean, and one who cannot leave ---- */
+const PC = { L: 44, R: 436, chimes: [104, 240, 376], chimeY: 100, tell: 0.6, hop: 0.5, rest: 0.9 };
+/* His three riddles and their answers, as the old game wrote them. right is the place of the true answer in the list. */
+const PC_RIDDLES = [
+  { q: 'POCONG| "Once a patient hand guided mine. A lesson given slow, in careful time. No one stays to help me learn — show me a child being taught in turn."', right: 1,
+    options: ['Johannes’s parents — the fire, the child watching.', 'Gravlaks memory — Henrik as a small boy with his grandfather, learning to slice salmon. A patient hand on his.', 'Leida’s lunchbox — the boy on the cold step.'],
+    answers: ['POCONG| "Closer. But that child only watched. I want the one whose hand was held and guided. Show me the lesson given."', 'The Pocong stills. His shoulders soften. His head tips back. He is ready.', 'POCONG| "Closer. But that was a door opened, not a hand teaching. I want a child being shown how."'] },
+  { q: 'POCONG| "I came to a house that was not my own. No name on my tongue, no kin, no home. The bowl was filled before I could speak — show me a door opened to one who was weak."', right: 2,
+    options: ['Sandy’s curry — the table was for family.', 'Johannes’s potjie — the fire, strangers fed.', 'Lunchbox-taste memory — young Leida sharing kotletid with the starving boy on the cold step. No name in that house, no kin.'],
+    answers: ['POCONG| "Closer. But that table was already theirs. I had no kin there, no claim. Show me a stranger let in."', 'POCONG| "Closer. But those two were already a family. I was not anyone’s. Show me one let in from the cold."', 'He exhales. Something that sounds like thank you in a language Pip does not know.'] },
+  { q: 'POCONG| "Two stood close where the dark pressed in. No walls between them, only the night. They tended a flame that the cold could not reach — show me the fire they kept alight."', right: 0,
+    options: ['Johannes’s potjie memory — his parents tending a fire together in the veld clearing. Two against the dark.', 'Iris’s dining room — warm, but indoors, many at the table.', 'Muhammara orchard — grandmother and two boys.'],
+    answers: ['The third knot. The blade. The cord falls away entirely. The Pocong stands free.', 'POCONG| "Closer. But that was a table indoors. I want the fire when there are no walls. Show me two in the open dark."', 'POCONG| "Closer. But that had three, and daylight. I want only two, and the night around them."'] },
+];
+function drawChime(sx, y, ang, ring) {                     // a bamboo chime on a cord: three tubes in a frame
+  const lx = Math.round(sx + Math.sin(ang) * 30), ly = Math.round(y + (Math.cos(ang) - 1) * 30);
+  ctx.strokeStyle = C.twine; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(sx + 0.5, y - 30); ctx.lineTo(lx + 0.5, ly - 9); ctx.stroke();
+  rect(ctx, lx - 8, ly - 9, 16, 2, C.shelfHi); rect(ctx, lx - 8, ly + 7, 16, 1, C.shelfWood);
+  for (let i = 0; i < 3; i++) { const h = 12 - i * 2, tx = lx - 6 + i * 5 + (ring > 0 ? Math.round(Math.sin(ring * 40 + i * 2)) : 0); rect(ctx, tx, ly - 7, 3, h, C.sack); rect(ctx, tx, ly - 7, 1, h, C.sackHi); rect(ctx, tx, ly - 7 + h - 1, 3, 1, C.shelfWood); }
+}
+function drawKnots(sx, n) { for (let i = 0; i < n; i++) { rect(ctx, sx - 7 + i * 5, FLOOR_Y - 8, 4, 3, C.pKnot); px(ctx, sx - 6 + i * 5, FLOOR_Y - 9, C.pShroud); } }   // the knots still tied at his feet
+room({
+  id: 'ch6_grove', ch: 6, w: 480, minX: 24, maxX: 452, entry: { left: 46, right: 430 },
+  exits: { left: { to: 'ch6_lower', entry: 'right' }, right: { to: 'ch6_kolonodale', entry: 'left', gate: () => (G.done.ch6_soothe ? null : D6.gateGrove) } },
+  paint(L) {
+    const r = mulberry(1011), g = L.wall, d = L.deep;
+    ch6Far(L.far, L.far.canvas.width);
+    for (const x of [30, 120, 210, 300, 400, 460]) outBanana(d, x, 86 + (x % 30), r);
+    rect(d, 0, FLOOR_Y - 10, 480, 10, C.kg0);
+    outGround(g, 0, 480, PAL.jungle, 53);
+    for (const x of [70, 300, 420]) outBanana(g, x, 104 + (x % 20), r);
+    for (const [x, h] of [[150, 20], [186, 26], [222, 18], [330, 24]]) { rect(g, x, FLOOR_Y - h, 16, h, C.kg3); rect(g, x, FLOOR_Y - h, 16, 1, C.kgHi); kitEllipse(g, x + 8, FLOOR_Y - h, 8, 5, C.kg3); rect(g, x + 4, FLOOR_Y - h + 6, 8, 1, C.kg1); rect(g, x + 5, FLOOR_Y - h + 10, 6, 1, C.kg1); rect(g, x - 3, FLOOR_Y - 2, 22, 2, C.kg2); }   // old graves, kept clean
+    rect(g, 196, FLOOR_Y - 4, 6, 4, C.kCopperRim); px(g, 198, FLOOR_Y - 6, C.geraniumHi); px(g, 200, FLOOR_Y - 5, C.pipBody);                              // an offering, fresh
+    rect(g, 0, 30, 480, 3, C.bananaDeep); for (let x = 0; x < 480; x += 9) rect(g, x, 33, 5, 2 + (x % 4), C.bananaDeep);                                    // a bough the chimes hang from
+    for (let x = 0; x < L.fore.canvas.width; x += 170) outBanana(L.fore, x + 40, 170, r);
+    for (let x = 0; x < L.near.canvas.width; x += 6) rect(L.near, x, 260 - ((x * 13) % 12), 2, 10 + ((x * 13) % 12), C.dcDark);
+  },
+  onEnter() { actor('pocong').hidden = !!G.done['fight-pocong']; },
+  light: { dark: 0.5, aura: 72, lights: (camX) => PC.chimes.map(x => [x - camX, PC.chimeY, 24, 0.4, 0.2]).concat([[240 - camX, 150, 150, 0.35, 0.3]]) },
+  live(camX, t) { if (!F.on) for (const x of PC.chimes) drawChime(Math.round(x - camX), PC.chimeY, Math.sin(t * 0.8 + x) * 0.05, 0); if (!F.on && !G.done['fight-pocong']) drawKnots(Math.round(330 - camX), 3); },
+  glow(camX, t) { hazeOver(camX, t); },
+  actors: [{ id: 'pocong', name: 'POCONG', draw: drawPocong, x: 330, glow: true }],
+  props: [
+    { id: 'gv-graves', x: 194, y: 150, text: D6.gvGraves },
+    { id: 'gv-chime', x: 104, y: 84, text: D6.gvChime },
+    { id: 'gv-leaves', x: 420, y: 96, text: D6.gvLeaves },
+  ],
+  triggers: [{ scene: 'ch6_grove_in', x0: 0, x1: 480 }, { fight: 'pocong', x0: 96, x1: 480 }, { scene: 'ch6_soothe', x0: 250, x1: 480, when: () => !!G.done.ch6_pocong_after }],
+});
+scene('ch6_grove_in', function* () {
+  yield S.say(['The banana grove at the edge of town. Air cool. Light dimming under the broad leaves. Old graves through the trees — kept clean.', 'A clearing. A figure — upright, bound. White burial cloth wrapped around the body, tied at the feet with multiple knots. He cannot walk. He hops.', 'The hops are not aggression. They are panic. He has been trying to leave for a very long time.', 'When he sees Pip, he goes very still. Pätu looks up at him. She does not hiss. He is not bad. He is lost.']);
+});
+
+/* The Pocong: not wicked, not playing. Bound in his shroud, he has been hopping in this clearing in a panic for longer
+   than he can remember, and anything that comes near gets knocked flat. He asks to be cut loose, but he cannot hold
+   still for the blade until something soothes him.
+     Three bamboo chimes hang from the bough. Float up, slip into one near him, shake it (Space) while he is between
+     hops, and he stops to listen. Then he asks for a song: one of his three riddles, and three memories to answer it
+     with. The true one, and a knot can be cut (↓). A false one, and the panic takes him again.
+     Knot 1  he hops at wherever Pip is: a patch of smoke shows where he will land
+     Knot 2  two hops, one after the other
+     Knot 3  and a ring of his smoke runs out along the ground from where he lands: float over it
+   When the last knot is cut he lays his hand on Pip's shoulder; Pip looks out through his eyes (↑), says the four
+   words, and the jar is rest. It glows. He is let out again in Chapter 8. */
+function sfxChimes() { for (let i = 0; i < 3; i++) fxTone('triangle', 520 + i * 130, 520 + i * 130, 0.5, 0.1, i * 0.09); }
+function sfxHop()    { fxTone('sine', 110, 60, 0.14, 0.2); fxNoise(0.06, 0.1, 400, 1); }
+function pcStill() { F.B.squash = 0; F.v.ring = null; fightSet('still'); }
+function pcAnswer(i) {                                     // the memory Pip offers him
+  const R = PC_RIDDLES[F.phase - 1];
+  if (i === R.right) { fightSet('soothed'); say('pocong-right', [R.answers[i]]); }
+  else { F.v.hops = 0; fightSet('p0_rest'); say('pocong-wrong', [R.answers[i]]); }
+}
+fight({
+  id: 'pocong', ch: 6, phases: 3, need: 1, music: 'monsterB', after: 'ch6_pocong_after',
+  arena: { camX: 0, minX: 24, maxX: 440, start: 46 },
+  boss: () => ({ x: 330, y: FLOOR_Y, squash: 0 }),
+  props: () => PC.chimes.map((x, i) => ({ id: 'chime' + i, x, y: PC.chimeY, w: 16, h: 18, reach: 30, trick: 'shake', ringT: 0,
+    draw(p, sx) { drawChime(sx, PC.chimeY, p.ringT > 0 ? Math.sin(p.ringT * 14) * 0.3 * p.ringT : 0, p.ringT); },
+    tick(p, dt) { if (p.ringT > 0) p.ringT -= dt; },
+    onTrick(p) { p.ringT = 1; p.busy = 0.5; p.spent = 2.6; sfxChimes(); if ((F.state === 'p0_rest' || F.state === 'p0_tell') && Math.abs(F.B.x - p.x) < 150) pcStill(); } })),
+  begin(resume) {
+    actor('pocong').hidden = true;
+    Object.assign(F.v, { tx: 0, fx0: 0, hops: 0, ring: null, done: false });
+    F.B.vis = true; F.v.showMarks = false;
+    if (resume) fightSet('p0_rest');
+    else { FREEZE.on = true; fightSet('intro'); say('ch6-pocong-meet', ['POCONG| "Little one. Little one. Will you cut?"', 'Pip reaches into his pocket. The switchblade. Iris’s father’s. He has not used it yet.', 'POCONG| "Wait. Wait. I cannot let you near. The cloth pulls. I jerk. The blade will slip. Soothe me first. Sing me something I can hold."', 'POCONG| "Three knots. Three songs. Each true. Then we rest."']); }
+  },
+  phaseStart() { fightSet('p0_rest'); },
+  finish() {                                               // free; and then his hand on Pip's shoulder
+    G.flags.leaves = true;
+    fightSet('found');
+    say('ch6-pocong-freed', ['The cloth at his feet falls away entirely. He stands free. He looks down at his own unbound feet.', 'POCONG| "Oh. Oh, thank you. Take these. I have nothing else."', 'He reaches inside the folds of his shroud and pulls out a stack of large fresh banana leaves — somehow perfect through everything. He presses them into Pip’s arms.', 'As a final gesture of gratitude, he places his hand on Pip’s small shoulder.']);
+  },
+  cheat() {                                                // the walk gives him the true answer, through the answer's own code
+    if (F.state !== 'p0_rest' && F.state !== 'p0_tell') return false;
+    pcStill(); pcAnswer(PC_RIDDLES[F.phase - 1].right);
+    return true;
+  },
+  tick(dt) {
+    const V = F.v;
+    if (V.ring) { V.ring.r += 170 * dt; if (!POSS.prop && Math.abs(Math.abs(pip.x - V.ring.x) - V.ring.r) < 9 && pip.float.altitude < 18) fightHurt(); if (V.ring.r > 130) V.ring = null; }
+  },
+  states: {
+    intro(dt, t) { if (t > 0.3) { FREEZE.on = false; fightSet('p0_rest'); } },
+    p0_rest(dt, t) {                                       // a breath between hops: the moment he can hear a chime
+      const B = F.B, V = F.v, tgt = POSS.prop || pip;
+      B.squash = Math.max(0, B.squash - dt);
+      if (t < PC.rest) return;
+      V.hops = F.phase >= 2 ? 2 : 1;
+      V.tx = clamp(tgt.x + (Math.random() - 0.5) * 30, PC.L, PC.R); fightSet('p0_tell');
+    },
+    p0_tell(dt, t) {                                       // TELL: he sinks, and his smoke gathers where he will come down
+      const B = F.B, T = Math.max(0.5, PC.tell * tellK());
+      B.squash = 0.12 * Math.min(1, t / (T * 0.6));
+      if (t >= T) { F.v.fx0 = B.x; B.squash = 0; sfxHop(); fightSet('p0_hop'); }
+    },
+    p0_hop(dt, t) {                                        // COUNTER: be somewhere else
+      const B = F.B, V = F.v, k = Math.min(1, t / PC.hop);
+      B.x = V.fx0 + (V.tx - V.fx0) * k; B.y = FLOOR_Y - Math.sin(k * Math.PI) * 40;
+      hitPossessed(B.x, B.y - 32, 20);
+      if (k < 1) return;
+      B.y = FLOOR_Y; B.squash = 0.12; shake(1, 0.15); sfxLand(); puff(B.x, FLOOR_Y - 2, 8, C.cloth, 60);
+      if (!POSS.prop && Math.abs(pip.x - B.x) < 24 && pip.float.altitude < 30) fightHurt();
+      if (F.phase >= 3) V.ring = { x: B.x, r: 10 };
+      V.hops--;
+      if (V.hops > 0) { const tgt = POSS.prop || pip; V.tx = clamp(tgt.x + (Math.random() - 0.5) * 30, PC.L, PC.R); fightSet('p0_tell'); }
+      else fightSet('p0_rest');
+    },
+    still(dt, t) {                                         // listening. Then the riddle
+      if (t < 0.8) return;
+      const R = PC_RIDDLES[F.phase - 1];
+      fightSet('asked');
+      showDialogue({ id: 'pocong-knot' + F.phase, lines: sayLines('pocong-knot', [R.q]), onEnd: null, choices: R.options.map((text, i) => ({ text, onSelect() { UI.textRun = 0; closeDialogue(); pcAnswer(i); } })) });
+    },
+    asked() {},
+    soothed(dt, t) { if (t > 0.2) { UI.wantKey = 'ArrowDown'; UI.wantHint = D6.hintCut; fightSet('cutting'); } },
+    cutting() {
+      if (UI.wantKey) return;
+      F.v.done = fightMark(); fightSet('cut');
+      say('pocong-cut', [D6.pocongCut, 'POCONG| "Thank you."']);
+    },
+    cut(dt, t) { if (t > 0.3) fightNextPhase(); },
+    found(dt, t) { if (t > 0.2) { UI.wantKey = 'ArrowUp'; UI.wantHint = D6.hintEyes; fightSet('reach'); } },
+    reach() {
+      if (UI.wantKey) return;
+      const B = F.B;
+      fightSet('sealing');
+      sealStart({ x: B.x, y: B.y - 30, count: 5, jar: Object.assign({ id: 'pocong' }, JARS.pocong), onDone: fightWin,
+        eyes: { tint: C.pShroud, lines: ['The screen darkens at the edges. Brief flashing fragments: a figure looking out from inside cloth, hands tied, watching a family through a window who cannot hear him calling.', 'Running shapes in the dark, fleeing. A long stretch of being alone in a clearing at night while the world moved on.', 'The infection lands.', 'POCONG| "I’m sorry. I’m sorry. I didn’t know it would do that. I’m sorry."'] },
+        drawCreature(sx, sy, k, a, t) { ctx.save(); ctx.globalAlpha = a; ctx.translate(sx, sy + 30 * k); ctx.scale(k, k); drawPocong(ctx, 0, 0, t, false); ctx.restore(); } });
+    },
+    sealing() { F.B.vis = false; },
+  },
+  lights(camX, L) { const B = F.B; if (B.vis) L.push([B.x - camX, B.y - 34, 60, 0.6, 0.2]); },
+  drawBack(camX, t) {
+    const B = F.B, V = F.v, s = F.state;
+    if (s === 'p0_tell' || s === 'p0_hop') { const sx = Math.round(V.tx - camX), on = s === 'p0_hop' || Math.floor(t * 14) % 2; kitEllipse(ctx, sx, FLOOR_Y + 1, 20, 3, ca(C.cloth, on ? 0.55 : 0.25)); for (let i = 0; i < 6; i++) px(ctx, sx - 14 + i * 6, FLOOR_Y - 3 - (i % 3) * 3, ca(C.pShroud, on ? 0.7 : 0.3)); }
+    if (V.ring) for (const d of [-1, 1]) { const rx = Math.round(V.ring.x + d * V.ring.r - camX); for (let i = 0; i < 5; i++) rect(ctx, rx - d * i * 3, FLOOR_Y - 4 - (i % 2) * 5, 3, 5 + (i % 2) * 5, ca(C.cloth, 0.8 - i * 0.14)); }
+    for (const p of PROPS) if (!(p.spent > 0) && (s === 'p0_rest' || s === 'p0_tell') && Math.abs(B.x - p.x) < 150) softGlow(Math.round(p.x - camX), PC.chimeY, 22, C.uiPossess, 0.18 + 0.12 * Math.sin(t * 9));   // a chime he would hear hums
+  },
+  drawBoss(camX, t) {
+    const B = F.B, sx = Math.round(B.x - camX);
+    ctx.save(); ctx.translate(sx, Math.round(B.y)); ctx.scale(1 + B.squash, 1 - B.squash); drawPocong(ctx, 0, 0, t, F.state === 'still' || F.state === 'asked'); ctx.restore();
+    drawKnots(sx, Math.max(0, 3 - (F.phase - 1) - (F.state === 'cut' ? 1 : 0)));
+  },
+});
+scene('ch6_pocong_after', function* () {
+  yield S.wait(0.4);
+  yield S.say([D6.pocongSealed, 'Pätu’s ears go back. She hisses — not at the Pocong, but at the moment. She presses her body against Pip’s leg, urgent: enough. let go. move on.', 'Pip is standing with an armful of banana leaves and a journal that has just gained a small dark section in its back pages.', 'Pätu meows urgently.']);
+});
+scene('ch6_soothe', function* () {                         // what he saw stays with him; a warm memory quiets it
+  yield S.ask(['Pip sways. He looks down at Pätu. He breathes.', 'He thinks of a warm memory. He reaches for it, the way he reached for the Iris-family memory to send to the Mamlambo.'], ['Summon the potjie-child-fire memory — Johannes’s parents at the fire in the veld clearing.', 'Summon the iris-dining-room memory — the long table, the candles, her family.']);
+  if (S.answer === 0) yield S.say(['The dark edges recede. The flashbacks quiet, for now.', 'They are quieter. Not gone. He carries them now.', 'Pätu meows, less urgently. She trots forward on the path. She is leading him back.']);
+  else yield S.say(['The dining room’s warmth floods in. The dark edges thin.', 'He carries the Pocong’s grief. But he also carries this. Pätu leads him forward.']);
+});
+
+/* ---- KOLONODALE: tin roofs, palms, haze, and one cooking fire ---- */
+const HOUSE_KG = { wall: C.kg2, board: C.kg1, trim: C.kg4, roof: C.kg1, roofHi: C.kg3 };
+function outPalm(g, x, h) {                                // a coconut palm, leaning a little
+  for (let i = 0; i < h; i++) rect(g, x + Math.round(Math.sin(i / h * 1.2) * 8), FLOOR_Y - i, 3, 1, i % 6 ? C.bananaDeep : C.kg1);
+  const tx = x + Math.round(Math.sin(1.2) * 8) + 1, ty = FLOOR_Y - h;
+  for (let k = 0; k < 7; k++) { const a = -2.6 + k * 0.72; for (let j = 0; j < 22; j++) { const fx = tx + Math.round(Math.cos(a) * j), fy = ty + Math.round(Math.sin(a) * j * 0.6 + j * j * 0.018); rect(g, fx, fy, 1, 2, j % 2 ? C.banana : C.bananaDeep); } }
+  kitDisc(g, tx, ty + 3, 3, C.kotletDeep);
+}
+room({
+  id: 'ch6_kolonodale', ch: 6, w: 960, minX: 30, maxX: 930, entry: { left: 60, right: 900, warung: 852 },
+  exits: { left: { to: 'ch6_grove', entry: 'right' } },
+  paint(L) {
+    const r = mulberry(1021), g = L.wall, d = L.deep;
+    ch6Far(L.far, L.far.canvas.width);
+    for (let x = 10; x < d.canvas.width; x += 150) { outHouse(d, x, 96, 52 + (x % 3) * 8, { wall: C.kg1, board: C.kg0, trim: C.kg2, roof: C.kg0, roofHi: C.kg2, windows: [[14, 16, 12, 12, x % 300 === 10], [60, 16, 12, 12, false]] }); outPalm(d, x + 120, 100 + (x % 40)); }
+    rect(d, 0, FLOOR_Y - 3, d.canvas.width, 3, C.kg0);
+    outGround(g, 0, 960, PAL.jungle, 59);
+    for (let x = 0; x < 960; x += 3) rect(g, x, FLOOR_Y + 9 + ((x * 7) % 5), 2, 1, C.kg3);                                                                // the road, packed earth
+    outBanana(g, 40, 90, r);
+    outHouse(g, 110, 120, 70, Object.assign({ windows: [[14, 20, 16, 16, false], [84, 20, 16, 16, true]], door: 46 }, HOUSE_KG));
+    for (let i = 0; i < 4; i++) rect(g, 112 + i * 34, FLOOR_Y - 8, 4, 8, C.kg0);                                                                           // on short stilts
+    rect(g, 270, FLOOR_Y - 26, 42, 16, C.geranium); rect(g, 270, FLOOR_Y - 26, 42, 1, C.geraniumHi); rect(g, 264, FLOOR_Y - 44, 30, 3, C.kg4); rect(g, 266, FLOOR_Y - 42, 2, 18, C.kg4); rect(g, 290, FLOOR_Y - 42, 2, 18, C.kg4);   // a becak, parked
+    kitRing(g, 276, FLOOR_Y - 7, 7, C.kgHi, C.kg4, C.kg1); kitRing(g, 306, FLOOR_Y - 7, 7, C.kgHi, C.kg4, C.kg1); kitRing(g, 330, FLOOR_Y - 9, 9, C.kgHi, C.kg4, C.kg1); rect(g, 312, FLOOR_Y - 20, 18, 2, C.kg4);
+    outPalm(g, 380, 120);
+    outHouse(g, 430, 130, 78, Object.assign({ windows: [[16, 22, 18, 18, false], [92, 22, 18, 18, false]], door: 52 }, HOUSE_KG));
+    for (let i = 0; i < 7; i++) rect(g, 438 + i * 17, FLOOR_Y - 96 + (i % 2), 13, 2, C.kg4);                                                              // a tin roof, patched
+    rect(g, 596, FLOOR_Y - 60, 3, 60, C.kg4); rect(g, 584, FLOOR_Y - 82, 28, 24, C.kg3); rect(g, 586, FLOOR_Y - 80, 24, 20, C.paper); kitDisc(g, 598, FLOOR_Y - 70, 6, C.banana); rect(g, 590, FLOOR_Y - 62, 16, 1, C.paperInk);   // a painted sign
+    for (let i = 0; i < 44; i++) { const k = i / 43, yy = FLOOR_Y - 6 - Math.round(Math.sin(k * Math.PI) * 10); rect(g, 640 + i * 2, yy, 2, FLOOR_Y - yy - 1, i % 9 ? C.kg3 : C.kg1); px(g, 640 + i * 2, yy, C.kgHi); }   // an outrigger boat, drawn up
+    rect(g, 636, FLOOR_Y - 20, 96, 1, C.kg4); rect(g, 636, FLOOR_Y - 20, 2, 16, C.kg4); rect(g, 730, FLOOR_Y - 20, 2, 16, C.kg4);
+    outPalm(g, 770, 110);
+    outHouse(g, 800, 150, 80, Object.assign({ windows: [[14, 24, 22, 20, true]], door: 40 }, HOUSE_KG));                                                // the warung
+    rect(g, 796, FLOOR_Y - 60, 158, 6, C.geranium); rect(g, 796, FLOOR_Y - 60, 158, 1, C.geraniumHi); for (let x = 800; x < 950; x += 12) rect(g, x, FLOOR_Y - 54, 8, 5, x % 24 ? C.geranium : C.paper);   // its awning
+    rect(g, 898, FLOOR_Y - 30, 46, 4, C.shelfHi); rect(g, 902, FLOOR_Y - 26, 3, 26, C.shelfWood); rect(g, 937, FLOOR_Y - 26, 3, 26, C.shelfWood);         // a bench outside
+    softGlowOn(g, 853, FLOOR_Y - 30, 60, C.dcWarm, 0.22);
+    for (const x of [200, 700, 1200]) outPalm(L.fore, x, 190);
+    for (let x = 0; x < L.near.canvas.width; x += 6) rect(L.near, x, 260 - ((x * 13) % 12), 2, 10 + ((x * 13) % 12), C.dcDark);
+  },
+  light: { dark: 0.4, aura: 72, lights: (camX) => [[853 - camX, FLOOR_Y - 40, 100, 0.85, 0.2], [202 - camX, FLOOR_Y - 42, 40, 0.5, 0.2]] },
+  glow(camX, t) { softGlow(853 - camX, FLOOR_Y - 36, 54, C.dcWarm, 0.2 + 0.04 * Math.sin(t * 4)); hazeOver(camX, t); for (let i = 0; i < 5; i++) { const u = (t * 0.2 + i / 5) % 1; px(ctx, Math.round(872 - camX + Math.sin(u * 6 + i) * 4), Math.round(FLOOR_Y - 82 - u * 40), ca(C.paper, 0.35 * (1 - u))); } },
+  props: [
+    { id: 'kn-becak', x: 300, y: 128, text: D6.knBecak },
+    { id: 'kn-sign', x: 598, y: 92, text: D6.knSign },
+    { id: 'kn-boat', x: 684, y: 150, text: D6.knBoat },
+    { id: 'kn-door', x: 853, y: 110, go: { to: 'ch6_warung', entry: 'left' }, gate: () => (G.done.ch6_farewell ? D6.gateWarungAfter : null) },
+  ],
+  treats: [{ id: 'kuelapis', x: 920, y: FLOOR_Y - 35, name: 'Kue lapis', note: D6.treatLapis, kind: 'bar', a: C.banana, b: C.geraniumHi }],
+  triggers: [
+    { scene: 'ch6_flash', x0: 0, x1: 780, when: () => !!G.done.ch6_farewell },
+    { run() { goRoom('ch6_galley', 'left'); }, x0: 0, x1: 70, when: () => !!G.done.ch6_flash },
+  ],
+});
+scene('ch6_flash', function* () {                          // on the walk back, what he saw through the Pocong's eyes comes again, and he quiets it
+  yield S.say(['A flashback flickers in on the walk back — the figure in the cloth, the family on the wrong side of the window.', 'Pip pauses. He summons the lamp-lit courtyard from the lemper memory. The long table, the many hands.', 'The flashback fades.', 'He keeps walking. Pätu beside him.']);
+});
+
+/* ---- TIRTA'S WARUNG ---- */
+/* ── archive/game-v1/index.html:20817-20906 ── */
+function drawLemperFamilyCourtyardCinematic(now) {
+  const t = now / 1000;
+
+  ctx.fillStyle = '#040606';
+  ctx.fillRect(0, 0, W, H);
+
+  // Night courtyard — hanging lamp warmth
+  const lampG = ctx.createRadialGradient(W / 2, 50, 0, W / 2, 50, 200);
+  lampG.addColorStop(0,   'rgba(255,210,80,0.40)');
+  lampG.addColorStop(0.4, 'rgba(180,130,30,0.16)');
+  lampG.addColorStop(1,   'rgba(0,0,0,0)');
+  ctx.fillStyle = lampG;
+  ctx.fillRect(0, 0, W, H);
+
+  // Hanging lamps (3)
+  for (let l = 0; l < 3; l++) {
+    const lx   = 90 + l * 140;
+    ctx.fillStyle = '#e0c060';
+    ctx.fillRect(lx - 8, 22, 16, 20);
+    ctx.fillStyle = '#f0e090';
+    ctx.fillRect(lx - 6, 24, 12, 16);
+    ctx.fillStyle = '#201808';
+    ctx.fillRect(lx, 0, 2, 24);
+    // Warm glow
+    const glA = 0.14 + Math.sin(t * 1.5 + l * 2) * 0.04;
+    ctx.fillStyle = `rgba(255,210,80,${glA.toFixed(2)})`;
+    ctx.beginPath();
+    ctx.arc(lx, 40, 30, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Long table (banana leaves covering it)
+  ctx.fillStyle = '#2a4018';
+  ctx.fillRect(20, 110, W - 40, 6);
+  ctx.fillStyle = '#304820';
+  ctx.fillRect(20, 116, W - 40, 50);
+
+  // Wrapped lemper stacked in boxes (center of table)
+  ctx.fillStyle = '#384020';
+  ctx.fillRect(W / 2 - 30, 108, 60, 18);
+  ctx.fillStyle = '#2a3818';
+  for (let lp = 0; lp < 4; lp++) {
+    ctx.fillRect(W / 2 - 24 + lp * 12, 106, 10, 5);
+  }
+  // Box label
+  ctx.fillStyle = '#e8e0c8';
+  ctx.fillRect(W / 2 - 22, 112, 44, 8);
+
+  // People at table (silhouettes)
+  const people = [[60,70],[130,66],[200,72],[280,68],[360,70],[430,66]];
+  people.forEach(([px, ph], i) => {
+    ctx.fillStyle = '#201808';
+    ctx.fillRect(px - 8, 110 - ph, 16, ph);
+    ctx.fillStyle = '#c89868';
+    ctx.fillRect(px - 6, 110 - ph - 13, 12, 14);
+    // Working hands
+    ctx.fillStyle = '#c89868';
+    ctx.fillRect(px - 10, 110 - 28, 4, 8);
+    ctx.fillRect(px + 6,  110 - 28, 4, 8);
+  });
+
+  // Tirta (young, highlighted) — second from left
+  ctx.fillStyle = '#2a3830';
+  ctx.fillRect(122, 44, 16, 66);
+  ctx.fillStyle = '#c89868';
+  ctx.fillRect(125, 30, 12, 14);
+  // Grandmother at head of table
+  ctx.fillStyle = '#3a2018';
+  ctx.fillRect(52, 40, 16, 70);
+  ctx.fillStyle = '#c89868';
+  ctx.fillRect(55, 26, 12, 14);
+  // Headscarf
+  ctx.fillStyle = '#2a2840';
+  ctx.fillRect(53, 22, 14, 8);
+
+  // Small cousins (shorter)
+  const cousins = [[380, 50],[420, 46]];
+  cousins.forEach(([cx2, ch2]) => {
+    ctx.fillStyle = '#201808';
+    ctx.fillRect(cx2 - 5, 110 - ch2, 10, ch2);
+    ctx.fillStyle = '#c89868';
+    ctx.fillRect(cx2 - 4, 110 - ch2 - 10, 8, 10);
+  });
+
+  ctx.fillStyle = 'rgba(220,195,100,0.88)';
+  ctx.font = 'italic 11px "Special Elite", monospace';
+  ctx.textAlign = 'center';
+  ctx.fillText(t < 5 ? "Someone else's child is also a child." : "A kind of family. A small one. But a real one.", W / 2, H - 26);
+  ctx.textAlign = 'left';
+}
+
+/* Chapter 6 on its banana leaf: lemper. Three still wrapped, one opened: sticky rice round a heart of spiced chicken. */
+function foodLemper(g, cx, cy) {
+  for (let i = 0; i < 46; i++) { const k = i / 45, hw = Math.round(Math.sin(k * Math.PI) * 30) + 4; rect(g, cx - 104 + i * 4.6, cy + 2 - hw, 5, hw * 2, i % 2 ? C.banana : C.bananaDeep); }     // the leaf it is served on
+  rect(g, cx - 100, cy + 1, 206, 1, C.bananaHi); for (let i = 0; i < 18; i++) rect(g, cx - 90 + i * 11, cy - 20, 1, 44, ca(C.bananaDeep, 0.6));
+  for (const [ox, oy] of [[-78, -18], [-70, 2], [-60, 20]]) {                                                                                    // three, wrapped and tied
+    const x = cx + ox, y = cy + oy;
+    rect(g, x + 2, y + 13, 62, 2, ca(C.gal0, 0.4));
+    rect(g, x, y, 62, 13, C.bananaDeep); rect(g, x + 2, y - 1, 58, 2, C.bananaHi); rect(g, x, y + 2, 62, 8, C.banana); for (let k = 0; k < 9; k++) rect(g, x + 4 + k * 7, y + 1, 1, 11, C.bananaDeep);
+    for (const tx of [x + 3, x + 56]) { rect(g, tx, y - 2, 3, 17, C.twine); rect(g, tx - 2, y + 4, 7, 3, C.twine); }
+    rect(g, x - 4, y + 3, 5, 7, C.bananaDeep); rect(g, x + 61, y + 3, 5, 7, C.bananaDeep);
+  }
+  const x = cx + 14, y = cy - 8;                                                                                                                  // one, unwrapped and cut
+  rect(g, x - 6, y + 20, 96, 3, ca(C.gal0, 0.4));
+  rect(g, x - 10, y + 8, 100, 12, C.bananaHi); rect(g, x - 10, y + 18, 100, 2, C.banana);                                                         // its leaf, laid open
+  rect(g, x, y, 34, 18, C.rice); rect(g, x + 2, y - 2, 30, 2, C.pipBody); rect(g, x, y + 16, 34, 2, C.riceShade);
+  rect(g, x + 44, y, 34, 18, C.rice); rect(g, x + 46, y - 2, 30, 2, C.pipBody); rect(g, x + 44, y + 16, 34, 2, C.riceShade);
+  for (let i = 0; i < 40; i++) px(g, x + 1 + ((i * 13) % 76), y + 1 + ((i * 7) % 15), i % 3 ? C.pipBody : C.riceShade);                             // grains, glistening
+  kitEllipse(g, x + 34, y + 9, 5, 7, C.riceShade); kitEllipse(g, x + 34, y + 9, 3, 5, C.kCopperHi); kitEllipse(g, x + 44, y + 9, 5, 7, C.riceShade); kitEllipse(g, x + 44, y + 9, 3, 5, C.kCopper);   // the cut faces: the heart
+  for (let i = 0; i < 7; i++) { px(g, x + 31 + (i % 3) * 2, y + 5 + i, C.kotlet); px(g, x + 42 + (i % 3) * 2, y + 5 + i, C.kotletHi); }
+  kitEllipse(g, cx + 84, cy + 22, 12, 5, C.curryDeep); kitEllipse(g, cx + 84, cy + 21, 11, 4, C.geranium); px(g, cx + 80, cy + 20, C.geraniumHi); px(g, cx + 88, cy + 22, C.kotletDeep);   // a spoon of sambal
+}
+room({
+  id: 'ch6_warung', ch: 6, w: 480, minX: 24, maxX: 456, entry: { left: 50, right: 430 },
+  noPatu: true,
+  music: () => (G.flags.cooked6 ? 'chefs' : 'none'),
+  exits: {},
+  blocked: { left: () => D6.gateWarung },
+  paint(L) {
+    const r = mulberry(1031), g = L.wall;
+    rect(L.far, 0, 0, L.far.canvas.width, H, C.kg1);
+    kitInterior(g, 0, 480, PAL.galley, { seed: 71, cover: 'panel', floor: 'boards', wear: 0.2 });
+    rect(g, 6, FLOOR_Y - 100, 34, 100, C.kg1); for (let y = FLOOR_Y - 100; y < FLOOR_Y; y += 4) rect(g, 6, y, 34, 1, ca(C.banana, 0.12));                 // the open doorway, and a bead curtain
+    for (let x = 8; x < 40; x += 4) for (let y = FLOOR_Y - 98; y < FLOOR_Y - 30; y += 5) px(g, x, y + (x % 3), y % 2 ? C.geranium : C.kCopperHi);
+    kitCounter(g, 150, 330, FLOOR_Y);
+    rect(g, 170, FLOOR_Y - 46, 34, 12, C.neutralBase); rect(g, 170, FLOOR_Y - 46, 34, 1, C.tin); rect(g, 176, FLOOR_Y - 38, 22, 3, C.dcWarm);          // a charcoal stove on the counter
+    for (let i = 0; i < 3; i++) { rect(g, 168, FLOOR_Y - 58 - i * 9, 38, 9, C.sack); rect(g, 168, FLOOR_Y - 58 - i * 9, 38, 1, C.sackHi); rect(g, 168, FLOOR_Y - 50 - i * 9, 38, 1, C.shelfWood); }   // steamer baskets, stacked
+    for (let i = 0; i < 5; i++) { rect(g, 228 + i * 13, FLOOR_Y - 40, 11, 6, C.bananaDeep); rect(g, 228 + i * 13, FLOOR_Y - 40, 11, 1, C.bananaHi); rect(g, 232 + i * 13, FLOOR_Y - 41, 2, 8, C.twine); }   // lemper, in a row
+    for (let i = 0; i < 9; i++) rect(g, 300 + (i * 5) % 22, FLOOR_Y - 37 - (i % 3) * 2, 12, 2, i % 2 ? C.sack : C.twine);                                 // the dried leaves, cracked
+    kitShelf(g, 220, 88, 100); kitJarRow(g, 224, 88, 12, r);
+    kitHangingPots(g, 150, 210, 40);
+    kitTable(g, 392, FLOOR_Y, 100); kitStool(g, 362, FLOOR_Y); kitStool(g, 424, FLOOR_Y);
+    kitFrame(g, 372, 56, 30, 24, (gg, x, y, w, h) => { rect(gg, x, y, w, h, C.paper); rect(gg, x + 12, y + 6, 7, 13, C.geranium); px(gg, x + 15, y + 4, C.jSkin); for (let i = 0; i < 4; i++) rect(gg, x + 2 + i * 7, y + 12 + (i % 2) * 2, 4, 8, C.printSky); });   // a grandmother and a great many children
+    rect(g, 110, 56, 24, 30, C.paper); rect(g, 110, 56, 24, 6, C.geranium); for (let i = 0; i < 12; i++) px(g, 113 + (i % 4) * 5, 66 + Math.floor(i / 4) * 6, C.paperInk);   // a calendar
+    kitPendantLamp(g, 250, 16); kitPendantLamp(g, 392, 22);
+    softGlowOn(g, 187, FLOOR_Y - 40, 80, C.dcWarm, 0.16); softGlowOn(g, 250, 100, 110, C.dcWarm, 0.08);
+    kitFloorFade(g, 0, 480);
+    rect(L.near, 380, 246, 100, 24, C.gal0); rect(L.near, 380, 246, 100, 1, C.gal3);
+  },
+  light: { dark: 0.24, aura: 72, lights: (camX, t) => [[187 - camX, FLOOR_Y - 40, 90, 0.85 * flick(t, 6), 0.2], [250 - camX, 66, 130, 0.85, 0.3], [392 - camX, 76, 100, 0.8, 0.3]] },
+  live(camX, t) {
+    drawPatuAt(96 - camX, FLOOR_Y, t, 1);                                                                                                         // Pätu, in the middle of the floor, on an appointment
+    for (let i = 0; i < 6; i++) { const u = (t * 0.3 + i / 6) % 1; px(ctx, Math.round(180 - camX + (i % 3) * 8 + Math.sin(u * 6 + i) * 3), Math.round(FLOOR_Y - 86 - u * 30), ca(C.paper, 0.35 * (1 - u))); }   // steam off the baskets
+    if (G.flags.cooked6 && !G.flags.meal6) { const sx = Math.round(392 - camX); rect(ctx, sx - 10, FLOOR_Y - 34, 20, 4, C.banana); rect(ctx, sx - 10, FLOOR_Y - 34, 20, 1, C.bananaHi); rect(ctx, sx - 8, FLOOR_Y - 35, 2, 6, C.twine); rect(ctx, sx + 6, FLOOR_Y - 35, 2, 6, C.twine); }   // one for Pip, on the table
+  },
+  glow(camX, t) { softGlow(187 - camX, FLOOR_Y - 40, 30, C.dcWarm, 0.3 * flick(t, 6)); softGlow(250 - camX, 44, 40, C.dcWarm, 0.26); },
+  actors: [{ id: 'tirta', name: 'TIRTA', draw: drawTirta, x: 270 }],
+  props: [
+    { id: 'w6-tirta', x: 270, y: 106, when: () => !!G.done.ch6_tirta, again: () => !G.flags.cooked6 || (!!G.flags.meal6 && !G.done.ch6_farewell),
+      scene: () => (!G.flags.cooked6 ? 'ch6_cook' : G.flags.meal6 && !G.done.ch6_after_taste ? 'ch6_after_taste' : G.flags.meal6 && !G.done.ch6_farewell ? 'ch6_farewell' : null), text: D6.w6Tirta },
+    { id: 'w6-lemper', x: 392, y: 132, down: true, when: () => !!G.flags.cooked6 && !G.flags.meal6, scene: 'ch6_meal' },
+    { id: 'w6-leaves', x: 310, y: 126, text: D6.w6Leaves },
+    { id: 'w6-photo', x: 387, y: 50, text: D6.w6Photo },
+    { id: 'w6-calendar', x: 122, y: 50, text: D6.w6Calendar },
+    { id: 'w6-baskets', x: 187, y: 96, text: D6.w6Baskets },
+  ],
+  treats: [{ id: 'pisanggoreng', x: 440, y: FLOOR_Y - 36, name: 'Pisang goreng', note: D6.treatPisang, kind: 'bun', a: C.kCopperHi, b: C.banana }],
+  triggers: [{ scene: 'ch6_tirta', x0: 60, x1: 480 }],
+});
+scene('ch6_tirta', function* () {
+  yield S.say(['Tirta — late twenties, ponytail, apron streaked with chili oil, dish towel over one shoulder — is in mild theatrical distress.', 'TIRTA| "Why. Why today. There were a hundred today. A hundred. They were perfect this morning. I leave for one hour to get the chicken and they turn into — what is this — origami? Paper? Aduh."', 'She picks up a dried leaf, tries to bend it; it cracks. She drops it back on the pile.', 'Pätu trots into the warung and sits in the middle of the floor with the dignity of someone arriving for an appointment.']);
+  yield S.press('ArrowRight', D6.hintDoorway);
+  yield S.say(['Tirta blinks at the cat. Looks up. Pip is in the doorway with an armful of fresh, perfect banana leaves.', 'TIRTA| "Are those — wait — are you — are those leaves real? You’re a — okay. Okay! I have so many questions, but listen. Will you trade me those leaves for the best lemper you have ever eaten in your afterlife? Yes? Yes. Come in. Come in, come in, come in."']);
+});
+scene('ch6_cook', function* () {                           // the body, the heart, the dress: three questions, as the old game asked them
+  yield S.say(['TIRTA| "This is the body — glutinous rice, cooked with coconut milk and salt and pandan. Smell that. Bayi. The baby."', 'TIRTA| "And this is the heart — shredded chicken, cooked down with shallot, garlic, lemongrass, coriander, kemiri — candlenut — galangal, salt, sugar, tamarind, coconut milk."', 'TIRTA| "Like a love story — slow, slow, then suddenly tender."']);
+  let q = 'TIRTA| "Now — the dress. The leaf. You pass it over the flame. Quick — just enough to soften. How long?"';
+  for (;;) {
+    yield S.ask([q], ['A quick pass — two or three seconds. Just soften it, not cook it.', 'Hold it longer — you want it pliable, cook out any bitterness.']);
+    if (S.answer === 0) break;
+    yield S.say(['TIRTA| "Ah, no no — if you cook it, it tears. Quick pass. Two seconds. Try again."']);
+    q = 'TIRTA| "How long do you pass the leaf over the flame?"';
+  }
+  yield S.say(['TIRTA| "Yes! Quick, quick. You don’t want to cook it — just soften. Like warming hands."']);
+  yield* askUntil('TIRTA| "You lay rice flat on the leaf. How thick?"', ['Thin and even — leave room for the chicken in the middle.', 'Thick — more rice means more structure for folding.'], 'TIRTA| "No no — too thick and it doesn’t close. And where does the chicken go? Thin and even. Try."');
+  yield S.say(['TIRTA| "Good! Room in the middle. The chicken is the heart — you don’t want to bury it. Spread and leave center open."']);
+  yield* askUntil('TIRTA| "Chicken in the middle. Now you fold. Fold the leaf over — long sides first — then fold the ends. Like a little gift. Then tie. How do you tie?"', ['Fold long sides first, then tuck and tie the short ends.', 'Short ends first, then the long sides.'], 'TIRTA| "Ah — no, like this — long sides first — no like this — there, there. Long sides first, then tuck the ends. Try again."');
+  yield S.say(['TIRTA| "There! There — you’ve got it. See? You are a ghost natural. I have never said that sentence before."', 'She is laughing. Pip is holding a small wrapped lemper of his own.']);
+  G.flags.cooked6 = true;
+  setMusic('chefs');
+});
+scene('ch6_meal', function* () {
+  yield S.say(['TIRTA| "Eat. Tell me what you see."', 'She unwraps a steamed lemper and passes it to Pip.']);
+  vigTo((g, t) => dishView(g, t, foodLemper, true));
+  yield S.wait(0.9);
+  yield S.press('ArrowDown', D1.hintBite);
+  playEatSfx();
+  yield S.fade(1, 0.4);
+  cine(drawLemperFamilyCourtyardCinematic);
+  yield S.fade(0, 0.6);
+  yield S.say(['*A courtyard at night. Hanging lamps. A long table covered in banana leaves.', '*A family of eight — Tirta among them, much younger. An assembly line of love. Hundreds of lemper, going to an orphanage tomorrow.', 'GRANDMOTHER| Someone else’s child is also a child.']);
+  yield S.fade(1, 0.5);
+  vigHide();
+  G.flags.meal6 = true;
+  if (G.meals.indexOf(6) < 0) G.meals.push(6);
+  gainStrength(100);
+  yield S.fade(0, 0.6);
+});
+scene('ch6_after_taste', function* () {
+  yield S.say(['TIRTA| "You saw it?"', 'PIP| "Your grandmother. The courtyard. The boxes — they were going to an orphanage."', 'TIRTA| "Every two months, she did this. For years. I do it once a month. Smaller than her. But — someone’s child is hungry today."', 'She picks up another leaf.']);
+});
+scene('ch6_farewell', function* () {
+  yield S.say(['Tirta gives Pip a small bundle of unused banana leaves.', 'TIRTA| "In case you meet another chef. Pass it on."', 'TIRTA| "Come back if you find your way back, ya? I have other recipes. Many. Many. And I have so many more questions for you. But next time. Next time."']);
+  goRoom('ch6_kolonodale', 'warung');
+});
+
+/* ---- HENRIK'S KITCHEN: a photograph he was not meant to see ---- */
+const G6_TALK = [
+  ['HENRIK| "Henrietta liked banana. Strange thing. Norwegian woman, banana lover. She used to put it in things she shouldn’t. Pancakes. Yes, fine. But also fish stews. Once or twice. We had a —"', 'The kitchen radio crackles to life. The second cook calling for him, dinner prep starting up. Henrik exhales.', 'HENRIK| "Another day. Tell me about your port."', 'PIP| "Lemper. A young woman named Tirta. She talked the whole time and made a hundred of them."'],
+  ['HENRIK| "Good. Good."', 'Pip offers him the bundle of leftover banana leaves.', 'HENRIK| "Ah. Smart. These keep, you know. We will use them."', 'He tucks them away. He nods at Pip — good work — and turns to the radio.'],
+];
+room({
+  id: 'ch6_galley', ch: 6, w: 720, minX: 30, maxX: 690, entry: { left: 56, right: 664 },
+  music: 'chefs',
+  exits: {},
+  blocked: { left: () => D4.gateGalley, right: () => D4.gateGalley },
+  paint(L) { ROOMS.ch1_kitchen.paint(L); },
+  light: ROOMS.ch1_kitchen.light,
+  live(camX, t) { drawSmallPlate(Math.round(KIT.plate - camX), 144, false, t); drawJar(ctx, Math.round(326 - camX), 146, JARS.pocong, 1, t); },
+  glow(camX, t) { ROOMS.ch1_kitchen.glow(camX, t); softGlow(326 - camX, 138, 14, C.pocongGlow, 0.25 + 0.1 * Math.sin(t * 1.4)); },
+  actors: [{ id: 'henrik', name: 'HENRIK', draw: drawHenrik, x: 350, face: -1 }],
+  props: [
+    { id: 'g6-henrik', x: 350, y: 112, when: () => !!G.done.ch6_photo, again: () => true, scene: 'ch6_henrik_talk' },
+    { id: 'g6-jar', x: 322, y: 126, text: D6.g6Jar },
+    { id: 'g6-drawer', x: 420, y: 150, when: () => !!G.done.ch6_photo, text: D6.g6Drawer },
+    { id: 'g6-chalk', x: 585, y: 48, text: D6.g6Chalk },
+  ],
+  triggers: [{ scene: 'ch6_photo', x0: 0, x1: 720 }],
+});
+scene('ch6_photo', function* () {
+  yield S.wait(0.6);
+  yield S.say(['Henrik is alone at the prep counter, between dinner services. Hands flat on the wood. Looking at something in his hand.', 'As Pip enters, Henrik startles slightly. The thing in his hand falls — a small photograph — and slides face-down across the counter toward Pip.', 'Pip floats it back up to him. He looks at it on the way.']);
+  yield S.press('ArrowUp', D6.hintPhoto);
+  yield S.say(['A boy of eleven. Blond hair, blue eyes, fair skin, a slight gap between his front teeth, an open expression — caught laughing. Standing in a kitchen Pip does not recognize, holding a wooden spoon almost too big for him.', 'Pip hands it to Henrik. He does not ask.', 'Henrik takes it. He looks at it a moment longer. He puts it in a drawer.']);
+});
+scene('ch6_henrik_talk', function* () {
+  const n = G.flags.talk6 || 0;
+  yield S.say(G6_TALK[n]);
+  if (n < G6_TALK.length - 1) { G.flags.talk6 = n + 1; return; }
+  yield S.press('ArrowDown', D5.hintStayKitchen);
+  yield S.say(['At the porthole: the harbor lights of Kolonodale fading. The open sea ahead.']);
+  yield S.fade(1, 0.8);
+  endChapter();
+});
+
+chapter({ n: 6, num: 'VI', place: 'KOLONODALE', sub: 'what mercy costs', room: 'ch6_lower', entry: 'start', handoff: D6.handoff, dish: D6.dish, recipe: 'recipe-lemper', memory: D6.memory });
 /* @@CHAPTERS@@ — each chapter is added above this line */
 
 /* =====================================================================

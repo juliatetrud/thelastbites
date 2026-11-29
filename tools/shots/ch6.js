@@ -1,0 +1,11 @@
+const F6 = { float: 2, patu: true, meal: true, blade: true };
+place('ch6_lower', 'start', { done: { ch6_opening: true }, flags: F6, x: 330 }); snap('601-lower');
+place('ch6_grove', 'left', { done: { ch6_grove_in: true }, flags: F6, x: 60, ticks: 2 }); snap('602-grove-before');
+pip.x = 110; tick(4); runOn(8); tick(30); fightSet('p0_rest'); F.t = 5; tick(10); snap('603-pocong-tell');
+tick(10); snap('604-pocong-hop');
+F.phase = 3; fightSet('p0_rest'); F.t = 5; tick(40); snap('605-pocong-ring');
+place('ch6_kolonodale', 'left', { flags: Object.assign({ leaves: true }, F6), done: { 'fight-pocong': true, ch6_soothe: true }, x: 300 }); snap('606-town-a');
+place('ch6_kolonodale', 'warung', { flags: Object.assign({ leaves: true }, F6), done: { 'fight-pocong': true, ch6_soothe: true }, x: 760 }); snap('607-town-warung');
+place('ch6_warung', 'left', { flags: Object.assign({ leaves: true }, F6), done: { ch6_tirta: true }, x: 330 }); snap('608-warung');
+paint('609-dish-lemper', (g) => dishView(g, 2.0, foodLemper, true));
+place('ch6_galley', 'left', { flags: F6, done: { ch6_photo: true, ch1_meal: true }, x: 300 }); snap('610-galley-jar');

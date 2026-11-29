@@ -108,20 +108,20 @@ A scene with "no change" plays under whatever the room or an earlier scene set. 
 | `ch1_gp_call` | `ch1_gp` | no change | — | — |
 | `ch1_radio` | `ch1_gp` | no change | — | `S-collect` |
 | `ch1_radio_page` | `ch1_corridor` | no change | — | — |
-| `ch1_mirror` | `ch1_cabin` | no change | drawMirrorCinematic | — |
-| `ch1_mirror_after` | `ch1_cabin` | no change | drawMirrorCinematic | — |
-| `ch1_bed` | `ch1_cabin` | no change | drawBedRevealCinematic | — |
+| `ch1_mirror` | `ch1_cabin` | no change | — | — |
+| `ch1_mirror_after` | `ch1_cabin` | no change | — | — |
+| `ch1_bed` | `ch1_cabin` | no change | — | — |
 | `ch1_corr_nudge` | `ch1_corridor` | no change | — | — |
 | `ch1_sconce_pre` | `ch1_corridor` | no change | — | — |
-| `ch1_wire_shock` | `ch1_corridor` | no change | drawWireShockCinematic | — |
+| `ch1_wire_shock` | `ch1_corridor` | no change | — | — |
 | `ch1_janitor` | `ch1_corridor` | no change | — | — |
 | `ch1_stairs` | `ch1_corridor` | no change | — | — |
 | `ch1_spider_after` | `ch1_junction` | no change | — | — |
 | `ch1_plate` | `ch1_kitchen` | no change | — | — |
-| `ch1_meal` | `ch1_kitchen` | → chefs.mp3 (`M-ch1_meal`) | drawKitchenMeetingCinematic; drawHenrikSitsDownCinematic; dishView foodLefse; drawMemory6aScene drawMemoryMist; drawMemory6bScene drawMemoryMist; drawPostMemoryScene | `S-eat` |
+| `ch1_meal` | `ch1_kitchen` | → chefs.mp3 (`M-ch1_meal`) | dishView foodLefse; a picture | `S-clank`, `S-eat` |
 | `ch1_henrik` | `ch1_kitchen` | → silence (`M-ch1_henrik`) | — | — |
-| `ch1_farewell` | `ch1_deck` | no change | drawDockFarewellCinematic; drawNokkenGlimpse | — |
-| `ch1_offer` | `ch1_deck` | no change | drawHenriksOfferCinematic | — |
+| `ch1_farewell` | `ch1_deck` | no change | — | — |
+| `ch1_offer` | `ch1_deck` | no change | — | — |
 
 ### Chapter 2
 
@@ -418,7 +418,7 @@ All of these are made in the browser from tones and filtered noise. None is an a
 | `S-chime` | `sfxChime` | triangle tone, 1320 Hz, 0.3 s; triangle tone, 1760 Hz, 0.3 s, after 0.1 s | fight `haldjas` · `onTrick`; fight `haldjas` · `p0_rest` |
 | `S-chimes` | `sfxChimes` | three triangle notes going up, like bamboo knocking | fight `pocong` · `onTrick` |
 | `S-chitter` | `sfxChitter` | four quick clicks of high noise | fight `spider` · `tick`; fight `spider` · `intro_look` |
-| `S-clank` | `sfxClank` | square tone, 90 to 70 Hz, 0.1 s; noise around 500 Hz, 0.12 s | fight `spider` · `exit_scuttle`; room `ch2_lower`; `mlSlam()` |
+| `S-clank` | `sfxClank` | square tone, 90 to 70 Hz, 0.1 s; noise around 500 Hz, 0.12 s | fight `spider` · `exit_scuttle`; scene `ch1_meal`; room `ch2_lower`; `mlSlam()` |
 | `S-collect` | `playCollectSfx` | two rising sine notes (the old game's pick-up chime) | `collectTry()`; scene `ch1_radio` |
 | `S-creak` | `sfxCreak` | sawtooth tone, 180 to 120 Hz, 0.35 s; sawtooth tone, 130 to 190 Hz, 0.3 s, after 0.3 s | **nowhere: defined but never played** |
 | `S-cup` | `sfxCup` | sine tone, 300 to 260 Hz, 0.2 s | fight `kara` · `onTrick` |

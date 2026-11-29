@@ -2454,6 +2454,8 @@ Object.assign(C, {
   // Chapter 8, Greenpoint. Overcast, but a faded blue-violet rather than grey; brick at dusk; worn linoleum. The warm pool is the kitchen, then the veil
   gp0: '#14142a', gp1: '#1e1e3c', gp2: '#2c2a52', gp3: '#3e3a6a', gp4: '#585088', gpHi: '#8078b0',
   gpBrick: '#3a2a40', gpBrickHi: '#52405a', gpBrickDeep: '#281c30', lino: '#b8a868',
+  // Sprint 55, the close views: the boy Pip was (the gallery's own colours for him), and bed linen
+  boySkin: '#c8a070', boySkinSh: '#9a6840', boySkinHi: '#e0bc88', boyHair: '#4a3020', boyHairSh: '#2a1808', boyHairHi: '#6a4832', boyLip: '#7a3828',
   /* @@TOKENS@@ — chapter palettes are added above this line */
 });
 
@@ -3967,7 +3969,7 @@ function render(stamp) {
   drawDark(camX, t);
   if (ROOM.glow) ROOM.glow(camX, t);                       // flame, sparks, moonlight: over the dark
   drawMarks(camX, t);
-  drawPropGlow(camX, t);
+  if (VIEW.bars < 0.5) drawPropGlow(camX, t);              // the cold glow is a prompt; it stays out of a held close view
   drawActors(camX, t, true);
   fightDrawBack(camX, t);
   fightDrawBoss(camX, t);
@@ -6825,6 +6827,78 @@ function drawPipShadow(ctx, _CX, _FLOOR, _T, _SP) {
 
   ctx.restore();
 }
+/* ── art/galleries/character-gallery.html:523-593 ── */
+function drawHumanPip(ctx, cx, floor, t, speaking) {
+  const bob = Math.round(Math.sin(t * 1.8) * (speaking ? 1.5 : 1.0));
+  const by  = floor + bob;
+
+  // Warm amber floor pool (living character)
+  floorGlow(ctx, cx, floor, 14, '#c87830', 0.30);
+
+  // Shoes (near-black)
+  rect(ctx, cx-5, by-3, 4, 3, '#1a1428');
+  rect(ctx, cx+1, by-3, 4, 3, '#1a1428');
+
+  // Legs (dark trousers)
+  rect(ctx, cx-5, by-16, 4, 13, '#2a2030');
+  rect(ctx, cx+1, by-16, 4, 13, '#2a2030');
+
+  // Shirt body (dark, under apron)
+  rect(ctx, cx-6, by-34, 13, 18, '#2a2838');
+  // Arms
+  rect(ctx, cx-10, by-33, 4, 15, '#2a2838');
+  rect(ctx, cx+6,  by-33, 4, 15, '#2a2838');
+
+  // Apron overlay (cream — memory particular, absent from ghost form)
+  rect(ctx, cx-4, by-32, 9, 16, '#e8d8b0');   // apron body
+  rect(ctx, cx-4, by-32, 1, 16, '#c4b890');   // left edge shadow
+  rect(ctx, cx-3, by-34, 7,  2, '#e8d8b0');   // bib strap above apron join
+
+  // ── Head ──────────────────────────────────────────────────────
+  const ht = by - 44;  // hair crown y
+
+  // Skin base (drawn first; hair overlays upper portion)
+  rect(ctx, cx-4, ht,    8, 2, '#c8a070');    // head top
+  rect(ctx, cx-5, ht+2, 10, 3, '#c8a070');    // forehead
+  rect(ctx, cx-5, ht+5, 10, 3, '#c8a070');    // mid face
+  rect(ctx, cx-4, ht+8,  8, 2, '#c8a070');    // chin
+
+  // Skin contour — value-step shadow, NOT black outlines (doc-12 doctrine)
+  rect(ctx, cx-5, ht+3, 1, 7, '#9a6840');     // left face edge
+  rect(ctx, cx+4, ht+3, 1, 7, '#9a6840');     // right face edge
+  rect(ctx, cx-4, ht+5, 1, 2, '#e0bc88');     // lit cheek cluster (lamp side)
+
+  // Hair — brown, three value clusters (base, shadow, lit highlight)
+  rect(ctx, cx-4, ht,    8, 3, '#4a3020');    // crown (overlays head skin)
+  rect(ctx, cx-5, ht+2,  2, 2, '#4a3020');    // left side hair
+  rect(ctx, cx+3, ht+2,  2, 2, '#4a3020');    // right side hair
+  rect(ctx, cx-4, ht,    2, 2, '#2a1808');    // shadow side (away from lamp)
+  rect(ctx, cx+2, ht,    2, 1, '#6a4832');    // lit highlight top-right
+
+  // Eyebrows — dark brown, flat, low (calm child — doc-12)
+  rect(ctx, cx-4, ht+3, 3, 1, '#2a1808');     // left brow
+  rect(ctx, cx+1, ht+3, 3, 1, '#2a1808');     // right brow
+
+  // Eyes — sea-green iris LOCKED #4a8068 (warm particular; removed by mirror melt)
+  drawHumanEye(ctx, cx-4, ht+4, 3, 2, '#f0e8d8', '#4a8068');  // left
+  drawHumanEye(ctx, cx+1, ht+4, 3, 2, '#f0e8d8', '#4a8068');  // right
+  px(ctx, cx-4, ht+4, '#ffffff');   // left eye highlight (alive spark)
+  px(ctx, cx+1, ht+4, '#ffffff');   // right eye highlight
+
+  // Nose — 1 shadow pixel (value-step; no nose outline — doc-12)
+  px(ctx, cx, ht+6, '#9a6840');
+
+  // Blush — CONSTANT feature (#ff9888, shared with ghost form)
+  px(ctx, cx-3, ht+7, C.pipBlush);
+  px(ctx, cx+2, ht+7, C.pipBlush);
+
+  // Mouth — CONSTANT feature (dark muted red-brown; never pure black — doc-12)
+  if (!speaking) {
+    rect(ctx, cx-1, ht+8, 3, 1, '#7a3828');
+  } else {
+    drawMouth(ctx, cx, ht+8, t, speaking, true);
+  }
+}
 /* @@CHARACTERS@@ — each chapter adds the drawings it needs above this line */
 
 /* =====================================================================
@@ -7225,6 +7299,7 @@ room({
     softGlowOn(L.wall, 108, 150, 70, C.dcMoon, 0.06);
   },
   light: { dark: 0.36, aura: 72, lights: (camX) => [[108 - camX, 76, 90, 0.7, 0.3], [118 - camX, 170, 80, 0.4, 0.2], [472 - camX, 110, 40, 0.4, 0.2]] },
+  onEnter() { babciaCrying = true; },                      // the gallery's own crying Babcia: she is, in this room
   live(camX) { if (!G.flags.radio) { rect(ctx, 200 - camX, 150, 5, 7, C.shelfWood); px(ctx, 204 - camX, 149, C.brassBell); } },   // the hand radio, until it goes into Pip's pocket
   // the wall they share with Cabin 646 hums warm: a ghost can pass through
   glow(camX, t) { for (let y = 40; y < 168; y += 9) px(ctx, 470 - camX + Math.round(Math.sin(t * 2 + y) * 2), y, ca(C.dcWarm, 0.35 + 0.25 * Math.sin(t * 3 + y))); softGlow(472 - camX, 110, 34, C.dcWarm, 0.12); },
@@ -7247,7 +7322,11 @@ room({
 });
 scene('ch1_gp_first', function* () {                       // the playscript's five lines, in two breaths: he sees them, then he steps in and calls
   yield S.wait(0.6);
-  yield S.say(['Dziadek wipes a tear from his cheek as he gazes at the moon from the big windows.', 'Babcia is on the bed crying with her head in her hands.']);
+  yield S.view({ z: 2, x: 116, y: 128, bars: 16 }, 1.3);    // Sprint 55: first his grandfather, at the window
+  yield S.say(['Dziadek wipes a tear from his cheek as he gazes at the moon from the big windows.']);
+  yield S.view({ x: 318, y: 134 }, 1.8);                     // then along the wall to the bed
+  yield S.say(['Babcia is on the bed crying with her head in her hands.']);
+  yield S.view({ z: 1, bars: 0 }, 1.0);
 });
 scene('ch1_gp_call', function* () {
   yield S.say(['PIP| What’s wrong? Dziadek? Babcia? Can you hear me?', 'PIP| Hello?', 'Dziadek and Babcia only hear the hum of the ship.']);
@@ -7278,8 +7357,8 @@ room({
     kitWindow(L.wall, 150, 44, 84, 62, PAL.cabin);
     kitNightstand(L.wall, 332, FLOOR_Y);
     kitNightstand(L.wall, 280, FLOOR_Y);
-    kitMirror(L.wall, 280, FLOOR_Y - 23);
     kitBed(L.wall, 350, FLOOR_Y, 110, true);
+    rect(L.wall, 354, FLOOR_Y - 23, 30, 10, C.m3); rect(L.wall, 354, FLOOR_Y - 23, 30, 1, C.m4); rect(L.wall, 359, FLOOR_Y - 27, 14, 4, C.m3); rect(L.wall, 360, FLOOR_Y - 28, 12, 1, C.m4);   // the blanket is pulled right up over the pillow, and whoever is on it
     kitWardrobe(L.wall, 30, FLOOR_Y);
     kitShelf(L.wall, SHELF_646.x - 4, SHELF_646.y, 72);     // the shelf the jars will stand on
     kitShelf(L.wall, SHELF_646.x - 4, SHELF_646.y - 26, 72);
@@ -7297,11 +7376,14 @@ room({
     rect(L.near, 400, 248, 80, 22, C.dcDark); rect(L.near, 400, 248, 80, 1, C.m1); nearShape(L.near, 18, 'chair'); nearShape(L.near, 250, 'luggage');
   },
   light: { dark: 0.36, aura: 72, lights: (camX) => [[192 - camX, 76, 86, 0.7, 0.3], [200 - camX, 170, 80, 0.4, 0.2]] },
+  onEnter() { MIRROR.mode = 0; BED.k = 0; },
   live(camX, t) {                                          // the jars sealed so far, two shelves of them
     G.jars.forEach((id, i) => {
       const j = JARS[id];
       if (j) drawJar(ctx, SHELF_646.x + 6 + (i % 4) * 16 - camX, SHELF_646.y - (i > 3 ? 26 : 0), j, G.flags['free-' + id] ? 0 : 1, t);
     });
+    drawCabinMirror(280 - camX, FLOOR_Y - 23, t);
+    drawBedReveal(350 - camX, FLOOR_Y, t);
   },
   props: [
     { id: 'cabin-window', x: 192, y: 40, text: ['PIP| “It’s beautiful.”'] },
@@ -7315,27 +7397,94 @@ room({
   possess: [toy('door', 'cabin-wardrobe', 61, FLOOR_Y - 47, { w: 15, h: 76, reach: 26 }), toy('drawer', 'cabin-drawer', 332, FLOOR_Y - 15, { reach: 18 })],
   treats: [{ id: 'smorbukk', x: 332, y: FLOOR_Y - 27, name: 'Smørbukk', note: 'Smørbukk — on the nightstand in cabin 646.', kind: 'twist', a: C.dcWarm, b: C.paper }],
 });
+/* The mirror (Sprint 55, after sprint G3). It stands on the nightstand and teeters with the ship. What it shows is
+   drawn in the room, at the room's own scale, and the close camera goes to it: first the boy Pip expects (the
+   gallery's drawHumanPip), then the melt, column by column, onto the ghost he is (the canonical drawPip, never a
+   copy of it), and then it holds. Afterwards it is an ordinary mirror that shows a ghost when he stands near. */
+const MIRROR = { mode: 0, t0: 0 };                         // 0 an ordinary mirror · 1 the boy · 2 melting · 3 the ghost, held
+function drawCabinMirror(sx, top, t) {                     // sx: its middle on screen; top: the top of the nightstand
+  const tilt = Math.round(Math.sin(t * 1.15) * 1.2), gx = sx - 9, gy = top - 36, gw = 19, gh = 29;
+  rect(ctx, sx - 1, top - 5, 3, 5, C.kRail); rect(ctx, sx - 7, top - 1, 15, 2, C.kRail); rect(ctx, sx - 7, top - 1, 15, 1, C.brassBell);
+  ctx.save(); ctx.translate(tilt, 0);
+  rect(ctx, gx - 3, gy - 3, gw + 6, gh + 6, C.frameOuter); rect(ctx, gx - 2, gy - 2, gw + 4, gh + 4, C.frameGild); rect(ctx, gx - 2, gy - 2, gw + 4, 1, C.frameCorner); rect(ctx, gx - 2, gy - 2, 1, gh + 4, C.frameCorner);
+  for (const [cx, cy] of [[gx - 3, gy - 3], [gx + gw + 1, gy - 3], [gx - 3, gy + gh + 1], [gx + gw + 1, gy + gh + 1]]) { rect(ctx, cx, cy, 2, 2, C.brassBell); px(ctx, cx, cy, C.frameCorner); }
+  rect(ctx, gx, gy, gw, gh, C.m1); rect(ctx, gx, gy, gw, 1, C.m0);
+  rect(ctx, gx + 12, gy + 4, 5, 7, ca(C.dcMoon, 0.16)); rect(ctx, gx + 14, gy + 4, 1, 7, ca(C.m0, 0.5));                    // the window behind him, small in the glass
+  ctx.beginPath(); ctx.rect(gx, gy, gw, gh); ctx.clip();
+  const age = UI.clock - MIRROR.t0, near = G.flags.mirror && MIRROR.mode === 0 ? clamp(1 - (Math.abs(pip.x - 280) - 22) / 26, 0, 1) : 0;
+  const ghost = (a, blink) => { ctx.save(); ctx.globalAlpha *= a; ctx.translate(sx, gy + 44); drawPip(ctx, t, false, blink === undefined ? { floorGlow: false } : { floorGlow: false, blink }); ctx.restore(); };
+  const boy = (a, dy) => { ctx.save(); ctx.globalAlpha *= a; drawHumanPip(ctx, sx, gy + 51 + (dy || 0), t * 0.5, false); ctx.restore(); };
+  if (near > 0) ghost(near);
+  if (MIRROR.mode === 1) boy(clamp(age / 0.7, 0, 1));
+  else if (MIRROR.mode === 2) {                            // each column of the glass lets go at its own moment, and runs down
+    const m = clamp(age / MIRROR_MELT_T, 0, 1);
+    ghost(clamp(m * 2.2, 0, 1));
+    for (let i = 0; i < gw; i++) {
+      const d = ((i * 7919) % 13) / 13 * 0.4, e = easeIO(clamp((m - d) / 0.6, 0, 1)), front = Math.round(gy + e * (gh + 3));
+      if (front >= gy + gh) continue;
+      ctx.save(); ctx.beginPath(); ctx.rect(gx + i, front, 1, gy + gh - front); ctx.clip(); boy(1, Math.round(e * 5)); ctx.restore();
+      if (e > 0.02) { px(ctx, gx + i, front, ca(C.boySkinHi, 0.9)); if (i % 3 === 0 && front + 2 < gy + gh) px(ctx, gx + i, front + 2 + ((i * 5) % 3), ca(C.boySkin, 0.7)); }
+    }
+  } else if (MIRROR.mode === 3) {
+    const bl = (age > MIRROR_BLINK_1[0] + 0.4 && age < MIRROR_BLINK_1[1] + 0.4) || (age > 2.0 && age < 2.14);
+    ghost(1, bl);
+    const gl = (age - 1.1) / 0.9;                          // one slow glint across the glass
+    if (gl > 0 && gl < 1) for (let k = 0; k < gh; k++) { const x = gx - 6 + Math.round(easeIO(gl) * (gw + 12)) + Math.round(k * 0.3); px(ctx, x, gy + k, ca(C.paper, 0.22)); px(ctx, x + 1, gy + k, ca(C.paper, 0.1)); }
+  }
+  ctx.restore();
+  ctx.save(); ctx.translate(tilt, 0); rect(ctx, gx + 1, gy + 2, 1, 9, ca(C.dcGlass, 0.45)); px(ctx, gx + 3, gy + 2, ca(C.dcGlass, 0.5)); ctx.restore();
+}
 scene('ch1_mirror', function* () {
   yield S.say(['A small mirror teeters invitingly with the rock of the ship.']);
-  cine(drawMirrorCinematic, mirrorCinState);
-  yield S.wait(MIRROR_HOLD_T + MIRROR_MELT_T + MIRROR_BLINK_2[1] + 0.6);     // the whole melt and both blinks play before a word is said (#140)
+  yield S.walk(250, 50); pip.body.facing = 'right';
+  MIRROR.mode = 1; MIRROR.t0 = UI.clock;                   // the boy he expects to see
+  yield S.view({ z: 4, x: 273, y: 138, bars: 18 }, 1.6);   // a slow push in, until the glass is most of the picture
+  yield S.wait(MIRROR_HOLD_T);
+  MIRROR.mode = 2; MIRROR.t0 = UI.clock;
+  yield S.wait(MIRROR_MELT_T);
+  MIRROR.mode = 3; MIRROR.t0 = UI.clock;
+  yield S.tween(pip, 'x', 246, 0.5);                       // he leans back from it, a little
+  yield S.wait(2.9);                                       // held on the ghost: two blinks, one glint, nothing else
   yield S.say(['Pip sees himself in the mirror, then his ghost.', '*Why did my reflection change? What is going on?']);
-  vigHide();
   G.flags.mirror = true;
+  yield S.view({ z: 1, bars: 0 }, 1.0);
+  MIRROR.mode = 0;
 });
-scene('ch1_mirror_after', function* () {                   // an ordinary mirror now: it shows the ghost
-  cine(drawMirrorCinematic, mirrorCinState);
-  mirrorCinState.elapsed = MIRROR_HOLD_T + MIRROR_MELT_T + 2;
-  yield S.wait(2);
-  vigHide();
+scene('ch1_mirror_after', function* () {                   // an ordinary mirror now: it shows the ghost, and he looks
+  yield S.view({ z: 4, x: 273, y: 138, bars: 18 }, 0.9);
+  yield S.wait(1.6);
+  yield S.view({ z: 1, bars: 0 }, 0.7);
 });
+/* The bed (Sprint 55). The blanket is drawn back from the pillow, slowly, and there is a boy under it, asleep and
+   very still. BED.k is how far back it has come, 0 to 1. He is drawn in the room at the room's scale; the close
+   camera does the rest. */
+const BED = { k: 0 };
+function drawBedReveal(x, y, t) {                          // x: the bed's left edge on screen; y: the floor
+  if (BED.k <= 0) return;
+  const edge = x + 6 + Math.round(easeIO(BED.k) * 34);     // where the blanket's folded edge is now
+  rect(ctx, x + 4, y - 28, 38, 12, C.m2); rect(ctx, x + 4, y - 16, 38, 8, C.paper); rect(ctx, x + 4, y - 16, 38, 1, C.ringWhite);              // the wall behind, and the sheet
+  rect(ctx, x + 6, y - 22, 20, 7, C.ringWhite); rect(ctx, x + 6, y - 22, 20, 1, C.paper); rect(ctx, x + 6, y - 16, 20, 1, C.cloth);            // the pillow
+  rect(ctx, x + 9, y - 27, 4, 6, C.boyHair); rect(ctx, x + 9, y - 27, 4, 1, C.boyHairHi); rect(ctx, x + 10, y - 22, 3, 1, C.boyHairSh);         // his hair, on the pillow
+  rect(ctx, x + 13, y - 27, 8, 6, C.boySkin); rect(ctx, x + 13, y - 27, 8, 1, C.boySkinHi); rect(ctx, x + 13, y - 22, 8, 1, C.boySkinSh);       // his face, turned up
+  rect(ctx, x + 12, y - 26, 2, 3, C.boyHair); px(ctx, x + 21, y - 25, C.boySkin); px(ctx, x + 21, y - 24, C.boySkinSh);                        // fringe; the tip of his nose
+  rect(ctx, x + 16, y - 25, 3, 1, C.boyHairSh); px(ctx, x + 17, y - 24, C.pipBlush); px(ctx, x + 19, y - 23, C.boyLip);                        // a closed eye, a cheek, his mouth
+  rect(ctx, x + 22, y - 25, 4, 5, C.boySkinSh); rect(ctx, x + 26, y - 26, 18, 8, C.printSky); for (let i = 0; i < 18; i += 3) rect(ctx, x + 26 + i, y - 26, 1, 8, C.paper);   // his neck, and striped pyjamas
+  rect(ctx, x + 30, y - 21, 9, 3, C.boySkin); rect(ctx, x + 30, y - 21, 9, 1, C.boySkinHi);                                                    // one hand, on the sheet
+  rect(ctx, edge, y - 28, x + 46 - edge, 12, C.m3); rect(ctx, edge, y - 28, x + 46 - edge, 1, C.m4);                                           // the blanket, as far back as it has come
+  rect(ctx, edge - 2, y - 27, 3, 11, C.m4); rect(ctx, edge - 2, y - 27, 1, 11, C.mHi);                                                         // its folded edge
+  if (BED.k < 1) rect(ctx, edge, y - 32, Math.max(0, x + 22 - edge), 4, C.m3);                                                                 // the hump over his head, going
+}
 scene('ch1_bed', function* () {                            // the bed reveal: it cannot be skipped, and Pip learns to float
   yield S.say(['*I wonder what that lump is. Maybe I don’t want to know…']);
-  cine(drawBedRevealCinematic, bedRevealCinState);
-  yield S.wait(3.2);
+  yield S.walk(336, 50); pip.body.facing = 'right';
+  yield S.view({ z: 3, x: 384, y: 146, bars: 18 }, 1.2);
+  yield S.tween(BED, 'k', 1, 2.6);                         // the blanket comes back from the pillow
+  yield S.wait(0.9);
+  yield S.view({ z: 4, x: 372, y: 150 }, 1.0);             // nearer: the face on the pillow is his own
+  yield S.wait(1.5);
   yield S.say(['*I’m … I’m… I’m DEAD.']);
-  vigHide();
   G.flags.bed = true; G.flags.float = 1;
+  yield S.view({ z: 1, bars: 0 }, 0.45);
   yield S.rise(30, 46);                                    // the panic: up, a held breath, away left through the wall
   yield S.timed(1.0, (t) => { pip.float.altitude = 30 + Math.sin(t * 8) * 1.5; });
   pip.body.facing = 'left';
@@ -7352,6 +7501,8 @@ const VENT = { x: 1410, y: 150, w: 26, h: 28 };            // in the strip's own
 const CART = { x: 840, pushedAt: -9, darkAt: -9 };
 const FORE1 = { t0: -1, x: 880, dur: 2.8 };
 function corrSconce(t) { return Math.sin(t * 1.3) * Math.sin(t * 0.37 + 1) > 0.72 ? 0.1 : 0.55 + 0.3 * Math.sin(t * 13.7) * Math.sin(t * 3.1); }   // erratic: mostly lit, sometimes nearly out
+const LAMPS = { t0: -1, zap: -9 };                         // when the circuit was closed (this visit), and when the wire last flashed
+function lampOn(i) { return LAMPS.t0 < 0 ? 1 : clamp((UI.clock - LAMPS.t0 - 0.3 - i * 0.6) / 0.3, 0, 1); }   // lamp i down the corridor: dark, then on, each a beat after the last
 function corrSpark(t) { return Math.sin(t * 31) * Math.sin(t * 7.3) > 0.55; }
 /* ---- the dark corridor's painted layers, carried from the Sprint 53 proof slice (demos/proof-slice-v2.html) ---- */
 /* The deep layer: the junction's back wall, far pipes, a round hatch, and her great web. */
@@ -7676,16 +7827,16 @@ room({
     ch1CorridorFore(L.fore);
     ch1CorridorNear(L.near);
   },
-  onEnter() { if (!G.flags.janitor) CART.x = 840; TREATS.skillingsboller.y = G.flags.janitor ? FLOOR_Y - 5 : FLOOR_Y - 30; },
+  onEnter() { if (!G.flags.janitor) CART.x = 840; TREATS.skillingsboller.y = G.flags.janitor ? FLOOR_Y - 5 : FLOOR_Y - 30; LAMPS.t0 = -1; },
   light: {
-    dark: () => (G.flags.sconce ? 0.34 : 0.65), aura: 72,
+    dark: () => (G.flags.sconce ? 0.65 - 0.31 * lampOn(1.2) : 0.65), aura: 72,
     lights(camX, t) {
       const L = [], sf = corrSconce(t);
       L.push([240 - camX, 72, 26 + sf * 22, 0.1 + 0.7 * sf, 0.2]);
       for (const x of CORR_CANDLES) L.push([x - camX, 110, 27, 0.62 * flick(t, x), 0.15]);
       L.push([880 - camX, 150, 62, 0.8, 0.25]);
       for (const p of CORR_PORTHOLES) { L.push([p.x - camX, p.y, 15, 0.5, 0.3]); L.push([p.x - camX + 14, p.y + 46, 34, 0.32, 0.1]); }
-      if (G.flags.sconce) for (const x of CORR_LAMPS) L.push([x - camX, 76, 80, 0.72 * flick(t, x), 0.2]);
+      if (G.flags.sconce) CORR_LAMPS.forEach((x, i) => L.push([x - camX, 76, 80, 0.72 * flick(t, x) * lampOn(i), 0.2]));
       else if (corrSpark(t)) L.push([420 - camX, 166, 14, 0.5, 0.1]);
       if (FORE1.t0 >= 0 && UI.clock - FORE1.t0 < FORE1.dur) L.push([FORE1.x - camX + 18, 39, 18, 0.3, 0.1]);
       return L;
@@ -7700,7 +7851,12 @@ room({
     const sf = corrSconce(t);
     softGlow(240 - camX, 71, 34, C.dcWarm, 0.3 * sf);
     if (sf > 0.2) drawFlame(240 - camX, 72, sf);
-    if (G.flags.sconce) for (const x of CORR_LAMPS) { const f = flick(t, x); softGlow(x - camX, 71, 30, C.dcWarm, 0.26 * f); drawFlame(x - camX, 73, f); }
+    if (G.flags.sconce) CORR_LAMPS.forEach((x, i) => { const f = flick(t, x) * lampOn(i); if (f > 0.05) { softGlow(x - camX, 71, 30, C.dcWarm, 0.26 * f); drawFlame(x - camX, 73, f); } });
+    const zap = UI.clock - LAMPS.zap;                      // the wire, the instant Pip closes the circuit: a burst of sparks
+    if (zap >= 0 && zap < 1.3) {
+      softGlow(420 - camX, 168, 40, C.dcFlameTip, 0.5 * (1 - zap / 1.3) * (0.6 + 0.4 * Math.sin(t * 50)));
+      for (let i = 0; i < 16; i++) { const a = i * 0.39 + 0.2, d = 4 + ((zap * 60 + i * 7) % 26), col = i % 3 ? C.dcFlameTip : C.dcGlass; px(ctx, 420 - camX + Math.round(Math.cos(a) * d), 168 - Math.round(Math.abs(Math.sin(a)) * d * 0.9) + Math.round(zap * zap * 10), ca(col, 1 - zap / 1.3)); }
+    }
     for (const x of CORR_CANDLES) { const f = flick(t, x); softGlow(x - camX, 108, 22, C.dcWarm, 0.34 * f); drawFlame(x - camX, 110, f); }
     softGlow(880 - camX, 160, 60, C.dcWarm, 0.26 + 0.04 * Math.sin(t * 1.3));
     for (let k = 0; k < 3; k++) if ((t * 0.9 + k * 0.37) % 1 < 0.14) { const x = 408 - camX + k * 11, y = 177 + (k % 2); px(ctx, x, y, C.dcFlameTip); px(ctx, x - 1, y, C.dcGlass); px(ctx, x + 1, y, C.dcGlass); }
@@ -7768,15 +7924,19 @@ scene('ch1_corr_nudge', function* () {
 scene('ch1_sconce_pre', function* () {                     // the one hint for possession: the live wire glows cold
   yield S.say(['Sparks crawl along the fallen sconce’s loose wires.', '*Uh oh. Is that a live wire?', D1.possessHint]);
 });
-scene('ch1_wire_shock', function* () {                     // Pip, inside the sconce, closes the circuit
+scene('ch1_wire_shock', function* () {                     // Pip, inside the sconce, closes the circuit (Sprint 55: played in the corridor itself)
   possLeave(true);
-  cine(drawWireShockCinematic, wireShockCin);
-  yield S.wait(1.7);
-  yield S.say(['*Oh woah, I can float even higher now.']);
-  vigHide();
-  G.flags.sconce = true; G.flags.float = 2;
-  PROPS = PROPS.filter(p => p.id !== 'wire');
+  yield S.view({ z: 3, x: 420, y: 150, bars: 16 }, 0.35);
+  LAMPS.zap = UI.clock; shake(2, 0.3);
   yield S.wait(0.5);
+  G.flags.float = 2;
+  yield S.rise(58, 150);                                   // it throws him higher than he has ever been
+  yield S.view({ z: 2, x: 424, y: 118 }, 0.6);
+  yield S.say(['*Oh woah, I can float even higher now.']);
+  G.flags.sconce = true; LAMPS.t0 = UI.clock;
+  PROPS = PROPS.filter(p => p.id !== 'wire');
+  yield S.view({ z: 1, bars: 0 }, 1.4);                    // back, as the lamps come on down the corridor, one after another
+  yield S.wait(0.6);
   yield S.say(['The wires spark. The sconce buzzes. Then another. Then another.']);
 });
 scene('ch1_janitor', function* () {                        // he walks in, mutters, looks right past Pip, and takes the cart away
@@ -10063,17 +10223,21 @@ room({
     }
     for (let x = 0; x < L.near.canvas.width; x += 430) { rect(L.near, x, 244, 150, 26, C.gal0); rect(L.near, x, 244, 150, 1, C.gal3); rect(L.near, x + 30, 234, 26, 10, C.gal0); rect(L.near, x + 30, 234, 26, 1, C.gal3); }
   },
-  onEnter() { actor('henrik').hidden = !G.flags.meal || !!G.flags.glimpse; },
+  onEnter() { actor('henrik').hidden = !G.flags.meal || !!G.flags.glimpse; actor('henrikUp').hidden = true; MEAL.hover = 0; MEAL.pan = -1; MEAL.slide = G.flags.meal ? 1 : 0; },
   light: { dark: 0.3, aura: 72, lights: (camX, t) => [[KIT.plate - camX, 70, 150, 0.9, 0.3], [KIT.bamse - camX, 76, 120, 0.8, 0.3], [105 - camX, 160, 60, 0.6 * flick(t, 3), 0.2], [650 - camX, 90, 40, 0.3, 0.2]] },
   live(camX, t) {
-    drawSmallPlate(Math.round(KIT.plate - camX), 144, !G.flags.meal, t);
-    if (G.done.ch1_meal) { const px0 = Math.round(600 - camX); rect(ctx, px0 - 11, FLOOR_Y - 3, 22, 3, C.kCopper); rect(ctx, px0 - 11, FLOOR_Y - 3, 22, 1, C.kCopperHi); rect(ctx, px0 + 11, FLOOR_Y - 2, 11, 2, C.kCopperRim); }   // the pan he dropped
+    drawSmallPlate(Math.round(KIT.plate + MEAL.slide * 14 - camX), 144, !G.flags.meal, t);
+    drawMealBits(camX, t);
+    if (G.done.ch1_meal && MEAL.pan < 0) { const px0 = Math.round(600 - camX); rect(ctx, px0 - 11, FLOOR_Y - 3, 22, 3, C.kCopper); rect(ctx, px0 - 11, FLOOR_Y - 3, 22, 1, C.kCopperHi); rect(ctx, px0 + 11, FLOOR_Y - 2, 11, 2, C.kCopperRim); }   // the pan he dropped
   },
   glow(camX, t) {
     softGlow(KIT.plate - camX, 46, 44, C.dcWarm, 0.3); softGlow(KIT.bamse - camX, 52, 36, C.dcWarm, 0.24);
     softGlow(105 - camX, 162, 30, C.dcWarm, 0.22 * flick(t, 3));
+    const sh = UI.clock - MEAL.shimmer;                    // the kitchen shimmers: the first taste arriving
+    if (sh >= 0 && sh < 2) for (let y = 30; y < 176; y += 5) rect(ctx, Math.round(Math.sin(t * 8 + y * 0.31) * 5) - 6, y, W + 12, 2, ca(C.dcWarm, 0.07 * Math.sin(sh / 2 * Math.PI)));
   },
-  actors: [{ id: 'henrik', name: 'HENRIK', x: KIT.stool, hidden: true, draw: (g, cx, fl, t) => drawHenrikSitting(cx, fl, 'right', t * 1000) }],
+  actors: [{ id: 'henrik', name: 'HENRIK', x: KIT.stool, hidden: true, draw: (g, cx, fl, t) => drawHenrikSitting(cx, fl, 'right', t * 1000) },
+           { id: 'henrikUp', name: 'HENRIK', x: 624, face: -1, hidden: true, draw: drawHenrik }],   // on his feet, by the freezer, for the moment he sees the food in the air
   props: [
     { id: 'k-plate', x: KIT.plate, y: 132, down: true, when: () => !G.flags.meal && !!G.done.ch1_plate, scene: 'ch1_meal' },
     { id: 'k-henrik', x: KIT.stool, y: 116, when: () => !!G.flags.meal && !G.flags.glimpse, again: henrikHasMore, scene: 'ch1_henrik' },
@@ -10093,40 +10257,149 @@ scene('ch1_plate', function* () {
 });
 /* The meal. The playscript's three cinematics (kitchen-meeting, henrik-sits-down, first-taste) run in order and
    word for word; each run of four lines or fewer ends on something the player does: a bite, a turn of the head. */
+/* The meal (Sprint 55). It is played in the kitchen itself, with the close camera; the two memories are stages built
+   from the same painters as the rooms. Every line is the playscript's, in its order. What is new is only where the
+   camera stands and what the people do with their hands. */
+const MEAL = { hover: 0, slide: 0, pan: -1, shimmer: -9 };   // the morsel in the air (0 to 1) · the plate pushed across · when the pan was dropped · when the kitchen shimmered
+function drawMealBits(camX, t) {                           // called from the kitchen's live(): the morsel that will not come down, and the falling pan
+  const px0 = Math.round(KIT.plate + MEAL.slide * 14 - camX);
+  if (MEAL.hover > 0) {
+    const y = 139 - Math.round(MEAL.hover * 15 + Math.sin(t * 2.4) * 1.5);
+    rect(ctx, px0 + 3, y, 7, 3, C.bCream); rect(ctx, px0 + 3, y, 7, 1, C.ringWhite); rect(ctx, px0 + 5, y - 1, 4, 1, C.salmon); px(ctx, px0 + 6, y - 2, C.dill);
+    px(ctx, px0 + 2 + Math.round(Math.sin(t * 5) * 1), y + 4, ca(C.paper, 0.5));
+  }
+  if (MEAL.pan >= 0) {
+    const u = UI.clock - MEAL.pan, fall = Math.min(1, u / 0.32), b = u > 0.32 && u < 0.6 ? Math.round(Math.sin((u - 0.32) / 0.28 * Math.PI) * 5) : 0;
+    const x = Math.round(600 - camX), y = Math.round(138 + (FLOOR_Y - 3 - 138) * fall * fall) - b;
+    rect(ctx, x - 11, y, 22, 3, C.kCopper); rect(ctx, x - 11, y, 22, 1, C.kCopperHi); rect(ctx, x + 11, y + 1, 11, 2, C.kCopperRim);
+  }
+}
+/* The people in a memory are nobody the game has a portrait of: an old man and a boy, in the gallery's manner
+   (blocks of value, no outlines), and never a face in full. */
+function drawMemElder(g, cx, fl, t) {                      // white hair and beard, a striped jersey, sleeves pushed up; his hands work at the table in front of him
+  const y = fl + Math.round(Math.sin(t * 1.3) * 0.6), reach = Math.round(Math.sin(t * 3.1) * 3);
+  rect(g, cx - 6, y - 3, 5, 3, C.frameOuter); rect(g, cx + 1, y - 3, 5, 3, C.frameOuter);
+  rect(g, cx - 5, y - 21, 4, 18, C.bCoat); rect(g, cx + 1, y - 21, 4, 18, C.bCoat);
+  rect(g, cx - 7, y - 42, 14, 21, C.printSea); for (let i = 2; i < 21; i += 4) rect(g, cx - 7, y - 42 + i, 14, 1, C.printSky);
+  rect(g, cx - 4, y - 38, 9, 20, C.paper); rect(g, cx - 4, y - 38, 1, 20, C.cloth); rect(g, cx - 2, y - 42, 5, 4, C.paper);            // a long apron
+  rect(g, cx - 4, y - 53, 9, 11, C.boySkin); rect(g, cx - 4, y - 53, 1, 11, C.boySkinSh); rect(g, cx + 4, y - 50, 1, 5, C.boySkinHi);
+  rect(g, cx - 5, y - 55, 11, 3, C.paper); rect(g, cx - 5, y - 53, 2, 5, C.paper); rect(g, cx - 3, y - 46, 8, 5, C.ringWhite); rect(g, cx - 2, y - 41, 6, 1, C.cloth);
+  px(g, cx + 2, y - 49, C.boyHairSh); rect(g, cx + 5, y - 48, 1, 2, C.boySkinSh);                                                      // an eye, a nose, in profile
+  rect(g, cx + 5, y - 38, 7, 4, C.printSea); rect(g, cx + 11 + reach, y - 37, 4, 3, C.boySkin); rect(g, cx + 5, y - 33, 6, 3, C.printSea); rect(g, cx + 10 - reach, y - 32, 4, 3, C.boySkin);
+}
+function drawMemBoy(g, cx, fl, t, dark) {                   // a boy up on his toes to see: fair hair, a jersey too big for him. dark: in half-shadow, his face turned away
+  const y = fl - Math.round(Math.abs(Math.sin(t * 1.9)) * 1.5), skin = dark ? C.boySkinSh : C.boySkin, hair = dark ? C.boyHair : C.dcWax;
+  rect(g, cx - 4, y - 2, 4, 2, C.frameOuter); rect(g, cx + 1, y - 2, 4, 2, C.frameOuter);
+  rect(g, cx - 4, y - 13, 3, 11, C.bCoat); rect(g, cx + 1, y - 13, 3, 11, C.bCoat);
+  rect(g, cx - 6, y - 28, 12, 15, dark ? C.m3 : C.ringRed); rect(g, cx - 6, y - 28, 12, 1, dark ? C.m4 : C.salmonHi); rect(g, cx - 8, y - 27, 3, 10, dark ? C.m3 : C.ringRed); rect(g, cx - 6, y - 15, 12, 2, dark ? C.m2 : C.salmonDeep);
+  rect(g, cx - 4, y - 37, 8, 9, skin); rect(g, cx - 4, y - 38, 8, 4, hair); rect(g, cx + 2, y - 36, 3, 6, hair); rect(g, cx - 5, y - 35, 2, 3, hair);   // the back of his head, mostly
+  rect(g, cx - 5, y - 32, 1, 2, skin); if (!dark) px(g, cx - 5, y - 30, C.pipBlush);                                                                       // one cheek
+  rect(g, cx - 10, y - 25, 3, 3, skin);                                                                                                                 // a hand on the table's edge
+}
+stage({ id: 'mem1_cottage',                                // a cottage kitchen in Norway, long ago, in the sun: an old man cures salmon and a boy watches
+  paint(L) {
+    const g = L.wall, r = mulberry(1907);
+    rect(L.far, 0, 0, L.far.canvas.width, H, C.printSky); rect(L.far, 0, 70, L.far.canvas.width, 40, C.printSea);
+    for (let x = 0; x < L.far.canvas.width; x += 5) { const h = 18 + Math.round(Math.sin(x * 0.06) * 8 + Math.sin(x * 0.17) * 4); rect(L.far, x, 70 - h, 5, h, C.herbDark); if (x % 15 === 0) rect(L.far, x, 70 - h, 5, 2, C.paper); }
+    for (let i = 0; i < 24; i++) rect(L.far, (i * 61) % 480, 76 + (i * 7) % 30, 6, 1, C.paper);
+    kitInterior(g, 0, 480, PAL.galley, { seed: 5, cover: 'panel', floor: 'boards', wear: 0.04 });
+    kitWindow(g, 250, 40, 104, 70, PAL.galley); kitCurtains(g, 250, 40, 104, 70, C.ringRed, C.salmonDeep); kitPot(g, 302, 113, 'herb');
+    kitShelf(g, 60, 78, 96); kitJarRow(g, 64, 78, 7, r); kitBooks(g, 124, 78, 6, r); kitShelf(g, 60, 108, 96); kitJarRow(g, 68, 108, 10, r);
+    kitStove(g, 392, FLOOR_Y); kitHangingPots(g, 372, 462, 44);
+    for (let i = 0; i < 5; i++) { rect(g, 176 + i * 9, 50, 1, 6, C.twine); rect(g, 173 + i * 9, 56, 7, 12 + (i % 2) * 4, i % 2 ? C.salmonDeep : C.sack); }   // fish drying on a line
+    rect(g, 170, 50, 50, 1, C.twine);
+    kitTable(g, 300, FLOOR_Y, 92); kitRug(g, 220, 380, C.ringRed, C.salmonDeep, C.dcWax); kitChair(g, 236, FLOOR_Y, 1); kitBasket(g, 440, FLOOR_Y, C.sack);
+    rect(g, 276, FLOOR_Y - 33, 46, 3, C.shelfHi); rect(g, 280, FLOOR_Y - 36, 38, 3, C.salmon); rect(g, 280, FLOOR_Y - 36, 38, 1, C.salmonHi); for (let i = 0; i < 38; i += 5) px(g, 281 + i, FLOOR_Y - 35, C.salmonDeep);   // the side of salmon on its board
+    rect(g, 262, FLOOR_Y - 35, 8, 5, C.paper); rect(g, 262, FLOOR_Y - 35, 8, 1, C.ringWhite); rect(g, 326, FLOOR_Y - 36, 3, 6, C.dill); rect(g, 330, FLOOR_Y - 35, 2, 5, C.herb); rect(g, 334, FLOOR_Y - 34, 6, 4, C.tin);   // a bowl of salt, dill, a tin of sugar
+    softGlowOn(g, 300, 150, 150, C.dcWarm, 0.16); kitFloorFade(g, 0, 480);
+    nearShape(L.near, 30, 'chair'); nearShape(L.near, 400, 'pot');
+  },
+  light: { dark: 0.1, aura: 0, lights: () => [[302, 80, 170, 0.9, 0.3]] },
+  live(camX, t) { for (let i = 0; i < 5; i++) { const u = (t * 0.9 + i * 0.2) % 1; px(ctx, 290 + i * 4 + Math.round(Math.sin(t * 3.1) * 3), FLOOR_Y - 48 + Math.round(u * 12), ca(C.paper, 0.9 * (1 - u))); } },   // salt, falling from his hand
+  glow(camX, t) {                                          // the sun through the window, and the dust in it; then the mist every memory comes through
+    ctx.fillStyle = ca(C.dcFlameTip, 0.07); ctx.beginPath(); ctx.moveTo(254, 44); ctx.lineTo(352, 44); ctx.lineTo(420, FLOOR_Y + 30); ctx.lineTo(210, FLOOR_Y + 30); ctx.closePath(); ctx.fill();
+    for (let i = 0; i < 14; i++) { const v = (i * 0.21 + t * 0.03 * (1 + i % 3)) % 1; px(ctx, 260 + ((i * 37) % 90) + v * 40, 50 + v * 150, ca(C.dcFlameTip, 0.5 * Math.abs(Math.sin(t + i)))); }
+    const a = ctx.globalAlpha; ctx.globalAlpha = a * 0.28; drawMemoryMist(t * 1000); ctx.globalAlpha = a;
+  },
+  actors: [{ id: 'elder', draw: drawMemElder, x: 262 }, { id: 'boy', draw: (g, cx, fl, t) => drawMemBoy(g, cx, fl, t, false), x: 352, face: 1 }],
+});
+stage({ id: 'mem1_lefse',                                  // another kitchen, years on, at night: Henrik at the table, and a boy whose face we do not see
+  paint(L) {
+    const g = L.wall, r = mulberry(1994);
+    ch1NightFar(L.far, L.far.canvas.width, 120, 60);
+    kitInterior(g, 0, 480, PAL.galley, { seed: 9, cover: 'panel', floor: 'tiles', wear: 0.03 });
+    kitWindow(g, 78, 44, 72, 60, PAL.galley); kitCurtains(g, 78, 44, 72, 60, C.printSea, C.printSky);
+    kitCounter(g, 330, 480, FLOOR_Y); kitStove(g, 392, FLOOR_Y); kitShelf(g, 344, 84, 110); kitJarRow(g, 348, 84, 12, r); kitHangingPots(g, 340, 460, 46);
+    kitFrame(g, 190, 60, 26, 20, (gg, x, y, w, h) => { rect(gg, x, y, w, h, C.printSky); rect(gg, x, y + 12, w, h - 12, C.printSea); rect(gg, x + 9, y + 6, 8, 6, C.paper); });
+    kitPendantLamp(g, 270, 24);
+    kitTable(g, 270, FLOOR_Y, 110); kitStool(g, 322, FLOOR_Y); kitRug(g, 190, 350, C.printSea, C.printSky, C.paper);
+    for (const [x, w] of [[226, 22], [252, 20]]) { rect(g, x, FLOOR_Y - 32, w, 2, C.bCream); rect(g, x, FLOOR_Y - 32, w, 1, C.ringWhite); }       // lefse rounds, rolled out
+    rect(g, 300, FLOOR_Y - 36, 12, 6, C.sack); rect(g, 300, FLOOR_Y - 36, 12, 1, C.sackHi); for (let i = 0; i < 16; i++) px(g, 222 + Math.floor(r() * 90), FLOOR_Y - 31 + Math.floor(r() * 2), C.paper);   // a bag of flour, and flour everywhere
+    softGlowOn(g, 270, 130, 130, C.dcWarm, 0.14); kitFloorFade(g, 0, 480);
+    nearShape(L.near, 380, 'chair'); nearShape(L.near, 10, 'pot');
+  },
+  light: { dark: 0.34, aura: 0, lights: (camX, t) => [[270, 70, 150, 0.92, 0.3], [417, 160, 50, 0.5 * flick(t, 5), 0.2], [114, 76, 60, 0.4, 0.3]] },
+  live(camX, t) { const x = 268 + Math.round(Math.sin(t * 2.3) * 9); rect(ctx, x - 9, FLOOR_Y - 36, 18, 3, C.shelfHi); rect(ctx, x - 9, FLOOR_Y - 36, 18, 1, C.kCopperHi); rect(ctx, x - 12, FLOOR_Y - 35, 3, 1, C.shelfWood); rect(ctx, x + 9, FLOOR_Y - 35, 3, 1, C.shelfWood); },   // the rolling pin, going
+  glow(camX, t) { softGlow(270, 50, 40, C.dcWarm, 0.3); const a = ctx.globalAlpha; ctx.globalAlpha = a * 0.3; drawMemoryMist(t * 1000); ctx.globalAlpha = a; },
+  actors: [{ id: 'henrik', draw: drawHenrik, x: 236 }, { id: 'boy', draw: (g, cx, fl, t) => drawMemBoy(g, cx, fl, t, true), x: 306, face: 1 }],
+});
 scene('ch1_meal', function* () {
-  cine(drawKitchenMeetingCinematic, kitchenCin);
-  yield S.wait(0.5);
-  yield S.say(['He takes a bite.', 'The food hovers in the air.', 'Behind him, a sound. A pan drops. A man yelps.', 'HENRIK| ”AAAAAAAA—“']);
+  MEAL.hover = 0; MEAL.slide = 0; MEAL.pan = -1;
+  yield S.walk(KIT.plate + 26, 50); pip.body.facing = 'left';
+  yield S.view({ z: 2, x: KIT.plate + 8, y: 124, bars: 16 }, 0.9);                      // Pip and the plate
+  yield S.say(['He takes a bite.']);
+  yield S.tween(MEAL, 'hover', 1, 0.9);                                                   // and the food stays where he lifted it
+  yield S.say(['The food hovers in the air.']);
+  const up = actor('henrikUp'); up.hidden = false; up.x = 624; up.face = -1;
+  MEAL.pan = UI.clock; sfxClank(); shake(1, 0.2);   // AUDIO: S-clank
+  yield S.view({ x: 560, y: 122 }, 0.45);                                                 // the camera goes where the noise was
+  yield S.say(['Behind him, a sound. A pan drops. A man yelps.']);
+  yield S.view({ z: 3, x: 622, y: 136 }, 0.35);                                           // his face
+  yield S.timed(0.5, (t) => { up.x = 624 + Math.round(Math.sin(t * 46) * 1); });
+  yield S.say(['HENRIK| ”AAAAAAAA—“']);
+  up.x = 624;
+  yield S.view({ z: 2, x: KIT.plate + 30, y: 124 }, 0.8);
   yield S.press('ArrowRight', D1.hintTurn);
+  pip.body.facing = 'right';
   setMusic('chefs');   // AUDIO: M-ch1_meal
-  cine(drawHenrikSitsDownCinematic, henrikSitsDownCin);
-  yield S.wait(1.2);
+  yield S.wait(0.5);
+  yield S.move(up, KIT.stool + 2, 70);                                                    // he comes down the kitchen, slowly, and sits
+  up.hidden = true; actor('henrik').hidden = false;
+  pip.body.facing = 'left';
+  yield S.view({ x: KIT.plate - 8, y: 126 }, 0.7);                                        // the two of them, and the plate between
   yield S.say(['HENRIK| “…Så. Du er gutten fra hytte 646 — so. You are the boy from cabin 646.”', 'PIP| “…you can see me?”', 'HENRIK| “Yes. Don’t ask why. Not today.”', 'Henrik looks at the food, still hovering.']);
   yield S.press('ArrowDown', D1.hintSetDown);
-  yield S.say(['HENRIK| “Lefse. Gravlaks. The pickles too.”', 'He slides the plate toward Pip.', 'PIP| “…how can you see me, when no one else can?”', 'HENRIK| “Some questions wait. Eat first.”']);
+  yield S.tween(MEAL, 'hover', 0, 0.8);
+  yield S.say(['HENRIK| “Lefse. Gravlaks. The pickles too.”']);
+  yield S.tween(MEAL, 'slide', 1, 0.9);
+  yield S.say(['He slides the plate toward Pip.', 'PIP| “…how can you see me, when no one else can?”', 'HENRIK| “Some questions wait. Eat first.”']);
   vigTo((g, t) => dishView(g, t, foodLefse));
   yield S.wait(0.9);
   yield S.press('ArrowDown', D1.hintBite);
   playEatSfx();   // AUDIO: S-eat
-  vigTo((g, t, age) => { drawMemory6aScene(age); const a = g.globalAlpha; g.globalAlpha = a * 0.5; drawMemoryMist(t * 1000); g.globalAlpha = a; });
-  yield S.say(['The kitchen shimmers.', 'A young Norwegian boy in a cottage kitchen, watching an old man’s hands cure salmon. Sun through a window. The smell of dill. The man is his grandfather.', 'And Pip understands, for the first time, that food carries the story of the person who made it.']);
+  vigTo(() => {}, 0.5);
+  MEAL.shimmer = UI.clock;
+  yield S.say(['The kitchen shimmers.']);
+  yield S.fade(1, 0.35); vigHide(); viewTo({ z: 1, bars: 16 }, 0); cutTo('mem1_cottage'); yield S.fade(0, 0.6);
+  yield S.view({ z: 2, x: 300, y: 128 }, 2.4);                                            // a slow push in on the hands and the fish
+  yield S.say(['A young Norwegian boy in a cottage kitchen, watching an old man’s hands cure salmon. Sun through a window. The smell of dill. The man is his grandfather.', 'And Pip understands, for the first time, that food carries the story of the person who made it.']);
   yield S.press('ArrowDown', D1.hintBite);
   playEatSfx();   // AUDIO: S-eat
-  vigTo((g, t, age) => { drawMemory6bScene(age); const a = g.globalAlpha; g.globalAlpha = a * 0.5; drawMemoryMist(t * 1000); g.globalAlpha = a; });
-  yield S.say(['Pip takes a bite of the lefse.', 'A different kitchen now. Different time.', 'An older Henrik — recognizably grown — teaching a young boy to make the same lefse. The child’s face is turned away, in profile, in half-shadow. The child laughs at something off-screen.', 'That every meal is a love letter from someone, to someone.']);
+  yield S.say(['Pip takes a bite of the lefse.']);
+  yield S.fade(1, 0.35); viewTo({ z: 1, bars: 16 }, 0); cutTo('mem1_lefse'); yield S.fade(0, 0.6);
+  yield S.say(['A different kitchen now. Different time.']);
+  yield S.view({ z: 2, x: 268, y: 128 }, 2.2);
+  yield S.say(['An older Henrik — recognizably grown — teaching a young boy to make the same lefse. The child’s face is turned away, in profile, in half-shadow. The child laughs at something off-screen.', 'That every meal is a love letter from someone, to someone.']);
   yield S.press('ArrowDown', D1.hintBite);
   playEatSfx();   // AUDIO: S-eat
   yield S.say(['That if he can taste enough of them — really taste — he might learn the world.', 'Pip finishes the dish in record time.']);
-  vigTo((g, t, age) => drawPostMemoryScene(age));
-  yield S.wait(0.8);
+  yield S.fade(1, 0.5); cutBack(); viewTo({ z: 2, x: KIT.plate - 8, y: 126, bars: 16 }, 0);
+  G.flags.meal = true;                                                                    // the plate is empty now
+  yield S.fade(0, 0.7);
   yield S.say(['The memory fades. Pip is back in the kitchen.']);
-  yield S.fade(1, 0.4);
-  vigHide();
-  G.flags.meal = true;
   if (G.meals.indexOf(1) < 0) G.meals.push(1);
   gainStrength(100);
-  actor('henrik').hidden = false;
-  yield S.fade(0, 0.5);
+  yield S.view({ z: 1, bars: 0 }, 0.9);
 });
 scene('ch1_henrik', function* () {
   const n = G.flags.talk || 0;
@@ -10190,6 +10463,7 @@ room({
       if (a > 0) rect(ctx, Math.round(bx - camX), 42 + (i % 3) * 5, 5, 36 + (i % 2) * 14, ca(i % 3 ? C.aur0 : C.aur1, a));
     }
     softGlow(315 - camX, 176, 90, C.aur0, 0.05 + 0.02 * Math.sin(t * 0.8));
+    drawOfferBook(camX, t);                                // over Henrik, under Pip
   },
   actors: [{ id: 'henrik', name: 'HENRIK', draw: drawHenrik, x: 500, hidden: true }],
   props: [
@@ -10204,30 +10478,103 @@ room({
   treats: [{ id: 'kvikklunsj', x: 212, y: FLOOR_Y - 20, name: 'Kvikk Lunsj', note: 'Kvikk Lunsj — left by a stargazer.', kind: 'bar', a: C.ringRed, b: C.dcFlame }],
   triggers: [{ scene: 'ch1_farewell', x0: 596, x1: 720 }],
 });
+/* The farewell and the offer (Sprint 55). The quay is a stage, built from the room painters; Pip stays at the rail. */
+const QUAY = { box: true };
+stage({ id: 'ch1_quay', w: 480,                            // Bergen's wharf at first light, seen from the ship's side: the gangway's foot, the old gabled houses, wet stone
+  paint(L) {
+    const g = L.wall, r = mulberry(1070);
+    for (let y = 0; y < 120; y += 4) rect(L.far, 0, y, L.far.canvas.width, 4, y < 40 ? C.m1 : y < 80 ? C.m2 : C.m3);
+    for (let i = 0; i < 26; i++) rect(L.far, (i * 97) % 480, 84 + (i * 5) % 30, 14 + (i % 4) * 6, 1, ca(C.dcMoon, 0.25));
+    rect(L.far, 0, 112, L.far.canvas.width, 160, C.m2);
+    for (let i = 0; i < 9; i++) {                          // the wharf houses, gable end on, each a different faded colour
+      const x = 150 + i * 44, h = 62 + (i * 7) % 14, col = [C.gpBrick, C.sack, C.salmonDeep, C.cloth, C.twine][i % 5];
+      rect(L.deep, x, 150 - h, 40, h, col); for (let k = 1; k <= 20; k++) rect(L.deep, x + 20 - k, 150 - h - 21 + k, k * 2, 1, col); rect(L.deep, x + 19, 150 - h - 20, 2, 20, C.m4);
+      rect(L.deep, x, 150 - h, 40, 1, C.m4); rect(L.deep, x + 39, 150 - h, 1, h, C.m1);
+      for (let wy = 150 - h + 8; wy < 142; wy += 16) for (let wx = x + 6; wx < x + 34; wx += 12) { rect(L.deep, wx, wy, 6, 8, C.m0); if ((i + wx + wy) % 5 === 0) rect(L.deep, wx + 1, wy + 1, 4, 6, C.dcWarm); }
+      rect(L.deep, x + 14, 132, 10, 18, C.m0);
+    }
+    rect(L.deep, 0, 150, L.deep.canvas.width, 30, C.m3); rect(L.deep, 0, 150, L.deep.canvas.width, 1, C.mHi);
+    rect(g, 0, FLOOR_Y, 480, 90, C.m2); rect(g, 0, FLOOR_Y, 480, 1, C.mHi);                             // the quay's stone
+    for (let y = FLOOR_Y + 6; y < 270; y += 9) for (let x = (y % 18) * 2; x < 480; x += 22) rect(g, x, y, 14, 1, C.m1);
+    for (let i = 0; i < 40; i++) rect(g, Math.floor(r() * 480), FLOOR_Y + 3 + Math.floor(r() * 60), 6 + Math.floor(r() * 14), 1, ca(C.dcMoon, 0.12));   // wet
+    rect(g, 0, 0, 62, FLOOR_Y + 8, C.m0); rect(g, 62, 0, 2, FLOOR_Y + 8, C.m3); for (let y = 20; y < 170; y += 16) px(g, 58, y, C.dcRivet); kitPorthole(g, 30, 60, 8); kitPorthole(g, 30, 110, 8);   // the ship's side
+    for (let i = 0; i < 12; i++) { rect(g, 54 + i * 7, 100 + i * 7, 22, 2, C.m4); rect(g, 54 + i * 7, 102 + i * 7, 22, 4, C.m1); } rect(g, 60, 92, 2, 14, C.mHi); for (let i = 0; i < 80; i++) px(g, 62 + i, 92 + i, C.brassBell);   // the gangway down, and its rail
+    for (const x of [176, 300, 430]) { rect(g, x - 4, FLOOR_Y - 9, 8, 9, C.m0); rect(g, x - 5, FLOOR_Y - 11, 10, 3, C.m4); rect(g, x - 5, FLOOR_Y - 11, 10, 1, C.mHi); }          // bollards
+    rect(g, 388, FLOOR_Y - 70, 2, 70, C.m0); rect(g, 384, FLOOR_Y - 76, 10, 7, C.kRail); rect(g, 386, FLOOR_Y - 74, 6, 4, C.dcWarm);                                              // a lamp still lit
+    kitCrate(g, 236, FLOOR_Y, 28, 22); kitCrate(g, 262, FLOOR_Y, 20, 14); kitTrunk(g, 124, FLOOR_Y, 30, C.sack);
+    for (let i = 0; i < 3; i++) { rect(g, 440 + i * 3, FLOOR_Y - 30 + i * 4, 30 - i * 6, 2, C.rope); }
+    softGlowOn(g, 389, FLOOR_Y - 60, 60, C.dcWarm, 0.14); kitFloorFade(g, 0, 480);
+    nearShape(L.near, 300, 'post'); nearShape(L.near, 20, 'crate');
+  },
+  light: { dark: 0.32, aura: 0, lights: () => [[389, FLOOR_Y - 60, 80, 0.75, 0.25], [240, 60, 260, 0.4, 0.2]] },
+  glow(camX, t) { softGlow(389 - camX, FLOOR_Y - 72, 20, C.dcWarm, 0.4); },
+  actors: [
+    { id: 'dziadek', name: 'DZIADEK', x: 150, face: 1, draw: (g, cx, fl, t, sp) => { drawDziadek(g, cx, fl, t, sp); rect(g, cx + 4, fl - 34, 11, 8, C.shelfWood); rect(g, cx + 4, fl - 34, 11, 1, C.shelfHi); rect(g, cx + 4, fl - 27, 11, 1, C.shelfDark); px(g, cx + 9, fl - 31, C.brassBell); } },   // he carries the small wooden box
+    { id: 'babcia', name: 'BABCIA', x: 122, face: 1, draw: drawBabcia },
+  ],
+});
+stage({ id: 'ch1_water',                                   // the strip of black water between the hull and the quay, looked straight down into
+  paint(L) {
+    const g = L.wall;
+    rect(L.far, 0, 0, L.far.canvas.width, H, C.dcSea0);
+    rect(g, 0, 0, 480, H, C.dcSea0);
+    for (let i = 0; i < 90; i++) rect(g, (i * 53) % 480, 20 + (i * 37) % 240, 6 + (i % 5) * 4, 1, ca(C.dcSeaGlint, 0.10 + (i % 4) * 0.05));
+    rect(g, 0, 0, 480, 26, C.m0); rect(g, 0, 26, 480, 2, C.m3); for (let x = 12; x < 480; x += 24) px(g, x, 18, C.dcRivet);                               // the hull above
+    for (const x of [40, 150, 330, 440]) { rect(g, x, 200, 16, 70, C.m1); rect(g, x, 200, 16, 2, C.m3); rect(g, x + 2, 206, 2, 64, C.m2); }                // the quay's piles below
+    rect(g, 0, 244, 480, 26, C.m1); rect(g, 0, 244, 480, 1, C.m3);
+  },
+  light: { dark: 0.3, aura: 0, lights: () => [[240, 120, 150, 0.6, 0.2]] },
+  glow(camX, t) {                                          // something comes up to look, and goes down again
+    const u = UI.clock - NOKK.t0, a = u < 0 ? 0 : u < 0.9 ? u / 0.9 : u > 2.4 ? Math.max(0, 1 - (u - 2.4) / 0.6) : 1, y = 132 + Math.round((1 - easeIO(Math.min(1, u / 1.2))) * 22);
+    for (let k = 0; k < 3; k++) { const rr = 16 + k * 14 + ((t * 9) % 14); for (let i = 0; i < 40; i++) { const b = i / 40 * Math.PI * 2; px(ctx, 240 + Math.round(Math.cos(b) * rr * 1.7), y + 12 + Math.round(Math.sin(b) * rr * 0.4), ca(C.dcSeaGlint, 0.22 * a * (1 - k * 0.3))); } }
+    rect(ctx, 228, y - 6, 24, 16, ca(C.m0, 0.8 * a)); rect(ctx, 232, y - 10, 16, 5, ca(C.m0, 0.8 * a));                                                  // a dark crown of hair, or weed
+    for (let i = 0; i < 6; i++) rect(ctx, 226 + i * 5, y + 8, 2, 8 + (i % 3) * 3, ca(C.m0, 0.7 * a));
+    if (!(u > 1.5 && u < 1.62)) { rect(ctx, 233, y - 1, 4, 3, ca(C.echoAmber, a)); rect(ctx, 243, y - 1, 4, 3, ca(C.echoAmber, a)); px(ctx, 234, y, ca(C.dcFlameTip, a)); px(ctx, 244, y, ca(C.dcFlameTip, a)); }
+    softGlow(240, y, 26, C.echoAmber, 0.14 * a);
+  },
+});
+const NOKK = { t0: -9 };
 scene('ch1_farewell', function* () {                       // at the gangway: the grandparents go ashore; then three seconds of something in the water
   yield S.fade(1, 0.4);
-  vigShow(() => drawDockFarewellCinematic(UI.clock * 1000));
-  yield S.fade(0, 0.6);
-  yield S.wait(1.0);
-  yield S.say(['Babcia stops. She turns. She looks up toward the ship.', 'Babcia is going to leave him. Pip knows this.', 'He waves. He does not know if it is for her or for himself.']);
-  yield S.wait(0.6);
-  nokkenGlimpse.elapsed = 0;
-  vigTo(() => drawNokkenGlimpse(UI.clock * 1000), 0.5);
-  yield S.timed(3.3, (t) => { nokkenGlimpse.elapsed = Math.max(0, t - 0.3); });
-  yield S.fade(1, 0.4);
-  vigHide();
+  viewTo({ z: 1, bars: 16 }, 0); cutTo('ch1_quay');
+  const b = actor('babcia'), d = actor('dziadek');
+  yield S.fade(0, 0.7);
+  yield S.timed(3.4, (t, dt) => { d.x = Math.min(318, d.x + 28 * dt); b.x = Math.min(278, b.x + 28 * dt); });   // they walk away along the quay, not fast
+  b.face = -1;                                                                                                 // she stops, and turns
+  yield S.view({ z: 2, x: 268, y: 128 }, 1.3);
+  yield S.say(['Babcia stops. She turns. She looks up toward the ship.']);
+  yield S.view({ z: 3, x: 276, y: 138 }, 1.2);                                                                 // her face
+  yield S.say(['Babcia is going to leave him. Pip knows this.']);
+  yield S.fade(1, 0.35); cutBack(); viewTo({ z: 2, x: pip.x + 10, y: 136, bars: 16 }, 0); yield S.fade(0, 0.5);  // and Pip, at the rail
+  yield S.timed(1.5, (t) => { pip.float.altitude = Math.max(0, Math.sin(t * 8.4) * 4); });                      // he waves, the only way a ghost can
+  pip.float.altitude = 0;
+  yield S.say(['He waves. He does not know if it is for her or for himself.']);
+  yield S.wait(0.5);
+  yield S.fade(1, 0.35); viewTo({ z: 1, bars: 16 }, 0); cutTo('ch1_water'); NOKK.t0 = UI.clock + 0.5; yield S.fade(0, 0.5);
+  yield S.view({ z: 2, x: 240, y: 136 }, 2.6);
+  yield S.wait(0.5);
+  yield S.fade(1, 0.4); cutBack(); viewReset();
   G.flags.glimpse = true;
   actor('henrik').hidden = false;
   yield S.fade(0, 0.6);
 });
+const OFFER = { k: 0 };
+function drawOfferBook(camX, t) {                          // the notebook: in Henrik's hand, then held out, then Pip's
+  if (!G.flags.glimpse || G.done.ch1_offer) return;
+  const k = easeIO(OFFER.k), x = Math.round(494 - k * 15 - camX), y = FLOOR_Y - 20 - Math.round(k * 12);   // from his side to the air between them
+  rect(ctx, x - 4, y - 5, 8, 10, C.sack); rect(ctx, x - 4, y - 5, 8, 1, C.sackHi); rect(ctx, x - 4, y - 5, 1, 10, C.twine); rect(ctx, x + 2, y - 5, 1, 10, C.ringRed); rect(ctx, x - 2, y - 2, 3, 1, C.paper);
+  if (OFFER.k > 0) softGlow(x, y, 20, C.dcWarm, 0.3 * k);
+}
 scene('ch1_offer', function* () {                          // the notebook, and a candle for the corridors
-  yield S.fade(1, 0.4);
-  vigShow(() => drawHenriksOfferCinematic(UI.clock * 1000));
-  yield S.fade(0, 0.6);
-  yield S.wait(0.8);
-  yield S.say(['HENRIK| "This was meant for you. Or someone like you."', 'HENRIK| "Fill it. Eat what you can. Listen to what you taste."', 'HENRIK| "And come back, if you can. I’ll be in the kitchen."', 'And so the mission begins.']);
+  OFFER.k = 0;
+  yield S.walk(456, 50); pip.body.facing = 'right';
+  yield S.view({ z: 2, x: 480, y: 128, bars: 16 }, 1.0);
+  yield S.say(['HENRIK| "This was meant for you. Or someone like you."']);
+  yield S.tween(OFFER, 'k', 1, 1.4);                       // he holds it out, and it is taken
+  yield S.say(['HENRIK| "Fill it. Eat what you can. Listen to what you taste."', 'HENRIK| "And come back, if you can. I’ll be in the kitchen."']);
+  yield S.view({ z: 1, x: 315, y: 80, bars: 16 }, 2.2);    // back, and up to the lights over the water
+  yield S.say(['And so the mission begins.']);
   yield S.fade(1, 0.8);
-  vigHide();
   endChapter();
 });
 

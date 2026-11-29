@@ -39,11 +39,32 @@ win every fight. **Protect:** the spider's look, the foreshadow, the tells, all 
 | A2 | The hand radio goes into Pip's pocket, shows in the notebook, is used from the pocket at the cart | **Done** |
 | A3 | `design-docs/AUDIO-CUES.md` and `// AUDIO:` comments in the code | **Done** |
 | D9 | Open question in `RULINGS.md`: options for extra fight controls (log only) | **Done** (question 33; done early because it is small and stands alone) |
-| B4 | Chapter 1 rooms: denser art, at least 5 things to look at, at least 2 things to slip into outside the fight | **Done** (committed; RULINGS rows still to write, with B5 and B6) |
-| B5 | The mirror cinematic redone | Next |
-| B6 | The other Chapter 1 cinematics | — |
-| B7 | Before and after pictures and a contact sheet in `tools/shots/review-ch1/` | — |
-| C | The same pass for Chapters 2 to 8, one commit each, contact sheet in `tools/shots/review-chN/` | — |
+| B4 | Chapter 1 rooms: denser art, at least 5 things to look at, at least 2 things to slip into outside the fight | **Done** |
+| B5 | The mirror cinematic redone | **Done** |
+| B6 | The other Chapter 1 cinematics | **Done** |
+| B7 | Before and after pictures and a contact sheet in `tools/shots/review-ch1/` | **Done** |
+| C | The same pass for Chapters 2 to 8, one commit each, contact sheet in `tools/shots/review-chN/` | **Next: Chapter 2.** Done so far: none |
+
+### Part C: the pass for one chapter (do these in order, then commit)
+1. Write `tools/shots/review-chN.js` (copy `review-ch1.js`: every room with `view()`, every scene that holds a picture with
+   `storyboard()`), and render the **before** set from `3a124ec` (see below).
+2. Rooms: read each room; add dressing with the kit painters; bring things to look at to five or more (new lines in
+   `DRAFT_TEXT.chN`, tagged DRAFT, in the narrator's voice, saying nothing the picture shows and no new story fact); add two
+   toys or more with `toy()` (add a kind to `TOY` and `PROP_ART` when the room wants one that does not exist yet, and its word
+   to `DRAFT_TEXT.toys`). In a fight room the toys carry `when: () => !!G.done['fight-…']` if the fight starts on entry.
+3. Cinematics: restage each scene that used `cine(...)` or `vigShow/vigTo(old drawing)` in the room with `S.view`, or on a
+   `stage()` for a memory. Keep every old line, in order, and the same key prompts. `dishView` (the plate) stays as it is.
+4. Raise `WALK_DENSE` in `tools/walk-driver.js` to N. Run `python3 tools/audio-cues.py`, then `python3 tools/check.py`.
+5. Render the **after** set, run `tools/contact.py`, look at the sheet, fix what is wrong.
+6. Add the chapter's rows to `RULINGS.md` (new lines, toys, what was restaged), update this table, commit.
+
+### Part B: what was done in Chapter 1
+- Rooms: 15 new things to look at, 15 toys, new dressing in all seven rooms (RULINGS C1.27, C1.28).
+- Cinematics, all in the rooms now (RULINGS C1.29 to C1.33): `ch1_gp_first`, `ch1_mirror` (+ `ch1_mirror_after`), `ch1_bed`,
+  `ch1_wire_shock`, `ch1_meal` (stages `mem1_cottage`, `mem1_lefse`), `ch1_farewell` (stages `ch1_quay`, `ch1_water`),
+  `ch1_offer`. The gallery's `drawHumanPip` was carried in for the mirror. The old game's cinematic drawing functions are
+  no longer called (dead carried-over code; a later tidy can remove them).
+- Review: `tools/shots/review-ch1/contact-sheet.png` (129 pictures, 6.4 MB for the folder).
 
 ### Part B: how it is being done (read this before going on)
 - **Before pictures.** The game as it stood before the art pass is commit `3a124ec`. For a chapter's "before" set:

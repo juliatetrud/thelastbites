@@ -20,6 +20,9 @@ Nothing is installed and nothing outside the repo is needed.
 |---|---|
 | `shot.js`, `shot-lib.js` | A software canvas that renders the game to PNG files at 2×: `jsc tools/shot.js -- <an empty folder for the pictures> tools/shots/ch3.js`. For checking layout without a browser |
 | `shots/ch1.js` … `ch8.js`, `ch1-cinematics.js` | What to photograph in each chapter |
+| `shots/review-ch1.js` … | Sprint 55's before-and-after specs: `view()` for each room, `storyboard()` for each scene. The same file photographs the game before and after a pass: give `shot.js` a third argument naming an older copy of the game (`git show <commit>:game/index.html > old.html`) |
+| `contact.py` | Makes a review folder from two folders of pictures: `before-*.png`, `after-*.png` and one `contact-sheet.png`. `python3 tools/contact.py <before> <after> tools/shots/review-chN "CHAPTER N"` |
+| `shots/review-ch1/` … | The review folders themselves. Open `contact-sheet.png` |
 
 ## Carrying code in
 

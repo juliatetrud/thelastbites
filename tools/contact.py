@@ -3,12 +3,14 @@
 
     python3 tools/contact.py <before-dir> <after-dir> <out-dir> "Title"
 
-Copies every picture into <out-dir> as before-<name>.png and after-<name>.png (compressed), and writes
+Copies the pictures into <out-dir> as before-<name>.png and after-<name>.png (compressed, at the game's own
+480x270; at most twelve evenly spaced frames of any one scene), and writes
 <out-dir>/contact-sheet.png: for each room or scene, the BEFORE pictures in a row and the AFTER pictures in the row
 under it, at the game's own size (480x270), four across. Pictures are grouped by name without the trailing frame
 number ("mirror-03" belongs to "mirror"). Reads and writes plain 8-bit RGB PNG. No dependencies. Python 3."""
 import os, re, struct, sys, zlib
 
+MAXF = 12                                                  # at most this many frames of one scene, on each side
 FONT = {  # 5x7, one string per glyph, rows top to bottom, 5 bits each
  'A':'0111010001100011111110001100011000100000','B':'1111010001100011111010001100011111000000','C':'0111010001100001000010000100010111000000',
  'D':'1111010001100011000110001100011111000000','E':'1111110000100001111010000100001111100000','F':'1111110000100001111010000100001000000000',
@@ -66,12 +68,15 @@ def main(before, after, out, title):
         if re.match(r'(before|after)-.*\.png$|contact-sheet\.png$', f): os.remove(os.path.join(out, f))
     sets = {}
     for tag, d in (('before', before), ('after', after)):
+        groups = {}
         for f in sorted(os.listdir(d)):
-            if not f.endswith('.png'): continue
-            w, h, rows = read_png(os.path.join(d, f))
-            write_png(os.path.join(out, '%s-%s' % (tag, f)), w, h, rows)
-            name = f[:-4]; group = re.sub(r'-\d\d$', '', name)
-            sets.setdefault(group, {'before': [], 'after': []})[tag].append(half(w, h, rows))
+            if f.endswith('.png'): groups.setdefault(re.sub(r'-\d\d$', '', f[:-4]), []).append(f)
+        for group, files in groups.items():
+            if len(files) > MAXF: files = [files[round(i * (len(files) - 1) / (MAXF - 1))] for i in range(MAXF)]   # a long scene: twelve frames, evenly spaced
+            for f in files:
+                w, h, rows = half(*read_png(os.path.join(d, f)))                   # kept at the game's own size, 480x270: a third of the bytes
+                write_png(os.path.join(out, '%s-%s' % (tag, f)), w, h, rows)
+                sets.setdefault(group, {'before': [], 'after': []})[tag].append((w, h, rows))
     TW, TH, PER, GUT, PAD, BAR = 480, 270, 4, 96, 6, 24
     W = GUT + PER * (TW + PAD) + PAD
     def rows_for(n): return max(1, -(-n // PER))

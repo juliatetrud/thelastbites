@@ -25,6 +25,6 @@ place('ch1_gp', 'left', { ticks: 0, x: 60 }); storyboard('s1-grandparents', 'ch1
 place('ch1_cabin', 'left', { x: 262 }); storyboard('s2-mirror', 'ch1_mirror', 12);
 place('ch1_cabin', 'left', { x: 400, flags: { mirror: true } }); storyboard('s3-bed', 'ch1_bed', 8);
 place('ch1_corridor', 'left', { done: CD, flags: { bed: true, float: 1 }, x: 420 }); storyboard('s4-wire', 'ch1_wire_shock', 8);
-place('ch1_kitchen', 'left', { flags: { float: 2 }, done: { 'fight-spider': true, ch1_plate: true }, x: 330 }); storyboard('s5-meal', 'ch1_meal', 28);
+place('ch1_kitchen', 'left', { flags: { float: 2 }, done: { 'fight-spider': true, ch1_plate: true }, x: 330 }); storyboard('s5-meal', 'ch1_meal', 36);
 place('ch1_deck', 'left', { flags: { float: 2, meal: true, story: true }, x: 560 }); storyboard('s6-farewell', 'ch1_farewell', 12);
 place('ch1_deck', 'left', { flags: { float: 2, meal: true, story: true, glimpse: true }, done: { ch1_farewell: true }, x: 560 }); storyboard('s7-offer', 'ch1_offer', 8);

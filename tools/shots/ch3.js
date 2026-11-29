@@ -1,0 +1,14 @@
+const F3 = { float: 2, patu: true };
+place('ch3_lower', 'start', { done: { ch3_opening: true }, flags: F3, x: 420 }); snap('301-lower');
+place('ch3_dock', 'left', { done: { ch3_man: true }, flags: F3, x: 400 }); snap('302-dock');
+place('ch3_gate', 'left', { flags: Object.assign({ patuAway: true }, F3), ticks: 0 });
+pip.x = 80; tick(70); runOn(6); tick(20); snap('303-shuck-idle');
+fightSet('p0_idle'); F.t = 5; tick(10); snap('304-shuck-pounce-tell');
+tick(14); snap('305-shuck-leap');
+F.phase = 2; FIGHTS.shuck.phaseStart(2); F.v.n = 1; F.t = 5; tick(10); snap('306-shuck-charge-tell');
+place('ch3_bevois', 'left', { flags: Object.assign({ patuAway: true }, F3), done: { 'fight-shuck': true, ch3_shuck_after: true }, x: 300 }); snap('307-bevois-shop');
+place('ch3_bevois', 'house', { flags: Object.assign({ patuAway: true, wine: true }, F3), done: { 'fight-shuck': true, ch3_shuck_after: true }, x: 720 }); snap('308-bevois-house');
+place('ch3_kitchen', 'left', { flags: Object.assign({ wine: true, wine3: true }, F3), done: { ch3_sandy: true }, x: 250 }); snap('309-kitchen');
+place('ch3_kitchen', 'left', { flags: Object.assign({ wine: true, wine3: true, cooked3: true }, F3), done: { ch3_sandy: true, ch3_michel: true }, x: 470 }); snap('310-kitchen-dinner');
+paint('311-dish-curry', (g) => dishView(g, 2.0, foodCurry));
+paint('312-cine-curry', () => drawCurryTasteMemoryCinematic(2000));

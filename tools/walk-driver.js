@@ -208,7 +208,8 @@ function playThrough() {
     const fresh = sides.filter(s => WALK.edges[room.id + ':' + s] !== 'crossed' && !tries[room.id + s] && !(room.exits[s].gate && room.exits[s].gate()));
     const tr = (room.triggers || []).find(t => !tries['t' + room.id + t.x0] && (t.scene ? !G.done[t.scene] : t.fight ? !G.done['fight-' + t.fight] : false) && (!t.when || t.when()));
     if (!fresh.length && tr) { tries['t' + room.id + tr.x0] = true; walkTo((tr.x0 + tr.x1) / 2); tick(2); continue; }
-    if (!sides.length) throw new Error('Room ' + room.id + ' has nothing left to do and no way out (' + where() + ')');
+    if (!sides.length && progressSig() !== sig) continue;                                   // a closed room, but something just changed: look round again
+    if (!sides.length) throw new Error('Room ' + room.id + ' has nothing left to do and no way out (' + where() + '; flags ' + JSON.stringify(G.flags) + '; done ' + Object.keys(G.done).filter(k => k.indexOf('ch' + G.chapter) === 0) + ')');
     const shut = s => (room.exits[s].gate && room.exits[s].gate() ? 1 : 0);                 // an open way first, then the one tried least
     sides.sort((a, b) => (shut(a) - shut(b)) || ((tries[room.id + a] || 0) - (tries[room.id + b] || 0)));
     const side = fresh.length ? fresh[0] : sides[0];

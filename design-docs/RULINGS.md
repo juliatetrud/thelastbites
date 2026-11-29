@@ -7,7 +7,7 @@ moving, is tagged `DRAFT` in `game/index.html`, and stays a draft until Julia ru
 Every DRAFT line of text in the game lives in one table, `DRAFT_TEXT`, near the top of the script, keyed by
 the ids used below, so a ruling is a one-line edit.
 
-Sprint 54 (issue #148). Last updated: stage 3 (Chapter 2), 2026-11-28.
+Sprint 54 (issue #148). Last updated: stage 4 (Chapter 3), 2026-11-28.
 
 ## A. Whole game
 
@@ -124,4 +124,26 @@ New text is in `DRAFT_TEXT.ch2`. Lines from the old game's Chapter 2 are kept wo
 | C2.14 | Things to look at | Lower deck: `ldMice`, `ldPlate`, `ldPorthole`. Village: `ksSign`, `ksBoulder`, `ksBoat`, `ksNets`, `ksPatu`. Yard: `ydStone`, `ydStoneAfter`, `ydWood`, `ydGeraniums`. Cottage: `ctLeida`, `ctChair`, `ctWindow`, `ctPhoto` | Three or more per room |
 | C2.15 | Notebook and hint | `dish` "Kodused kotletid"; `memory` "A winter schoolyard. A girl with a tin pail gives a thin boy one of her two meatballs."; `hintGo` "← go with her" | |
 | C2.16 | The meal | Kotletid on a wooden plate with potatoes, sour cream and pickle. The old lunchbox-memory cinematic is carried over unchanged, with its six lines split by one more bite | "Wooden plate. Sour cream. Potatoes." |
+
+### C3. Chapter 3, Southampton (stage 4)
+
+New text is in `DRAFT_TEXT.ch3`. Old Chapter 3 lines are kept word for word wherever their scene survives.
+
+| # | What | Built as (DRAFT) | Why it needed a ruling |
+|---|---|---|---|
+| C3.1 | **The dedication. Please check this one.** | The chapter closes on: "In memory of Sandy Dundee and his wife Caitlin and children Robert, Archie, Max, Gus, and Bibi." The old game's line said "Sandy Duncan" | The spec says "Sandy Dundee everywhere" and the plan lists this very line as the slip. But it is a dedication to real people, so I want your eyes on the name before it ships. It is one string: search for "In memory of" |
+| C3.2 | The Black Shuck's trick | He is playing, and plays hard. Pip gives him something better to chase; one thing glows cold in each phase. Phase 1: the buoy on the crane's cable (float up, slip in, swing) and he leaps and hangs off it. Phase 2: a barrel (roll) and he runs it down. Phase 3: a stick of driftwood (throw) and he catches it out of the air. Three each. It counts only while he is watching, and the thing hums when he is. Gentle mode plays 1 and 2 | The addendum: "a thrown or swinging object he chases" |
+| C3.3 | His moves | The pounce: he bows, a shadow marks where he will land (in the air too, if Pip is floating): be somewhere else. The charge, from phase 2: he paws the ground twice and a dotted line runs along it: float over him. Both are aimed at wherever Pip is, including inside a thing | Tells of 0.6 s, seen and heard |
+| C3.4 | The old feeding game is gone | Not used: "You feed an omen-dog to pass him. The dock is covered in scraps.", the line of key instructions, and "The Shuck catches the third piece of meat and chews, slowly, with enormous dignity." In its place, `shuckAfter`: "The Shuck stands a moment longer, with enormous dignity, as if none of that had been his idea." The other two lines of that moment are kept | Pip no longer throws meat; he possesses things |
+| C3.5 | He is shown before the fight | On the lower deck, something very large pads past the open gangway door. No sound, no words | "Show each creature once" |
+| C3.6 | Where things are | Lower deck → the docks (the man from the sea) → Dock Gate 4 (the Shuck) → Bevois Valley (Edie's wine shop, the newsstand, the Dundees' door) → the kitchen. Edie was on the dock in the old game | One street for everything after the gate |
+| C3.7 | Pätu | She runs ahead after the man from the sea, as the old lines say. She watches the fight from the gatepost, waits on the Dundees' step, and after dinner sits patting the matches on the newsstand. Pip cannot go back to the ship without them (`gateMatches`) | The matches are needed in Chapter 4 |
+| C3.8 | How the chapter ends | After Sandy's farewell Pip is back on the street; he takes the matches and walks left toward the ship; the dedication shows; Chapter 4's card follows | Not used: "Walk left to return to the docks." and "Pip already has the matches." |
+| C3.9 | The kitchen's long scenes, in runs of four or fewer | Keys the game asks for: **↓ hand him the bottle**, **↓ stir** (twice), **→ come to the table**, **↓ take a bite** (twice). The four cooking questions are the old ones, with the old wrong answers | Hints: `hintGive`, `hintStir`, `hintTable` |
+| C3.10 | Henrik's hand-off | "Southampton. Rain, cranes, and a street called Bevois Valley." / "There is a Scotsman there who cooks for his family every Tuesday. He has been dead a while. Nobody has told the curry." / "Two tastes of eight. And mind the dog. They say it is all teeth and no harm. They say." | New |
+| C3.11 | Treats (three, all new) | Jelly babies (on the luggage trolley) · a stick of rock (on the dock crates) · flapjack (on a doorstep) | Ordinary British sweets, not brands |
+| C3.12 | Gate lines | `gateShuck`, `gateMatches`, `gateNoWine` "Every window is lit. It feels rude to turn up with nothing.", `gateDoorAfter` "They have their evening. I’ve had mine.", `gateKitchen3` | |
+| C3.13 | Things to look at | Lower deck: `l3Fish`, `l3Board`, `l3Painting`, `l3Porthole`. Docks: `dkBollard`, `dkCrates`, `dkBoard`, `dkLamp`. Gate: `gtPoster`, `gtLamp`, `gtArch`, `gtArchAfter`. Street: `bvEdie`, `bvNews`, `bvPostbox`. Kitchen: `k3Photo`, `k3Fish`, `k3Chair`, `k3Window` | Three or more per room |
+| C3.14 | Notebook | `dish` "Sandy’s red curry"; `memory` "The kitchen through Sandy’s eyes: an earlier dinner, the family already gathered, and him the one who feeds them." | |
+| C3.15 | Who sees Pip | Sandy and Edie are ghosts themselves, so "Oh hello, mate. You’re new." already does the job of the half-line. The living family never see him | "Each cook gets half a line when first noticing Pip" |
 

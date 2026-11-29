@@ -11,13 +11,22 @@ addendum at its end), not from memory. Update this file after every stage.
 | 1 | Engine, title screen, credits shell | **Done** 2026-11-28 |
 | 2 | Chapter 1, Bergen / the ship | **Done** 2026-11-28 |
 | 3 | Chapter 2, Käsmu | **Done** 2026-11-28 |
-| 4 | Chapter 3, Southampton | Next |
-| 5 | Chapter 4, Istanbul, and the chant | — |
+| 4 | Chapter 3, Southampton | **Done** 2026-11-28 |
+| 5 | Chapter 4, Istanbul, and the chant | Next |
 | 6 | Chapter 5, Saldanha Bay | — |
 | 7 | Chapter 6, Kolonodale | — |
 | 8 | Chapter 7, Alter do Chão | — |
 | 9 | Chapter 8, Greenpoint | — |
 | 10 | Whole-game pass | — |
+
+## Stage 4: what was done
+- Chapter 3: rooms `ch3_lower`, `ch3_dock`, `ch3_gate` (the fight), `ch3_bevois`, `ch3_kitchen`; fight `shuck`; 3 treats. Rulings: C3
+  (C3.1, the dedication's name, needs Julia's eyes).
+- New for later chapters: `outBrickRow`, `rainOver(camX, t)`, palette `PAL.dock`, `askUntil(line, options, wrong)` (a cook's question
+  that is asked again on a wrong answer; use with `yield*`). A room's `noPatu` may be a function. `G.flags.matches` is set here and is
+  needed by Chapter 4's candle.
+- A pattern that works for fights: one prop unlocked per phase (`phaseStart` sets `locked`), each prop's `onTrick` does the marking,
+  `cheat()` calls that same `onTrick`, live states are named `p0_…` so the marks show and the walk can win.
 
 ## Stage 3: what was done
 - Chapter 2: rooms `ch2_lower`, `ch2_kasmu`, `ch2_yard` (the fight), `ch2_cottage`; fight `haldjas`; 3 treats. Rulings: C2.

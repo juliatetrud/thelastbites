@@ -922,6 +922,42 @@ const DRAFT_TEXT = {
     /* DRAFT */ treatPiparkook: 'Piparkook — a gingerbread star, on the upturned boat in Käsmu.',
     /* DRAFT */ treatKringel:   'Kringel — a slice of braided cardamom bread, from the shelf in Leida’s cottage.',
   },
+  ch3: {
+    /* DRAFT */ handoff:        ['HENRIK| “Southampton. Rain, cranes, and a street called Bevois Valley.”', 'HENRIK| “There is a Scotsman there who cooks for his family every Tuesday. He has been dead a while. Nobody has told the curry.”', 'HENRIK| “Two tastes of eight. And mind the dog. They say it is all teeth and no harm. They say.”'],
+    /* DRAFT */ dish:           'Sandy’s red curry',
+    /* DRAFT */ memory:         'The kitchen through Sandy’s eyes: an earlier dinner, the family already gathered, and him the one who feeds them.',
+    /* DRAFT */ hintGive:       '↓ hand him the bottle',
+    /* DRAFT */ hintStir:       '↓ stir',
+    /* DRAFT */ hintTable:      '→ come to the table',
+    /* DRAFT */ gateShuck:      '*He is sitting right in the gateway. I don’t think he is going to move for free.',
+    /* DRAFT */ gateMatches:    '*Pätu won’t come. She keeps patting at something on the newsstand.',
+    /* DRAFT */ gateNoWine:     '*Every window is lit. It feels rude to turn up with nothing.',
+    /* DRAFT */ gateDoorAfter:  '*They have their evening. I’ve had mine.',
+    /* DRAFT */ gateKitchen3:   '*Not yet. I only just got here.',
+    /* DRAFT */ shuckAfter:     'The Shuck stands a moment longer, with enormous dignity, as if none of that had been his idea.',
+    /* DRAFT */ l3Fish:         ['A haddock made of lamplight swims past at shoulder height, entirely unbothered.', '*Sorry about the chips.'],
+    /* DRAFT */ l3Board:        ['Today’s menu, pinned to the board: “Tuesday. Fish and chips. Mushy peas.” Someone has drawn a small sad fish beside it.'],
+    /* DRAFT */ l3Painting:     ['A painting of a plaice, looking as surprised as plaice always do.'],
+    /* DRAFT */ l3Porthole:     ['Cranes, a hundred of them, each with one red light on top like a birthday candle.'],
+    /* DRAFT */ dkBollard:      ['An iron bollard, worn smooth by a century of rope.'],
+    /* DRAFT */ dkCrates:       ['Crates marked SOUTHAMPTON — THIS WAY UP. They are not this way up.'],
+    /* DRAFT */ dkBoard:        ['The dock board: “ARRIVALS. DEPARTURES.” Under Departures, in chalk, somebody has written: “Eventually.”'],
+    /* DRAFT */ dkLamp:         ['A dock lamp with sea-green glass. It makes the rain look as if it is falling upward.'],
+    /* DRAFT */ gtPoster:       ['A poster, gone soft in the rain: “LOST DOG. Very large. Answers to nothing. Do not attempt to return.”'],
+    /* DRAFT */ gtLamp:         ['The lamp buzzes. Somewhere beyond its light, something breathes out, slowly.'],
+    /* DRAFT */ gtArch:         ['Iron letters over the gate: DOCK GATE 4. The gate is shut.'],
+    /* DRAFT */ gtArchAfter:    ['DOCK GATE 4. The gate stands open, and there are paw prints in the puddle the size of dinner plates.'],
+    /* DRAFT */ bvEdie:         ['Edie polishes a glass that is already clean, and watches the street as if it owes her money.'],
+    /* DRAFT */ bvNews:         ['The newsstand is shut. The headlines are about the weather, the football, and a very large dog.'],
+    /* DRAFT */ bvPostbox:      ['A pillar box. Pip posts his hand through the slot, just to see. Nothing happens. He is a little disappointed.'],
+    /* DRAFT */ k3Photo:        ['A photograph: seven people on top of a mountain, all squinting, none of them dressed for it.'],
+    /* DRAFT */ k3Fish:         ['A painting of a fish. The little brass plate under it says: “THE ONE ROBERT SAYS HE CAUGHT.”'],
+    /* DRAFT */ k3Chair:        ['The chair at the head of the table. Nobody living sits in it, and nobody ever moves it.'],
+    /* DRAFT */ k3Window:       ['Rain on the glass. The kitchen is so bright the street cannot be seen at all.'],
+    /* DRAFT */ treatJelly:     'Jelly babies — a paper cone of them, left on the luggage trolley.',
+    /* DRAFT */ treatRock:      'A stick of rock — pink, with SOUTHAMPTON written all the way through it.',
+    /* DRAFT */ treatFlapjack:  'Flapjack — oats and syrup in waxed paper, on a doorstep in Bevois Valley.',
+  },
   /* @@DRAFT-TEXT@@ — chapter text is added above this line, one block per chapter */
 };
 
@@ -2119,6 +2155,11 @@ Object.assign(C, {
   haldGold: '#ffe088', haldHot: '#ff9a3c',
   // on the plate: cutlets browned in butter, boiled potatoes
   kotlet: '#8a5030', kotletHi: '#b87040', kotletDeep: '#5a3018', potato: '#d8c078', potatoHi: '#ecd898', potatoDeep: '#a89050',
+  // Chapter 3, Southampton. Slate blue in the rain, with one accent: sea-foam green. Brick, kept cool and dark
+  sl0: '#0c1218', sl1: '#141e28', sl2: '#1e2c3a', sl3: '#2c4050', sl4: '#42586a', slHi: '#6a8496',
+  foam: '#7fd8c0', foamDeep: '#2e7a6c', brick: '#3e2a30', brickHi: '#5a3e44', brickDeep: '#2a1c22',
+  // in the bowl: red curry, rice, tofu, lime
+  curryRed: '#c84a28', curryHi: '#e8783c', curryDeep: '#8a2c18', rice: '#f0ead8', riceShade: '#c8c0a8', tofu: '#e8d8a8', lime: '#9ac83c',
   /* @@TOKENS@@ — chapter palettes are added above this line */
 });
 
@@ -2492,7 +2533,7 @@ function collectTry() {
 /* ---- Pätu: from the end of Chapter 2 she walks with Pip wherever he goes. A room may say noPatu. ---- */
 const PATU = { x: 0, face: 1, on: false };
 function patuTick(dt) {
-  PATU.on = !!G.flags.patu && !F.on && !ROOM.noPatu;
+  PATU.on = !!G.flags.patu && !F.on && !(typeof ROOM.noPatu === 'function' ? ROOM.noPatu() : ROOM.noPatu);
   if (!PATU.on) return;
   const want = pip.x + (pip.body.facing === 'left' ? 30 : -30), d = want - PATU.x;
   if (Math.abs(d) > 220) PATU.x = want;                  // a new room: she is simply there
@@ -3544,6 +3585,7 @@ const PAL = {
   cabin:  { w0: C.m0, w1: C.m1, w2: C.m2, w3: C.m3, w4: C.m4, hi: C.mHi, p0: C.mp0, p1: C.mp1, p2: C.mp2, pm: C.mpMotif, pp: C.mpPeel, f0: C.mf0, f1: C.mf1, f2: C.mf2, fh: C.mfHi },
   galley: { w0: C.gal0, w1: C.gal1, w2: C.gal2, w3: C.shelfWood, w4: C.shelfHi, hi: C.kCopperHi, p0: C.gal1, p1: C.gal2, p2: C.gal3, pm: C.shelfWood, pp: C.kCopper, f0: C.gal0, f1: C.gal1, f2: C.gal2, fh: C.shelfWood },
   shore:  { w0: C.m0, w1: C.m1, w2: C.m2, w3: C.m3, w4: C.m4, hi: C.mHi, p0: C.m1, p1: C.m2, p2: C.m3, pm: C.m4, pp: C.mHi, f0: C.gnd0, f1: C.gnd1, f2: C.gnd2, fh: C.gnd3 },
+  dock:   { w0: C.sl0, w1: C.sl1, w2: C.sl2, w3: C.sl3, w4: C.sl4, hi: C.slHi, p0: C.sl1, p1: C.sl2, p2: C.sl3, pm: C.sl4, pp: C.slHi, f0: C.sl0, f1: C.sl1, f2: C.sl2, fh: C.sl4 },
   /* @@PALETTES@@ — chapter palettes are added above this line */
 };
 
@@ -4586,6 +4628,494 @@ function drawEchoMice(ctx, cx, floor, t, speaking) {
     ctx.quadraticCurveTo(x - dir * 11 * m.s, y - 3 * m.s - bob, x - dir * 13 * m.s, y + 1 * m.s - bob);
     ctx.stroke();
   });
+}
+/* ── art/galleries/character-gallery.html:1498-1567 ── */
+function drawSandy(ctx, _CX, _FLOOR, _T, _SP) {
+  const sx = _CX, sy = _FLOOR, groundY = _FLOOR, now = _T * 1000, speaking = _SP, looking = _SP, idx = 0;
+  const t   = now / 1000;
+  const bob = speaking ? Math.round(Math.sin(t * 3.1) * 0.8) : 0;
+  const cx  = Math.round(sx);
+  const cy  = Math.round(groundY);
+
+  ctx.save();
+  ctx.translate(cx, cy);
+
+  // Ghost glow (brighter than Pip)
+  const gg = ctx.createRadialGradient(0, -30, 0, 0, -30, 40);
+  gg.addColorStop(0, 'rgba(180,200,255,0.20)');
+  gg.addColorStop(1, 'rgba(180,200,255,0)');
+  ctx.fillStyle = gg;
+  ctx.fillRect(-40, -70, 80, 70);
+
+  ctx.globalAlpha = 0.75;
+
+  // Legs
+  ctx.fillStyle = '#2038a0';
+  ctx.fillRect(-9, -28, 8, 28);
+  ctx.fillRect(1,  -28, 8, 28);
+  ctx.fillStyle = '#101840';
+  ctx.fillRect(-9, -4, 8, 4);
+  ctx.fillRect(1,  -4, 8, 4);
+
+  // Body (broader — 22px wide)
+  ctx.fillStyle = '#5080c0';
+  ctx.fillRect(-11, -54, 22, 28);
+  ctx.fillStyle = '#4068a8';
+  ctx.fillRect(-11, -54, 22, 4);
+  ctx.fillRect(-2,  -50, 4, 24);
+
+  // Arms
+  ctx.fillStyle = '#5080c0';
+  ctx.fillRect(-16, -52, 6, 18);
+  ctx.fillRect(10,  -52, 6, 18);
+  ctx.fillStyle = '#c8a068';
+  ctx.fillRect(-16, -35, 6, 7);
+  ctx.fillRect(10,  -35, 6, 7);
+
+  // Neck + head
+  ctx.fillStyle = '#c8a068';
+  ctx.fillRect(-4, -58, 8, 4);
+
+  const hb = bob;
+  ctx.fillRect(-8, -68 + hb, 16, 10);
+
+  // Eyes
+  ctx.fillStyle = '#f0e8d0';
+  ctx.fillRect(-6, -65 + hb, 3, 3);
+  ctx.fillRect(3,  -65 + hb, 3, 3);
+  ctx.fillStyle = '#2a1810';
+  ctx.fillRect(-5, -64 + hb, 2, 2);
+  ctx.fillRect(4,  -64 + hb, 2, 2);
+  // Mouth
+  ctx.fillStyle = speaking ? '#7a3018' : '#6a4030';
+  ctx.fillRect(-3, -61 + hb, 6, 2);
+  ctx.fillRect(-2, -60 + hb, 4, 1);
+
+  // Hair (red-brown, Sandy's)
+  ctx.fillStyle = '#8a3818';
+  ctx.fillRect(-9, -70 + hb, 18, 4);
+  ctx.fillRect(-10, -68 + hb, 2, 3);
+  ctx.fillRect(8,   -68 + hb, 2, 3);
+
+  ctx.globalAlpha = 1.0;
+  ctx.restore();
+}
+
+/* ── art/galleries/character-gallery.html:1569-1621 ── */
+function drawCaitlin(ctx, _CX, _FLOOR, _T, _SP) {
+  const sx = _CX, sy = _FLOOR, groundY = _FLOOR, now = _T * 1000, speaking = _SP, looking = _SP, idx = 0;
+  const t   = now / 1000;
+  const bob = speaking ? Math.round(Math.sin(t * 2.8) * 0.6) : 0;
+  const cx  = Math.round(sx);
+  const cy  = Math.round(groundY);
+
+  ctx.save();
+  ctx.translate(cx, cy);
+
+  // Legs
+  ctx.fillStyle = '#383028';
+  ctx.fillRect(-5, -24, 5, 24);
+  ctx.fillRect(0,  -24, 5, 24);
+
+  // Apron body
+  ctx.fillStyle = '#e8d8a0';
+  ctx.fillRect(-7, -48, 14, 26);
+  ctx.fillStyle = '#2a2028';
+  ctx.fillRect(-7, -48, 14, 2);
+  ctx.fillStyle = '#c8a870';
+  ctx.fillRect(-5, -36, 10, 2);
+
+  // Arms
+  ctx.fillStyle = '#d0a878';
+  ctx.fillRect(-10, -46, 4, 14);
+  ctx.fillRect(6,   -46, 4, 14);
+
+  // Neck
+  ctx.fillStyle = '#d0a878';
+  ctx.fillRect(-2, -52, 4, 4);
+
+  const hb = bob;
+  ctx.fillRect(-7, -62 + hb, 14, 10);
+  // Eyes
+  ctx.fillStyle = '#e8e0d0';
+  ctx.fillRect(-5, -59 + hb, 2, 2);
+  ctx.fillRect(3,  -59 + hb, 2, 2);
+  ctx.fillStyle = '#2a1f28';
+  ctx.fillRect(-4, -58 + hb, 1, 1);
+  ctx.fillRect(4,  -58 + hb, 1, 1);
+  // Mouth
+  ctx.fillStyle = speaking ? '#7a3020' : '#8a5040';
+  ctx.fillRect(-2, -55 + hb, 4, 1);
+  // Blond pixie cut
+  ctx.fillStyle = '#d8c060';
+  ctx.fillRect(-8, -64 + hb, 16, 4);
+  ctx.fillRect(-9, -62 + hb, 3, 5);
+  ctx.fillRect(6,  -62 + hb, 3, 5);
+  ctx.fillRect(-8, -66 + hb, 16, 2);
+
+  ctx.restore();
+}
+
+/* ── art/galleries/character-gallery.html:1623-1656 ── */
+function drawRobert(ctx, _CX, _FLOOR, _T, _SP) {
+  const sx = _CX, sy = _FLOOR, groundY = _FLOOR, now = _T * 1000, speaking = _SP, looking = _SP, idx = 0;
+  const cx = Math.round(sx);
+  const cy = Math.round(groundY);
+  ctx.save();
+  ctx.translate(cx, cy);
+
+  ctx.fillStyle = '#282030';
+  ctx.fillRect(-8, -30, 7, 30);
+  ctx.fillRect(1,  -30, 7, 30);
+
+  ctx.fillStyle = '#2a3a60';
+  ctx.fillRect(-11, -58, 22, 30);
+  ctx.fillStyle = '#d0a870';
+  ctx.fillRect(-13, -55, 4, 16);
+  ctx.fillRect(9,   -55, 4, 16);
+  ctx.fillStyle = '#d0a870';
+  ctx.fillRect(-4, -63, 8, 5);
+
+  const ht = -72;
+  ctx.fillRect(-8, ht, 16, 10);
+  ctx.fillStyle = '#e0d0b0';
+  ctx.fillRect(-6, ht + 3, 2, 2);
+  ctx.fillRect(4,  ht + 3, 2, 2);
+  ctx.fillStyle = '#2a1810';
+  ctx.fillRect(-5, ht + 4, 1, 1);
+  ctx.fillRect(5,  ht + 4, 1, 1);
+  ctx.fillStyle = '#5a3018';
+  ctx.fillRect(-9, ht - 2, 18, 4);
+  ctx.fillRect(-10, ht, 3, 3);
+  ctx.fillRect(7,  ht, 3, 3);
+
+  ctx.restore();
+}
+
+/* ── art/galleries/character-gallery.html:1658-1691 ── */
+function drawArchie(ctx, _CX, _FLOOR, _T, _SP) {
+  const sx = _CX, sy = _FLOOR, groundY = _FLOOR, now = _T * 1000, speaking = _SP, looking = _SP, idx = 0;
+  const cx = Math.round(sx);
+  const cy = Math.round(groundY);
+  ctx.save();
+  ctx.translate(cx, cy);
+
+  ctx.fillStyle = '#281820';
+  ctx.fillRect(-5, -28, 5, 28);
+  ctx.fillRect(0,  -28, 5, 28);
+
+  ctx.fillStyle = '#3a4858';
+  ctx.fillRect(-8, -56, 16, 30);
+  ctx.fillStyle = '#d0a870';
+  ctx.fillRect(-10, -54, 4, 14);
+  ctx.fillRect(6,   -54, 4, 14);
+  ctx.fillStyle = '#d0a870';
+  ctx.fillRect(-3, -60, 6, 4);
+
+  const ht = -70;
+  ctx.fillRect(-6, ht, 12, 10);
+  // Eyes — if looking, shifted slightly
+  const eyeX = looking ? 1 : 0;
+  ctx.fillStyle = '#e0d0c0';
+  ctx.fillRect(-4 + eyeX, ht + 3, 2, 2);
+  ctx.fillRect(2 + eyeX,  ht + 3, 2, 2);
+  ctx.fillStyle = '#2a1810';
+  ctx.fillRect(-3 + eyeX, ht + 4, 1, 1);
+  ctx.fillRect(3 + eyeX,  ht + 4, 1, 1);
+  ctx.fillStyle = '#4a2818';
+  ctx.fillRect(-7, ht - 2, 14, 4);
+
+  ctx.restore();
+}
+
+/* ── art/galleries/character-gallery.html:1693-1727 ── */
+function drawBibi(ctx, _CX, _FLOOR, _T, _SP) {
+  const sx = _CX, sy = _FLOOR, groundY = _FLOOR, now = _T * 1000, speaking = _SP, looking = _SP, idx = 0;
+  const cx = Math.round(sx);
+  const cy = Math.round(groundY);
+  ctx.save();
+  ctx.translate(cx, cy);
+
+  ctx.fillStyle = '#282028';
+  ctx.fillRect(-4, -22, 4, 22);
+  ctx.fillRect(0,  -22, 4, 22);
+
+  ctx.fillStyle = '#6a4890';
+  ctx.fillRect(-6, -44, 12, 24);
+  ctx.fillStyle = '#d0a870';
+  ctx.fillRect(-8, -42, 3, 12);
+  ctx.fillRect(5,  -42, 3, 12);
+  ctx.fillStyle = '#d0a870';
+  ctx.fillRect(-2, -48, 4, 4);
+
+  const ht = -56;
+  ctx.fillRect(-5, ht, 10, 8);
+  ctx.fillStyle = '#e8e0d0';
+  ctx.fillRect(-3, ht + 2, 2, 2);
+  ctx.fillRect(1,  ht + 2, 2, 2);
+  ctx.fillStyle = '#2a1810';
+  ctx.fillRect(-2, ht + 3, 1, 1);
+  ctx.fillRect(2,  ht + 3, 1, 1);
+  // Long brown hair
+  ctx.fillStyle = '#8a5828';
+  ctx.fillRect(-6, ht - 3, 12, 4);
+  ctx.fillRect(-7, ht, 3, 26);
+  ctx.fillRect(4,  ht, 3, 26);
+
+  ctx.restore();
+}
+
+/* ── art/galleries/character-gallery.html:1729-1762 ── */
+function drawMaxGus(ctx, _CX, _FLOOR, _T, _SP) {
+  const sx = _CX, sy = _FLOOR, groundY = _FLOOR, now = _T * 1000, speaking = _SP, looking = _SP, idx = 0;
+  for (let m = 0; m < 2; m++) {
+    const cx = Math.round(sx) + m * 22;
+    const cy = Math.round(groundY);
+    ctx.save();
+    ctx.translate(cx, cy);
+
+    ctx.fillStyle = '#282028';
+    ctx.fillRect(-5, -26, 5, 26);
+    ctx.fillRect(0,  -26, 5, 26);
+
+    ctx.fillStyle = m === 0 ? '#2a4070' : '#3a5040';
+    ctx.fillRect(-7, -50, 14, 26);
+    ctx.fillStyle = '#d0a870';
+    ctx.fillRect(-9, -48, 3, 12);
+    ctx.fillRect(6,  -48, 3, 12);
+    ctx.fillStyle = '#d0a870';
+    ctx.fillRect(-2, -55, 4, 5);
+
+    const ht = -64;
+    ctx.fillRect(-6, ht, 12, 9);
+    ctx.fillStyle = '#e0d0b0';
+    ctx.fillRect(-4, ht + 3, 2, 2);
+    ctx.fillRect(2,  ht + 3, 2, 2);
+    ctx.fillStyle = '#2a1810';
+    ctx.fillRect(-3, ht + 4, 1, 1);
+    ctx.fillRect(3,  ht + 4, 1, 1);
+    ctx.fillStyle = '#5a3818';
+    ctx.fillRect(-7, ht - 2, 14, 3);
+
+    ctx.restore();
+  }
+}
+
+/* ── art/galleries/character-gallery.html:1764-1823 ── */
+function drawEdie(ctx, _CX, _FLOOR, _T, _SP) {
+  const sx = _CX, sy = _FLOOR, groundY = _FLOOR, now = _T * 1000, speaking = _SP, looking = _SP, idx = 0;
+  const t   = now / 1000;
+  const bob = speaking ? Math.round(Math.sin(t * 2.5) * 0.5) : 0;
+  const cx  = Math.round(sx);
+  const cy  = Math.round(groundY);
+
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.globalAlpha = 0.70;
+
+  // Legs
+  ctx.fillStyle = '#1a1010';
+  ctx.fillRect(-5, -18, 5, 18);
+  ctx.fillRect(0,  -18, 5, 18);
+
+  // Apron body
+  ctx.fillStyle = '#c8c0a0';
+  ctx.fillRect(-7, -42, 14, 26);
+  ctx.fillStyle = '#1a1210';
+  ctx.fillRect(-7, -42, 14, 4);
+  ctx.fillStyle = '#a8a080';
+  ctx.fillRect(-5, -34, 10, 2);
+
+  // Cardigan buttons
+  ctx.fillStyle = '#7a6830';
+  for (let b = 0; b < 3; b++) ctx.fillRect(0, -40 + b * 6, 2, 2);
+
+  // Arms
+  ctx.fillStyle = '#c0a890';
+  ctx.fillRect(-10, -40, 4, 12);
+  ctx.fillRect(6,   -40, 4, 12);
+
+  // Neck
+  ctx.fillStyle = '#c0a890';
+  ctx.fillRect(-2, -46, 4, 4);
+
+  const ht = -56 + bob;
+  ctx.fillRect(-6, ht, 12, 10);
+  ctx.fillStyle = '#e0d8c8';
+  ctx.fillRect(-4, ht + 3, 2, 2);
+  ctx.fillRect(2,  ht + 3, 2, 2);
+  ctx.fillStyle = '#2a1810';
+  ctx.fillRect(-3, ht + 4, 1, 1);
+  ctx.fillRect(3,  ht + 4, 1, 1);
+  ctx.fillStyle = speaking ? '#7a2810' : '#6a4030';
+  ctx.fillRect(-2, ht + 7, 4, 1);
+
+  // Headscarf
+  ctx.fillStyle = '#1a3080';
+  ctx.fillRect(-7, ht - 3, 14, 2);
+  ctx.fillRect(-8, ht, 3, 8);
+  ctx.fillRect(5,  ht, 3, 8);
+  ctx.fillStyle = '#0a1850';
+  ctx.fillRect(-8, ht + 1, 1, 6);
+  ctx.fillRect(7,  ht + 1, 1, 6);
+
+  ctx.globalAlpha = 1.0;
+  ctx.restore();
+}
+
+/* ── art/galleries/character-gallery.html:1825-1863 ── */
+function drawMichelPair(ctx, _CX, _FLOOR, _T, _SP) {
+  const sx = _CX, sy = _FLOOR, groundY = _FLOOR, now = _T * 1000, speaking = _SP, looking = _SP, idx = 0;
+  const defs = [
+    { col: '#3a4830', hairCol: '#181010', hW: 14, note: 'michel' },
+    { col: '#483028', hairCol: '#2a1818', hW: 16, note: 'wife'   },
+  ];
+  for (let m = 0; m < 2; m++) {
+    const d  = defs[m];
+    const cx = Math.round(sx) + m * 20;
+    const cy = Math.round(groundY);
+    ctx.save();
+    ctx.translate(cx, cy);
+
+    ctx.fillStyle = '#201818';
+    ctx.fillRect(-4, -24, 4, 24);
+    ctx.fillRect(0,  -24, 4, 24);
+
+    ctx.fillStyle = d.col;
+    ctx.fillRect(-6, -48, 12, 26);
+    ctx.fillStyle = '#c8a070';
+    ctx.fillRect(-8, -46, 3, 12);
+    ctx.fillRect(5,  -46, 3, 12);
+    ctx.fillStyle = '#c8a070';
+    ctx.fillRect(-2, -52, 4, 4);
+
+    const ht = -61;
+    ctx.fillRect(-6, ht, 12, 9);
+    ctx.fillStyle = '#e8e0d0';
+    ctx.fillRect(-4, ht + 3, 2, 2);
+    ctx.fillRect(2,  ht + 3, 2, 2);
+    ctx.fillStyle = '#2a1810';
+    ctx.fillRect(-3, ht + 4, 1, 1);
+    ctx.fillRect(3,  ht + 4, 1, 1);
+    ctx.fillStyle = d.hairCol;
+    ctx.fillRect(-(d.hW / 2), ht - 2, d.hW, 4);
+
+    ctx.restore();
+  }
+}
+
+/* ── art/galleries/character-gallery.html:1865-1918 ── */
+function drawBlackShuck(ctx, _CX, _FLOOR, _T, _SP) {
+  const sx = _CX, sy = _FLOOR, groundY = _FLOOR, now = _T * 1000, speaking = _SP, looking = _SP, idx = 0;
+  const t  = now / 1000;
+  const cx = Math.round(sx);
+  const cy = Math.round(groundY);
+
+  ctx.save();
+  ctx.translate(cx, cy);
+
+  // Aura
+  const aura = ctx.createRadialGradient(0, -30, 0, 0, -30, 60);
+  aura.addColorStop(0, 'rgba(60,0,0,0.20)');
+  aura.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = aura;
+  ctx.fillRect(-60, -80, 120, 80);
+
+  // Body
+  ctx.fillStyle = '#0a0808';
+  ctx.fillRect(-32, -38, 64, 38);
+  ctx.fillStyle = '#121010';
+  ctx.fillRect(-30, -36, 60, 6);
+
+  // Tail
+  ctx.fillRect(28,  -48, 8, 12);
+  ctx.fillRect(34,  -56, 6, 10);
+  ctx.fillRect(38,  -60, 4, 6);
+
+  // Head (massive)
+  ctx.fillStyle = '#0a0808';
+  ctx.fillRect(-40, -56, 30, 20);
+  ctx.fillRect(-46, -50, 8, 14);
+
+  // Ears
+  ctx.fillRect(-48, -64, 8, 14);
+  ctx.fillRect(-28, -64, 6, 12);
+
+  // Glowing red eyes
+  const eyeGlow = 0.7 + Math.sin(t * 2.0) * 0.2;
+  ctx.fillStyle = `rgba(255,30,0,${eyeGlow.toFixed(2)})`;
+  ctx.fillRect(-42, -52, 6, 4);
+  ctx.fillRect(-28, -52, 5, 4);
+  ctx.fillStyle = '#ff5020';
+  ctx.fillRect(-40, -51, 3, 2);
+  ctx.fillRect(-27, -51, 3, 2);
+
+  // Legs
+  ctx.fillStyle = '#0c0a0a';
+  ctx.fillRect(-28, -4, 8, 12);
+  ctx.fillRect(-12, -4, 8, 12);
+  ctx.fillRect(4,   -4, 8, 12);
+  ctx.fillRect(18,  -4, 8, 12);
+
+  ctx.restore();
+}
+
+/* ── art/galleries/character-gallery.html:3321-3345 ── */
+function drawEchoFishHaddock(ctx, cx, floor, t, speaking) {
+  const y = floor - 66 + Math.sin(t * 0.7) * 7;
+  const x = cx + Math.sin(t * 0.42) * 16;
+  const wag = Math.sin(t * 3.1) * 0.30;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(Math.sin(t * 0.5) * 0.10);
+  _echoBlob(ctx, 0, 0, 26, 8, 0.42);                       // long body
+  _echoBlob(ctx, -20, -1, 8, 6.5, 0.46);                   // head
+  // tail
+  ctx.save(); ctx.translate(24, 0); ctx.rotate(wag);
+  ctx.fillStyle = 'rgba(255,200,120,0.40)';
+  ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(13, -9); ctx.lineTo(10, 0); ctx.lineTo(13, 9); ctx.closePath(); ctx.fill();
+  ctx.restore();
+  // dorsal + pectoral
+  ctx.fillStyle = 'rgba(255,200,120,0.30)';
+  ctx.beginPath(); ctx.moveTo(-6, -7); ctx.lineTo(2, -16); ctx.lineTo(9, -7); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-8, 5); ctx.lineTo(-2, 13); ctx.lineTo(3, 5); ctx.closePath(); ctx.fill();
+  // haddock's dark thumbprint, rendered as a denser amber knot
+  _echoBlob(ctx, -8, -2, 3.2, 3.2, 0.34);
+  // lateral line
+  ctx.strokeStyle = 'rgba(255,220,150,0.30)'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(-16, -1); ctx.lineTo(20, -1); ctx.stroke();
+  ctx.fillStyle = 'rgba(255,240,200,0.55)';
+  ctx.beginPath(); ctx.arc(-21, -2, 1.5, 0, Math.PI * 2); ctx.fill();   // eye
+  ctx.restore();
+}
+
+/* ── art/galleries/character-gallery.html:3348-3376 ── */
+function drawEchoFishPlaice(ctx, cx, floor, t, speaking) {
+  const y = floor - 58 + Math.sin(t * 0.6 + 1.2) * 6;
+  const x = cx + Math.sin(t * 0.36 + 2) * 13;
+  ctx.save(); ctx.translate(x, y);
+  ctx.rotate(0.12 + Math.sin(t * 0.55) * 0.09);
+  _echoBlob(ctx, 0, 0, 21, 15, 0.40);                      // broad flat oval
+  // ruffled fin margin all round
+  ctx.strokeStyle = 'rgba(255,200,120,0.26)'; ctx.lineWidth = 1;
+  for (let a = 0; a < Math.PI * 2; a += 0.30) {
+    const rr = 1 + Math.sin(a * 5 + t * 2.2) * 0.9;
+    ctx.beginPath();
+    ctx.moveTo(Math.cos(a) * 21, Math.sin(a) * 15);
+    ctx.lineTo(Math.cos(a) * (24 + rr), Math.sin(a) * (18 + rr));
+    ctx.stroke();
+  }
+  // plaice's orange spots, as denser amber motes
+  [[-9, -5], [1, -8], [8, -2], [-4, 4], [7, 6], [-12, 2]].forEach(([ox, oy], i) => {
+    const a = 0.26 + 0.14 * Math.abs(Math.sin(t * 1.8 + i));
+    _echoBlob(ctx, ox, oy, 2.4, 2.4, a);
+  });
+  // both eyes on the upper side — the plaice tell
+  ctx.fillStyle = 'rgba(255,240,200,0.60)';
+  ctx.beginPath(); ctx.arc(-14, -6, 1.5, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(-14, -1.5, 1.4, 0, Math.PI * 2); ctx.fill();
+  // tail
+  ctx.fillStyle = 'rgba(255,200,120,0.34)';
+  ctx.beginPath(); ctx.moveTo(20, 0); ctx.lineTo(30, -7); ctx.lineTo(27, 0); ctx.lineTo(30, 7); ctx.closePath(); ctx.fill();
+  ctx.restore();
 }
 /* @@CHARACTERS@@ — each chapter adds the drawings it needs above this line */
 
@@ -8476,6 +9006,617 @@ scene('ch2_altar', function* () {                          // seen from the door
 });
 
 chapter({ n: 2, num: 'II', place: 'KÄSMU', sub: 'the captain’s village', room: 'ch2_lower', entry: 'start', handoff: D2.handoff, dish: D2.dish, recipe: 'recipe-kotletid', memory: D2.memory });
+
+/* ---------------------------------------------------------------------
+   CHAPTER 3 — Southampton
+   Old lines are kept word for word wherever their scene survives. New text is DRAFT_TEXT.ch3 (RULINGS C3).
+   --------------------------------------------------------------------- */
+const D3 = DRAFT_TEXT.ch3;
+const patuAway3 = () => !!G.flags.patuAway;                // she runs ahead after the man from the sea, and is waiting on the step at the end
+function ch3Far(g, w) {                                    // Southampton Water at night, in the rain: slate sky, ships' lights, the far shore's cranes
+  outSky(g, w, [C.sl0, C.sl1, C.sl1, C.sl2, C.sl2], 0);
+  rect(g, 0, 100, w, 10, ca(C.foam, 0.07));
+  const r = mulberry(33);
+  for (let x = 10; x < w; x += 46 + Math.floor(r() * 50)) { const h = 22 + Math.floor(r() * 26); rect(g, x, 110 - h, 2, h, C.sl3); rect(g, x - 14, 110 - h, 30, 2, C.sl3); rect(g, x + 14, 110 - h, 1, 12, C.sl3); px(g, x, 108 - h, C.geranium); }   // cranes, each with its red light
+  for (let i = 0; i < w / 30; i++) px(g, (i * 71) % w, 106 + (i % 3), i % 4 ? C.dcWarm : C.foam);
+  outSea(g, w, 110, C.sl1, C.sl4);
+}
+function rainOver(camX, t, n) {                            // rain, drawn over the dark so it catches every light
+  for (let i = 0; i < (n || 46); i++) {
+    const x = ((i * 97 + t * 60) % (W + 40)) - 20, y = ((i * 53 + t * 420 + (i % 7) * 40) % 200);
+    rect(ctx, Math.round(x - (camX * 0.3) % 20), Math.round(y), 1, 5, ca(C.dcMoon, 0.16 + (i % 3) * 0.06));
+  }
+}
+function outBrickRow(g, x, w, h, lit, door) {              // a brick terrace house: sash windows, a step, chimney pots
+  const y = FLOOR_Y - h;
+  rect(g, x, y, w, h, C.brick);
+  for (let yy = y + 3; yy < FLOOR_Y; yy += 4) for (let xx = x + ((yy >> 2) % 2) * 4; xx < x + w; xx += 8) px(g, xx, yy, C.brickDeep);
+  rect(g, x, y, w, 2, C.brickHi); rect(g, x, y, 1, h, C.brickHi); rect(g, x + w - 1, y, 1, h, C.brickDeep);
+  rect(g, x - 2, y - 6, w + 4, 6, C.sl1); rect(g, x - 2, y - 6, w + 4, 1, C.sl3);
+  for (const cx of [x + 10, x + w - 16]) { rect(g, cx, y - 18, 8, 12, C.brickDeep); rect(g, cx + 1, y - 22, 2, 4, C.brick); rect(g, cx + 5, y - 22, 2, 4, C.brick); }
+  let i = 0;
+  for (const [ox, oy] of [[10, 10], [w - 28, 10], [10, 46]]) {
+    const on = lit && lit[i++];
+    rect(g, x + ox - 2, y + oy - 2, 22, 28, C.sl4); rect(g, x + ox, y + oy, 18, 24, on ? C.dcWarm : C.sl0);
+    if (on) rect(g, x + ox, y + oy, 18, 3, C.dcFlameTip);
+    rect(g, x + ox, y + oy + 11, 18, 1, C.sl4); rect(g, x + ox + 8, y + oy, 1, 24, C.sl4);
+  }
+  if (door !== undefined) {
+    const dx = x + door;
+    rect(g, dx - 3, FLOOR_Y - 5, 32, 5, C.sl3); rect(g, dx - 3, FLOOR_Y - 5, 32, 1, C.slHi);                   // the step
+    rect(g, dx - 2, FLOOR_Y - 59, 30, 54, C.sl4); rect(g, dx, FLOOR_Y - 57, 26, 52, C.foamDeep); rect(g, dx, FLOOR_Y - 57, 1, 52, C.foam);
+    rect(g, dx + 4, FLOOR_Y - 52, 18, 18, C.sl1); rect(g, dx + 4, FLOOR_Y - 30, 18, 20, C.sl1); px(g, dx + 21, FLOOR_Y - 32, C.brassBell);
+  }
+}
+
+/* ---- THE LOWER DECK: crimson carpet, sea-blue portholes, the ghosts of fish ---- */
+const FORE3 = { t0: -1, dur: 2.6 };
+room({
+  id: 'ch3_lower', ch: 3, w: 960, minX: 30, maxX: 930, entry: { left: 60, right: 900, start: 70 },
+  exits: { right: { to: 'ch3_dock', entry: 'left' } },
+  paint(L) {
+    const r = mulberry(303), g = L.wall;
+    ch3Far(L.far, L.far.canvas.width);
+    kitInterior(g, 0, 960, PAL.cabin, { seed: 14, cover: 'panel', wear: 0.1 });
+    kitRunner(g, 20, 870, r, C.runner, C.runnerEdge, C.runnerMotif, C.dcRunnerShade, C.mf2);
+    for (const x of [130, 330, 530, 730]) kitPorthole(g, x, 76, 11);
+    for (const x of [230, 430, 630]) kitSconce(g, x, 70);
+    kitBoard(g, 20, 54, r);
+    kitFrame(g, 780, 56, 34, 24, (gg, x, y, w, h) => { rect(gg, x, y, w, h, C.printSea); kitEllipse(gg, x + 17, y + 12, 11, 4, C.cloth); rect(gg, x + 26, y + 9, 5, 6, C.cloth); px(gg, x + 9, y + 11, C.dark); });   // a painted fish
+    rect(g, 876, 56, 68, 124, C.m4); rect(g, 880, 60, 60, 120, C.sl2);                                       // the gangway door, open on the rain
+    for (let y = 60; y < 180; y++) rect(g, 880, y, 60, 1, ca(C.foam, 0.03 + 0.1 * (y - 60) / 120));
+    kitTrolley(g, 600, FLOOR_Y);
+    kitFloorFade(g, 0, 960);
+    for (let x = 150; x < L.fore.canvas.width; x += 380) { rect(L.fore, x, 0, 1, 16, C.kRail); rect(L.fore, x - 5, 16, 11, 5, C.m0); rect(L.fore, x - 5, 16, 11, 1, C.m2); }
+    for (let x = 240; x < L.near.canvas.width; x += 520) { rect(L.near, x, 246, 46, 24, C.dcDark); rect(L.near, x, 246, 46, 1, C.m1); }
+  },
+  light: { dark: 0.44, aura: 72, lights: (camX, t) => [230, 430, 630].map(x => [x - camX, 80, 62, 0.75 * flick(t, x), 0.2]).concat([130, 330, 530, 730].map(x => [x - camX, 76, 26, 0.6, 0.3]), [[910 - camX, 130, 70, 0.5, 0.3]]) },
+  live(camX) {
+    if (FORE3.t0 < 0) return;                              // the foreshadow: something very large pads past the open door. No sound
+    const t = UI.clock - FORE3.t0;
+    if (t > FORE3.dur) return;
+    const sx = Math.round(952 - t * 44 - camX);
+    ctx.save(); ctx.beginPath(); ctx.rect(880 - camX, 60, 60, 120); ctx.clip();
+    rect(ctx, sx, 116, 46, 34, C.sl0); rect(ctx, sx - 14, 104, 22, 26, C.sl0); rect(ctx, sx - 10, 98, 5, 8, C.sl0); rect(ctx, sx + 2, 98, 5, 8, C.sl0);
+    for (const lx of [4, 14, 30, 40]) rect(ctx, sx + lx, 148, 6, 32, C.sl0);
+    rect(ctx, sx - 9, 112, 3, 3, C.geranium); px(ctx, sx - 8, 113, C.dcFlameTip);
+    ctx.restore();
+  },
+  glow(camX, t) {
+    for (const x of [230, 430, 630]) { const f = flick(t, x); softGlow(x - camX, 71, 30, C.dcWarm, 0.26 * f); drawFlame(x - camX, 73, f); }
+    for (const x of [130, 330, 530, 730]) softGlow(x - camX, 76, 18, C.foam, 0.12);
+  },
+  tick() { if (FORE3.t0 < 0 && !G.flags.fore3 && pip.x >= 640) { FORE3.t0 = UI.clock; G.flags.fore3 = true; } },
+  actors: [
+    { id: 'fish1', draw: drawEchoFishHaddock, x: 300, glow: true }, { id: 'fish2', draw: drawEchoFishPlaice, x: 520, glow: true }, { id: 'fish3', draw: drawEchoFishHaddock, x: 720, glow: true, face: -1 },
+  ],
+  props: [
+    { id: 'l3-fish', x: 300, y: 104, text: D3.l3Fish },
+    { id: 'l3-board', x: 40, y: 50, text: D3.l3Board },
+    { id: 'l3-painting', x: 797, y: 50, text: D3.l3Painting },
+    { id: 'l3-porthole', x: 530, y: 60, text: D3.l3Porthole },
+  ],
+  treats: [{ id: 'jellybabies', x: 606, y: FLOOR_Y - 30, name: 'Jelly babies', note: D3.treatJelly, kind: 'cone', a: C.geranium, b: C.paper }],
+  triggers: [{ scene: 'ch3_opening', x0: 0, x1: 960 }],
+});
+scene('ch3_opening', function* () {
+  yield S.wait(0.8);
+  yield S.say(['Lower decks. The carpet is crimson. The portholes glow sea-blue. Something amber drifts through the corridor air.', 'Fish. Translucent, warm, slow. The ghosts of fish that died for fish-and-chips.', 'Pätu watches them. She doesn’t chase. She knows what they are.']);
+});
+
+/* ---- THE DOCKS ---- */
+room({
+  id: 'ch3_dock', ch: 3, w: 960, minX: 30, maxX: 930, entry: { left: 60, right: 900 },
+  noPatu: patuAway3,
+  exits: { left: { to: 'ch3_lower', entry: 'right' }, right: { to: 'ch3_gate', entry: 'left' } },
+  paint(L) {
+    const r = mulberry(404), g = L.wall, d = L.deep;
+    ch3Far(L.far, L.far.canvas.width);
+    for (let x = 40; x < d.canvas.width; x += 260) {                                                   // warehouses and a crane behind the quay
+      rect(d, x, FLOOR_Y - 70, 150, 70, C.sl1); rect(d, x, FLOOR_Y - 70, 150, 2, C.sl3); for (let k = 0; k < 6; k++) rect(d, x + 10 + k * 23, FLOOR_Y - 56, 12, 16, k % 3 ? C.sl0 : C.sl2);
+      rect(d, x + 190, FLOOR_Y - 150, 5, 150, C.sl2); rect(d, x + 150, FLOOR_Y - 150, 90, 4, C.sl2); rect(d, x + 236, FLOOR_Y - 150, 1, 50, C.sl3); rect(d, x + 232, FLOOR_Y - 100, 9, 6, C.sl3);
+      for (let k = 0; k < 14; k++) px(d, x + 191 + (k % 2) * 3, FLOOR_Y - 144 + k * 10, C.sl4);
+    }
+    outGround(g, 0, 960, PAL.dock, 12);
+    for (let x = 0; x < 960; x += 14) for (let y = FLOOR_Y + 6; y < FLOOR_Y + 60; y += 9) rect(g, x + ((y >> 1) % 2) * 7, y, 11, 1, C.sl0);   // setts
+    rect(g, 0, FLOOR_Y - 30, 50, 30, C.dcIron2); rect(g, 0, FLOOR_Y - 30, 50, 1, C.dcIronHi); for (let i = 0; i < 6; i++) rect(g, 4 + i * 8, FLOOR_Y - 5 - i * 4, 46 - i * 8, 2, C.dcIron4);   // the gangway
+    for (const x of [150, 420, 700]) { rect(g, x - 5, FLOOR_Y - 12, 10, 12, C.sl3); rect(g, x - 7, FLOOR_Y - 15, 14, 4, C.sl4); rect(g, x - 7, FLOOR_Y - 15, 14, 1, C.slHi); }               // bollards
+    for (let k = 0; k < 40; k++) px(g, 150 + k * 6 + (k % 2), FLOOR_Y - 8 + Math.round(Math.sin(k * 0.5) * 3), C.rope);                                                                      // a hawser, slack between them
+    rect(g, 262, FLOOR_Y - 96, 3, 96, C.sl4); rect(g, 254, FLOOR_Y - 104, 19, 9, C.sl3); rect(g, 257, FLOOR_Y - 102, 13, 6, C.foam); rect(g, 257, FLOOR_Y - 102, 13, 1, C.pipBody);          // a dock lamp, sea-green
+    rect(g, 590, FLOOR_Y - 96, 3, 96, C.sl4); rect(g, 582, FLOOR_Y - 104, 19, 9, C.sl3); rect(g, 585, FLOOR_Y - 102, 13, 6, C.foam); rect(g, 585, FLOOR_Y - 102, 13, 1, C.pipBody);
+    kitCrate(g, 470, FLOOR_Y, 34, 28); kitCrate(g, 504, FLOOR_Y, 26, 20); kitCrate(g, 476, FLOOR_Y - 28, 24, 18);
+    rect(g, 770, FLOOR_Y - 70, 4, 70, C.sl4); rect(g, 840, FLOOR_Y - 70, 4, 70, C.sl4); rect(g, 764, FLOOR_Y - 92, 86, 24, C.sl3); rect(g, 764, FLOOR_Y - 92, 86, 1, C.slHi);              // the dock board
+    for (const [yy, w] of [[-86, 60], [-79, 44], [-74, 52]]) rect(g, 772, FLOOR_Y + yy, w, 2, C.paper);
+    for (const [x, w] of [[340, 30], [640, 44], [860, 26]]) { rect(g, x, FLOOR_Y + 1, w, 2, C.sl3); rect(g, x + 4, FLOOR_Y + 1, w - 12, 1, C.slHi); }                                       // puddles
+    for (let x = 0; x < L.near.canvas.width; x += 440) { rect(L.near, x + 30, 240, 12, 30, C.dcDark); rect(L.near, x + 24, 236, 24, 6, C.dcDark); rect(L.near, x + 24, 236, 24, 1, C.sl2); }
+  },
+  onEnter() { actor('man').hidden = true; },
+  light: { dark: 0.46, aura: 72, lights: (camX) => [[263 - camX, FLOOR_Y - 98, 86, 0.75, 0.2], [591 - camX, FLOOR_Y - 98, 86, 0.75, 0.2]] },
+  glow(camX, t) { softGlow(263 - camX, FLOOR_Y - 98, 40, C.foam, 0.2); softGlow(591 - camX, FLOOR_Y - 98, 40, C.foam, 0.2); rainOver(camX, t); },
+  actors: [{ id: 'man', name: 'SANDY', draw: drawSandy, x: 0, hidden: true, alpha: 0.6 }],
+  props: [
+    { id: 'dk-bollard', x: 150, y: 156, text: D3.dkBollard },
+    { id: 'dk-crates', x: 488, y: 138, text: D3.dkCrates },
+    { id: 'dk-board', x: 806, y: 80, text: D3.dkBoard },
+    { id: 'dk-lamp', x: 591, y: 70, text: D3.dkLamp },
+  ],
+  treats: [{ id: 'rock', x: 516, y: FLOOR_Y - 25, name: 'A stick of rock', note: D3.treatRock, kind: 'bar', a: C.geranium, b: C.pipBody }],
+  triggers: [{ scene: 'ch3_man', x0: 300, x1: 960 }],
+});
+scene('ch3_man', function* () {                            // the man from the sea, with his shopping; Pätu goes after him
+  const m = actor('man');
+  m.hidden = false; m.x = pip.x + 130; m.y = FLOOR_Y + 34; m.face = 1;
+  yield S.timed(1.6, (t) => { m.y = FLOOR_Y + 34 - Math.min(1, t / 1.6) * 34; });
+  yield S.say(['A man walks out of the water. Ghost-translucent, carrying a bag of groceries. He doesn’t look at Pip. He has somewhere to be.', 'Pätu runs ahead. She trots after him, purposeful.', 'PIP| \'Pätu — where are you going?\'', 'She glances back once. Then keeps trotting. She knows.']);
+  G.flags.patuAway = true;
+  yield S.timed(2.6, (t, dt) => { m.x += 120 * dt; m.alpha = Math.max(0, 0.6 - t * 0.2); });
+  m.hidden = true;
+});
+
+/* ---- THE DOCK GATE: the Black Shuck's threshold ---- */
+room({
+  id: 'ch3_gate', ch: 3, w: 480, minX: 24, maxX: 452, entry: { left: 46, right: 430 },
+  noPatu: patuAway3,
+  exits: { left: { to: 'ch3_dock', entry: 'right' }, right: { to: 'ch3_bevois', entry: 'left', gate: () => (G.done['fight-shuck'] ? null : D3.gateShuck) } },
+  paint(L) {
+    const g = L.wall, d = L.deep;
+    ch3Far(L.far, L.far.canvas.width);
+    rect(d, 0, FLOOR_Y - 60, 480, 60, C.sl1); rect(d, 0, FLOOR_Y - 60, 480, 2, C.sl3); for (let x = 12; x < 480; x += 34) rect(d, x, FLOOR_Y - 44, 16, 22, x % 3 ? C.sl0 : C.sl2);   // a long shed
+    rect(d, 232, 0, 3, 24, C.sl3);                                                                    // the crane's cable, coming down out of the dark
+    outGround(g, 0, 480, PAL.dock, 17);
+    for (let x = 0; x < 480; x += 14) for (let y = FLOOR_Y + 6; y < FLOOR_Y + 60; y += 9) rect(g, x + ((y >> 1) % 2) * 7, y, 11, 1, C.sl0);
+    for (const x of [386, 462]) { rect(g, x, FLOOR_Y - 100, 18, 100, C.brick); rect(g, x, FLOOR_Y - 100, 1, 100, C.brickHi); rect(g, x - 2, FLOOR_Y - 104, 22, 5, C.sl3); rect(g, x - 2, FLOOR_Y - 104, 22, 1, C.slHi); for (let y = FLOOR_Y - 96; y < FLOOR_Y; y += 4) px(g, x + 4 + ((y >> 2) % 2) * 6, y, C.brickDeep); }   // gateposts
+    rect(g, 388, FLOOR_Y - 120, 90, 16, C.sl3); rect(g, 388, FLOOR_Y - 120, 90, 1, C.slHi); for (let i = 0; i < 9; i++) rect(g, 394 + i * 9, FLOOR_Y - 115, 6, 6, C.paper);                 // the arch and its lettering
+    rect(g, 60, FLOOR_Y - 110, 3, 110, C.sl4); rect(g, 52, FLOOR_Y - 118, 19, 9, C.sl3); rect(g, 55, FLOOR_Y - 116, 13, 6, C.foam); rect(g, 55, FLOOR_Y - 116, 13, 1, C.pipBody);          // a lamp
+    rect(g, 300, FLOOR_Y - 70, 26, 34, C.paper); rect(g, 300, FLOOR_Y - 70, 26, 1, C.pipBody); rect(g, 304, FLOOR_Y - 64, 18, 12, C.sl0); rect(g, 308, FLOOR_Y - 60, 3, 2, C.geranium); rect(g, 315, FLOOR_Y - 60, 3, 2, C.geranium);   // a poster, on the shed wall
+    for (const yy of [-48, -44, -40]) rect(g, 304, FLOOR_Y + yy, 16 - (yy % 5), 1, C.paperInk);
+    for (const [x, w] of [[130, 40], [270, 30]]) { rect(g, x, FLOOR_Y + 1, w, 2, C.sl3); rect(g, x + 4, FLOOR_Y + 1, w - 12, 1, C.slHi); }
+    for (let x = 0; x < L.near.canvas.width; x += 7) rect(L.near, x, 264 - ((x * 13) % 5), 1, 6 + ((x * 13) % 5), C.dcDark);
+  },
+  light: { dark: 0.5, aura: 72, lights: (camX) => [[61 - camX, FLOOR_Y - 112, 90, 0.75, 0.2], [430 - camX, FLOOR_Y - 60, 70, 0.4, 0.2]] },
+  live(camX) {                                             // the iron gate: shut until he has had his game
+    const open = G.done['fight-shuck'] || (F.on && F.v.gate) ? 1 : 0, gx = 404 - camX;
+    for (let i = 0; i < (open ? 2 : 7); i++) rect(ctx, gx + i * 8, FLOOR_Y - 86, 2, 86, C.sl4);
+    if (!open) { rect(ctx, gx - 2, FLOOR_Y - 86, 60, 2, C.slHi); rect(ctx, gx - 2, FLOOR_Y - 44, 60, 2, C.sl4); rect(ctx, gx - 2, FLOOR_Y - 4, 60, 2, C.sl4); }
+    if (G.flags.patuAway && !G.done.ch3_shuck_after) drawPatuAt(395 - camX, FLOOR_Y - 104, UI.clock, 1);   // Pätu, who ran ahead, watches from the gatepost
+  },
+  glow(camX, t) { softGlow(61 - camX, FLOOR_Y - 112, 40, C.foam, 0.22); rainOver(camX, t); },
+  props: [
+    { id: 'gt-poster', x: 313, y: 104, text: D3.gtPoster },
+    { id: 'gt-lamp', x: 61, y: 56, text: D3.gtLamp },
+    { id: 'gt-arch', x: 430, y: 54, text: () => (G.done['fight-shuck'] ? D3.gtArchAfter : D3.gtArch) },
+  ],
+  triggers: [{ fight: 'shuck', x0: 70, x1: 480 }],
+});
+
+/* The Black Shuck: an omen the size of a pony, and mostly a dog. He is not trying to hurt Pip; he is trying to play,
+   and he plays very hard. Pip gives him something better to chase. One thing glows cold in each phase:
+     Phase 1  the buoy on the crane's cable  (float up, slip in, Space: swing)   he leaps and hangs off it
+     Phase 2  a barrel                        (slip in, Space: roll)              he runs it down
+     Phase 3  a stick of driftwood            (slip in, Space: throw)             he catches it out of the air
+   It only counts while he is watching: standing, or winding up. His two moves, each with its tell:
+     the pounce  he bows, rump in the air, and a shadow marks where he will land: be somewhere else
+     the charge  he paws the ground twice and a dotted line runs along it: float over him        (from phase 2)
+   Both are aimed at wherever Pip is, in the air or inside a thing. */
+const SK = { L: 44, R: 430, tell: 0.6, chargeV: 300, rest: 1.2, leap: 0.55 };
+function sfxBark()  { fxTone('sawtooth', 150, 80, 0.16, 0.26); fxNoise(0.1, 0.2, 500, 1.2); }
+function sfxGrowl() { fxTone('sawtooth', 70, 55, 0.5, 0.14); fxNoise(0.4, 0.07, 200, 0.8); }
+function skPlayful() { return /^p0_(idle|tell_pounce|tell_charge|land)$/.test(F.state); }
+function skFetch(x, y) {                                   // he drops whatever he was about to do and goes after it
+  const V = F.v, B = F.B;
+  V.fx0 = B.x; V.lureX = clamp(x, SK.L, SK.R); V.lureY = y; V.done = fightMark(); V.mark = null;
+  B.face = V.lureX < B.x ? -1 : 1; B.rot = 0; B.squash = 0;
+  sfxBark(); fightSet('fetch');
+}
+function drawShuck(sx, y, B, t) {                          // the gallery's Black Shuck; the fight only moves, turns and squashes him
+  ctx.save();
+  ctx.translate(Math.round(sx), Math.round(y));
+  if (B.face > 0) ctx.scale(-1, 1);                        // the gallery draws him facing left
+  if (B.rot) { ctx.translate(0, -24); ctx.rotate(B.rot); ctx.translate(0, 24); }
+  if (B.squash) ctx.scale(1 + B.squash, 1 - B.squash);
+  drawBlackShuck(ctx, 0, 0, t, false);
+  ctx.restore();
+}
+fight({
+  id: 'shuck', ch: 3, phases: 3, need: 3, music: 'monsterA', after: 'ch3_shuck_after',
+  arena: { camX: 0, minX: 24, maxX: 440, start: 46 },
+  boss: () => ({ x: 530, y: FLOOR_Y, face: -1, rot: 0, squash: 0 }),
+  props: () => [
+    { id: 'buoy', kind: 'rope', x: 234, y: 104, hookY: 0, w: 14, h: 16, reach: 30, trick: 'swing', swingT: 9, body: C.geranium,
+      tick(p, dt) { p.swingT += dt; p.ang = p.swingT < 2 ? Math.sin(p.swingT * 6) * 0.55 * Math.max(0, 1 - p.swingT / 2) : 0; },
+      onTrick(p) { p.swingT = 0; p.spent = 2.4; if (skPlayful()) skFetch(p.x + (F.B.x < p.x ? -26 : 26), p.y + 10); } },
+    { id: 'barrel', kind: 'barrel', x: 110, y: FLOOR_Y - 8, w: 16, h: 16, reach: 28, trick: 'roll', locked: true, vx: 0, rollT: 0,
+      tick(p, dt) { if (!p.vx) return; p.x = clamp(p.x + p.vx * dt, 70, 400); p.rollT -= dt; if (p.rollT <= 0 || p.x <= 70 || p.x >= 400) p.vx = 0; },
+      onTrick(p) { const dir = p.x < 240 ? 1 : -1; p.vx = dir * 170; p.rollT = 1.5; p.spent = 2.6; fxNoise(0.6, 0.12, 300, 1); if (skPlayful()) skFetch(clamp(p.x + dir * 250, 70, 400), FLOOR_Y); } },
+    { id: 'stick', x: 340, y: FLOOR_Y - 3, w: 22, h: 8, reach: 28, trick: 'throw', locked: true, fly: null,
+      draw(p, sx) { const lift = p.fly ? Math.round(Math.sin(Math.min(1, p.fly.t / 0.8) * Math.PI) * 60) : 0; rect(ctx, sx - 10, Math.round(p.y) - lift, 20, 3, C.shelfHi); rect(ctx, sx - 10, Math.round(p.y) - lift, 20, 1, C.sackHi); rect(ctx, sx + 4, Math.round(p.y) - lift - 2, 2, 2, C.shelfHi); },
+      tick(p, dt) { if (!p.fly) return; p.fly.t += dt; const k = Math.min(1, p.fly.t / 0.8); p.x = p.fly.x0 + (p.fly.x1 - p.fly.x0) * k; if (k >= 1) p.fly = null; },
+      onTrick(p) { const dir = p.x < 240 ? 1 : -1; p.fly = { x0: p.x, x1: clamp(p.x + dir * 240, 70, 410), t: 0 }; p.spent = 2.6; fxTone('sine', 400, 900, 0.3, 0.08); if (skPlayful()) skFetch(p.fly.x1, FLOOR_Y - 40); } },
+  ],
+  begin(resume) {
+    const B = F.B;
+    Object.assign(F.v, { n: 0, tx: 0, ty: FLOOR_Y, fx0: 0, dir: 1, stop: 0, lureX: 0, lureY: 0, done: false, gate: 0, taps: 0, mark: null });
+    B.vis = true;
+    if (resume) { B.x = 380; F.v.showMarks = true; fightSet('p0_idle'); }
+    else { FREEZE.on = true; fightSet('intro_step'); }
+  },
+  phaseStart(n) { PROPS.forEach((p, i) => { p.locked = i !== n - 1; }); F.B.y = FLOOR_Y; fightSet('p0_idle'); },
+  finish() { F.v.showMarks = false; sfxBark(); fightSet('exit_bound'); },
+  cheat() {                                                // the walk does the phase's own trick, through the prop's own code
+    if (!skPlayful()) return false;
+    const p = PROPS[F.phase - 1];
+    p.spent = 0; p.busy = 0; p.onTrick(p);
+    return true;
+  },
+  states: {
+    intro_step(dt, t) {                                    // out of the rain, into the road, and still
+      const B = F.B, k = Math.min(1, t / 1.8);
+      B.x = 530 - 150 * k; B.y = FLOOR_Y - Math.abs(Math.sin(t * 7)) * 2 * (1 - k); B.face = -1;
+      if (k >= 1) { fightSet('intro_wait'); say('shuck-warning', ['A massive black dog steps into the road ahead. Eyes glowing. Still as an omen.', 'In the old stories, the Black Shuck means someone has died. He stands at thresholds. He is always hungry.']); }
+    },
+    intro_wait(dt, t) { if (t > 0.3) { FREEZE.on = false; F.v.showMarks = true; sfxGrowl(); fightSet('p0_idle'); } },
+    p0_idle(dt, t) {                                       // watching Pip, weight shifting from paw to paw
+      const B = F.B, V = F.v, tgt = POSS.prop || pip;
+      B.face = tgt.x < B.x ? -1 : 1; B.rot = 0; B.squash = 0; B.y = FLOOR_Y;
+      if (t < SK.rest * (F.phase === 3 ? 0.7 : 1)) return;
+      V.n++;
+      if (F.phase > 1 && V.n % 2 === 0 && !POSS.prop && pip.float.altitude < 30) { V.dir = pip.x < B.x ? -1 : 1; V.taps = 0; sfxGrowl(); fightSet('p0_tell_charge'); return; }
+      V.tx = clamp(tgt.x, SK.L, SK.R); V.ty = POSS.prop ? Math.min(FLOOR_Y, POSS.prop.y + 16) : FLOOR_Y - pip.float.altitude;   // where Pip is now, even in the air
+      sfxGrowl(); fightSet('p0_tell_pounce');
+    },
+    p0_tell_pounce(dt, t) {                                // TELL: the play-bow, and a shadow where he will come down
+      const B = F.B, T = SK.tell * tellK();
+      B.squash = 0.14 * Math.min(1, t / (T * 0.5)); B.face = F.v.tx < B.x ? -1 : 1;
+      if (t >= T) { F.v.fx0 = B.x; B.squash = 0; fightSet('p0_pounce'); }
+    },
+    p0_pounce(dt, t) {                                     // COUNTER: be somewhere else
+      const B = F.B, V = F.v, k = Math.min(1, t / SK.leap);
+      B.x = V.fx0 + (V.tx - V.fx0) * k; B.y = FLOOR_Y + (V.ty - FLOOR_Y) * k - Math.sin(k * Math.PI) * 36; B.rot = (0.5 - k) * 0.5 * B.face;
+      if (touchesPip(B.x, B.y - 22, 18)) fightHurt();
+      hitPossessed(B.x, B.y - 22, 18);
+      if (k >= 1) fightSet('p0_fall');
+    },
+    p0_fall(dt) {
+      const B = F.B;
+      B.y = Math.min(FLOOR_Y, B.y + 300 * dt); B.rot *= 0.8;
+      if (B.y >= FLOOR_Y) { B.rot = 0; B.squash = 0.12; sfxLand(); shake(2, 0.2); puff(B.x, FLOOR_Y - 2, 7, C.sl4); fightSet('p0_land'); }
+    },
+    p0_land(dt, t) { F.B.squash = Math.max(0, 0.12 - t * 0.3); if (t >= 0.55) fightSet('p0_idle'); },   // a shake, a look round: an opening
+    p0_tell_charge(dt, t) {                                // TELL: he paws the ground twice
+      const B = F.B, V = F.v, k = t / (SK.tell * tellK());
+      B.face = V.dir;
+      for (let i = 0; i < 2; i++) { const at = i ? 0.62 : 0.25; if (k >= at && V.taps === i) { V.taps = i + 1; sfxTap(); puff(B.x + V.dir * 20, FLOOR_Y - 2, 4, C.sl4); } }
+      if (k >= 1) { V.stop = V.dir > 0 ? SK.R : SK.L; sfxRush(); fightSet('p0_charge'); }
+    },
+    p0_charge(dt, t) {                                     // COUNTER: float over him
+      const B = F.B, V = F.v;
+      B.x += V.dir * SK.chargeV * dt; B.y = FLOOR_Y - Math.abs(Math.sin(t * 16)) * 4;
+      if (touchesPip(B.x, FLOOR_Y - 18, 18)) fightHurt();
+      hitPossessed(B.x, FLOOR_Y - 12, 18);
+      if ((B.x - V.stop) * V.dir >= 0) { B.x = V.stop; B.y = FLOOR_Y; sfxSkid(); puff(B.x, FLOOR_Y - 2, 6, C.sl4); fightSet('p0_land'); }
+    },
+    fetch(dt, t) {                                         // after it, on it, and delighted
+      const B = F.B, V = F.v;
+      if (t < 0.5) { const k = t / 0.5; B.x = V.fx0 + (V.lureX - V.fx0) * k; B.y = FLOOR_Y + (Math.min(FLOOR_Y, V.lureY + 20) - FLOOR_Y) * Math.sin(k * Math.PI * 0.5) - Math.sin(k * Math.PI) * 14; }
+      else if (t < 1.5) { B.y = Math.min(FLOOR_Y, B.y + 220 * dt); B.rot = Math.sin(t * 22) * 0.1; if (B.y >= FLOOR_Y && !V.mark) { V.mark = true; sfxLand(); puff(B.x, FLOOR_Y - 2, 5, C.sl4); } }
+      else { B.rot = 0; B.y = FLOOR_Y; fightSet(V.done ? 'happy' : 'p0_idle'); }
+    },
+    happy(dt, t) { const B = F.B; B.y = FLOOR_Y - Math.abs(Math.sin(t * 9)) * 8; if (t > 0.1 && t < 0.14) sfxBark(); if (t >= 1.3) { B.y = FLOOR_Y; fightNextPhase(); } },
+    exit_bound(dt, t) {                                    // pleased with himself, he goes: through the gate, which was never really shut to him
+      const B = F.B;
+      if (t < 0.7) { B.y = FLOOR_Y - Math.abs(Math.sin(t * 9)) * 8; return; }
+      F.v.gate = 1; B.face = 1; B.x += 240 * dt; B.y = FLOOR_Y - Math.abs(Math.sin(t * 8)) * 14;
+      if (B.x > 540) { B.vis = false; fightWin(); }
+    },
+  },
+  lights(camX, L) { const B = F.B; if (B.vis) L.push([B.x - camX + B.face * 18, B.y - 34, 26, 0.5, 0.2]); },
+  drawBack(camX, t) {
+    const V = F.v, s = F.state, B = F.B;
+    if (s === 'p0_tell_pounce' || s === 'p0_pounce') {     // where he will come down
+      const sx = Math.round(V.tx - camX), on = s === 'p0_pounce' || Math.floor(t * 14) % 2;
+      kitEllipse(ctx, sx, FLOOR_Y + 1, 18, 3, ca(C.sl0, on ? 0.8 : 0.45)); rect(ctx, sx - 18, FLOOR_Y + 1, 36, 1, ca(C.geranium, on ? 0.7 : 0.3));
+      if (V.ty < FLOOR_Y - 8) for (let y = V.ty; y < FLOOR_Y; y += 6) px(ctx, sx, Math.round(y), ca(C.geranium, 0.5));
+    }
+    if (s === 'p0_tell_charge' || s === 'p0_charge') {     // the line of his run
+      const on = s === 'p0_charge' || Math.floor(t * 14) % 2;
+      for (let x = SK.L; x < SK.R; x += 8) rect(ctx, Math.round(x - camX), FLOOR_Y - 12, 3, 1, ca(C.geranium, on ? 0.7 : 0.3));
+      glyph(Math.round((V.dir > 0 ? SK.R - 8 : SK.L + 8) - camX), FLOOR_Y - 12, V.dir > 0 ? 'right' : 'left', ca(C.geranium, 0.8));
+    }
+    const p = PROPS[F.phase - 1];                          // the one thing that glows hums when he is watching
+    if (p && !p.locked && !(p.spent > 0) && skPlayful()) softGlow(Math.round(p.x - camX), Math.round(p.y), 24, C.uiPossess, 0.2 + 0.14 * Math.sin(t * 9));
+    if (B.vis && (s === 'fetch' || s === 'happy')) for (let i = 0; i < 3; i++) { const a = t * 6 + i * 2.1; px(ctx, Math.round(B.x - camX + Math.cos(a) * 26), Math.round(B.y - 50 + Math.sin(a) * 5), C.echoHi); }
+  },
+  drawBoss(camX, t) { drawShuck(F.B.x - camX, F.B.y, F.B, t); },
+});
+scene('ch3_shuck_after', function* () {
+  yield S.wait(0.4);
+  yield S.say([D3.shuckAfter, 'He barks once — deep, resonant — and trots away down the dock, satisfied. The road is clear.', 'Pätu watches him go with the expression of someone who already knew this would work.']);
+});
+
+/* ---- BEVOIS VALLEY: a wine shop, a newsstand, and one house with every window lit ---- */
+const BV = { shop: 230, news: 520, door: 834 };
+room({
+  id: 'ch3_bevois', ch: 3, w: 960, minX: 30, maxX: 930, entry: { left: 60, right: 900, house: 834 },
+  noPatu: patuAway3,
+  exits: { left: { to: 'ch3_gate', entry: 'right', gate: () => (G.done.ch3_farewell && !G.flags.matches ? D3.gateMatches : null) } },
+  paint(L) {
+    const r = mulberry(505), g = L.wall, d = L.deep;
+    ch3Far(L.far, L.far.canvas.width);
+    for (let x = 0; x < d.canvas.width; x += 96) { rect(d, x, FLOOR_Y - 96 - (x % 3) * 6, 92, 96 + (x % 3) * 6, C.sl1); rect(d, x, FLOOR_Y - 96 - (x % 3) * 6, 92, 2, C.sl3); for (const ox of [14, 54]) rect(d, x + ox, FLOOR_Y - 70, 14, 18, (x + ox) % 5 ? C.sl0 : C.dcWarm); rect(d, x + 30, FLOOR_Y - 112 - (x % 3) * 6, 8, 16, C.sl1); }   // the far side of the street
+    outGround(g, 0, 960, PAL.dock, 21);
+    rect(g, 0, FLOOR_Y + 3, 960, 3, C.sl3); for (let x = 0; x < 960; x += 22) rect(g, x, FLOOR_Y + 3, 1, 3, C.sl1);                                   // the kerb
+    outBrickRow(g, 40, 120, 100, [false, false, false]);
+    outBrickRow(g, 170, 130, 100, [false, false, false]);                                                                                              // the wine shop
+    rect(g, 178, FLOOR_Y - 66, 114, 66, C.sl1); rect(g, 182, FLOOR_Y - 60, 62, 44, C.dcIron0); rect(g, 182, FLOOR_Y - 60, 62, 1, C.slHi);
+    for (let i = 0; i < 7; i++) { const bx = 186 + i * 8; rect(g, bx, FLOOR_Y - 34, 4, 14, i % 2 ? C.jarGreen : C.foamDeep); rect(g, bx + 1, FLOOR_Y - 39, 2, 5, i % 2 ? C.jarGreen : C.foamDeep); px(g, bx, FLOOR_Y - 32, C.foam); }
+    rect(g, 182, FLOOR_Y - 20, 62, 2, C.shelfHi);
+    rect(g, 176, FLOOR_Y - 80, 118, 14, C.foamDeep); rect(g, 176, FLOOR_Y - 80, 118, 1, C.foam); for (let i = 0; i < 8; i++) rect(g, 190 + i * 11, FLOOR_Y - 76, 7, 6, C.paper);   // its sign
+    rect(g, 254, FLOOR_Y - 58, 30, 58, C.sl4); rect(g, 256, FLOOR_Y - 56, 26, 56, C.dcIron0);                                                           // its doorway, where Edie stands
+    outBrickRow(g, 320, 120, 100, [true, false, false], 46);
+    rect(g, 480, FLOOR_Y - 46, 84, 46, C.foamDeep); rect(g, 480, FLOOR_Y - 46, 84, 1, C.foam); rect(g, 474, FLOOR_Y - 58, 96, 12, C.geranium); rect(g, 474, FLOOR_Y - 58, 96, 1, C.geraniumHi);   // the newsstand, shut for the night
+    for (let i = 0; i < 6; i++) rect(g, 482 + i * 14, FLOOR_Y - 55, 9, 6, C.paper);
+    for (let i = 0; i < 4; i++) { rect(g, 486 + i * 19, FLOOR_Y - 38, 15, 20, C.paper); rect(g, 488 + i * 19, FLOOR_Y - 35, 11, 2, C.paperInk); rect(g, 488 + i * 19, FLOOR_Y - 30, 8, 1, C.paperInk); rect(g, 488 + i * 19, FLOOR_Y - 27, 10, 1, C.paperInk); }
+    rect(g, 480, FLOOR_Y - 14, 84, 2, C.shelfHi); rect(g, 512, FLOOR_Y - 18, 9, 4, C.dcFlame); rect(g, 512, FLOOR_Y - 18, 9, 1, C.geranium);              // the counter, and a box of matches on it
+    rect(g, 610, FLOOR_Y - 40, 16, 40, C.geranium); rect(g, 608, FLOOR_Y - 44, 20, 5, C.geranium); rect(g, 610, FLOOR_Y - 40, 2, 40, C.geraniumHi); rect(g, 612, FLOOR_Y - 30, 12, 2, C.sl0); rect(g, 606, FLOOR_Y - 2, 24, 2, C.sl0);   // a pillar box
+    outBrickRow(g, 650, 110, 100, [false, true, false]);
+    outBrickRow(g, 780, 150, 110, [true, true, true], 40);                                                                                             // the Dundee house: every window lit
+    outGeraniums(g, 790, FLOOR_Y - 34, 20);
+    rect(g, 700, FLOOR_Y - 110, 3, 110, C.sl4); rect(g, 692, FLOOR_Y - 118, 19, 9, C.sl3); rect(g, 695, FLOOR_Y - 116, 13, 6, C.foam); rect(g, 695, FLOOR_Y - 116, 13, 1, C.pipBody);
+    for (const [x, w] of [[140, 34], [440, 26], [730, 40]]) { rect(g, x, FLOOR_Y + 7, w, 2, C.sl3); rect(g, x + 4, FLOOR_Y + 7, w - 12, 1, C.slHi); }
+    for (let x = 0; x < L.near.canvas.width; x += 500) { rect(L.near, x + 80, 226, 4, 44, C.dcDark); rect(L.near, x + 70, 222, 24, 6, C.dcDark); rect(L.near, x + 70, 222, 24, 1, C.sl2); }
+  },
+  onEnter() { actor('edie').hidden = false; },
+  light: { dark: 0.42, aura: 72, lights: (camX) => [[701 - camX, FLOOR_Y - 112, 90, 0.75, 0.2], [854 - camX, FLOOR_Y - 70, 110, 0.85, 0.3], [270 - camX, FLOOR_Y - 36, 50, 0.5, 0.2], [339 - camX, FLOOR_Y - 78, 34, 0.5, 0.2]] },
+  live(camX, t) {
+    if (G.done.ch3_farewell && !G.flags.matches) drawPatuAt(BV.news + 18 - camX, FLOOR_Y, t, -1);            // Pätu, patting at something on the newsstand
+    else if (G.flags.patuAway && G.done.ch3_shuck_after) drawPatuAt(BV.door + 40 - camX, FLOOR_Y - 5, t, -1);   // or waiting on the Dundees' step
+  },
+  glow(camX, t) { softGlow(701 - camX, FLOOR_Y - 112, 40, C.foam, 0.2); softGlow(854 - camX, FLOOR_Y - 70, 70, C.dcWarm, 0.16); rainOver(camX, t); },
+  actors: [{ id: 'edie', name: 'EDIE', draw: drawEdie, x: 269, alpha: 0.75 }],
+  props: [
+    { id: 'bv-edie', x: 269, y: 112, again: () => !G.flags.wine, scene: () => (G.flags.wine ? null : 'ch3_edie'), text: D3.bvEdie },
+    { id: 'bv-news', x: BV.news, y: 132, again: () => !!G.done.ch3_farewell && !G.flags.matches, scene: () => (G.done.ch3_farewell && !G.flags.matches ? 'ch3_matches' : null), text: D3.bvNews },
+    { id: 'bv-postbox', x: 618, y: 130, text: D3.bvPostbox },
+    { id: 'bv-door', x: BV.door, y: 108, go: { to: 'ch3_kitchen', entry: 'left' }, gate: () => (G.done.ch3_farewell ? D3.gateDoorAfter : G.flags.wine ? null : D3.gateNoWine) },
+  ],
+  treats: [{ id: 'flapjack', x: 380, y: FLOOR_Y - 12, name: 'Flapjack', note: D3.treatFlapjack, kind: 'bun', a: C.kCopper, b: C.paper }],
+  triggers: [{ scene: 'ch3_end', x0: 0, x1: 66, when: () => !!G.done.ch3_farewell && !!G.flags.matches }],
+});
+scene('ch3_edie', function* () {
+  yield S.say(['An old woman stands behind the counter of a wine shop. Ghost-translucent. Apron. Headscarf. Hands always wet.', 'EDIE| "That man there from the sea comes through on Tuesdays. Cooks for his family. They still miss him like it was the day after he passed. They never let on, but Caitlin always makes too much rice."', 'EDIE| "Off you go. And tell that bloody Scotsman he forgot to pick up the wine again."', 'She hands Pip a bottle of white wine. It is cold and real.']);
+  G.flags.wine = true;
+});
+scene('ch3_matches', function* () {
+  yield S.say(['Pätu taps the box once with her paw. Pip pockets the matches. Somehow these and Henrik’s candle feel like a pair.']);
+  G.flags.matches = true; G.flags.patuAway = false;
+});
+scene('ch3_end', function* () {                            // back toward the ship; the chapter closes on its dedication
+  yield S.fade(1, 0.8);
+  yield S.wait(0.5);
+  yield S.say(['In memory of Sandy Dundee and his wife Caitlin and children Robert, Archie, Max, Gus, and Bibi.']);
+  endChapter();
+});
+
+/* ---- THE DUNDEE KITCHEN ---- */
+/* ── archive/game-v1/index.html:16622-16692 ── */
+function drawCurryTasteMemoryCinematic(now) {
+  const t = now / 1000;
+
+  // Sandy's eyes — warm yellow kitchen, family at table
+  ctx.fillStyle = '#1a1000';
+  ctx.fillRect(0, 0, W, H);
+
+  // Memory warmth — yellow-gold
+  const glow = ctx.createRadialGradient(W / 2, H / 2, 5, W / 2, H / 2, 180);
+  glow.addColorStop(0,   'rgba(255,200,60,0.30)');
+  glow.addColorStop(0.6, 'rgba(200,130,30,0.12)');
+  glow.addColorStop(1,   'rgba(0,0,0,0)');
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, W, H);
+
+  // Floor
+  ctx.fillStyle = '#1c1408';
+  ctx.fillRect(0, 150, W, H - 150);
+  ctx.fillStyle = '#241c08';
+  ctx.fillRect(0, 148, W, 4);
+
+  // Long pine table
+  ctx.fillStyle = '#3a2810';
+  ctx.fillRect(20, 126, W - 40, 24);
+  ctx.fillStyle = '#2a1c08';
+  ctx.fillRect(24, 150, 8, 30);
+  ctx.fillRect(W - 32, 150, 8, 30);
+
+  // Table-top items
+  ctx.fillStyle = '#6a3820';
+  for (let b = 0; b < 8; b++) {
+    ctx.beginPath(); ctx.arc(50 + b * 52, 134, 6, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.fillStyle = '#8a5040';
+  for (let b = 0; b < 8; b++) {
+    ctx.beginPath(); ctx.arc(50 + b * 52, 134, 5, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // Seated family silhouettes (7 chairs)
+  ctx.fillStyle = '#2a2020';
+  for (let s = 0; s < 7; s++) {
+    const sx = 45 + s * 56;
+    ctx.fillRect(sx, 78, 24, 50);
+    ctx.beginPath(); ctx.arc(sx + 12, 74, 12, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // Sandy at head (ghost-translucent, blue-white)
+  ctx.globalAlpha = 0.55 + Math.sin(t * 1.5) * 0.08;
+  ctx.fillStyle = '#c8d8f0';
+  ctx.fillRect(412, 68, 32, 62);
+  ctx.beginPath(); ctx.arc(428, 60, 16, 0, Math.PI * 2); ctx.fill();
+  ctx.globalAlpha = 1.0;
+
+  // Candles (flickering warm)
+  for (let c = 0; c < 4; c++) {
+    const cx = 85 + c * 100;
+    const flk = 0.7 + Math.sin(t * 3.1 + c * 1.4) * 0.18;
+    ctx.fillStyle = `rgba(255,200,70,${(0.18 * flk).toFixed(2)})`;
+    ctx.fillRect(cx - 8, 80, 16, 46);
+    ctx.fillStyle = `rgba(255,230,100,${(0.6 * flk).toFixed(2)})`;
+    ctx.fillRect(cx, 80, 1, 3);
+  }
+
+  ctx.fillStyle = 'rgba(255,220,120,0.90)';
+  ctx.font = 'italic 11px "Special Elite", monospace';
+  ctx.textAlign = 'center';
+  const msg = t < 4.5 ? "The warmth of being the one who feeds them."
+                       : "The chair is occupied. The chair has always been occupied.";
+  ctx.fillText(msg, W / 2, H - 28);
+  ctx.textAlign = 'left';
+}
+
+/* Chapter 3 in its bowl: red curry over rice, tofu, peppers, basil, a wedge of lime. */
+function foodCurry(g, cx, cy) {
+  kitEllipse(g, cx, cy + 2, 104, 32, C.riceShade); kitEllipse(g, cx - 36, cy, 60, 26, C.rice);                 // rice, banked to one side
+  for (let i = 0; i < 60; i++) px(g, cx - 88 + ((i * 37) % 104), cy - 18 + ((i * 11) % 36), i % 3 ? C.pipBody : C.riceShade);
+  kitEllipse(g, cx + 26, cy + 4, 74, 26, C.curryDeep); kitEllipse(g, cx + 26, cy + 2, 72, 24, C.curryRed);    // the curry
+  kitEllipse(g, cx + 10, cy - 6, 40, 9, C.curryHi);
+  for (let i = 0; i < 26; i++) px(g, cx - 30 + ((i * 29) % 110), cy - 12 + ((i * 7) % 28), i % 2 ? C.curryHi : C.dcFlame);   // oil, catching the light
+  for (const [ox, oy] of [[-8, -8], [22, 2], [50, -10], [70, 6], [6, 12]]) {                                  // tofu, golden at the edges
+    rect(g, cx + ox, cy + oy, 15, 11, C.tofu); rect(g, cx + ox, cy + oy, 15, 2, C.pipBody); rect(g, cx + ox, cy + oy + 9, 15, 2, C.kCopperHi); rect(g, cx + ox + 13, cy + oy, 2, 11, C.kCopperHi);
+  }
+  for (const [ox, oy, col] of [[34, -12, C.geranium], [60, -2, C.lime], [-2, 4, C.geranium], [40, 12, C.lime], [82, -6, C.geranium]]) { rect(g, cx + ox, cy + oy, 14, 3, col); rect(g, cx + ox + 2, cy + oy + 3, 12, 2, col); px(g, cx + ox + 1, cy + oy, C.pipBody); }   // strips of pepper
+  for (const [ox, oy] of [[14, -14], [46, 4], [72, -14], [-14, 10]]) { kitEllipse(g, cx + ox, cy + oy, 6, 3, C.leafDark); kitEllipse(g, cx + ox - 1, cy + oy - 1, 4, 2, C.leaf); px(g, cx + ox + 5, cy + oy, C.leafDark); }   // basil
+  for (let i = 0; i < 5; i++) { rect(g, cx + 14 + i * 13, cy + 18 - (i % 2) * 2, 5, 3, C.geranium); px(g, cx + 15 + i * 13, cy + 18 - (i % 2) * 2, C.geraniumHi); }                                                       // rings of chili
+  kitEllipse(g, cx - 84, cy + 20, 15, 8, C.leafDark); kitEllipse(g, cx - 84, cy + 18, 14, 7, C.lime); kitEllipse(g, cx - 86, cy + 16, 8, 3, C.pickleHi);                                                               // a wedge of lime
+}
+room({
+  id: 'ch3_kitchen', ch: 3, w: 720, minX: 30, maxX: 690, entry: { left: 56, right: 664 },
+  noPatu: true,
+  music: () => (G.flags.cooked3 ? 'chefs' : 'none'),
+  exits: {},
+  blocked: { left: () => D3.gateKitchen3 },
+  paint(L) {
+    const r = mulberry(606), g = L.wall;
+    rect(L.far, 0, 0, L.far.canvas.width, H, C.sl1);
+    kitInterior(g, 0, 720, PAL.galley, { seed: 33, cover: 'paper', floor: 'boards', wear: 0.05 });
+    rect(g, 10, FLOOR_Y - 110, 34, 110, C.gal0); rect(g, 12, FLOOR_Y - 108, 30, 108, C.foamDeep); rect(g, 12, FLOOR_Y - 108, 1, 108, C.foam); px(g, 38, FLOOR_Y - 54, C.brassBell);   // the front door, from inside
+    kitStove(g, 86, FLOOR_Y);
+    kitCounter(g, 140, 262, FLOOR_Y);
+    kitHangingPots(g, 80, 230, 40);
+    kitShelf(g, 150, 96, 96); kitJarRow(g, 154, 96, 11, r);
+    kitWindow(g, 286, 44, 64, 54, PAL.galley);
+    kitTable(g, 470, FLOOR_Y, 290);
+    for (const x of [356, 416, 476, 536, 596]) kitStool(g, x, FLOOR_Y);
+    rect(g, 636, FLOOR_Y - 52, 4, 52, C.shelfWood); rect(g, 620, FLOOR_Y - 22, 20, 3, C.shelfHi); rect(g, 620, FLOOR_Y - 19, 3, 19, C.shelfWood); rect(g, 636, FLOOR_Y - 66, 3, 16, C.shelfWood); rect(g, 632, FLOOR_Y - 68, 11, 3, C.shelfHi);   // the chair at the head of the table
+    kitPendantLamp(g, 420, 20); kitPendantLamp(g, 540, 20);
+    for (let i = 0; i < 9; i++) { rect(g, 346 + i * 30, FLOOR_Y - 33, 12, 2, C.ringWhite); px(g, 344 + i * 30, FLOOR_Y - 32, C.tinHi); }                  // nine places laid
+    kitFrame(g, 380, 56, 26, 20, (gg, x, y, w, h) => { rect(gg, x, y, w, h, C.printSky); rect(gg, x, y + 12, w, 8, C.leafDark); for (let i = 0; i < 7; i++) rect(gg, x + 2 + i * 3, y + 8 + (i % 3), 2, 8 - (i % 3), C.sl3); });   // seven people on a mountain
+    kitFrame(g, 545, 54, 30, 22, (gg, x, y, w, h) => { rect(gg, x, y, w, h, C.printSea); kitEllipse(gg, x + 15, y + 11, 9, 3, C.cloth); rect(gg, x + 22, y + 9, 4, 5, C.cloth); });                                             // the one that got away
+    rect(g, 664, FLOOR_Y - 96, 34, 96, C.gal0); rect(g, 666, FLOOR_Y - 94, 30, 94, C.shelfDark);                                                           // the hall
+    softGlowOn(g, 480, 110, 150, C.dcWarm, 0.10); softGlowOn(g, 110, 150, 70, C.dcWarm, 0.10);
+    kitFloorFade(g, 0, 720);
+    for (let x = 0; x < L.near.canvas.width; x += 430) { rect(L.near, x, 244, 150, 26, C.gal0); rect(L.near, x, 244, 150, 1, C.gal3); }
+  },
+  onEnter() { if (G.done.ch3_michel) { actor('michel').hidden = false; actor('michel').x = 660; actor('sandy').x = G.done.ch3_after_taste ? 196 : 624; actor('caitlin').x = 330; } },
+  light: { dark: 0.22, aura: 72, lights: (camX, t) => [[420 - camX, 70, 150, 0.9, 0.3], [540 - camX, 70, 150, 0.9, 0.3], [111 - camX, 160, 70, 0.7 * flick(t, 3), 0.2], [200 - camX, 100, 90, 0.5, 0.3]] },
+  live(camX, t) {
+    if (G.done.ch3_michel && !G.flags.meal3) { const sx = Math.round(340 - camX); kitEllipse(ctx, sx, FLOOR_Y - 37, 9, 3, C.ringWhite); kitEllipse(ctx, sx, FLOOR_Y - 38, 7, 2, C.curryRed); px(ctx, sx - 2, FLOOR_Y - 39, C.rice); }   // the small bowl set aside
+    if (G.flags.wine3) { const sx = Math.round(236 - camX); rect(ctx, sx, FLOOR_Y - 48, 4, 14, C.jarGreen); rect(ctx, sx + 1, FLOOR_Y - 53, 2, 5, C.jarGreen); px(ctx, sx, FLOOR_Y - 46, C.foam); }                                 // the wine
+  },
+  glow(camX, t) { softGlow(420 - camX, 50, 44, C.dcWarm, 0.28); softGlow(540 - camX, 50, 44, C.dcWarm, 0.28); softGlow(111 - camX, 162, 30, C.dcWarm, 0.22 * flick(t, 3)); },
+  actors: [
+    { id: 'caitlin', name: 'CAITLIN', draw: drawCaitlin, x: 124 },
+    { id: 'sandy', name: 'SANDY', draw: drawSandy, x: 196, alpha: 0.78 },
+    { id: 'robert', name: 'ROBERT', draw: drawRobert, x: 366 }, { id: 'archie', name: 'ARCHIE', draw: drawArchie, x: 430 },
+    { id: 'bibi', name: 'BIBI', draw: drawBibi, x: 490 }, { id: 'maxgus', draw: drawMaxGus, x: 556 },
+    { id: 'michel', draw: drawMichelPair, x: 60, hidden: true },
+  ],
+  props: [
+    { id: 'k3-range', x: 150, y: 110, when: () => !!G.done.ch3_sandy && !G.flags.cooked3, scene: 'ch3_cook' },
+    { id: 'k3-bowl', x: 340, y: 128, down: true, when: () => !!G.done.ch3_michel && !G.flags.meal3, scene: 'ch3_meal' },
+    { id: 'k3-sandy', x: 196, y: 108, when: () => !!G.done.ch3_after_taste, scene: 'ch3_farewell' },
+    { id: 'k3-photo', x: 393, y: 50, text: D3.k3Photo },
+    { id: 'k3-fish', x: 560, y: 48, text: D3.k3Fish },
+    { id: 'k3-chair', x: 636, y: 104, text: D3.k3Chair },
+    { id: 'k3-window', x: 318, y: 40, text: D3.k3Window },
+  ],
+  triggers: [
+    { scene: 'ch3_sandy', x0: 70, x1: 720 },
+    { scene: 'ch3_michel', x0: 250, x1: 720, when: () => !!G.flags.cooked3 },
+    { scene: 'ch3_after_taste', x0: 0, x1: 720, when: () => !!G.flags.meal3 },
+  ],
+});
+scene('ch3_sandy', function* () {
+  yield S.say(['The kitchen is loud. Curry smells. Someone is talking about a fish. Caitlin is at the range.', 'A brash, broad-shouldered ghost turns around. Ghost-translucent, but somehow more present than Pip feels.', 'SANDY| "Oh hello, mate. You’re new."', 'PIP| "Hi, sir. The lady at the wine store said you forgot this and sent me to give it to you."']);
+  yield S.press('ArrowDown', D3.hintGive);
+  G.flags.wine3 = true;
+  yield S.say(['SANDY| "Well, that’ll do."', 'He uncorks the bottle, pours a glass, sets the rest down for Caitlin. Caitlin reaches for the limes without looking. They’re just where the limes are.', 'SANDY| "Right, then. You want to learn the curry? Push the right ingredients over when I say. Watch Caitlin."']);
+});
+function* askUntil(line, options, wrong) {                 // a cook's question: the wrong answer is only asked again
+  for (;;) {
+    yield S.ask([line], options);
+    if (S.answer === 0) return;
+    yield S.say([wrong]);
+  }
+}
+scene('ch3_cook', function* () {                           // four questions at the range, as the old game asked them
+  yield* askUntil('SANDY| "What goes in first? The paste, the coconut milk, or the onions?"', ['Red curry paste — coat the tofu and vegetables in it first.', 'Coconut milk first — it is the main ingredient.'], 'SANDY| "No no no — coconut milk last. The paste goes first. Try again."');
+  yield S.say(['SANDY| "Exactly. The paste is the base. Everything else answers to it."']);
+  yield* askUntil('SANDY| "Next — the vegetables go in with the paste. Which ones?"', ['Onions, ginger, garlic, chilis, bell pepper.', 'Potatoes and cream.'], 'SANDY| "What do you think this is, a Scottish stew? Onions, ginger, garlic, chilis, bell pepper. Try again."');
+  yield S.say(['SANDY| "Right. Trick is, don’t overcook them. My mate Mike never learned that. Cooks his steak till it’s leather. Like he’s punishing it."', 'SANDY| "I tell him — you don’t grill a cow, you have a conversation with it. He doesn’t listen. Loves him anyway. Just don’t ever let him cook your dinner."']);
+  yield S.press('ArrowDown', D3.hintStir);
+  yield S.say(['Archie pauses mid-cut. He looks toward the room — toward the space where Sandy stands.', 'ARCHIE| "Did you hear something?"', 'The room glances toward the head of the table. No one says anything. Archie goes back to the fish.']);
+  yield* askUntil('SANDY| "Stir it. When the paste activates you’ll smell it — that’s the signal."', ['Stir steadily until hot and fragrant.', 'Add the coconut milk now.'], 'SANDY| "Not yet — stir first. Let the paste speak. Then the coconut milk."');
+  yield S.say(['SANDY| "Good. Now — last thing. The coconut milk."', 'Sandy passes close to Archie. Archie shivers — a tiny shiver. Then smiles a tiny smile.', 'Caitlin sees it from across the room. Her expression softens. She does not say anything.']);
+  yield S.ask(['SANDY| "Last. The coconut milk. Pour it in slow."'], ['Pour the coconut milk in steadily.']);
+  yield S.say(['SANDY| "There. Now it simmers. Good lad."', 'Sandy drifts off for a moment. He’s looking at something that isn’t in the room.', 'SANDY| "This American lad Jesse I know loves this curry. He’s been coming up to visit more before..."']);
+  yield S.press('ArrowDown', D3.hintStir);
+  yield S.say(['He trails off. He picks up the spoon and stirs the pan.', 'SANDY| "Hard man, Jesse. Climbed a mountain with me once after we’d been drinking till two in the morning. Good lad."', 'Caitlin glances toward the head of the table. She has heard this story before. She loves it.']);
+  G.flags.cooked3 = true;
+  setMusic('chefs');
+});
+scene('ch3_michel', function* () {
+  const m = actor('michel');
+  yield S.say(['SANDY| "Michel should be arriving soon with dessert."', 'The doorbell rings. Caitlin wipes her hands. Robert looks up from his book.']);
+  m.hidden = false; m.x = 40;
+  yield S.move(m, 300, 70);
+  yield S.say(['A French man and his brunette wife walk in with dessert. Greetings. Coats off.', 'The table now has nine settings instead of seven. It looks right.']);
+  const s = actor('sandy'), c = actor('caitlin');
+  yield S.move(m, 660, 90);
+  yield S.move(s, 624, 80);
+  yield S.move(c, 330, 70);
+  yield S.press('ArrowRight', D3.hintTable);
+  yield S.say(['Caitlin ladles the curry into bowls. Nine seats. All filled. Sandy at the head, holding a translucent bowl. He doesn’t eat. He just sits there with them.', 'Bibi narrates her own meal. Robert continues something about a fishing trip. Michel is warmly part of the table.', 'Caitlin set a small bowl aside for Pip, without knowing quite why she did.']);
+});
+scene('ch3_meal', function* () {
+  yield S.say(['At the dinner table, Archie’s eyes drift to the head of the table. They stay there a beat too long.', 'Caitlin’s hand finds his shoulder. No one says anything. The curry is still warm.']);
+  vigTo((g, t) => dishView(g, t, foodCurry));
+  yield S.wait(0.9);
+  yield S.press('ArrowDown', D1.hintBite);
+  playEatSfx();
+  yield S.say(['Pip takes a bite.']);
+  yield S.fade(1, 0.4);
+  cine(drawCurryTasteMemoryCinematic);
+  yield S.fade(0, 0.6);
+  yield S.say(['*For a held second, Pip sees the kitchen through Sandy’s eyes.', 'A similar dinner from before. Sandy at the stove. The family already gathered.', '*The warmth of doing it. The completeness of being the one who feeds them.']);
+  yield S.press('ArrowDown', D1.hintBite);
+  playEatSfx();
+  yield S.say(['*The memory holds for a beat. Then Pip is back at the doorway.']);
+  yield S.fade(1, 0.5);
+  vigHide();
+  G.flags.meal3 = true;
+  if (G.meals.indexOf(3) < 0) G.meals.push(3);
+  gainStrength(100);
+  yield S.fade(0, 0.6);
+});
+scene('ch3_after_taste', function* () {
+  yield S.say(['He is back at the doorway, watching the family eat the curry he just helped make.', 'The chair is always occupied. The chair will always be occupied as long as Tuesdays come.']);
+  const s = actor('sandy');
+  yield S.move(s, 196, 90);
+});
+scene('ch3_farewell', function* () {
+  yield S.say(['The kids clear their plates. Sandy walks Pip to the door. He’s quieter than before — the way he was at the end of nights.', 'SANDY| "Right then. On you go, ghost-boy. And listen — you’re not actually gone if you just keep showing up. Doesn’t matter how. Just show up. Life’s short, mate."', 'Pip walks out. Pätu is on the front step. She has been there a while. She always knows when to come back.']);
+  goRoom('ch3_bevois', 'house');
+});
+
+chapter({ n: 3, num: 'III', place: 'SOUTHAMPTON', sub: 'the omen at the threshold', room: 'ch3_lower', entry: 'start', handoff: D3.handoff, dish: D3.dish, recipe: 'recipe-red-curry', memory: D3.memory });
 /* @@CHAPTERS@@ — each chapter is added above this line */
 
 /* =====================================================================

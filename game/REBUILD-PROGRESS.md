@@ -13,11 +13,22 @@ addendum at its end), not from memory. Update this file after every stage.
 | 3 | Chapter 2, Käsmu | **Done** 2026-11-28 |
 | 4 | Chapter 3, Southampton | **Done** 2026-11-28 |
 | 5 | Chapter 4, Istanbul, and the chant | **Done** 2026-11-28 |
-| 6 | Chapter 5, Saldanha Bay | Next |
-| 7 | Chapter 6, Kolonodale | — |
+| 6 | Chapter 5, Saldanha Bay | **Done** 2026-11-28 |
+| 7 | Chapter 6, Kolonodale | Next |
 | 8 | Chapter 7, Alter do Chão | — |
 | 9 | Chapter 8, Greenpoint | — |
 | 10 | Whole-game pass | — |
+
+## Stage 6: what was done
+- Chapter 5: rooms `ch5_lower`, `ch5_storage` (Iris, then the fight), `ch5_saldanha`, `ch5_courtyard`, `ch5_galley`; fight
+  `mamlambo` with the first full seal; `JARS.mamlambo`; 3 treats. The mid-game mention of Pip's parents is here (C5.8). Rulings: C5.
+- How a seal is wired (copy this for Chapters 6 and 7): `finish()` shows up to four lines and sets a `found` state; that state sets
+  `UI.wantKey`/`UI.wantHint` (a key the player must press, which restarts the four-line count); the next state waits for
+  `UI.wantKey === null`, then calls `sealStart({ x, y, count, jar: Object.assign({ id }, JARS[id]), eyes: { tint, lines },
+  drawCreature, onDone: fightWin })`. The eyes lines go through `say()`, so they count toward the four.
+- New for later chapters: `outOchreWall`, `outJacaranda`, palette `PAL.veld`, `G.flags.blade` (Iris's switchblade, for Chapter 8).
+- `port.py` pulls in a gallery constant when a drawing needs one the game lacks (it brought `CANVAS_W = 150` for the Mamlambo).
+  Don't define such a name in a chapter part as well.
 
 ## Stage 5: what was done
 - Chapter 4: rooms `ch4_alley`, `ch4_square` (the fight), `ch4_kitchen`, `ch4_galley` (Henrik's kitchen again: it reuses

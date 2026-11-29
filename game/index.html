@@ -992,6 +992,47 @@ const DRAFT_TEXT = {
     /* DRAFT */ treatLokum:     'Lokum — one cube of rose Turkish delight, dusted white, on a stoop in the cat alley.',
     /* DRAFT */ treatBaklava:   'Baklava — one sticky diamond with a pistachio on top, from Muhittin’s table.',
   },
+  ch5: {
+    /* DRAFT */ handoff:        ['HENRIK| “We are stopped off Saldanha Bay. The engines have gone quiet and nobody will tell me why.”', 'HENRIK| “There is a man ashore, Johannes Delport, who cooks his parents’ potjiekos over an open fire. He cannot see your kind. The cat will have to introduce you.”', 'HENRIK| “Four tastes of eight. Take the jar. And Pip: stay away from the hull tonight.”'],
+    /* DRAFT */ dish:           'Johannes Delport’s parents’ potjiekos',
+    /* DRAFT */ memory:         'A clearing in the veld. A young couple at a black iron pot, and a small boy on a blanket, watching.',
+    /* DRAFT */ jarName:        'The Mamlambo',
+    /* DRAFT */ jarNote:        'Sealed off Saldanha Bay, in Henrik’s jam jar. It wanted what was in Pip’s head and could not hold what it found. The jar is dark and stays dark.',
+    /* DRAFT */ hintStay:       '↑ stay with her',
+    /* DRAFT */ hintKnife:      '↓ take the knife',
+    /* DRAFT */ hintSprout:     '↓ eat a sprout',
+    /* DRAFT */ hintReach:      '↑ reach back along the pull',
+    /* DRAFT */ hintThyme:      '↑ float the thyme to him',
+    /* DRAFT */ hintStayKitchen: '↓ stay a while',
+    /* DRAFT */ gateUp:         '*Henrik said to stay away from the hull. So naturally I am down in the hold.',
+    /* DRAFT */ gateShip5:      '*Not back aboard yet. Somebody is cooking over a fire, and Pätu has smelled it.',
+    /* DRAFT */ gateYard5:      '*Pätu is settled by the fire. I’m not leaving without her.',
+    /* DRAFT */ mamSealed:      'The jam jar goes cold in Pip’s hands, and dark all the way through. The ship steadies.',
+    /* DRAFT */ parents:        ['PIP| “She heard her mother’s voice and knew it at once. I can’t hear mine. Mama’s, or Tata’s. I was too small when they died.”', 'HENRIK| “Then one day we will find the dish that remembers them for you. Food keeps what people cannot.”'],
+    /* DRAFT */ h5Rats:         ['Echo-rats, running along the wall in single file, late for something that sank.'],
+    /* DRAFT */ h5Crates:       ['Crates nobody has opened in years. One is labelled “DO NOT OPEN”, which explains it.'],
+    /* DRAFT */ h5Porthole:     ['Dark water, and not far down. The ship has stopped over something.'],
+    /* DRAFT */ h5Engine:       ['It is very quiet. Pip had not known the engines were a sound until they stopped.'],
+    /* DRAFT */ s5Port:         ['A cargo port, with an iron deadlight hooked up above it. Outside, the sea is thinking.'],
+    /* DRAFT */ s5PortAfter:    ['The glass is clear. The water outside is only water.'],
+    /* DRAFT */ s5Crates:       ['Crates, roped down. The rope has been chewed by something that is not here any more.'],
+    /* DRAFT */ s5Gap:          ['A gap between two boards, no wider than a hand. It smells of salt, and very faintly of sprouts.'],
+    /* DRAFT */ s5Door:         ['The hull door. On the other side: a dock, a bay, and whatever has stopped the ship.'],
+    /* DRAFT */ sbBoat:         ['A fishing boat pulled up on the sand, painted the green of old copper. Its name has worn off, so it is anybody’s.'],
+    /* DRAFT */ sbTree:         ['A jacaranda, flowering so hard it has turned the street purple.', '*It looks as if the tree is thinking out loud.'],
+    /* DRAFT */ sbSign:         ['A hand-painted sign: “SNOEK. FRESH TODAY.” Under it, in another hand: “yesterday’s also available.”'],
+    /* DRAFT */ sbArch:         ['An archway, and through it the smell of woodsmoke, onions, and something that has been cooking since before lunch.'],
+    /* DRAFT */ y5Johannes:     ['Johannes hums, loses the tune, finds a different one, and stirs.'],
+    /* DRAFT */ y5Pot:          ['A black pot on three legs. It was his mother’s, and her mother’s. It has never once been washed with soap.'],
+    /* DRAFT */ y5Shelf:        ['Spice jars, none of them labelled. He knows them by the dents in the lids.'],
+    /* DRAFT */ y5Lamps:        ['A string of small lamps along the wall. Two have gone out and are being ignored.'],
+    /* DRAFT */ g5Jar:          ['Henrik’s jam jar, with something in it now. The glass has gone dark, and now and then a dull red moves inside.', '*It goes on the shelf in my cabin. Henrik said to remember which is which.'],
+    /* DRAFT */ g5Stove:        ['The stockpot has been joined by a second, smaller pot. They appear to be getting along.'],
+    /* DRAFT */ g5Chalk:        ['The chalkboard: “Today — potjiekos, by kind permission of a man who does not know we exist.”'],
+    /* DRAFT */ treatKoek:      'Koeksister — a plaited doughnut soaked in syrup, on a crate in the hold.',
+    /* DRAFT */ treatMelk:      'Melktert — a small milk tart dusted with cinnamon, cooling on a garden wall.',
+    /* DRAFT */ treatRusk:      'Beskuit — a hard, sweet rusk meant for dunking, from Johannes’s work table.',
+  },
   /* @@DRAFT-TEXT@@ — chapter text is added above this line, one block per chapter */
 };
 
@@ -2199,6 +2240,12 @@ Object.assign(C, {
   ember: '#c8442c', emberHi: '#f07840', snow: '#c8d4f0', snowShade: '#8a9ac8', frost: '#a8d8f0',
   // in the bowl: muhammara and walnut
   muha: '#b83a20', muhaHi: '#d86038', muhaDeep: '#7a2414', walnut: '#8a6238', walnutHi: '#b08850',
+  // Chapter 5, Saldanha Bay. Twilight purple-blue, jacaranda, red-ochre walls gone dusky; the warm pool is Johannes's fire
+  tw0: '#120e24', tw1: '#1c1638', tw2: '#2a2050', tw3: '#3c2e6a', tw4: '#56448a',
+  jaca: '#8a64c8', jacaHi: '#b494e8', jacaDeep: '#5e409a', ochre: '#5a2c30', ochreHi: '#7a4040', ochreDeep: '#3c1c24',
+  veld0: '#120e1c', veld1: '#1c1628', veld2: '#2a2036', veldHi: '#4a3a52',
+  // in the bowl: gravy and carrot
+  stew: '#6a3418', stewHi: '#96542a', carrot: '#e07a28',
   /* @@TOKENS@@ — chapter palettes are added above this line */
 });
 
@@ -3626,6 +3673,7 @@ const PAL = {
   shore:  { w0: C.m0, w1: C.m1, w2: C.m2, w3: C.m3, w4: C.m4, hi: C.mHi, p0: C.m1, p1: C.m2, p2: C.m3, pm: C.m4, pp: C.mHi, f0: C.gnd0, f1: C.gnd1, f2: C.gnd2, fh: C.gnd3 },
   dock:   { w0: C.sl0, w1: C.sl1, w2: C.sl2, w3: C.sl3, w4: C.sl4, hi: C.slHi, p0: C.sl1, p1: C.sl2, p2: C.sl3, pm: C.sl4, pp: C.slHi, f0: C.sl0, f1: C.sl1, f2: C.sl2, fh: C.sl4 },
   iznik:  { w0: C.iz0, w1: C.iz1, w2: C.iz2, w3: C.iz3, w4: C.iz4, hi: C.izHi, p0: C.iz1, p1: C.iz2, p2: C.iz3, pm: C.iz4, pp: C.izHi, f0: C.iz0, f1: C.iz1, f2: C.iz2, fh: C.iz4 },
+  veld:   { w0: C.tw0, w1: C.tw1, w2: C.tw2, w3: C.tw3, w4: C.tw4, hi: C.jacaHi, p0: C.tw1, p1: C.tw2, p2: C.tw3, pm: C.tw4, pp: C.jacaHi, f0: C.veld0, f1: C.veld1, f2: C.veld2, fh: C.veldHi },
   /* @@PALETTES@@ — chapter palettes are added above this line */
 };
 
@@ -5388,6 +5436,239 @@ function drawEchoCat(ctx, _CX, _FLOOR, _T, _SP) {
   // Tail
   ctx.fillRect(6, -16, 2, 8);
   ctx.fillRect(7, -19, 2, 5);
+
+  ctx.globalAlpha = 1.0;
+  ctx.restore();
+}
+/* ── art/galleries/character-gallery.html:327 ── */
+const CANVAS_W = 150;
+
+/* ── art/galleries/character-gallery.html:2229-2293 ── */
+function drawIris(ctx, _CX, _FLOOR, _T, _SP) {
+  const sx = _CX, sy = _FLOOR, groundY = _FLOOR, now = _T * 1000, speaking = _SP, looking = _SP, translucent = _SP, idx = 0;
+  const t     = now / 1000;
+  const alpha = 1.0 - translucent * 0.70;
+  const cx    = Math.round(sx);
+  const cy    = Math.round(groundY);
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.globalAlpha = Math.max(0.15, alpha);
+
+  // Teal color signature (#88b8b0 range)
+  ctx.fillStyle = '#1a3a3a';
+  ctx.fillRect(-5, -24, 5, 24);
+  ctx.fillRect(0,  -24, 5, 24);
+
+  // Pinafore (white over dark dress)
+  ctx.fillStyle = '#2a3c3c';   // dark dress underneath
+  ctx.fillRect(-8, -48, 16, 26);
+  ctx.fillStyle = '#d8e8e4';   // white pinafore
+  ctx.fillRect(-6, -48, 12, 22);
+  ctx.fillRect(-5, -50, 10, 4);   // pinafore bib
+
+  // Dark stockings
+  ctx.fillStyle = '#1a1820';
+  ctx.fillRect(-5, -24, 5, 24);
+  ctx.fillRect(0,  -24, 5, 24);
+
+  // Shoes
+  ctx.fillStyle = '#0c0c14';
+  ctx.fillRect(-6, -4, 6, 4);
+  ctx.fillRect(0,  -4, 6, 4);
+
+  // Arms
+  ctx.fillStyle = '#c8a880';
+  ctx.fillRect(-10, -46, 3, 10);
+  ctx.fillRect(7,   -46, 3, 10);
+
+  // Neck
+  ctx.fillStyle = '#c8a880';
+  ctx.fillRect(-2, -52, 4, 4);
+
+  // Head
+  const ht  = -63;
+  const bob = Math.round(Math.sin(t * 1.4) * 0.5);
+  ctx.fillStyle = '#c8a880';
+  ctx.fillRect(-6, ht + bob, 12, 12);
+  // Eyes
+  ctx.fillStyle = '#2a1808';
+  ctx.fillRect(-3, ht + bob + 3, 2, 2);
+  ctx.fillRect(2,  ht + bob + 3, 2, 2);
+  // Hair (dark, with ribbon)
+  ctx.fillStyle = '#1a1008';
+  ctx.fillRect(-7, ht + bob - 3, 14, 6);
+  ctx.fillRect(4,  ht + bob - 2, 3, 8);
+  // Hair ribbon (teal)
+  ctx.fillStyle = '#88b8b0';
+  ctx.fillRect(2, ht + bob - 4, 6, 3);
+
+  // Switchblade in hand (if shown)
+  ctx.fillStyle = '#d0c8c0';
+  ctx.fillRect(-12, -38, 4, 2);
+
+  ctx.globalAlpha = 1.0;
+  ctx.restore();
+}
+
+/* ── art/galleries/character-gallery.html:2295-2357 ── */
+function drawMamlamboPorthole(ctx, _CX, _FLOOR, _T, _SP) {
+  // #142: this shim was missing W (every sibling cell declares it), so the Mamlambo
+  // cell threw 'W is not defined' on render — it never actually drew.
+  const sx = _CX, sy = _FLOOR, groundY = _FLOOR, now = _T * 1000, speaking = _SP, looking = _SP, translucent = _SP, idx = 0, W = CANVAS_W;
+  // #142: the cell also referenced the live game's ch5State. In the gallery the
+  // Mamlambo is always shown in her risen, undefeated state so the cell has content.
+  const ch5State = { mamlamboAppeared: true, mamlamboDefeated: false, portalOpenAttempted: true };
+  const t = now / 1000;
+
+  // Draw the porthole frame
+  ctx.fillStyle = '#181c24';
+  const cx2 = W - 90;
+  const cy2 = 70;
+  const pr  = 40;
+  ctx.beginPath();
+  ctx.arc(cx2, cy2, pr + 8, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#080a0e';
+  ctx.beginPath();
+  ctx.arc(cx2, cy2, pr, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Sea through porthole
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(cx2, cy2, pr, 0, Math.PI * 2);
+  ctx.clip();
+
+  ctx.fillStyle = '#040612';
+  ctx.fillRect(cx2 - pr, cy2 - pr, pr * 2, pr * 2);
+
+  // Mamlambo body — coiling sinusoidal snake
+  const segments = 20;
+  const bodyAlpha = ch5State.mamlamboAppeared && !ch5State.mamlamboDefeated ? 0.85 : 0.0;
+  if (bodyAlpha > 0) {
+    ctx.fillStyle = `rgba(122,20,24,${bodyAlpha.toFixed(2)})`;
+    for (let s = 0; s < segments; s++) {
+      const sx2   = cx2 - pr + (s / segments) * (pr * 2);
+      const sy2   = cy2 + Math.sin(t * 1.8 + s * 0.6) * 18;
+      const thick = s < 5 ? 10 : (s > 15 ? 6 : 8);
+      ctx.fillRect(Math.round(sx2 - 3), Math.round(sy2 - thick / 2), 8, thick);
+    }
+
+    // Eye at glass (if mamlambo appeared)
+    if (ch5State.portalOpenAttempted) {
+      const eyePulse = 0.40 + Math.sin(t * 3.0) * 0.20;
+      ctx.fillStyle = `rgba(200,40,30,${eyePulse.toFixed(2)})`;
+      ctx.beginPath();
+      ctx.arc(cx2, cy2, 12, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#0a0204';
+      ctx.beginPath();
+      ctx.arc(cx2, cy2, 4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  ctx.restore();
+
+  // Iron clasp
+  ctx.fillStyle = '#2a2830';
+  ctx.fillRect(cx2 - pr - 8, cy2 - 4, 8, 8);
+}
+
+/* ── art/galleries/character-gallery.html:2359-2429 ── */
+function drawJohannes(ctx, _CX, _FLOOR, _T, _SP) {
+  const sx = _CX, sy = _FLOOR, groundY = _FLOOR, now = _T * 1000, speaking = _SP, looking = _SP, translucent = _SP, idx = 0;
+  const t   = now / 1000;
+  const bob = speaking ? Math.round(Math.sin(t * 2.4) * 0.7) : 0;
+  const cx  = Math.round(sx);
+  const cy  = Math.round(groundY);
+  ctx.save();
+  ctx.translate(cx, cy);
+
+  // Legs
+  ctx.fillStyle = '#2a2010';
+  ctx.fillRect(-6, -26, 5, 26);
+  ctx.fillRect(1,  -26, 5, 26);
+  ctx.fillStyle = '#1a1408';
+  ctx.fillRect(-7, -4, 6, 4);
+  ctx.fillRect(2,  -4, 6, 4);
+
+  // Body — worn flannel-like (warm ochre-brown)
+  ctx.fillStyle = '#6a4820';
+  ctx.fillRect(-9, -54, 18, 30);
+
+  // Apron (cooking apron, off-white stained)
+  ctx.fillStyle = '#c8b888';
+  ctx.fillRect(-6, -52, 12, 26);
+  ctx.fillStyle = '#a89870';
+  ctx.fillRect(-4, -52, 8, 2);  // stain
+
+  // Arms (wide, bear-like)
+  ctx.fillStyle = '#6a4820';
+  ctx.fillRect(-12, -52, 4, 16);
+  ctx.fillRect(8,   -52, 4, 16);
+  ctx.fillStyle = '#c8a060';
+  ctx.fillRect(-13, -38, 4, 10);
+  ctx.fillRect(9,   -38, 4, 10);
+
+  // Wooden spoon in hand
+  ctx.fillStyle = '#8a5828';
+  ctx.fillRect(9, -46, 2, 22);
+  ctx.fillRect(8, -46, 4, 6);
+
+  // Neck
+  ctx.fillStyle = '#c8a060';
+  ctx.fillRect(-3, -58, 6, 4);
+
+  // Head (broad)
+  const ht = bob - 70;
+  ctx.fillStyle = '#c8a060';
+  ctx.fillRect(-8, ht, 16, 14);
+
+  // Eyes, kind
+  ctx.fillStyle = '#2a1808';
+  ctx.fillRect(-5, ht + 4, 2, 2);
+  ctx.fillRect(3,  ht + 4, 2, 2);
+
+  // Big beard (salt-and-pepper)
+  ctx.fillStyle = '#888078';
+  ctx.fillRect(-7, ht + 6, 14, 10);
+  ctx.fillRect(-8, ht + 9, 16, 6);
+  ctx.fillStyle = '#c0b8b0';
+  ctx.fillRect(-5, ht + 8, 4, 6);
+  ctx.fillRect(3,  ht + 8, 4, 4);
+
+  // Hair (grey-white, thin on top)
+  ctx.fillStyle = '#888080';
+  ctx.fillRect(-8, ht - 3, 16, 5);
+  ctx.fillStyle = '#a09890';
+  ctx.fillRect(-9, ht, 3, 4);
+  ctx.fillRect(6,  ht, 3, 4);
+
+  ctx.restore();
+}
+
+/* ── art/galleries/character-gallery.html:2431-2454 ── */
+function drawEchoRat(ctx, _CX, _FLOOR, _T, _SP) {
+  const sx = _CX, sy = _FLOOR, groundY = _FLOOR, now = _T * 1000, speaking = _SP, looking = _SP, translucent = _SP, idx = 0;
+  const t   = now / 1000;
+  const vis = 0.25 + Math.sin(t * 3.0 + idx * 2.3) * 0.15;
+  const cx  = Math.round(sx + Math.sin(t * 4 + idx) * 3);
+  const cy  = Math.round(groundY);
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.globalAlpha = Math.max(0.05, vis);
+  ctx.fillStyle = '#c07830';
+
+  // Tiny rat silhouette (8px long)
+  ctx.fillRect(-4, -5, 8, 4);
+  ctx.fillRect(-5, -4, 4, 3);   // head
+  // Tail
+  ctx.fillRect(4, -6, 2, 3);
+  ctx.fillRect(5, -7, 2, 2);
+  ctx.fillRect(6, -8, 2, 2);
+  // Ears
+  ctx.fillRect(-4, -7, 2, 2);
 
   ctx.globalAlpha = 1.0;
   ctx.restore();
@@ -10462,6 +10743,735 @@ scene('ch4_henrik', function* () {                         // Henrietta, a run a
 });
 
 chapter({ n: 4, num: 'IV', place: 'ISTANBUL', sub: 'the longest night of winter', room: 'ch4_alley', entry: 'start', handoff: D4.handoff, dish: D4.dish, recipe: 'recipe-muhammara', memory: D4.memory });
+
+/* ---------------------------------------------------------------------
+   CHAPTER 5 — Saldanha Bay
+   Old lines are kept word for word wherever their scene survives. New text is DRAFT_TEXT.ch5 (RULINGS C5).
+   --------------------------------------------------------------------- */
+const D5 = DRAFT_TEXT.ch5;
+JARS.mamlambo = { name: D5.jarName, note: D5.jarNote, freed: '', dark: true };
+function ch5Far(g, w) {                                    // twilight on the bay: purple into blue, a low dark headland, still water
+  outSky(g, w, [C.tw0, C.tw1, C.tw2, C.tw3, C.tw4], 40);
+  rect(g, 0, 100, w, 10, ca(C.jacaHi, 0.14));
+  const r = mulberry(55);
+  let h = 6;
+  for (let x = 0; x < w; x += 6) { h = clamp(h + Math.round((r() - 0.5) * 3), 3, 12); rect(g, x, 110 - h, 6, h, C.tw0); }
+  outSea(g, w, 110, C.tw1, C.tw4);
+}
+/* The Mamlambo's eye at a porthole: the gallery's drawing, which fills a porthole of radius 40 at (CANVAS_W − 90, 70) on the gallery's own small canvas, moved and scaled. */
+function drawMamEye(px0, py0, scale, alpha, t) {
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.translate(Math.round(px0 - (CANVAS_W - 90) * scale), Math.round(py0 - 70 * scale));
+  ctx.scale(scale, scale);
+  drawMamlamboPorthole(ctx, 0, 0, t, false);
+  ctx.restore();
+}
+
+/* ---- THE HOLD: old wood, damp, and something alongside ---- */
+const FORE5 = { t0: -1, dur: 2.8 };
+room({
+  id: 'ch5_lower', ch: 5, w: 720, minX: 30, maxX: 690, entry: { left: 60, right: 660, start: 70 },
+  exits: { right: { to: 'ch5_storage', entry: 'left' } },
+  blocked: { left: () => D5.gateUp },
+  paint(L) {
+    const r = mulberry(909), g = L.wall;
+    ch5Far(L.far, L.far.canvas.width);
+    kitInterior(g, 0, 720, PAL.ship, { seed: 51, cover: 'panel', floor: 'boards', wear: 0.5 });
+    rect(g, 0, 20, 720, 10, C.shelfDark); for (let x = 0; x < 720; x += 60) { rect(g, x, 20, 8, 160, C.shelfDark); rect(g, x, 20, 1, 160, C.shelfWood); }   // a low ceiling on old wooden ribs
+    kitPipe(g, 0, 720, 34, 5, r);
+    for (const x of [200, 520]) kitPorthole(g, x, 80, 11);
+    for (const x of [110, 360, 610]) kitNiche(g, x, PAL.ship);
+    for (const [x, w, h] of [[20, 34, 28], [54, 26, 20], [250, 36, 30], [286, 28, 22], [256, 26, 18], [430, 32, 26], [640, 36, 30]]) kitCrate(g, x, FLOOR_Y - (x === 256 ? 30 : 0), w, h);
+    for (let i = 0; i < 40; i++) px(g, Math.floor(r() * 720), 150 + Math.floor(r() * 28), ca(C.verdigris, 0.5));                                 // damp, getting into everything
+    kitWeb(g, 4, 30, 24, 1, 0.2); kitWeb(g, 716, 30, 24, -1, 0.2);
+    kitFloorFade(g, 0, 720);
+    for (let x = 100; x < L.fore.canvas.width; x += 300) { rect(L.fore, x, 0, 3, 46, C.dcIron0); rect(L.fore, x - 3, 44, 9, 5, C.dcIron0); }
+    for (let x = 60; x < L.near.canvas.width; x += 420) { rect(L.near, x, 238, 70, 32, C.dcDark); rect(L.near, x, 238, 70, 1, C.dcIron1); }
+  },
+  light: { dark: 0.58, aura: 72, lights: (camX, t) => [110, 360, 610].map(x => [x - camX, 110, 30, 0.62 * flick(t, x), 0.15]).concat([200, 520].map(x => [x - camX, 80, 20, 0.5, 0.3])) },
+  live(camX) {
+    if (FORE5.t0 < 0) return;                              // the foreshadow: a long body slides past the porthole, and the hull takes a soft knock
+    const t = UI.clock - FORE5.t0;
+    if (t > FORE5.dur) return;
+    const sx = 520 - camX;
+    for (let dy = -8; dy <= 8; dy++) for (let dx = -8; dx <= 8; dx++) if (dx * dx + dy * dy < 68) { const u = (dx + t * 60 + 400) % 14; px(ctx, sx + dx, 80 + dy, u < 9 ? C.bloodIron : C.uiInk); }
+  },
+  glow(camX, t) { for (const x of [110, 360, 610]) { const f = flick(t, x); softGlow(x - camX, 108, 22, C.dcWarm, 0.34 * f); drawFlame(x - camX, 110, f); } },
+  tick() { if (FORE5.t0 < 0 && !G.flags.fore5 && pip.x >= 400) { FORE5.t0 = UI.clock; G.flags.fore5 = true; shake(1, 0.3); sfxLand(); } },
+  actors: [{ id: 'rat1', draw: drawEchoRat, x: 180, glow: true }, { id: 'rat2', draw: drawEchoRat, x: 470, glow: true, face: -1 }],
+  props: [
+    { id: 'h5-rats', x: 180, y: 160, text: D5.h5Rats },
+    { id: 'h5-crates', x: 270, y: 124, text: D5.h5Crates },
+    { id: 'h5-porthole', x: 200, y: 64, text: D5.h5Porthole },
+    { id: 'h5-engine', x: 430, y: 140, text: D5.h5Engine },
+  ],
+  treats: [{ id: 'koeksister', x: 446, y: FLOOR_Y - 31, name: 'Koeksister', note: D5.treatKoek, kind: 'bun', a: C.kCopperHi, b: C.paper }],
+  triggers: [{ scene: 'ch5_opening', x0: 0, x1: 720 }],
+});
+scene('ch5_opening', function* () {
+  yield S.wait(0.8);
+  yield S.say(['The Mnemosyne has stopped. The engines are quiet. The hull does not hum.', 'A part of the ship Pip hasn’t been in before. Low ceiling, old wood, the smell of damp. Crates on either side.', 'Translucent forms dart along the baseboards. Rats — the residue of an old infestation. They skitter and vanish.', 'Pätu walks beside Pip. She doesn’t chase them. She’s a cat who chooses what to fear.']);
+});
+
+/* ---- THE STORAGE ROOM: Iris, and then the thing outside ---- */
+const ML = { ports: [100, 240, 380], py: 78, pr: 17, gapX: 250 };
+const IRIS_TALK = [                                        // the old game's lines, a few to each ↑ at Iris
+  ['PIP| "Are you — are you all right? You’re soaked. I’ll find you a—"', 'Pip turns to look. Behind him, Iris shakes off the water like a dog — head, shoulders, whole body in a fast shudder. By the time Pip turns back, she is dry. Her hair is settled. Her dress is unwrinkled.', 'IRIS| "Don’t be rude. It’s not polite to stare."', 'IRIS| "You’re a ghost."'],
+  ['PIP| "...yes. So are you?"', 'IRIS| "Obviously."', 'Pätu trots over and head-butts Iris’s leg. Iris pets her expertly, the way someone who has loved a cat in a previous century pets a cat.', 'IRIS| "Hello. You’re a good girl. Yes you are."'],
+  ['IRIS| "My name is Iris. I died on a ship called The Lethe. An English ocean liner. A long time ago."', 'IRIS| "The ship sank off the Horn of Africa. I was eating dinner with my family when it happened. I didn’t finish my meal."', 'IRIS| "This ship stalled above the wreck. The proximity let me reach up. I don’t usually get to go above the water."', 'PIP| "Why didn’t you finish?"'],
+  ['Iris is quiet for a moment. The wallpaper of the storage room is faintly visible through her shoulder. She is fading at the edges.', 'IRIS| "Because if I finish, I’ll forget them."', 'PIP| "...I forget things too sometimes. About the people I miss."', 'IRIS| "Then you understand why I won’t."'],
+  null,                                                    // 4: she offers the switchblade (scene ch5_hold)
+  ['IRIS| "You saw something."', 'PIP| "...your father. The dining room. Your mother told you to eat your sprouts."', 'Iris stares at him. Her edges are no longer translucent.', 'IRIS| "You saw them?"'],
+  ['PIP| "I saw them."', 'IRIS| "...I’d forgotten what his voice sounded like."'],
+  null,                                                    // 7: Pip opens the journal (scene ch5_send)
+];
+room({
+  id: 'ch5_storage', ch: 5, w: 480, minX: 24, maxX: 452, entry: { left: 46, right: 430 },
+  exits: { left: { to: 'ch5_lower', entry: 'right' } },
+  blocked: { right: () => (G.done['fight-mamlambo'] ? null : 'Pip cannot leave the ship until the Mamlambo is gone.') },
+  paint(L) {
+    const r = mulberry(919), g = L.wall;
+    ch5Far(L.far, L.far.canvas.width);
+    kitInterior(g, 0, 480, PAL.ship, { seed: 57, cover: 'paper', floor: 'boards', wear: 0.5 });
+    for (const x of ML.ports) { kitPorthole(g, x, ML.py, ML.pr + 3); rect(g, x - 14, ML.py - 29, 28, 4, C.dcIron4); px(g, x - 12, ML.py - 28, C.dcRivet); px(g, x + 11, ML.py - 28, C.dcRivet); }   // three cargo ports, each under its hinge
+    kitCrate(g, 24, FLOOR_Y, 34, 30); kitCrate(g, 30, FLOOR_Y - 30, 24, 20); kitCrate(g, 420, FLOOR_Y, 36, 32); kitCrate(g, 426, FLOOR_Y - 32, 24, 18);
+    rect(g, ML.gapX - 9, FLOOR_Y, 18, 2, C.dcDark); rect(g, ML.gapX - 6, FLOOR_Y + 2, 12, 1, C.dcDark);                                     // the gap between two boards
+    rect(g, 239, 20, 2, 26, C.dcIron4); rect(g, 234, 46, 12, 3, C.kRail); rect(g, 235, 49, 10, 9, ca(C.dcGlass, 0.35)); rect(g, 234, 58, 12, 2, C.kRail);   // a hanging lantern
+    rect(g, 456, 66, 24, 114, C.dcIron4); rect(g, 458, 68, 22, 112, C.dcIron2); rect(g, 460, 110, 4, 14, C.dcIronHi);                         // the hull door
+    softGlowOn(g, 240, 150, 110, C.dcMoon, 0.07);
+    kitFloorFade(g, 0, 480);
+    rect(L.near, 0, 248, 96, 22, C.dcDark); rect(L.near, 0, 248, 96, 1, C.dcIron1);
+  },
+  onEnter() { const ir = actor('iris'); ir.hidden = !G.done.ch5_iris || !!G.flags.irisGone; ir.alpha = (G.flags.iris || 0) > 4 ? 1 : 0.7; ROOMS.ch5_storage.goneAt = -1; },
+  light: { dark: 0.5, aura: 72, lights: (camX, t) => ML.ports.map(x => [x - camX, ML.py, 30, 0.6, 0.3]).concat([[240 - camX, 56, 70, 0.6 * flick(t, 7), 0.2], [240 - camX, 150, 120, 0.4, 0.3]]) },
+  live(camX, t) {
+    if (!F.on) for (const x of ML.ports) drawLid(Math.round(x - camX), 0);                                                               // the deadlights, hooked up out of the way
+    if (G.flags.irisGone && !G.done['fight-mamlambo'] && !F.on) { const sx = Math.round(ML.gapX + 30 - camX); kitEllipse(ctx, sx, FLOOR_Y - 2, 8, 2, C.ringWhite); }   // the empty plate
+  },
+  glow(camX, t) { softGlow(240 - camX, 54, 26, C.dcWarm, 0.24 * flick(t, 7)); },
+  tick(dt) {                                               // a few breaths after Iris has gone, the hull takes a blow
+    const R = ROOMS.ch5_storage;
+    if (!G.flags.irisGone || G.done.ch5_thud || !isFree()) return;
+    if (R.goneAt < 0) R.goneAt = UI.clock;
+    if (UI.clock - R.goneAt > 2.4) playScene('ch5_thud');
+  },
+  actors: [{ id: 'iris', name: 'IRIS', draw: drawIris, x: ML.gapX, hidden: true, alpha: 0.7 }],
+  props: [
+    { id: 's5-iris', x: ML.gapX, y: 118, when: () => !!G.done.ch5_iris && !G.flags.irisGone, again: () => true, scene: () => ((G.flags.iris || 0) === 4 ? 'ch5_hold' : (G.flags.iris || 0) === 7 ? 'ch5_send' : 'ch5_iris_talk') },
+    { id: 's5-port', x: 100, y: 56, text: () => (G.done['fight-mamlambo'] ? D5.s5PortAfter : D5.s5Port) },
+    { id: 's5-crates', x: 40, y: 122, text: D5.s5Crates },
+    { id: 's5-gap', x: 286, y: 170, when: () => !!G.flags.irisGone, text: D5.s5Gap },
+    { id: 's5-door', x: 440, y: 100, text: D5.s5Door },
+  ],
+  triggers: [{ scene: 'ch5_iris', x0: 150, x1: 480 }, { fight: 'mamlambo', x0: 0, x1: 480, when: () => !!G.done.ch5_thud }],
+});
+function drawLid(sx, shut) {                               // an iron deadlight on its hinge: hooked up (0) or slammed down over the glass (1)
+  const y = ML.py - 27 + Math.round(shut * 27);
+  if (shut > 0.5) { kitDisc(ctx, sx, ML.py, ML.pr + 4, C.dcIron3); kitRing(ctx, sx, ML.py, ML.pr + 4, C.dcIronHi, C.dcIron4, C.dcIron1); rect(ctx, sx - 2, ML.py - 3, 4, 6, C.dcIron1); }
+  else { rect(ctx, sx - 16, y - 8, 32, 8, C.dcIron3); rect(ctx, sx - 16, y - 8, 32, 1, C.dcIronHi); rect(ctx, sx - 2, y - 6, 4, 4, C.dcIron1); }
+}
+scene('ch5_iris', function* () {                           // a squeeze, then a pop
+  const ir = actor('iris');
+  yield S.say(['The storage room at the end of the corridor. Moonlight through one porthole.', 'A sound from the floorboards. A squeeze, then a pop.']);
+  fxTone('sine', 200, 700, 0.25, 0.14); fxNoise(0.06, 0.2, 1800, 4, 0.26);
+  ir.hidden = false; ir.alpha = 0.7; ir.y = FLOOR_Y + 40;
+  yield S.timed(1.2, (t) => { ir.y = FLOOR_Y + 40 - Math.min(1, t / 1.2) * 40; });
+  yield S.say(['A wet shape rises from between two boards — a child, small, Edwardian clothes, soaked from the sea.', 'IRIS| "Oh. Hello."']);
+});
+scene('ch5_iris_talk', function* () {
+  const n = G.flags.iris || 0;
+  yield S.say(IRIS_TALK[n]);
+  G.flags.iris = n + 1;
+});
+scene('ch5_hold', function* () {                           // the switchblade, and what it remembers
+  yield S.ask(['She reaches into a pocket in her pinafore and pulls out a small folding switchblade — mother-of-pearl handle, Edwardian make.', 'IRIS| "My father gave me this. For sharpening my pencils. He said a girl who studies should always be able to sharpen her own pencils."', 'IRIS| "Would you like to hold it? I don’t let just anyone."'], ['"I would. Thank you."']);
+  yield S.fade(1, 0.4);
+  cine(drawSwitchbladeMemoryCinematic);
+  yield S.fade(0, 0.6);
+  yield S.say(['*A dining room on a ship. Edwardian. Long table, white tablecloths, candles.', '*Iris’s father shows her how to fold the switchblade. Always away from yourself, dear.', '*Her mother, across the table. Her brother making a face. Four others. All alive, all mid-meal.']);
+  yield S.fade(1, 0.4); vigHide();
+  actor('iris').alpha = 1;
+  G.flags.iris = 5;
+  yield S.fade(0, 0.5);
+});
+scene('ch5_send', function* () {                           // Pip sends the memory back, and Iris goes home
+  const ir = actor('iris');
+  yield S.ask(['Pip opens the journal. He turns to the memory that formed when he touched the switchblade.', 'Iris’s family at dinner. The dining room. Her father’s hands. Her mother saying eat your sprouts.', 'He turns to it and chooses.'], ['Send it: Iris’s family at dinner — the dining room, the sprouts.']);
+  yield S.fade(1, 0.4);
+  cine(drawIrisDiningRoomCinematic);
+  yield S.fade(0, 0.7);
+  yield S.say(['The dining room blooms in — not as a vision, but as a place that is, briefly, real.', 'The long table, white tablecloths, candles. Her father in his dark suit. Her mother. Her brother. All of them alive, mid-meal, laughing.', 'FATHER| "There you are, darling. Come and finish your dinner."', 'MOTHER| "And eat your sprouts, too."']);
+  yield S.press('ArrowUp', D5.hintStay);
+  yield S.say(['Iris is crying — a child’s clean crying, not a sad cry. She turns to Pip.', 'IRIS| "Thank you, ghost-boy."', 'PIP| "Pip. My name is Pip."', 'IRIS| "Pip. Thank you."']);
+  yield S.press('ArrowDown', D5.hintKnife);
+  yield S.say(['She closes her hand around his on the switchblade. Then she opens his fingers and presses the blade into his palm.', 'IRIS| "Keep it. You’ll need it. I think — I think where you’re going, you’ll need something to hold."', 'Iris turns toward the floorboards. She kneels. She reaches between the boards.', 'A squeeze, then a pop — and she pulls something up. A small plate of brussels sprouts, soaked from the sea. They look perfect anyway.']);
+  yield S.press('ArrowDown', D5.hintSprout);
+  playEatSfx();
+  yield S.say(['IRIS| "They’re cold."', 'PIP| "They’re not bad. They’re really not."', 'They finish the sprouts together. The plate empties. The dining room around them is still there — her family still warm, still waiting.']);
+  yield S.press('ArrowUp', D5.hintStay);
+  yield S.say(['Iris stands. Her father holds out his arm.', 'FATHER| "Come on, darling."', 'Iris walks toward the table. She does not turn back to Pip. The last thing visible is Iris taking her seat, picking up her fork, beginning to eat.']);
+  yield S.fade(1, 0.7);
+  vigHide(); ir.hidden = true;
+  G.flags.irisGone = true; G.flags.blade = true; G.flags.iris = 8;
+  yield S.fade(0, 0.8);
+  yield S.say(['The room is the storage room again. Pip is alone with Pätu. The plate is empty. The switchblade is in his pocket.']);
+});
+scene('ch5_thud', function* () {
+  shake(2, 0.5); sfxLand();
+  yield S.wait(0.5);
+  yield S.say(['A loud thud. The ship rocks.', 'Pip stumbles. Pätu’s fur stands up. Through the porthole — a long shape coiling against the hull. Eyes the size of dinner plates. The Mamlambo.']);
+});
+
+/* The Mamlambo: the first thing on this voyage that means harm. It is outside the hull, and it wants what is inside Pip's
+   head. It cannot be tricked into leaving; it has to be worn down, and then sealed.
+     Phase 1  its eye opens at one of the three cargo ports. Float up beside that port, slip into its iron deadlight,
+              and slam it (Space) while the eye is there. Three times
+     Phase 2  it also rams the ship: the loose crates slide the length of the floor (float over them) and the lurch throws
+              Pip out of anything he is in. And the eye now sometimes shuts and opens again at another port
+     Then     it finds him and pulls. Pip is dead; there is nothing to take. He reaches back along the pull (↑), sees
+              through its eye, gives it the warmest thing he has, says the four words, and it is in the jar
+   The eye's pull reaches the floor under its port: stay out from under it, or go up past it. */
+const MAM = { tellEye: 0.9, pull: 1.3, rest: 1.0, tellRam: 0.8, slideV: 210 };
+function mlShadow(sx, t, a) {                              // its body, sliding past a port
+  for (let dy = -ML.pr; dy <= ML.pr; dy++) for (let dx = -ML.pr; dx <= ML.pr; dx++) if (dx * dx + dy * dy < (ML.pr - 1) * (ML.pr - 1)) { const u = (dx + dy * 0.4 + t * 90 + 900) % 16; px(ctx, sx + dx, ML.py + dy, ca(u < 10 ? C.bloodIron : C.uiInk, a)); }
+}
+function mlSlam(p) {                                       // a deadlight comes down. On the eye, it counts
+  const V = F.v;
+  p.shutT = 4; p.busy = 0.4; p.spent = 1.2; sfxClank(); shake(1, 0.15);
+  if (V.eye === p.i && (F.state === 'p0_tell_eye' || F.state === 'p0_pull')) { V.eyeA = 0; sfxShriek(); puff(p.x, ML.py, 10, C.bloodIronHi, 80); V.done = fightMark(); fightSet('recoil'); return true; }
+  return false;
+}
+fight({
+  id: 'mamlambo', ch: 5, phases: 2, need: 3, music: 'monsterA', after: 'ch5_mam_after',
+  arena: { camX: 0, minX: 24, maxX: 452, start: 60 },
+  boss: () => ({ x: 240, y: ML.py }),
+  props: () => ML.ports.map((x, i) => ({ id: 'lid' + i, i, x, y: ML.py - 22, w: 32, h: 12, reach: 30, trick: 'slam', shutT: 0,
+    draw(p, sx) { drawLid(sx, p.shutT > 0 ? 1 : 0); },
+    tick(p, dt) { if (p.shutT > 0) p.shutT -= dt; },
+    onTrick: mlSlam })),
+  begin(resume) {
+    Object.assign(F.v, { eye: -1, eyeA: 0, n: 0, faked: false, dir: 1, crates: [150, 330], done: false, ramT: -1 });
+    F.B.vis = false;
+    F.v.showMarks = true;
+    if (resume) fightSet('p0_rest');
+    else { fightSet('intro'); say('ch5-mamlambo-appear', ['The Mamlambo’s head appears at the glass — eye to the porthole. Looking in.', 'Pätu hisses — sharp and intentional. This is something she fears.']); }
+  },
+  phaseStart(n) { fightSet('p0_rest'); if (n === 2) say('ch5-mamlambo-ram', ['Another thud. Crates topple. Pip braces against a crate.']); },
+  finish() {                                               // found: it looks straight at him, and pulls
+    const V = F.v;
+    V.showMarks = false; V.eye = 1; V.eyeA = 1; PROPS.forEach(p => { p.shutT = 0; p.locked = true; });
+    fightSet('found');
+    say('ch5-throw-lantern', ['Eye to the glass. Looking at Pip. Found.', 'The Mamlambo opens its mouth. Something invisible reaches through the porthole — a pull at the inside of Pip’s head. A tug at memory.', 'He’s trying to suck Pip’s brain.', 'But Pip is dead. There’s nothing to take by force. The Mamlambo has access — but Pip can reach back.']);
+  },
+  cheat() {                                                // the walk slams the right deadlight at the right moment, through the deadlight's own code
+    const V = F.v;
+    if (F.state === 'p0_rest') { V.eye = (V.eye + 1) % 3; V.eyeA = 1; fightSet('p0_tell_eye'); }
+    if (F.state !== 'p0_tell_eye' && F.state !== 'p0_pull') return false;
+    const p = PROPS[V.eye];
+    p.spent = 0; p.shutT = 0;
+    return mlSlam(p);
+  },
+  tick(dt) {
+    const V = F.v;
+    if (V.ramT >= 0) {                                     // the crates, sliding
+      V.ramT += dt;
+      for (let i = 0; i < V.crates.length; i++) {
+        V.crates[i] = clamp(V.crates[i] + V.dir * MAM.slideV * dt, 70, 410);
+        if (!POSS.prop && Math.abs(V.crates[i] - pip.x) < 17 && pip.float.altitude < 22) fightHurt();
+      }
+      if (V.ramT > 1.6) V.ramT = -1;
+    }
+  },
+  states: {
+    intro(dt, t) { if (t > 0.3) fightSet('p0_rest'); },
+    p0_rest(dt, t) {
+      const V = F.v;
+      V.eyeA = Math.max(0, V.eyeA - dt * 3);
+      if (t < MAM.rest) return;
+      V.n++;
+      if (F.phase === 2 && V.n % 2 === 0) { V.dir = pip.x < 240 ? -1 : 1; fxTone('sawtooth', 50, 38, 0.8, 0.2); fightSet('p0_tell_ram'); return; }
+      const open = [0, 1, 2].filter(i => i !== V.eye && !(PROPS[i].shutT > 0));
+      V.eye = open.length ? open[Math.floor(Math.random() * open.length)] : (V.eye + 1) % 3;
+      V.faked = false; sfxGrowl(); fightSet('p0_tell_eye');
+    },
+    p0_tell_eye(dt, t) {                                   // TELL: the glass goes the colour of old blood, and the lid of the eye lifts
+      const V = F.v, T = MAM.tellEye * tellK();
+      V.eyeA = Math.min(1, t / (T * 0.7));
+      if (PROPS[V.eye].shutT > 0 && t > 0.1) { fightSet('p0_rest'); return; }      // that port has been shut in its face
+      if (t < T) return;
+      if (F.phase === 2 && !V.faked && Math.random() < 0.6) {                      // phase 2: it shuts, and opens somewhere else
+        const other = [0, 1, 2].filter(i => i !== V.eye && !(PROPS[i].shutT > 0));
+        if (other.length) { V.faked = true; V.eye = other[Math.floor(Math.random() * other.length)]; V.eyeA = 0; sfxGrowl(); fightSet('p0_tell_eye'); return; }
+      }
+      fxTone('sine', 90, 60, MAM.pull, 0.12); fightSet('p0_pull');
+    },
+    p0_pull(dt, t) {                                       // the pull, down to the floor under its port. COUNTER: be out from under it, or above it
+      const V = F.v, x = ML.ports[V.eye];
+      if (!POSS.prop && Math.abs(pip.x - x) < 50 && pip.float.altitude < 34) { fightHurt(); pip.x += Math.sign(x - pip.x) * 30 * dt; }
+      if (t >= MAM.pull) fightSet('p0_rest');
+    },
+    recoil(dt, t) { if (t >= 1.1) { if (F.v.done) fightNextPhase(); else fightSet('p0_rest'); } },
+    p0_tell_ram(dt, t) {                                   // TELL: its whole length goes past every port at once, and the hull groans
+      if (t >= MAM.tellRam * tellK()) { const V = F.v; V.ramT = 0; shake(2, 0.5); sfxLand(); if (POSS.prop) possEject(); fightSet('p0_ram'); }
+    },
+    p0_ram(dt, t) { if (F.v.ramT < 0 || t > 1.7) fightSet('p0_rest'); },         // COUNTER: float over the crates
+    found(dt, t) { if (t > 0.2) { UI.wantKey = 'ArrowUp'; UI.wantHint = D5.hintReach; fightSet('reach'); } },
+    reach() {
+      if (UI.wantKey) return;
+      fightSet('sealing');
+      sealStart({ x: ML.ports[1], y: ML.py, count: 5, jar: Object.assign({ id: 'mamlambo' }, JARS.mamlambo), onDone: fightWin,
+        eyes: { tint: C.bloodIron, lines: ['The creature is reading every memory in Pip’s journal. Pip feels it.', 'He doesn’t push it out. He reaches back — the way he just did with Iris — and sends the warmest memory he has directly into the pull.', 'The memory hits the Mamlambo. The long table. The candles. Iris’s father’s hands. Her mother: eat your sprouts, too.', 'He cannot hold it.'] },
+        drawCreature(sx, sy, k, a, t) { drawMamEye(sx, sy, 0.9 * k, a, t); } });
+    },
+    sealing() {},
+  },
+  lights(camX, L) { const V = F.v; if (V.eye >= 0 && V.eyeA > 0.2) L.push([ML.ports[V.eye] - camX, ML.py, 50, 0.6 * V.eyeA, 0.2]); },
+  drawBack(camX, t) {
+    const V = F.v, s = F.state;
+    if (s === 'p0_tell_ram' || s === 'p0_ram') for (const x of ML.ports) mlShadow(Math.round(x - camX), t, 0.9);
+    if (V.eye >= 0 && V.eyeA > 0 && !(PROPS[V.eye].shutT > 0)) {                 // the eye, and what it reaches for
+      const sx = Math.round(ML.ports[V.eye] - camX);
+      drawMamEye(sx, ML.py, 0.36, V.eyeA, t);
+      if (s === 'p0_tell_eye') { const on = Math.floor(t * 12) % 2; for (let y = ML.py + 22; y < FLOOR_Y; y += 8) { const w = (y - ML.py) * 0.55; rect(ctx, sx - Math.round(w), y, 3, 1, ca(C.bloodIronHi, on ? 0.6 : 0.25)); rect(ctx, sx + Math.round(w) - 3, y, 3, 1, ca(C.bloodIronHi, on ? 0.6 : 0.25)); } }
+      if (s === 'p0_pull' || s === 'found' || s === 'reach') {
+        ctx.fillStyle = ca(C.bloodIron, 0.22 + 0.08 * Math.sin(t * 9));
+        ctx.beginPath(); ctx.moveTo(sx - 10, ML.py + 14); ctx.lineTo(sx + 10, ML.py + 14); ctx.lineTo(sx + 56, FLOOR_Y); ctx.lineTo(sx - 56, FLOOR_Y); ctx.closePath(); ctx.fill();
+        for (let i = 0; i < 12; i++) { const u = 1 - ((t * 0.9 + i / 12) % 1); px(ctx, sx + (((i * 0.37) % 1) * 2 - 1) * (10 + u * 46), ML.py + 14 + u * (FLOOR_Y - ML.py - 14), ca(C.bloodIronHi, 0.7 * u)); }
+      }
+    }
+    if (s === 'p0_tell_ram') { const on = Math.floor(t * 12) % 2; for (let x = 60; x < 420; x += 8) rect(ctx, Math.round(x - camX), FLOOR_Y - 10, 3, 1, ca(C.bloodIronHi, on ? 0.6 : 0.25)); glyph(Math.round((V.dir > 0 ? 412 : 68) - camX), FLOOR_Y - 10, V.dir > 0 ? 'right' : 'left', ca(C.bloodIronHi, 0.8)); }
+    for (const x of V.crates) kitCrate(ctx, Math.round(x - camX) - 14, FLOOR_Y, 28, 22);                                                 // the two loose crates
+    const p = V.eye >= 0 ? PROPS[V.eye] : null;            // the deadlight over the eye hums while a slam would count
+    if (p && !(p.spent > 0) && !(p.shutT > 0) && (s === 'p0_tell_eye' || s === 'p0_pull')) softGlow(Math.round(p.x - camX), Math.round(p.y), 24, C.uiPossess, 0.22 + 0.14 * Math.sin(t * 9));
+  },
+});
+scene('ch5_mam_after', function* () {
+  yield S.wait(0.4);
+  yield S.say([D5.mamSealed, 'Something floats up to the surface and bobs against the hull — a small canvas bag, sodden but intact. Brussels sprouts. Iris’s last meal. Floating up to feed the next one.', 'PIP| "From Iris."', 'Pip phases through the hull to the dock. He retrieves the canvas bag from the water. Pätu trots out behind him through the door.']);
+  G.flags.bag = true;
+  goRoom('ch5_saldanha', 'left');
+});
+
+/* ---- SALDANHA BAY: red-ochre walls, jacaranda, and one fire a long way off ---- */
+function outOchreWall(g, x, w, h, o) {                     // a plastered wall or house in red ochre, gone purple with the dusk
+  o = o || {};
+  const y = FLOOR_Y - h;
+  rect(g, x, y, w, h, C.ochre); rect(g, x, y, w, 2, C.ochreHi); rect(g, x, y, 1, h, C.ochreHi); rect(g, x + w - 1, y, 1, h, C.ochreDeep);
+  for (let i = 0; i < w * h / 160; i++) rect(g, x + ((i * 53) % (w - 6)), y + 4 + ((i * 29) % (h - 8)), 3 + (i % 4), 1, i % 2 ? C.ochreDeep : C.ochreHi);   // plaster, patched
+  rect(g, x - 2, y - 4, w + 4, 4, C.tw1); rect(g, x - 2, y - 4, w + 4, 1, C.tw3);
+  for (const [ox, oy, lit] of o.windows || []) { rect(g, x + ox - 2, y + oy - 2, 20, 26, C.tw1); rect(g, x + ox, y + oy, 16, 22, lit ? C.dcWarm : C.tw0); rect(g, x + ox + 7, y + oy, 2, 22, C.tw1); rect(g, x + ox - 3, y + oy + 22, 22, 3, C.tw2); if (lit) rect(g, x + ox, y + oy, 16, 2, C.dcFlameTip); }
+  if (o.door !== undefined) { const dx = x + o.door; rect(g, dx - 2, FLOOR_Y - 56, 28, 56, C.tw1); rect(g, dx, FLOOR_Y - 54, 24, 54, C.verdigris); rect(g, dx, FLOOR_Y - 54, 1, 54, C.foam); rect(g, dx + 11, FLOOR_Y - 54, 1, 54, C.tw1); }
+}
+function outJacaranda(g, x, h, r) {                        // a jacaranda in flower: a dark trunk and a cloud of purple
+  rect(g, x, FLOOR_Y - h, 5, h, C.tw0); rect(g, x, FLOOR_Y - h, 1, h, C.tw2);
+  for (let k = 0; k < 9; k++) { rect(g, x + 2 - k * 3, FLOOR_Y - h + 10 - k * 2, 3, 2, C.tw0); rect(g, x + 3 + k * 3, FLOOR_Y - h + 6 - k * 2, 3, 2, C.tw0); }
+  for (let i = 0; i < 26; i++) { const ox = Math.round((r() - 0.5) * 80), oy = Math.round(r() * 40), rr = 5 + Math.floor(r() * 7); kitDisc(g, x + 2 + ox, FLOOR_Y - h - 6 - oy + 12, rr, i % 3 ? C.jaca : C.jacaDeep); }
+  for (let i = 0; i < 40; i++) px(g, x + 2 + Math.round((r() - 0.5) * 84), FLOOR_Y - h - 30 + Math.round(r() * 44), C.jacaHi);
+  for (let i = 0; i < 14; i++) px(g, x - 30 + Math.floor(r() * 64), FLOOR_Y + 1 + Math.floor(r() * 3), C.jaca);        // and what it has dropped
+}
+room({
+  id: 'ch5_saldanha', ch: 5, w: 960, minX: 30, maxX: 930, entry: { left: 60, right: 900 },
+  exits: { right: { to: 'ch5_courtyard', entry: 'left' } },
+  blocked: { left: () => D5.gateShip5 },
+  paint(L) {
+    const r = mulberry(929), g = L.wall, d = L.deep;
+    ch5Far(L.far, L.far.canvas.width);
+    for (let x = 20; x < d.canvas.width; x += 200) { outOchreWall(d, x, 120, 70 + (x % 3) * 10, { windows: [[20, 16, false], [80, 16, x % 400 === 20]] }); }
+    rect(d, 0, FLOOR_Y - 3, d.canvas.width, 3, C.tw0);
+    outGround(g, 0, 960, PAL.veld, 41);
+    rect(g, 0, FLOOR_Y - 30, 54, 30, C.dcIron2); rect(g, 0, FLOOR_Y - 30, 54, 1, C.dcIronHi); for (let i = 0; i < 6; i++) rect(g, 4 + i * 8, FLOOR_Y - 5 - i * 4, 50 - i * 8, 2, C.dcIron4);   // the foot of the gangway
+    for (let i = 0; i < 40; i++) { const k = i / 39, yy = FLOOR_Y - 8 - Math.round(Math.sin(k * Math.PI) * 12); rect(g, 90 + i * 2, yy, 2, FLOOR_Y - yy - 2, i % 9 ? C.verdigris : C.tw1); px(g, 90 + i * 2, yy, C.foam); }   // a fishing boat, pulled up
+    rect(g, 128, FLOOR_Y - 58, 2, 50, C.tw3); rect(g, 86, FLOOR_Y - 3, 90, 3, C.tw0);
+    outOchreWall(g, 210, 150, 96, { windows: [[18, 26, false], [110, 26, false]], door: 62 });
+    outJacaranda(g, 400, 96, r);
+    outOchreWall(g, 450, 120, 60);                                                                                         // a garden wall
+    for (let i = 0; i < 9; i++) { rect(g, 460 + i * 12, FLOOR_Y - 70 - (i % 3) * 3, 8, 12, C.leafDark); px(g, 463 + i * 12, FLOOR_Y - 72 - (i % 3) * 3, i % 2 ? C.geranium : C.jacaHi); }   // bougainvillea over the top of it
+    rect(g, 600, FLOOR_Y - 40, 3, 40, C.tw3); rect(g, 592, FLOOR_Y - 58, 19, 20, C.tw2); rect(g, 594, FLOOR_Y - 56, 15, 16, C.paper); for (const yy of [-52, -48, -44]) rect(g, 596, FLOOR_Y + yy, 11, 1, C.paperInk);   // a hand-painted sign
+    outOchreWall(g, 640, 140, 104, { windows: [[16, 30, true], [104, 30, false]], door: 58 });
+    outJacaranda(g, 830, 110, r);
+    rect(g, 890, FLOOR_Y - 70, 70, 70, C.ochre); rect(g, 890, FLOOR_Y - 70, 70, 2, C.ochreHi); kitEllipse(g, 925, FLOOR_Y - 44, 18, 10, C.tw0); rect(g, 907, FLOOR_Y - 44, 36, 44, C.tw0);       // the arch into Johannes's yard
+    softGlowOn(g, 925, FLOOR_Y - 20, 40, C.dcWarm, 0.25);
+    for (const x of [140, 620, 1100]) outJacaranda(L.fore, x, 150, r);
+    for (let x = 0; x < L.near.canvas.width; x += 7) rect(L.near, x, 262 - ((x * 13) % 9), 1, 8 + ((x * 13) % 9), C.dcDark);
+  },
+  light: { dark: 0.36, aura: 72, lights: (camX) => [[925 - camX, FLOOR_Y - 20, 80, 0.8, 0.2], [664 - camX, FLOOR_Y - 60, 50, 0.6, 0.2], [400 - camX, 70, 160, 0.3, 0.2]] },
+  glow(camX, t) {
+    softGlow(925 - camX, FLOOR_Y - 20, 44, C.dcWarm, 0.22 + 0.05 * Math.sin(t * 5));
+    for (let i = 0; i < 16; i++) { const u = (t * 0.06 + i * 0.137) % 1, x = (i * 71) % 960; px(ctx, Math.round(x - camX + Math.sin(t + i) * 6), Math.round(40 + u * 140), ca(C.jacaHi, 0.5)); }   // petals coming down
+  },
+  props: [
+    { id: 'sb-boat', x: 130, y: 150, text: D5.sbBoat },
+    { id: 'sb-tree', x: 402, y: 70, text: D5.sbTree },
+    { id: 'sb-sign', x: 601, y: 114, text: D5.sbSign },
+    { id: 'sb-arch', x: 880, y: 104, text: D5.sbArch },
+  ],
+  treats: [{ id: 'melktert', x: 510, y: FLOOR_Y - 64, name: 'Melktert', note: D5.treatMelk, kind: 'tin', a: C.potato, b: C.kCopper }],
+});
+
+/* ---- JOHANNES'S YARD: a fire, a black pot on three legs, a man who talks to both ---- */
+/* ── archive/game-v1/index.html:19437-19505 ── */
+function drawSwitchbladeMemoryCinematic(now) {
+  const t = now / 1000;
+
+  ctx.fillStyle = '#060408';
+  ctx.fillRect(0, 0, W, H);
+
+  // Amber warm glow
+  const g = ctx.createRadialGradient(W / 2, 90, 0, W / 2, 90, 200);
+  g.addColorStop(0,   'rgba(255,190,60,0.35)');
+  g.addColorStop(0.5, 'rgba(180,110,20,0.15)');
+  g.addColorStop(1,   'rgba(0,0,0,0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+
+  // Long dining table (white tablecloth)
+  ctx.fillStyle = '#e8e4d8';
+  ctx.fillRect(40, 100, W - 80, 6);
+  ctx.fillStyle = '#d0ccc0';
+  ctx.fillRect(40, 106, W - 80, 60);
+
+  // Candles (5 along the table)
+  for (let c = 0; c < 5; c++) {
+    const cx2 = 70 + c * 80;
+    const flicker = 0.06 + Math.sin(t * 2.3 + c * 1.7) * 0.04;
+    ctx.fillStyle = '#f8f0d8';
+    ctx.fillRect(cx2, 80, 4, 22);
+    ctx.fillStyle = `rgba(255,220,80,${(0.60 + flicker).toFixed(2)})`;
+    ctx.fillRect(cx2 - 2, 68, 8, 14);
+  }
+
+  // Figures at table (silhouettes — warm brown)
+  const figures = [[80,60],[160,58],[240,62],[320,58],[400,60]];
+  figures.forEach(([fx, fh]) => {
+    ctx.fillStyle = '#3a2010';
+    ctx.fillRect(fx - 10, 100 - fh, 20, fh);
+    ctx.fillStyle = '#c89860';
+    ctx.fillRect(fx - 8, 100 - fh - 14, 16, 14);
+  });
+
+  // Iris (highlighted — teal)
+  ctx.fillStyle = '#1a3a3a';
+  ctx.fillRect(152, 58, 16, 42);
+  ctx.fillStyle = '#88b8b0';
+  ctx.fillRect(155, 44, 10, 14);
+  // Father beside her (dark suit)
+  ctx.fillStyle = '#1a1820';
+  ctx.fillRect(72, 52, 16, 48);
+  ctx.fillStyle = '#c89860';
+  ctx.fillRect(75, 38, 10, 14);
+
+  // Plates and dishes (decorative dots)
+  ctx.fillStyle = '#c0b898';
+  for (let p = 0; p < 5; p++) {
+    ctx.beginPath();
+    ctx.arc(80 + p * 80, 112, 8, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Brussels sprouts (bright green, small, on Iris's plate)
+  ctx.fillStyle = '#486038';
+  ctx.fillRect(164, 110, 5, 4);
+  ctx.fillRect(170, 109, 4, 4);
+
+  ctx.fillStyle = 'rgba(220,190,100,0.85)';
+  ctx.font = 'italic 11px "Special Elite", monospace';
+  ctx.textAlign = 'center';
+  ctx.fillText(t < 4 ? "Always away from yourself, dear. Always away from your fingers." : "Everyone is alive.", W / 2, H - 26);
+  ctx.textAlign = 'left';
+}
+
+/* ── archive/game-v1/index.html:19508-19560 ── */
+function drawIrisDiningRoomCinematic(now) {
+  const t  = now / 1000;
+
+  // Slightly brighter, fuller, more crowded than the switchblade version — this is manifest, not memory
+  ctx.fillStyle = '#040208';
+  ctx.fillRect(0, 0, W, H);
+
+  const g = ctx.createRadialGradient(W / 2, 80, 0, W / 2, 80, 220);
+  g.addColorStop(0,   'rgba(255,200,80,0.45)');
+  g.addColorStop(0.5, 'rgba(200,130,40,0.20)');
+  g.addColorStop(1,   'rgba(0,0,0,0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+
+  // Table
+  ctx.fillStyle = '#f0ece0';
+  ctx.fillRect(20, 98, W - 40, 8);
+  ctx.fillStyle = '#d8d4c8';
+  ctx.fillRect(20, 106, W - 40, 62);
+
+  // Candles
+  for (let c = 0; c < 6; c++) {
+    const cx2    = 55 + c * 65;
+    const flk    = 0.08 + Math.sin(t * 2.0 + c * 1.3) * 0.05;
+    ctx.fillStyle = '#f8f4e0';
+    ctx.fillRect(cx2, 76, 4, 24);
+    ctx.fillStyle = `rgba(255,230,90,${(0.70 + flk).toFixed(2)})`;
+    ctx.fillRect(cx2 - 3, 62, 10, 16);
+  }
+
+  // Many figures at table
+  const figs = [[55,58],[120,56],[185,60],[250,56],[315,60],[380,58],[430,54]];
+  figs.forEach(([fx, fh], i) => {
+    ctx.fillStyle = i === 1 ? '#1a3a3a' : '#2a1810';
+    ctx.fillRect(fx - 9, 98 - fh, 18, fh);
+    ctx.fillStyle = i === 1 ? '#88b8b0' : '#c89860';
+    ctx.fillRect(fx - 6, 98 - fh - 14, 12, 14);
+  });
+
+  // Iris walking toward them (center-right, walking right)
+  const irisX = Math.round(200 + Math.min(t * 18, 60));
+  ctx.fillStyle = '#1a3a3a';
+  ctx.fillRect(irisX - 7, 108, 14, 50);
+  ctx.fillStyle = '#88b8b0';
+  ctx.fillRect(irisX - 5, 94, 10, 14);
+
+  const fadeIn = Math.min(1.0, t * 0.4);
+  ctx.fillStyle = `rgba(220,195,110,${(0.88 * fadeIn).toFixed(2)})`;
+  ctx.font = 'italic 11px "Special Elite", monospace';
+  ctx.textAlign = 'center';
+  ctx.fillText(t < 5 ? "Come and finish your dinner." : "Moving on is not forgetting. Moving on is reconnecting.", W / 2, H - 26);
+  ctx.textAlign = 'left';
+}
+
+/* ── archive/game-v1/index.html:19563-19644 ── */
+function drawPotjieChildFireCinematic(now) {
+  const t = now / 1000;
+
+  ctx.fillStyle = '#060804';
+  ctx.fillRect(0, 0, W, H);
+
+  // Night sky / veld
+  ctx.fillStyle = '#0a0c08';
+  ctx.fillRect(0, 0, W, 140);
+  ctx.fillStyle = '#141808';
+  ctx.fillRect(0, 140, W, H - 140);
+
+  // Stars
+  ctx.fillStyle = 'rgba(220,220,180,0.25)';
+  const stars = [[40,20],[90,8],[150,30],[220,12],[310,22],[380,9],[440,28],[80,40],[350,35]];
+  stars.forEach(([sx, sy]) => ctx.fillRect(sx, sy, 1, 1));
+
+  // Fire (center)
+  const fireA = 0.20 + Math.sin(t * 2.4) * 0.08;
+  const fg = ctx.createRadialGradient(W / 2, 140, 0, W / 2, 140, 90);
+  fg.addColorStop(0,   `rgba(255,130,30,${(0.55 + fireA).toFixed(2)})`);
+  fg.addColorStop(0.3, `rgba(200,70,10,${(0.25 + fireA * 0.5).toFixed(2)})`);
+  fg.addColorStop(1,   'rgba(0,0,0,0)');
+  ctx.fillStyle = fg;
+  ctx.fillRect(0, 50, W, H - 50);
+
+  // Flame body
+  ctx.fillStyle = '#e05010';
+  ctx.fillRect(W / 2 - 14, 130, 28, 20);
+  ctx.fillStyle = '#f08020';
+  ctx.fillRect(W / 2 - 10, 118, 20, 18);
+  ctx.fillStyle = '#f8c040';
+  ctx.fillRect(W / 2 - 5, 108, 10, 14);
+
+  // Potjie pot on legs (three legs, black pot)
+  ctx.fillStyle = '#1a1010';
+  ctx.fillRect(W / 2 - 22, 136, 44, 30);
+  ctx.beginPath();
+  ctx.arc(W / 2, 138, 22, 0, Math.PI * 2);
+  ctx.fillStyle = '#141010';
+  ctx.fill();
+  ctx.fillStyle = '#1a1010';
+  ctx.fillRect(W / 2 - 4, 164, 3, 16);
+  ctx.fillRect(W / 2 + 2, 164, 3, 16);
+  ctx.fillRect(W / 2 - 14, 162, 3, 14);
+
+  // Steam
+  for (let s = 0; s < 3; s++) {
+    const sAlpha = 0.08 + Math.sin(t * 1.5 + s * 2) * 0.04;
+    ctx.fillStyle = `rgba(180,180,160,${sAlpha.toFixed(2)})`;
+    ctx.fillRect(Math.round(W / 2 - 8 + s * 6 + Math.sin(t + s) * 2), Math.round(100 + s * 4), 3, 14);
+  }
+
+  // Mother (left of pot)
+  ctx.fillStyle = '#3a2810';
+  ctx.fillRect(W / 2 - 68, 138, 14, 42);
+  ctx.fillStyle = '#c89060';
+  ctx.fillRect(W / 2 - 65, 124, 10, 14);
+  ctx.fillStyle = '#2a1a08';
+  ctx.fillRect(W / 2 - 67, 118, 14, 8);
+
+  // Father (right of pot, stoking coals)
+  ctx.fillStyle = '#2a1c08';
+  ctx.fillRect(W / 2 + 52, 140, 16, 40);
+  ctx.fillStyle = '#c89060';
+  ctx.fillRect(W / 2 + 55, 126, 12, 14);
+
+  // Child Johannes (seated on blanket, watching)
+  ctx.fillStyle = '#362008';
+  ctx.fillRect(W / 2 - 130, 160, 10, 20);
+  ctx.fillStyle = '#c89060';
+  ctx.fillRect(W / 2 - 128, 150, 8, 12);
+  // Blanket
+  ctx.fillStyle = '#4a3828';
+  ctx.fillRect(W / 2 - 136, 176, 24, 4);
+
+  ctx.fillStyle = 'rgba(220,190,100,0.88)';
+  ctx.font = 'italic 11px "Special Elite", monospace';
+  ctx.textAlign = 'center';
+  ctx.fillText(t < 4 ? 'A fire in the clearing. A pot doing the rest.' : 'Parents at a fire. A child watching. Warmth.', W / 2, H - 26);
+  ctx.textAlign = 'left';
+}
+
+/* Chapter 5 in its bowl: potjiekos. Oxtail on the bone, carrot, potato, Iris's sprouts, gravy the colour of the pot. */
+function foodPotjie(g, cx, cy) {
+  kitEllipse(g, cx, cy + 3, 104, 32, C.kotletDeep); kitEllipse(g, cx, cy + 1, 102, 31, C.stew);                       // the gravy
+  kitEllipse(g, cx - 20, cy - 8, 50, 10, C.stewHi);
+  for (let i = 0; i < 40; i++) px(g, cx - 90 + ((i * 37) % 180), cy - 16 + ((i * 11) % 36), i % 2 ? C.stewHi : C.dcFlame);
+  for (const [ox, oy] of [[-52, -8], [14, -14], [56, 6]]) {                                                         // oxtail, on the bone
+    const x = cx + ox, y = cy + oy;
+    kitEllipse(g, x, y + 3, 19, 11, C.kotletDeep); kitEllipse(g, x, y, 19, 11, C.kotlet); kitEllipse(g, x - 3, y - 3, 12, 5, C.kotletHi);
+    kitEllipse(g, x + 2, y, 7, 5, C.paper); kitEllipse(g, x + 2, y, 3, 2, C.frameMat); px(g, x - 9, y - 5, C.echoHi); px(g, x - 7, y - 6, C.echoHi);
+  }
+  for (const [ox, oy] of [[-84, 6], [-18, 8], [36, -6], [82, -8], [-40, 16]]) { kitEllipse(g, cx + ox, cy + oy + 1, 8, 5, C.curryDeep); kitEllipse(g, cx + ox, cy + oy, 8, 5, C.carrot); kitEllipse(g, cx + ox - 1, cy + oy - 1, 4, 2, C.curryHi); }   // carrot
+  for (const [ox, oy] of [[-8, 14], [70, 16], [-70, -14]]) { kitEllipse(g, cx + ox, cy + oy + 1, 11, 7, C.potatoDeep); kitEllipse(g, cx + ox, cy + oy, 11, 7, C.potato); kitEllipse(g, cx + ox - 2, cy + oy - 2, 6, 3, C.potatoHi); }               // potato
+  for (const [ox, oy] of [[-28, -2], [30, 14], [-60, 12], [8, 2], [86, 4]]) {                                       // brussels sprouts, from the sea
+    const x = cx + ox, y = cy + oy;
+    kitDisc(g, x, y + 1, 7, C.leafDark); kitDisc(g, x, y, 6, C.leaf); kitDisc(g, x - 1, y - 1, 3, C.pickleHi); px(g, x + 2, y + 2, C.leafDark); px(g, x - 3, y + 1, C.leafDark);
+  }
+  for (let i = 0; i < 6; i++) { px(g, cx - 60 + i * 24, cy - 10 + (i * 7) % 20, C.herbDark); px(g, cx - 59 + i * 24, cy - 11 + (i * 7) % 20, C.dill); }   // thyme
+  for (const [ox, oy] of [[40, 4], [-76, -2]]) { rect(g, cx + ox, cy + oy, 9, 3, C.herbDark); px(g, cx + ox + 4, cy + oy + 1, C.leafDark); }               // a bay leaf or two
+}
+function drawPotjie(sx, t, lit) {                          // the black cast-iron pot on three legs, over its fire
+  const y = FLOOR_Y;
+  for (let i = 0; i < 5; i++) { rect(ctx, sx - 16 + i * 7, y - 4, 9, 4, C.shelfWood); kitDisc(ctx, sx - 12 + i * 7, y - 2, 2, C.shelfHi); }
+  if (lit) for (let i = 0; i < 4; i++) drawFlame(sx - 9 + i * 6, y - 5 - (i % 2) * 2, flick(t, i * 4));
+  rect(ctx, sx - 13, y - 14, 2, 10, C.neutralDeep); rect(ctx, sx + 11, y - 14, 2, 10, C.neutralDeep); rect(ctx, sx - 1, y - 12, 2, 8, C.neutralDeep);
+  kitEllipse(ctx, sx, y - 22, 15, 10, C.neutralDeep); kitEllipse(ctx, sx - 2, y - 24, 11, 6, C.neutralBase); rect(ctx, sx - 13, y - 31, 26, 3, C.neutralBase); rect(ctx, sx - 13, y - 31, 26, 1, C.tin);
+  rect(ctx, sx - 4, y - 35, 8, 4, C.neutralBase); px(ctx, sx - 7, y - 26, C.tinHi); px(ctx, sx - 8, y - 24, C.tinHi);
+  if (lit) for (let i = 0; i < 6; i++) { const u = (t * 0.35 + i / 6) % 1; px(ctx, sx - 5 + (i % 3) * 5 + Math.sin(u * 7 + i) * 3, y - 36 - u * 26, ca(C.paper, 0.3 * (1 - u))); }
+}
+room({
+  id: 'ch5_courtyard', ch: 5, w: 480, minX: 24, maxX: 452, entry: { left: 46, right: 430 },
+  noPatu: () => !!G.flags.bagOn,
+  music: () => (G.flags.cooked5 ? 'chefs' : 'none'),
+  exits: { left: { to: 'ch5_saldanha', entry: 'right', gate: () => (G.flags.bagOn ? D5.gateYard5 : null) } },
+  paint(L) {
+    const r = mulberry(939), g = L.wall;
+    ch5Far(L.far, L.far.canvas.width);
+    outJacaranda(L.deep, 120, 130, r); outJacaranda(L.deep, 380, 120, r);
+    rect(L.deep, 0, FLOOR_Y - 14, 480, 14, C.tw0);
+    outGround(g, 0, 480, PAL.veld, 47);
+    outOchreWall(g, 0, 480, 92);
+    rect(g, 0, FLOOR_Y - 70, 26, 70, C.tw0); kitEllipse(g, 13, FLOOR_Y - 70, 13, 8, C.tw0);                                 // the arch he came in by
+    outOchreWall(g, 330, 150, 112, { windows: [[20, 34, true]], door: 84 });                                             // the house
+    kitShelf(g, 130, FLOOR_Y - 50, 86); kitJarRow(g, 134, FLOOR_Y - 50, 10, r);                                          // the spice shelf, out in the yard
+    rect(g, 110, FLOOR_Y - 24, 70, 4, C.shelfHi); rect(g, 114, FLOOR_Y - 20, 3, 20, C.shelfWood); rect(g, 173, FLOOR_Y - 20, 3, 20, C.shelfWood);   // a work table
+    rect(g, 118, FLOOR_Y - 30, 20, 6, C.shelfWood); rect(g, 150, FLOOR_Y - 28, 6, 4, C.carrot); rect(g, 158, FLOOR_Y - 29, 8, 5, C.potato);
+    rect(g, 290, FLOOR_Y - 16, 30, 4, C.shelfHi); rect(g, 292, FLOOR_Y - 12, 3, 12, C.shelfWood); rect(g, 315, FLOOR_Y - 12, 3, 12, C.shelfWood);   // his stool by the fire
+    for (let i = 0; i < 7; i++) { rect(g, 40 + i * 9, FLOOR_Y - 8, 8, 8, C.shelfWood); kitDisc(g, 44 + i * 9, FLOOR_Y - 4, 3, C.shelfHi); }       // wood for the fire
+    for (let x = 0; x < 480; x += 60) { rect(g, x + 10, FLOOR_Y - 108, 1, 14, C.tw1); rect(g, x + 7, FLOOR_Y - 94, 7, 6, C.kCopperRim); px(g, x + 10, FLOOR_Y - 92, C.dcWarm); }   // a string of small lamps along the wall
+    softGlowOn(g, 240, FLOOR_Y - 10, 110, C.dcWarm, 0.16);
+    for (let x = 0; x < L.near.canvas.width; x += 7) rect(L.near, x, 262 - ((x * 13) % 9), 1, 8 + ((x * 13) % 9), C.dcDark);
+  },
+  light: { dark: 0.4, aura: 72, lights: (camX, t) => [[240 - camX, FLOOR_Y - 18, 130, 0.9 * flick(t, 8), 0.2], [358 - camX, FLOOR_Y - 66, 44, 0.6, 0.2]] },
+  live(camX, t) {
+    drawPotjie(Math.round(240 - camX), t, true);
+    if (G.flags.bagOn) drawPatuAt(206 - camX, FLOOR_Y, t, 1);                                                             // Pätu, by the fire
+    if (G.flags.cooked5 && !G.flags.meal5) { const sx = Math.round(150 - camX); kitEllipse(ctx, sx, FLOOR_Y - 27, 8, 3, C.kCopper); kitEllipse(ctx, sx, FLOOR_Y - 28, 6, 2, C.stew); }   // a bowl, set down on the table
+  },
+  glow(camX, t) { softGlow(240 - camX, FLOOR_Y - 10, 50, C.dcWarm, 0.34 * flick(t, 8)); for (let x = 0; x < 480; x += 60) softGlow(x + 10 - camX, FLOOR_Y - 92, 8, C.dcWarm, 0.3); },
+  actors: [{ id: 'johannes', name: 'JOHANNES', draw: drawJohannes, x: 286 }],
+  props: [
+    { id: 'y5-johannes', x: 286, y: 104, again: () => !G.flags.cooked5 || (!!G.flags.meal5 && !G.done.ch5_farewell), scene: () => (!G.flags.bagOn ? 'ch5_messenger' : !G.flags.cooked5 ? 'ch5_cook' : G.flags.meal5 && !G.done.ch5_farewell ? 'ch5_farewell' : null), text: D5.y5Johannes },
+    { id: 'y5-bowl', x: 150, y: 138, down: true, when: () => !!G.flags.cooked5 && !G.flags.meal5, scene: 'ch5_meal' },
+    { id: 'y5-pot', x: 240, y: 134, text: D5.y5Pot },
+    { id: 'y5-shelf', x: 196, y: 118, text: D5.y5Shelf },
+    { id: 'y5-lamps', x: 70, y: 82, text: D5.y5Lamps },
+  ],
+  treats: [{ id: 'rusk', x: 124, y: FLOOR_Y - 34, name: 'Beskuit', note: D5.treatRusk, kind: 'bar', a: C.kCopperHi, b: C.paper }],
+  triggers: [{ scene: 'ch5_courtyard_in', x0: 60, x1: 480 }],
+});
+scene('ch5_courtyard_in', function* () {
+  yield S.say(['Saldanha Bay. Deep red-ochre walls. Cool evening. Pätu sniffs the air and trots ahead — purposeful, knowing.', 'A single warm-amber light visible from blocks away. A fire. A black cast-iron pot on three legs. A potjie. The chef, tending it.', 'JOHANNES| "Ach, no, no, no — out, cat. Out. I am cooking. There is no scrap for you yet. Out."', 'He waves a wooden spoon at Pätu. She retreats. She pads back to Pip, looks up at him, looks at the canvas bag, looks back at the chef.']);
+});
+scene('ch5_messenger', function* () {                      // the cat is the messenger
+  yield S.ask(['Pip understands. The cat is the messenger.'], ['Tie the canvas bag loosely around Pätu’s neck.']);
+  G.flags.bagOn = true;
+  yield S.say(['Pätu walks back into the courtyard, head high, the bag swaying.', 'JOHANNES| "...what is this. What have you brought me, hmm? Brussels sprouts? Cat with brussels sprouts? Where did you get these? Ach — fine. Fine. You can stay. Come, cat. Come and watch."', 'He laughs. He kneels, takes the bag from around Pätu’s neck, tips the sprouts onto a board. Pätu settles by the fire and purrs.', 'Pip — invisible to the chef — slips into the courtyard behind her.']);
+});
+scene('ch5_cook', function* () {
+  yield S.say(['JOHANNES| "Now. The oxtail is browning. Next we need the onions — where did I put the — ach. There they are."', 'Johannes is singing something. He forgets a lyric and talks instead. He talks to the pot. He talks to Pätu. He glances skyward as if to someone who isn’t there.', 'JOHANNES| "Onions, garlic, carrots, potatoes. And the herbs — the thyme is — hmm. I had it right here—"']);
+  yield S.press('ArrowUp', D5.hintThyme);
+  yield S.say(['The thyme is exactly where he left it. Pip floats it gently into his line of sight.', 'JOHANNES| "Ah, there you are. I see you, little herb."']);
+  yield* askUntil('JOHANNES| "Now — the sprouts! These go in slow — the bitterness goes, you see. My mother used to — ach." He trails off. He stirs. "What do we add next?"', ['The spices — thyme, bay leaves, peppercorns, paprika, cumin, coriander seed.', 'More oxtail.'], 'JOHANNES| "No no, the meat is already in. The spices first."');
+  yield S.say(['Pip nudges the spice jars toward the front of the shelf, one by one, as Johannes gestures vaguely.', 'JOHANNES| "Ha! There they are. Paprika. Cumin. Yes yes. Thyme. Bay leaves. And the peppercorns — always peppercorns."']);
+  yield* askUntil('JOHANNES| "The liquid. The pot needs to breathe. What do we pour in?"', ['Beef stock, red wine, and a splash of brandy.', 'Just water.'], 'JOHANNES| "Water? No no. Beef stock and red wine. And brandy."');
+  yield S.say(['JOHANNES| "For the soul, you see. The brandy is for the soul. Don’t tell my doctor."', 'He laughs, puts the lid on the potjie, and sits down beside the fire. Pätu climbs into his lap.', 'JOHANNES| "Now. We wait. The pot does the rest."']);
+  G.flags.cooked5 = true;
+  setMusic('chefs');
+});
+scene('ch5_meal', function* () {
+  yield S.say(['JOHANNES| "For our cat-friend’s friend, whoever they may be. You eat first, ghost."', 'He says it as a joke, half to himself, half to the air. He doesn’t know Pip is there. But the bowl is there. Pip takes it.']);
+  vigTo((g, t) => dishView(g, t, foodPotjie, true));
+  yield S.wait(0.9);
+  yield S.press('ArrowDown', D1.hintBite);
+  playEatSfx();
+  yield S.fade(1, 0.4);
+  cine(drawPotjieChildFireCinematic);
+  yield S.fade(0, 0.6);
+  yield S.say(['*A clearing in the veld, decades ago. A fire going.', '*A young couple tending a black cast-iron pot. The same pot, when it was new.', '*A small boy on a blanket. Watching. He is Johannes, when he was a child.']);
+  yield S.fade(1, 0.5);
+  vigHide();
+  G.flags.meal5 = true;
+  if (G.meals.indexOf(5) < 0) G.meals.push(5);
+  gainStrength(100);
+  yield S.fade(0, 0.6);
+  yield S.say(['Pip swallows. His strength rises — a visible, real jump.']);
+});
+scene('ch5_farewell', function* () {
+  yield S.say(['Johannes is across the fire, eyes half-closed, spoon paused. He is also remembering.', 'JOHANNES| "Eat well, friend."', 'JOHANNES| "You have a crew? Good. Always feed the crew." He ladles extra into a covered pot. "Take this with you. For your crew, ghost."', 'Pätu leads the way back toward the dock.']);
+  G.flags.bagOn = false;
+  goRoom('ch5_galley', 'left');
+});
+
+/* ---- HENRIK'S KITCHEN: the pot, the cook, the girl from the wreck ---- */
+const G5_TALK = [
+  ['PIP| "He talked to himself. He talked to the cat. He forgot half the ingredients and found them again and kept stirring."', 'HENRIK| "The best cooks are the ones who can forget and still feed people."'],
+  ['PIP| "Henrik — there was a girl on the ship today. From a wreck. I helped her finish her meal, and she went home."', 'Henrik stops. He sets down his knife.', 'HENRIK| "...did she now."', 'He looks at Pip for a long moment. He doesn’t ask any of the questions Pip can see in his face. He picks up his knife again.'],
+  ['HENRIK| "Good. That’s good, Pip. That was kind of you."', 'He tosses Pätu a piece of fish from the cutting board. She catches it cleanly. He doesn’t say anything else.'],
+  D5.parents,
+];
+room({
+  id: 'ch5_galley', ch: 5, w: 720, minX: 30, maxX: 690, entry: { left: 56, right: 664 },
+  music: 'chefs',
+  exits: {},
+  blocked: { left: () => D4.gateGalley, right: () => D4.gateGalley },
+  paint(L) { ROOMS.ch1_kitchen.paint(L); },
+  light: ROOMS.ch1_kitchen.light,
+  live(camX, t) { drawSmallPlate(Math.round(KIT.plate - camX), 144, false, t); const sx = Math.round(300 - camX); rect(ctx, sx - 8, 134, 16, 10, C.neutralDeep); rect(ctx, sx - 9, 132, 18, 3, C.neutralBase); rect(ctx, sx - 2, 129, 4, 3, C.neutralBase); drawJar(ctx, Math.round(326 - camX), 146, JARS.mamlambo, 1, t); },   // the covered pot, and the jar
+  glow(camX, t) { ROOMS.ch1_kitchen.glow(camX, t); },
+  actors: [{ id: 'henrik', name: 'HENRIK', draw: drawHenrik, x: 350, face: -1 }],
+  props: [
+    { id: 'g5-henrik', x: 350, y: 112, when: () => !!G.done.ch5_henrik, again: () => true, scene: 'ch5_henrik_talk' },
+    { id: 'g5-jar', x: 322, y: 126, text: D5.g5Jar },
+    { id: 'g5-stove', x: 105, y: 124, text: D5.g5Stove },
+    { id: 'g5-chalk', x: 585, y: 48, text: D5.g5Chalk },
+  ],
+  triggers: [{ scene: 'ch5_henrik', x0: 0, x1: 720 }],
+});
+scene('ch5_henrik', function* () {
+  yield S.wait(0.6);
+  yield S.say(['Henrik’s kitchen. Warm, steady. The rhythm of his hands.', 'HENRIK| "Pip. You’re back."', 'Pip sets the pot on the counter. He explains briefly — Johannes in Saldanha Bay, the fire, the slow-cook, the brussels sprouts.', 'HENRIK| "That’s good. That’s a real one. Tell me about the cook."']);
+});
+scene('ch5_henrik_talk', function* () {
+  const n = G.flags.talk5 || 0;
+  yield S.say(G5_TALK[n]);
+  if (n < G5_TALK.length - 1) { G.flags.talk5 = n + 1; return; }
+  yield S.press('ArrowDown', D5.hintStayKitchen);
+  yield S.say(['Pip stands in the kitchen, the pot of potjie cooling on the counter, Henrik’s hands working on into the night.']);
+  yield S.fade(1, 0.8);
+  endChapter();
+});
+
+chapter({ n: 5, num: 'V', place: 'SALDANHA BAY', sub: 'the river remembers', room: 'ch5_lower', entry: 'start', handoff: D5.handoff, dish: D5.dish, recipe: 'recipe-potjie', memory: D5.memory });
 /* @@CHAPTERS@@ — each chapter is added above this line */
 
 /* =====================================================================

@@ -7,7 +7,7 @@ moving, is tagged `DRAFT` in `game/index.html`, and stays a draft until Julia ru
 Every DRAFT line of text in the game lives in one table, `DRAFT_TEXT`, near the top of the script, keyed by
 the ids used below, so a ruling is a one-line edit.
 
-Sprint 54 (issue #148). Last updated: stage 5 (Chapter 4), 2026-11-28.
+Sprint 54 (issue #148). Last updated: stage 6 (Chapter 5), 2026-11-28.
 
 ## A. Whole game
 
@@ -23,7 +23,7 @@ Sprint 54 (issue #148). Last updated: stage 5 (Chapter 4), 2026-11-28.
 | A8 | Hits and strength | A hit takes 25 of 100. One second of flicker after a hit. Every fight attempt starts at full strength | Carried from the Sprint 53 slice |
 | A9 | Gentle mode | In the pause menu. Drops the last phase of each fight and makes every tell half as long again. In Ch5–7 the possession and seal still happen | The spec's rule; the Ch5–7 detail is mine |
 | A10 | Dark rooms | 65% dark with a 72 px aura (the game's Sprint 50 setting), not the slice's 80% and 55 px | No slice notes were on record; the doc rule is "never frustrating-dark" |
-| A11 | Seal containers | Ch5 Johannes's chutney jar. Ch6 Tirta's sambal jar. Ch7 Joana's dendê oil bottle | "A container from that chapter's kitchen (Claude Code chooses; DRAFT)" |
+| A11 | Seal containers | Ch5 **Henrik's jam jar**, the one he teaches the chant on in Chapter 4 (changed in stage 6: the Mamlambo is fought aboard, before Pip ever reaches Johannes's kitchen). Ch6 Tirta's sambal jar. Ch7 Joana's dendê oil bottle | "A container from that chapter's kitchen (Claude Code chooses; DRAFT)" |
 | A12 | Recipe links | The old game's eight placeholder addresses, unchanged | `recipes.md` says no real address was ever on record. **Needs Julia's eight real URLs** |
 | A13 | Notebook count on chapter cards | "Notebook · N of 8", counting meals eaten so far | The plan asks for the count; the wording is mine |
 | A14 | The four-line count and chapter cards | A chapter card is a break: the count of lines starts again when it appears, so Henrik's hand-off (up to three lines) can follow a chapter's last scene | The rule says "before the player moves or chooses"; a card is neither, but it is a full stop |
@@ -168,4 +168,25 @@ New text is in `DRAFT_TEXT.ch4`. Old Chapter 4 lines are kept word for word wher
 | C4.13 | Keys the game asks for | **→ step into the light** (at Muhittin's door), **↓ take a bite** (twice), **↓ take the jar**, **↓ give him the jar** | `hintStep`, `hintJar`, `hintGiveJar` |
 | C4.14 | Gate lines and things to look at | Gates: `gateHarbour`, `gateSquare`, `gateKitchen4`, `gateGalley`. Alley: `alCats`, `alFountain`, `alCart`, `alLantern`. Square: `sqFountain`, `sqBrazier`, `sqWindow`. Muhittin's kitchen: `k4Muhittin`, `k4Oven`, `k4Photo`, `k4Mortar`. Henrik's kitchen: `g4Stove`, `g4Chalk`, `g4Dill` | |
 | C4.15 | Notebook | `dish` "Muhittin’s grandmother’s muhammara" (the old name); `memory` "An autumn orchard. A grandmother cracks a walnut for the smaller of two boys." | |
+
+### C5. Chapter 5, Saldanha Bay (stage 6)
+
+New text is in `DRAFT_TEXT.ch5`. Old Chapter 5 lines are kept word for word wherever their scene survives.
+
+| # | What | Built as (DRAFT) | Why it needed a ruling |
+|---|---|---|---|
+| C5.1 | Iris, in runs of four lines or fewer | All of her old lines are there, in order. Each run starts when the player presses ↑ at Iris; the two old choices are kept ("I would. Thank you." and "Send it: Iris’s family at dinner…"); inside the dining room the game asks for **↑ stay with her**, **↓ take the knife**, **↓ eat a sprout** | About fifty lines against the four-line rule. Hints: `hintStay`, `hintKnife`, `hintSprout` |
+| C5.2 | Three old cinematic lines not shown | "The storage room dissolves. The dining room blooms in." / "Long table, white tablecloths, candles. Her father. Her mother. Her brother. All alive." / "Iris walks toward them. She does not look back." | The longer lines that follow them say the same things. The picture is still shown |
+| C5.3 | **The Mamlambo fight** | It is outside the hull. Its eye opens at one of three cargo ports and its pull reaches the floor under that port. Pip floats up beside the port, slips into the iron deadlight over it, and slams it (Space) while the eye is there. Three slams a phase. Phase 2: it also rams the ship (the loose crates slide the length of the floor: float over them; the lurch throws Pip out of anything), and the eye sometimes shuts and opens at another port. Gentle mode plays phase 1 | The old game had one choice: open the port and throw a lantern |
+| C5.4 | **The first seal** | When it is worn down the old lines play: "Eye to the glass. Looking at Pip. Found." … "But Pip is dead. There’s nothing to take by force. The Mamlambo has access — but Pip can reach back." The game asks for **↑ reach back along the pull**. Pip is inside it; through its eye, in blood-iron, four old lines show: it reads his journal, he sends the warmest memory he has, "The memory hits the Mamlambo…", "He cannot hold it." Then the chant (five arrows) and it is drawn into the jar, which goes dark | The spec's bible beat, mapped onto possess → eyes → chant → seal |
+| C5.5 | The jar | Henrik's jam jar (A11, changed). After: `mamSealed` "The jam jar goes cold in Pip’s hands, and dark all the way through. The ship steadies." Notebook: `jarName`, `jarNote`. It shows on the Cabin 646 shelf and on Henrik's counter | |
+| C5.6 | Old Mamlambo lines not used | "The porthole. A heavy iron clasp…", "A metal lantern has skidded across the floor…", the choice "Open the porthole clasp and throw the lantern.", "Pip wrestles the heavy clasp open…", "It bounces off the hull…", the choice "Send the Iris dining-room memory into the Mamlambo’s pull.", "The creature shrieks… He is disgusted by the warmth.", "The Mamlambo retreats into the deep water… The ship steadies." | The lantern is replaced by the deadlights; it is sealed, so it does not retreat |
+| C5.7 | It is shown before the fight | In the hold: a long body slides past a porthole and the hull takes a soft knock | |
+| C5.8 | **Pip's parents, the mid-game mention** (new) | In Henrik's kitchen at the end. `parents`: Pip: "She heard her mother’s voice and knew it at once. I can’t hear mine. Mama’s, or Tata’s. I was too small when they died." Henrik: "Then one day we will find the dish that remembers them for you. Food keeps what people cannot." | The spec: "one mid-game mention". It also points at the pierogi |
+| C5.9 | Johannes cannot see Pip | As in the old game, so he gets no noticing line. Pätu is the messenger; the old choice "Tie the canvas bag loosely around Pätu’s neck." is kept. One key is asked for while he cooks: **↑ float the thyme to him** | Henrik's hand-off warns the player |
+| C5.10 | How the chapter moves | Hold → storage room (Iris, then the Mamlambo) → Saldanha → Johannes's yard → Henrik's kitchen. Pip cannot go back aboard from the street. Not used: "Walk left to return to the ship." | |
+| C5.11 | Henrik's hand-off | "We are stopped off Saldanha Bay. The engines have gone quiet and nobody will tell me why." / "There is a man ashore, Johannes Delport, who cooks his parents’ potjiekos over an open fire. He cannot see your kind. The cat will have to introduce you." / "Four tastes of eight. Take the jar. And Pip: stay away from the hull tonight." | New |
+| C5.12 | Treats (three, all new) | Koeksister (in the hold) · Melktert (on a garden wall) · Beskuit (Johannes's table) | Ordinary South African sweets |
+| C5.13 | Gate lines and things to look at | Gates: `gateUp`, `gateShip5`, `gateYard5`; the old narration "Pip cannot leave the ship until the Mamlambo is gone." is the storage room's. Hold: `h5Rats`, `h5Crates`, `h5Porthole`, `h5Engine`. Storage: `s5Port`, `s5PortAfter`, `s5Crates`, `s5Gap`, `s5Door`. Saldanha: `sbBoat`, `sbTree`, `sbSign`, `sbArch`. Yard: `y5Johannes`, `y5Pot`, `y5Shelf`, `y5Lamps`. Kitchen: `g5Jar`, `g5Stove`, `g5Chalk` | |
+| C5.14 | Notebook | `dish` "Johannes Delport’s parents’ potjiekos" (the old name); `memory` "A clearing in the veld. A young couple at a black iron pot, and a small boy on a blanket, watching." | |
 

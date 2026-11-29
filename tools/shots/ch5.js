@@ -1,0 +1,14 @@
+const F5 = { float: 2, patu: true, meal: true };
+place('ch5_lower', 'start', { done: { ch5_opening: true }, flags: F5, x: 300 }); snap('501-hold');
+place('ch5_storage', 'left', { done: { ch5_iris: true }, flags: Object.assign({ iris: 2 }, F5), x: 200 }); snap('502-iris');
+place('ch5_storage', 'left', { done: { ch5_iris: true, ch5_thud: true }, flags: Object.assign({ iris: 8, irisGone: true, blade: true }, F5), x: 120, ticks: 2 });
+runOn(6); tick(20); fightSet('p0_rest'); F.t = 5; F.v.eye = 0; tick(16); snap('503-mam-eye-tell');
+tick(20); snap('504-mam-pull');
+F.phase = 2; F.v.n = 1; fightSet('p0_rest'); F.t = 5; tick(10); snap('505-mam-ram-tell');
+tick(26); snap('506-mam-ram');
+FIGHTS.mamlambo.finish(); runOn(3); tick(4); snap('507-mam-found');
+onKey('ArrowUp'); tick(30); snap('508-seal-eyes');
+runOn(10); tick(100); snap('509-seal-chant');
+place('ch5_saldanha', 'left', { flags: Object.assign({ bag: true }, F5), x: 420 }); snap('510-saldanha');
+place('ch5_courtyard', 'left', { flags: Object.assign({ bag: true, bagOn: true }, F5), done: { ch5_courtyard_in: true }, x: 180 }); snap('511-courtyard');
+paint('512-dish-potjie', (g) => dishView(g, 2.0, foodPotjie, true));

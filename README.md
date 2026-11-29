@@ -8,7 +8,7 @@ Pip is an 11-year-old from Greenpoint who dies in his sleep on the first night o
 
 ## Where things stand (29 Nov 2026)
 
-The whole game was rebuilt in Sprint 54 (issue #148): title → eight chapters → credits, all in `game/index.html`. It passes the headless walk in Normal and Gentle mode. **Nobody has played it in a browser yet.**
+The whole game was rebuilt in Sprint 54 (issue #148): title → eight chapters → credits, all in `game/index.html`. Sprint 55 (issue #150) applied Julia's notes from the proof slice to every chapter: denser rooms, more to look at, toys, and the cinematics restaged. It passes the headless walk in Normal and Gentle mode. **Nobody has played the rebuilt game in a browser yet.**
 
 Next, in this order:
 1. Julia plays it, on desktop and phone, with `design-docs/PLAYTEST.md`.
@@ -25,7 +25,8 @@ Next, in this order:
   - End of Chapter 4: Henrik teaches the sealing chant.
   - Chapters 5–7: he wears the creature down with object tricks, possesses it for a few seconds and sees through its eyes, says the chant, and seals it in a container from Henrik's galley. The three containers sit on the shelf in Cabin 646.
   - Chapter 8: he answers the Shadow with the memories of the meals.
-- **Treats** (three per chapter, four in Chapter 1) and at least three things to look at in every room. Never more than four lines of text before the player does something.
+- **Treats** (three per chapter, four in Chapter 1). In every room, at least five things to look at and two things to slip into just for fun, each with one small harmless trick (Sprint 55). Never more than four lines of text before the player does something.
+- **The cinematics are played in the rooms themselves** with a close camera, and each memory is a place built like a room (Sprint 55, issue #150). Before-and-after pictures of every room and scene are in `tools/shots/review-ch1/` to `review-ch8/`; open `contact-sheet.png` in each.
 
 ### The creatures, and how each fight ends
 

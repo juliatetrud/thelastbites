@@ -17,6 +17,8 @@ Nobody has seen or heard this game yet. A robot has walked it from title to cred
 - **Gentle mode** is in the pause menu, second line. It drops each fight's last phase and slows every warning. Switch it on for one fight you found hard, and say whether it was enough.
 - **To lose on purpose:** a hit costs a quarter of the meter, so get hit four times. Pip should fade and be back at the start of the fight in under two seconds, with no text and nothing lost. Do this once in every fight. Each chapter below says the easiest way.
 - **Reload on purpose, twice:** once in the middle of a conversation and once in the middle of a fight, reload the page and choose **Continue**. You should be back in the same room, just before that scene or at the start of that fight, with nothing skipped and nothing lost.
+- **Toys (new in Sprint 55):** in every room at least two ordinary things glow cold when Pip is close. Slip in (↑), press Space, slip out (↓). Each does one small trick and nothing else. Try a few and say which are fun and which are noise. In four rooms they are only there at certain times: the Chapter 5 storage room and Pip's kitchen before their fights, the other fight rooms after theirs, Babcia's until Pip has given his memory.
+- **The scenes are played in the rooms now**, with the camera moving in close, and the memories are places. Say where a close-up cuts something off, lingers too long, or moves when you wanted it still.
 - **On the phone** the line of words under the picture is hidden. You get an arrow on the picture when the game wants a key, but not the words. Note every place that left you unsure what to press.
 
 ## In every chapter, the things only you can judge
@@ -33,7 +35,7 @@ Nobody has seen or heard this game yet. A robot has walked it from title to cred
 **I · Bergen, aboard the ship.** Hallway → the cabins → the dark corridor → Henrik's kitchen → the deck.
 **Fight:** the mother spider, on the stair landing below the dark corridor (mend the lights at the fallen lamp first, then "Go down."). Float up, slip into a hanging lamp, swing it when two of her silk lines are near. Three knots a round.
 **Lose on purpose:** stay on the floor when she rears up and taps twice.
-**Also:** the card moves on by itself after four seconds · four treats · the notebook says 1 of 8 at the end.
+**Also:** the card moves on by itself after four seconds · four treats · the notebook says 1 of 8 at the end · the hand radio goes into Pip's pocket when he takes it (the notebook has a line for it) and is used from the pocket at the cart in the dark corridor · there is no F key any more.
 Notes: ______________________________________________________________
 ______________________________________________________________________
 

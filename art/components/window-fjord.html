@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>window-fjord — The Last Bites</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <style>
+    body {
+      margin: 0;
+      background: var(--black-warm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    /* §6 — unsynchronized durations, never in phase */
+    @keyframes aurora-a {
+      0%, 100% { transform: translateY(0)    scaleX(1.00); opacity: .44; }
+      50%       { transform: translateY(-9px) scaleX(1.07); opacity: .60; }
+    }
+    @keyframes aurora-b {
+      0%, 100% { transform: translateY(0)   scaleX(1.00); opacity: .30; }
+      47%      { transform: translateY(7px) scaleX(.93);  opacity: .46; }
+    }
+    @keyframes aurora-c {
+      0%, 100% { transform: translateY(0);    opacity: .18; }
+      53%      { transform: translateY(-6px); opacity: .30; }
+    }
+    @keyframes mist-a {
+      0%, 100% { transform: translateX(0);    opacity: .55; }
+      50%      { transform: translateX(16px); opacity: .38; }
+    }
+    @keyframes mist-b {
+      0%, 100% { transform: translateX(0);     opacity: .36; }
+      50%      { transform: translateX(-12px); opacity: .22; }
+    }
+    @keyframes moon-halo-pulse {
+      0%, 100% { opacity: .62; }
+      50%      { opacity: .84; }
+    }
+    @keyframes star-a {
+      0%, 100% { opacity: .78; }
+      60%      { opacity: .18; }
+    }
+    @keyframes star-b {
+      0%, 100% { opacity: .40; }
+      40%      { opacity: .88; }
+    }
+
+    .aurora-a  { animation: aurora-a           11.3s ease-in-out infinite;
+                 transform-box: fill-box; transform-origin: center; }
+    .aurora-b  { animation: aurora-b            8.7s ease-in-out infinite;
+                 transform-box: fill-box; transform-origin: center; }
+    .aurora-c  { animation: aurora-c           15.1s ease-in-out infinite;
+                 transform-box: fill-box; transform-origin: center; }
+    .mist-a    { animation: mist-a             18.3s ease-in-out infinite; }
+    .mist-b    { animation: mist-b             13.7s ease-in-out infinite; }
+    .moon-halo { animation: moon-halo-pulse     7.3s ease-in-out infinite; }
+    .star-a    { animation: star-a              4.1s ease-in-out infinite; }
+    .star-b    { animation: star-b              6.7s ease-in-out infinite; }
+
+    /* §6 — prefers-reduced-motion: static composed frame */
+    @media (prefers-reduced-motion: reduce) {
+      .aurora-a, .aurora-b, .aurora-c,
+      .mist-a,   .mist-b,
+      .moon-halo, .star-a, .star-b { animation: none; }
+      .aurora-a { opacity: .44; }
+      .aurora-b { opacity: .30; }
+      .aurora-c { opacity: .18; }
+      .mist-a   { opacity: .55; }
+      .mist-b   { opacity: .36; }
+    }
+  </style>
+</head>
+<body>
+
+<!--
+  window-fjord — wall-plane component (§3)
+  ViewBox 400×300. Outer frame is the mahogany window; pane runs x=16,y=16 → 384,284.
+  Depth order: sky → stars → moon → aurora → ridgelines D→A → main cliffs (rock texture,
+               snow streaks) → evergreen treelines → water → reflections → island/sea-stack →
+               mist → frame-shadow → glass highlight → muntins → contact-shadow.
+  No warm source anywhere — §1, §8.
+-->
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 400 300"
+     width="800" height="600"
+     role="img" aria-label="Fjord night scene through a mahogany window">
+  <defs>
+
+    <!-- §5 gradient every large plane -->
+    <linearGradient id="wf-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"   style="stop-color:var(--black);        stop-opacity:1"/>
+      <stop offset="55%"  style="stop-color:var(--cool-deep);    stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:var(--cool-base);    stop-opacity:1"/>
+    </linearGradient>
+
+    <linearGradient id="wf-water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"   style="stop-color:var(--cool-base);    stop-opacity:.55"/>
+      <stop offset="40%"  style="stop-color:var(--cool-deep);    stop-opacity:.9"/>
+      <stop offset="100%" style="stop-color:var(--black-warm);   stop-opacity:1"/>
+    </linearGradient>
+
+    <!-- §5 moon halo radial: halo sells the glow -->
+    <radialGradient id="wf-moon-halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"   style="stop-color:var(--spirit-pip);   stop-opacity:.55"/>
+      <stop offset="35%"  style="stop-color:var(--spirit-pip);   stop-opacity:.20"/>
+      <stop offset="100%" style="stop-color:var(--spirit-pip);   stop-opacity:0"/>
+    </radialGradient>
+
+    <!-- Aurora band gradients — soft fade top/bottom -->
+    <linearGradient id="wf-au-green" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"   style="stop-color:var(--aurora-green); stop-opacity:0"/>
+      <stop offset="42%"  style="stop-color:var(--aurora-green); stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:var(--aurora-green); stop-opacity:0"/>
+    </linearGradient>
+    <linearGradient id="wf-au-teal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"   style="stop-color:var(--aurora-teal);  stop-opacity:0"/>
+      <stop offset="46%"  style="stop-color:var(--aurora-teal);  stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:var(--aurora-teal);  stop-opacity:0"/>
+    </linearGradient>
+    <linearGradient id="wf-au-violet" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"   style="stop-color:var(--aurora-violet);stop-opacity:0"/>
+      <stop offset="50%"  style="stop-color:var(--aurora-violet);stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:var(--aurora-violet);stop-opacity:0"/>
+    </linearGradient>
+
+    <!-- Snow cap: spirit-pip at tip, fades out -->
+    <linearGradient id="wf-snow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"   style="stop-color:var(--spirit-pip);   stop-opacity:.92"/>
+      <stop offset="100%" style="stop-color:var(--spirit-pip);   stop-opacity:0"/>
+    </linearGradient>
+
+    <!-- Mist: cool shimmer, transparent at edges -->
+    <linearGradient id="wf-mist" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%"   style="stop-color:var(--shimmer);      stop-opacity:0"/>
+      <stop offset="25%"  style="stop-color:var(--spirit-pip);   stop-opacity:.32"/>
+      <stop offset="75%"  style="stop-color:var(--spirit-pip);   stop-opacity:.32"/>
+      <stop offset="100%" style="stop-color:var(--shimmer);      stop-opacity:0"/>
+    </linearGradient>
+
+    <!-- Glass highlight: upper-left catch -->
+    <linearGradient id="wf-glass-hi" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%"   style="stop-color:var(--spirit-pip);   stop-opacity:.10"/>
+      <stop offset="28%"  style="stop-color:var(--spirit-pip);   stop-opacity:0"/>
+    </linearGradient>
+
+    <!-- Frame inner-edge shadow -->
+    <linearGradient id="wf-frame-shadow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"   style="stop-color:var(--black);        stop-opacity:.55"/>
+      <stop offset="100%" style="stop-color:var(--black);        stop-opacity:0"/>
+    </linearGradient>
+
+    <!-- Contact shadow under window (§3 wall-plane depth) -->
+    <radialGradient id="wf-contact" cx="50%" cy="0%" r="50%">
+      <stop offset="0%"   style="stop-color:var(--black);        stop-opacity:.50"/>
+      <stop offset="100%" style="stop-color:var(--black);        stop-opacity:0"/>
+    </radialGradient>
+
+    <!-- Cliff mirror reflections: horizontal fade toward open fjord -->
+    <linearGradient id="wf-reflect-l" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%"   style="stop-color:var(--cool-deep);    stop-opacity:.38"/>
+      <stop offset="100%" style="stop-color:var(--cool-deep);    stop-opacity:0"/>
+    </linearGradient>
+    <linearGradient id="wf-reflect-r" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%"   style="stop-color:var(--cool-deep);    stop-opacity:0"/>
+      <stop offset="100%" style="stop-color:var(--cool-deep);    stop-opacity:.38"/>
+    </linearGradient>
+
+    <!-- Clip to pane interior -->
+    <clipPath id="wf-pane-clip">
+      <rect x="16" y="16" width="368" height="268"/>
+    </clipPath>
+
+  </defs>
+
+  <!-- ══ WINDOW FRAME (mahogany, gilt hardware) ══════════════════ -->
+  <rect x="0" y="0" width="400" height="300" rx="4"
+        style="fill:var(--mahog)"/>
+  <!-- Ambient light catches upper and left edges -->
+  <rect x="0" y="0" width="400" height="6" rx="3"
+        style="fill:var(--mahog-hi); opacity:.7"/>
+  <rect x="0" y="0" width="6" height="300"
+        style="fill:var(--mahog-hi); opacity:.45"/>
+  <!-- Gilt corner bosses -->
+  <circle cx="14"  cy="14"  r="6" style="fill:var(--gild)"/>
+  <circle cx="386" cy="14"  r="6" style="fill:var(--gild)"/>
+  <circle cx="14"  cy="286" r="6" style="fill:var(--gild)"/>
+  <circle cx="386" cy="286" r="6" style="fill:var(--gild)"/>
+  <!-- Gilt boss highlights -->
+  <circle cx="12"  cy="12"  r="2" style="fill:var(--cream); opacity:.4"/>
+  <circle cx="384" cy="12"  r="2" style="fill:var(--cream); opacity:.4"/>
+
+  <!-- ══ SCENE (clipped to pane) ═════════════════════════════════ -->
+  <g clip-path="url(#wf-pane-clip)">
+
+    <!-- SKY — §5 gradient every large plane -->
+    <rect x="16" y="16" width="368" height="208" style="fill:url(#wf-sky)"/>
+
+    <!-- STARS — §6 two groups, different blink periods -->
+    <g class="star-a">
+      <circle cx="58"  cy="28" r="1.1" style="fill:var(--spirit-pip); opacity:.80"/>
+      <circle cx="148" cy="24" r=".85" style="fill:var(--spirit-pip); opacity:.60"/>
+      <circle cx="232" cy="38" r="1.2" style="fill:var(--spirit-pip); opacity:.70"/>
+      <circle cx="318" cy="22" r=".80" style="fill:var(--spirit-pip); opacity:.55"/>
+      <circle cx="192" cy="32" r=".70" style="fill:var(--spirit-pip); opacity:.50"/>
+    </g>
+    <g class="star-b">
+      <circle cx="88"  cy="48" r=".90" style="fill:var(--spirit-pip); opacity:.62"/>
+      <circle cx="172" cy="30" r="1.0" style="fill:var(--spirit-pip); opacity:.68"/>
+      <circle cx="258" cy="26" r=".75" style="fill:var(--spirit-pip); opacity:.52"/>
+      <circle cx="348" cy="44" r="1.0" style="fill:var(--spirit-pip); opacity:.65"/>
+      <circle cx="116" cy="36" r=".85" style="fill:var(--spirit-pip); opacity:.58"/>
+    </g>
+
+    <!-- MOON — §5 halo-sells-the-glow; §1 cool only -->
+    <ellipse class="moon-halo"
+             cx="316" cy="52" rx="44" ry="44"
+             style="fill:url(#wf-moon-halo)"/>
+    <circle cx="316" cy="52" r="14"
+            style="fill:var(--spirit-pip); opacity:.94"/>
+    <!-- Subtle limb shading -->
+    <ellipse cx="321" cy="50" rx="11" ry="12"
+             style="fill:var(--cool-deep); opacity:.28"/>
+
+    <!-- AURORA — §2 locked palette; §6 three unsynchronized durations -->
+    <ellipse class="aurora-c"
+             cx="210" cy="68" rx="220" ry="26"
+             style="fill:url(#wf-au-violet); opacity:.20"/>
+    <ellipse class="aurora-b"
+             cx="195" cy="86" rx="240" ry="22"
+             style="fill:url(#wf-au-teal); opacity:.32"/>
+    <ellipse class="aurora-a"
+             cx="210" cy="106" rx="230" ry="24"
+             style="fill:url(#wf-au-green); opacity:.46"/>
+
+    <!-- ── RIDGELINE STACK: 4 layers, atmospheric perspective (§3 depth bands) ── -->
+
+    <!-- Layer D — farthest: flat horizon whisper, barely above water -->
+    <polygon
+      points="16,200 70,180 120,172 170,167 200,165 230,167 280,172 330,180 384,200"
+      style="fill:var(--cool-deep); opacity:.16"/>
+
+    <!-- Layer C — second-farthest -->
+    <polygon
+      points="16,200 55,168 100,154 148,144 178,140 200,138 222,140 252,144 300,154 345,168 384,200"
+      style="fill:var(--cool-deep); opacity:.28"/>
+
+    <!-- Layer B — mid-distance, slight twin-peak shape -->
+    <polygon
+      points="16,200 38,150 68,130 108,114 150,110 180,114 200,118 220,114 250,110 292,114 332,130 362,150 384,200"
+      style="fill:var(--cool-deep); opacity:.40"/>
+    <!-- Layer B faint snow whispers on peaks -->
+    <polygon points="108,114 116,108 124,113" style="fill:var(--spirit-pip); opacity:.18"/>
+    <polygon points="276,114 284,108 292,113" style="fill:var(--spirit-pip); opacity:.16"/>
+
+    <!-- Layer A — near-far: most defined, peaks at sides, open in center -->
+    <polygon
+      points="16,200 26,138 50,112 82,92 120,84 152,90 178,97 200,102 222,97 248,90 280,84 318,92 350,112 374,138 384,200"
+      style="fill:var(--cool-deep); opacity:.58"/>
+    <!-- Layer A inner-slope shading: leeward faces slightly lighter/chromatic -->
+    <polygon
+      points="82,92 120,84 152,90 148,95 118,90 86,98"
+      style="fill:var(--cool-shadow); opacity:.14"/>
+    <polygon
+      points="280,84 318,92 314,98 282,90 278,88"
+      style="fill:var(--cool-shadow); opacity:.12"/>
+    <!-- Layer A snow caps — cool white on the peaks -->
+    <polygon points="82,92 100,83 120,84 112,87 96,89"
+             style="fill:url(#wf-snow); opacity:.52"/>
+    <polygon points="280,84 298,82 318,92 310,89 294,87"
+             style="fill:url(#wf-snow); opacity:.47"/>
+    <!-- Layer A snow streaks on upper slopes -->
+    <polygon points="136,88 143,86 145,88 139,90" style="fill:var(--spirit-pip); opacity:.26"/>
+    <polygon points="257,88 264,86 266,88 260,90" style="fill:var(--spirit-pip); opacity:.24"/>
+
+    <!-- ── MAIN CLIFFS: steep near walls ──────────────────────────── -->
+
+    <!-- LEFT MAIN CLIFF — §3 anchored at water surface -->
+    <polygon
+      points="16,206 16,78 28,56 48,40 68,44 84,66 96,108 106,158 114,206"
+      style="fill:var(--cool-deep)"/>
+    <!-- Left cliff inner face: chromatic shadow tone -->
+    <polygon
+      points="84,66 96,108 106,158 114,206 108,206 100,155 88,106 76,64"
+      style="fill:var(--cool-shadow); opacity:.22"/>
+    <!-- Left cliff snow cap -->
+    <polygon
+      points="28,56 48,40 68,44 56,42 42,44 32,54"
+      style="fill:url(#wf-snow)"/>
+    <!-- Left cliff rock striations: faint crack shadows down the face -->
+    <path d="M36,72 Q38,126 41,176"
+          stroke="var(--cool-shadow)" stroke-width="1.3" fill="none" opacity=".14"/>
+    <path d="M52,60 Q55,116 58,175"
+          stroke="var(--cool-shadow)" stroke-width="1.0" fill="none" opacity=".11"/>
+    <path d="M66,52 Q70,112 75,170"
+          stroke="var(--cool-shadow)" stroke-width="1.0" fill="none" opacity=".09"/>
+    <!-- Left cliff moonlit crack-edge highlight -->
+    <path d="M78,64 Q82,118 88,173"
+          stroke="var(--periwinkle)" stroke-width=".8" fill="none" opacity=".08"/>
+    <!-- Left cliff snow ledge streaks: accumulation in rock cracks -->
+    <polygon points="36,74  48,70  50,72  38,76"  style="fill:var(--spirit-pip); opacity:.30"/>
+    <polygon points="58,98  72,93  74,95  60,100" style="fill:var(--spirit-pip); opacity:.25"/>
+    <polygon points="80,136 92,132 93,134 81,138" style="fill:var(--spirit-pip); opacity:.18"/>
+
+    <!-- RIGHT MAIN CLIFF — §3 anchored at water surface -->
+    <polygon
+      points="384,206 384,90 372,66 354,48 336,50 320,72 312,112 308,162 306,206"
+      style="fill:var(--cool-deep)"/>
+    <!-- Right cliff inner face -->
+    <polygon
+      points="320,72 312,112 308,162 306,206 300,206 304,160 310,110 318,70"
+      style="fill:var(--cool-shadow); opacity:.18"/>
+    <!-- Right cliff snow cap -->
+    <polygon
+      points="354,48 336,50 320,72 328,66 340,52 354,50"
+      style="fill:url(#wf-snow)"/>
+    <!-- Right cliff rock striations -->
+    <path d="M360,65 Q356,122 347,176"
+          stroke="var(--cool-shadow)" stroke-width="1.3" fill="none" opacity=".14"/>
+    <path d="M344,56 Q340,114 331,174"
+          stroke="var(--cool-shadow)" stroke-width="1.0" fill="none" opacity=".11"/>
+    <path d="M328,56 Q325,112 319,170"
+          stroke="var(--cool-shadow)" stroke-width="1.0" fill="none" opacity=".09"/>
+    <path d="M316,68 Q314,118 310,176"
+          stroke="var(--periwinkle)" stroke-width=".8" fill="none" opacity=".08"/>
+    <!-- Right cliff snow ledge streaks -->
+    <polygon points="356,70 344,66 342,68 354,72"  style="fill:var(--spirit-pip); opacity:.30"/>
+    <polygon points="338,96 326,92 324,94 336,98"  style="fill:var(--spirit-pip); opacity:.25"/>
+    <polygon points="316,132 306,128 305,130 315,134" style="fill:var(--spirit-pip); opacity:.18"/>
+
+    <!-- ── EVERGREEN TREELINES — massed conifer silhouettes, §8 §2 ── -->
+    <!-- Left cliff base treeline: serrated dark band at the fjord's edge -->
+    <path d="M96,206 L96,180 L98,174 L100,179 L102,172 L104,177 L106,170 L108,175 L110,168 L112,174 L114,169 L114,206 Z"
+          style="fill:var(--cool-deep)"/>
+    <!-- Left mid-slope treeline hint: smaller trees higher up -->
+    <path d="M84,160 L85,154 L87,150 L89,154 L91,148 L93,152 L95,147 L97,151 L100,148 L102,152 L104,148 L106,152 L106,160 Z"
+          style="fill:var(--cool-deep); opacity:.80"/>
+
+    <!-- Right cliff base treeline -->
+    <path d="M290,206 L290,173 L292,167 L294,172 L296,165 L298,170 L300,163 L302,168 L304,162 L306,167 L306,206 Z"
+          style="fill:var(--cool-deep)"/>
+    <!-- Right mid-slope treeline hint -->
+    <path d="M290,162 L291,156 L293,151 L295,155 L297,149 L299,154 L301,148 L303,153 L305,148 L306,153 L306,162 Z"
+          style="fill:var(--cool-deep); opacity:.80"/>
+
+    <!-- ── WATER — §5 gradient; mirror-dark fjord ─────────────────── -->
+    <rect x="16" y="200" width="368" height="84" style="fill:url(#wf-water)"/>
+
+    <!-- ── WATER REFLECTIONS ──────────────────────────────────────── -->
+    <!-- Cliff-face mirror bands: dark echo of the near walls in still water -->
+    <rect x="16"  y="200" width="120" height="55" style="fill:url(#wf-reflect-l)"/>
+    <rect x="264" y="200" width="120" height="55" style="fill:url(#wf-reflect-r)"/>
+    <!-- Faint vertical striation echoes in the water near the cliff bases -->
+    <path d="M108,200 L106,234" stroke="var(--cool-shadow)" stroke-width="1.4" fill="none" opacity=".11"/>
+    <path d="M98,200  L97,238"  stroke="var(--cool-shadow)" stroke-width="1.1" fill="none" opacity=".09"/>
+    <path d="M310,200 L312,234" stroke="var(--cool-shadow)" stroke-width="1.4" fill="none" opacity=".11"/>
+    <path d="M298,200 L300,238" stroke="var(--cool-shadow)" stroke-width="1.1" fill="none" opacity=".09"/>
+    <!-- Ridge silhouette echo in center water -->
+    <ellipse cx="200" cy="210" rx="115" ry="3"
+             style="fill:var(--cool-deep); opacity:.18"/>
+    <!-- Aurora reflections — smeared horizontally -->
+    <ellipse cx="210" cy="226" rx="170" ry="5"
+             style="fill:var(--aurora-green);  opacity:.10"/>
+    <ellipse cx="195" cy="218" rx="150" ry="4"
+             style="fill:var(--aurora-teal);   opacity:.08"/>
+    <ellipse cx="210" cy="235" rx="130" ry="3"
+             style="fill:var(--aurora-violet); opacity:.07"/>
+    <!-- Moon reflection — slim vertical smear -->
+    <ellipse cx="316" cy="228" rx="10" ry="18"
+             style="fill:var(--spirit-pip); opacity:.14"/>
+
+    <!-- ── ISLAND / SEA-STACK — breaks the water plane left-of-centre ── -->
+    <!-- Reflection below water first (so island body paints over it) -->
+    <ellipse cx="176" cy="210" rx="18" ry="6"
+             style="fill:var(--cool-deep); opacity:.20"/>
+    <!-- Rocky island silhouette anchored at water line (§3 nothing floats) -->
+    <polygon
+      points="158,200 160,196 164,190 170,184 176,180 182,184 186,190 188,197 190,200"
+      style="fill:var(--cool-deep)"/>
+    <!-- Three massed conifer triangles at island top -->
+    <polygon points="165,184 168,175 171,184" style="fill:var(--cool-deep)"/>
+    <polygon points="171,180 175,170 179,180" style="fill:var(--cool-deep)"/>
+    <polygon points="178,184 181,177 184,184" style="fill:var(--cool-deep)"/>
+    <!-- Faint snow fleck at tallest tip -->
+    <circle cx="175" cy="170" r="1.4" style="fill:var(--spirit-pip); opacity:.52"/>
+
+    <!-- ── MIST — cool, drifts across water surface; §6 two different periods ── -->
+    <rect class="mist-a"
+          x="16" y="195" width="368" height="20" rx="6"
+          style="fill:url(#wf-mist); opacity:.58"/>
+    <rect class="mist-b"
+          x="40"  y="203" width="320" height="14" rx="5"
+          style="fill:url(#wf-mist); opacity:.38"/>
+
+    <!-- FRAME-EDGE SHADOW — top of mahogany casts into pane -->
+    <rect x="16" y="16" width="368" height="28"
+          style="fill:url(#wf-frame-shadow)"/>
+    <rect x="16" y="16" width="20" height="268"
+          style="fill:url(#wf-frame-shadow); opacity:.5;
+                 transform:rotate(90deg); transform-origin:16px 16px; transform-box:fill-box"/>
+
+    <!-- GLASS HIGHLIGHT — upper-left corner catch (§2 soft rendering) -->
+    <rect x="16" y="16" width="200" height="145"
+          style="fill:url(#wf-glass-hi)"/>
+
+    <!-- GLASS TINT — faint cool cast unifies the pane -->
+    <rect x="16" y="16" width="368" height="268"
+          style="fill:var(--cool-base); opacity:.04"/>
+
+  </g>
+  <!-- end clip -->
+
+  <!-- ══ MUNTINS (sit over clip, part of frame) ══════════════════ -->
+  <rect x="196" y="16" width="8"   height="268" style="fill:var(--mahog)"/>
+  <rect x="196" y="16" width="2"   height="268" style="fill:var(--mahog-hi); opacity:.55"/>
+  <rect x="16"  y="114" width="368" height="6"  style="fill:var(--mahog)"/>
+  <rect x="16"  y="114" width="368" height="1.5" style="fill:var(--mahog-hi); opacity:.55"/>
+
+  <!-- ══ CONTACT SHADOW — §3 anchors window to wall plane ════════ -->
+  <ellipse cx="200" cy="298" rx="195" ry="8"
+           style="fill:url(#wf-contact)"/>
+
+</svg>
+</body>
+</html>

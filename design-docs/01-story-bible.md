@@ -2,6 +2,53 @@
 
 The narrative foundation for The Last Bites. Mechanics serve this. Art serves this. When in doubt, this is the source of truth — with one important exception, noted below.
 
+## Redesign of 28 November 2026 (overrides what follows where they disagree)
+
+Julia's decisions of 2026-11-28, built in Sprint 54 (`sprint-54-full-rebuild.md`). Every line below that contradicts an older passage in this bible wins. Open wording is tagged DRAFT in `RULINGS.md`.
+
+**The game in one paragraph.** Pip is an 11-year-old from Greenpoint who dies in his sleep on the first night of a world cruise and wakes as a ghost on the ship. Henrik, the ship's chef and the only one who sees him, gives him the rule. At each port a creature stands between Pip and a cook. Pip fights it, the cook feeds him, and the meal leaves him a memory. In the last chapter he spends those memories to answer his own grief, teaches Henrik his grandmother's pierogi, takes the last bite himself, and crosses over.
+
+**Henrik's rule (DRAFT wording).** *Taste the world properly, and stand up to what stands between you and each cook, and the door will open.* Henrik states the goal plainly in Chapter 1.
+
+**Combat.** Each chapter has one real-time, side-scrolling boss fight. This replaces "no combat, no fail states". Losing means Pip fades and re-forms at the start of the fight: no lives, no lost progress.
+
+**How Pip fights.**
+
+Pip's one power is **possession**, and it grows:
+
+1. **Chapters 1–4: objects.** Pip slips into nearby props that show a cool glow (lamps, pots, hatches, ropes, candles, crates) and tricks each with one action: drop, swing, slam, spill, light, snuff. A trick stuns or traps the creature for a few seconds. Each creature has one winning trick tied to how its fight ends. While Pip is inside an object his ghost form is safe, but the object can be hit, which throws him out. Possessing is never a hiding place.
+2. **End of Chapter 4 (the midpoint):** Henrik teaches the sealing chant, and Pip's possession grows strong enough to enter a creature.
+3. **Chapters 5–7: creatures.** Weaken the creature by stunning it with object tricks. While it is stunned Pip possesses it: 3 to 6 seconds seen through its eyes, which shows one thing about it. Then the chant (a ring of symbols, forgiving, retried on a miss without losing the fight) and the seal into a container from that chapter's kitchen. Evil jars go dark, misguided jars glow faintly. All jars sit on a shelf in Cabin 646.
+4. **Chapter 8:** Pip throws joyful meal memories at the Shadow. Each hit overrides one painful memory, ending in reintegration.
+
+Pip never punches, shoots or hurts anything directly. All damage comes from objects, memories or the seal.
+
+**The creatures are a mix:** evil, mischievous and misguided. This replaces "grieving spirits to outwit or appease, not defeat".
+
+| Ch | Creature | Type | How the fight ends |
+|---|---|---|---|
+| 1 | Mother echo-spider | Mischievous | Tangled in her own silk; scuttles off sheepishly. |
+| 2 | Haldjas | Misguided | She guards Leida's family line and thinks Pip is a threat to Pätu and the family. The fight ends when she sees he isn't; she softens to gold and stays with Leida. |
+| 3 | Black Shuck | Mischievous | A huge frightening dog who is mostly playing. He bounds off, pleased with himself. |
+| 4 | Karakoncolos | Misguided | Pip keeps a candle lit while he blows; Pätu charges and routs him. His line "I don't remember" stays; it returns in the Shadow's voice. |
+| 5 | Mamlambo | Evil | The first seal. Its pull fails because Pip is already dead; Pip sends the warm Iris-family memory into it. Sealed for good; its jar stays dark. |
+| 6 | Pocong | Misguided | Seen through his eyes, the seal reads as rest. Released at peace in Chapter 8. |
+| 7 | Boitatá | Evil | Sealed for good. It burns in home's own amber, which is why Chapter 7 unsettles. |
+| 8 | The Shadow | Pip himself | Each joyful memory Pip lands overrides a painful one. The final dissolve is into Pip: answered, not killed, not sealed. |
+
+**Each chapter runs:** wordless walk → creature (seen once before the fight) → cook → meal → Henrik. Meals and memories stay. The locked final line stays: "Mmmm. That was a perfect last bite." Pip is the one who takes that bite.
+
+**Tone.** "Gentle horror" becomes **frightening, never cruel**. No gore, no jump scares; fear comes from anticipation. Mischievous creatures can be funny.
+
+**Story fixes built in.**
+- The cause of death (the undiagnosed heart condition, below) is said once in Chapter 1. The Shadow no longer says "murdered".
+- Pip's parents are seeded twice before Chapter 8: a photograph in the grandparents' cabin, and one mention mid-game.
+- "How can you see me?" is answered by Henrik in Chapter 7, after Erik. Each cook gets half a line the first time they notice Pip.
+- Henrik says plainly in Chapter 7 that Henrietta and Erik drowned. The dates are settled once (see `RULINGS.md`).
+- Henrik gives a hand-off line at the start of every chapter: the port, the cook, and what Pip is still missing.
+- Names: **Babcia and Dziadek are canonical. "Marta" and "Jan" are retired** and do not appear in the game.
+- The Chapter 2 port is **Käsmu**. The chapter is Estonia.
+
 ---
 
 ## How to use this document
@@ -130,7 +177,7 @@ A standard for how ghosts occupy space in the game's pixel-art visuals and in th
 
 **Status:** Alive. Living. They are mourning Pip throughout the entire game.
 
-**Names:** Babcia is **Marta**. Dziadek is **Jan**. Pip would have called them Babcia and Dziadek; their first names are spoken by Henrik or by other characters.
+**Names:** Babcia and Dziadek. *(Their first names, Marta and Jan, were retired on 2026-11-28 and must not appear in the game.)*
 
 **Their function in the story:**
 - **Chapter 1:** Seen briefly, grieving, leaving the ship with Pip's body to take him home to Greenpoint.
@@ -171,7 +218,7 @@ A standard for how ghosts occupy space in the game's pixel-art visuals and in th
 
 ## The Haldjas
 
-**Role:** An Estonian house-spirit. Appears only in Chapter 2 (Tallinn). Named here because she's load-bearing for that chapter's encounter and because *not all ghosts are good* — the foreshadowing she plants — runs through the rest of the game.
+**Role:** An Estonian house-spirit. Appears only in Chapter 2 (Käsmu). *(2026-11-28: she is **misguided**. She thinks Pip is a threat to Pätu and the family, and the chapter's fight ends when she sees he isn't.)* Named here because she's load-bearing for that chapter's encounter and because *not all ghosts are good* — the foreshadowing she plants — runs through the rest of the game.
 
 She guards Leida's family line and, as a favor to Leida, watches over Pätu. When Pip arrives on the lower deck, she challenges his right to be near the cat — *not all ghosts are good*. The encounter resolves cooperatively, culminating in a sincerity-test puzzle. After Pip earns Pätu's trust, the Haldjas stays with Leida. She does not follow the cat aboard the ship and does not recur. *(Full detail in `ch02-tallinn-outline.md`.)*
 
@@ -235,11 +282,11 @@ Each chapter features **one species** as its ambient ghost-vermin, deliberately.
 The ship visits ports across the world. Each port is its own chapter (or part of a chapter). Each port has:
 - A regional cuisine focus
 - A local folkloric character or spirit who serves as a partner-chef
-- **A frightening encounter** Pip must get past to reach the chef. The bible's tone (gentle horror, never cruel) still holds — the frightening thing is the *encounter*, not necessarily violence
+- **A creature Pip must fight** to reach the chef *(2026-11-28: one real-time boss fight per chapter; the tone is frightening, never cruel)*
 - A real recipe that gets unlocked on the recipe site when the chapter completes
 - Spooky/haunted location aesthetic — even bright cities have haunted corners
 
-**The chapter structure (Ch2 onward).** Each chapter from Chapter 2 onward follows a three-part rhythm: a **wordless traversal** on the ship (echo-creatures, atmosphere, no dialogue), a **monster encounter** at the port (the frightening obstacle, a cleverness puzzle), and a **chef encounter** (the warm reward, a recipe puzzle). The monster is not an enemy — they are an unwilling guide who, once outwitted or appeased, gives up the clue Pip needs to find the chef. Chapter 1 is the exception — Henrik plays both monster-replacement (the moment he sees Pip) and chef-replacement (the first taste) in a single warm-spooky introduction. The rhythm has flex: the monster encounter does not have to be a single tight beat. In Chapter 2 it's a *frame structure* — the Haldjas's wariness opens the chapter, the cooperative pan-quest stretches across the middle, and a closing spell-puzzle resolves it after the chef encounter. The principle is preserved (cleverness, not combat); the staging varies. **Puzzle *form* is themed to the monster.** Each chapter's puzzle is designed in the monster's idiom — drawn from their lore, their domain, the kinds of bargains or tests that creature would naturally pose. The four formats described in `02-game-design.md` (riddle, memory match, ingredient logic, story completion) are starting examples; specific puzzles may sit outside them. Per-chapter puzzle specs live in `chapter-specs/`. (See 02-game-design.md for full mechanics.)
+**The chapter structure.** *(Rewritten 2026-11-28.)* Every chapter runs wordless, then frightening, then warm: a **wordless walk** (echo-creatures, atmosphere, no dialogue, and one glimpse of the creature), a **creature fight** (Pip possesses objects, and from Chapter 5 the creature itself), then the **cook, the meal and the memory**, and Henrik's hand-off. The older text called the monster "not an enemy" and its encounter "a cleverness puzzle"; that is superseded.
 
 **Inter-chapter porthole transitions.** Between every two consecutive chapters, a brief (~2-3 second) cinematic of the view through a porthole as *The Mnemosyne* travels to the next port. Each transition is unique — a different sea, a different sky, a different time of day. The porthole is the game's metronome: a small held breath between beats. (See 03-art-and-aesthetic.md for the commission list — one porthole per chapter break.)
 
@@ -319,7 +366,7 @@ The chapter outlines are the per-chapter authority. For plot, beats, puzzles, di
 
 ## Tone
 
-The game is **gentle horror** — spooky, atmospheric, emotionally serious, but never cruel and never frightening for frightening's sake. Think:
+The game is **frightening, never cruel** *(2026-11-28; this replaces "gentle horror")* — spooky, atmospheric, emotionally serious, but never cruel and never frightening for frightening's sake. Think:
 
 - Coraline (the gentle scary)
 - Over the Garden Wall (folkloric, melancholy, warm)
@@ -416,8 +463,8 @@ See `03-art-and-aesthetic.md` for the locked color tokens, regional palette toke
 
 ## What This Game Is NOT
 
-- Not violent.
+- Not cruel. *(2026-11-28: the game now has fights, but Pip never punches, shoots or hurts anything directly, and there is no gore.)*
 - Not jump-scare horror.
-- Not a "defeat the boss" game — the chefs are not enemies, they're partners. The monsters are not enemies either; they're unwilling guides.
+- ~~Not a "defeat the boss" game.~~ *(Superseded 2026-11-28: every chapter has a boss fight. The cooks are still partners. The creatures are evil, mischievous or misguided, and only the evil ones are sealed for good.)*
 - Not preachy.
 - Not too sad to enjoy. The melancholy must always be balanced by warmth, humor, and the joy of food.

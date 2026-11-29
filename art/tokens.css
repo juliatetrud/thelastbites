@@ -1,0 +1,52 @@
+:root {
+  /* ── World base ─────────────────────────────────────────────── */
+  --cool-base:          #1c2858;   /* room ambient, Ch1 Norway deep moonlit blue */
+  --cool-shadow:        #5a4878;   /* twilight purple corners, chromatic shadow */
+  --cool-deep:          #0e1530;   /* vignette outer reaches */
+  --cool-floor:         #1a2848;   /* floor tone */
+
+  /* ── Warm pools (rare, meaningful) ─────────────────────────── */
+  --warm-pool-amber:    #ffc868;   /* hearth-fire core, cottage-window light */
+  --warm-pool-deep:     #c87830;   /* edge of warm-pool falloff */
+  --warm-pool-glow:     #ffe088;   /* brightest hearth glow — use sparingly */
+
+  /* ── Pure blacks (allowed — this game uses real darkness) ───── */
+  --black:              #000000;
+  --black-warm:         #080604;
+
+  /* ── Pip & spirits ──────────────────────────────────────────── */
+  --spirit-pip:         #f0f8ff;   /* Pip's edge/highlight: cool near-white blue */
+  --periwinkle:         #b9c4f0;   /* Pip's body mid-gradient tone */
+  --spirit-haldjas:     #ffe088;   /* hearth-fire gold, Ch2 hearth spirit */
+  --spirit-iris:        #88b8b0;   /* sea-green-blue, Iris Ch5 */
+  --spirit-bad-ghost:   #7a1418;   /* blood-iron red, devil eye-glow only */
+
+  /* ── Aurora (Ch1 atmospheric) ───────────────────────────────── */
+  --aurora-green:       #54d49a;
+  --aurora-teal:        #3ea6bc;
+  --aurora-violet:      #8a6cce;
+
+  /* ── Ship materials ─────────────────────────────────────────── */
+  --gild:               #cda64e;   /* brass / gilt hardware */
+  --mahog:              #321f12;   /* mahogany dark base */
+  --mahog-hi:           #503320;   /* mahogany highlight / grain */
+  --carpet:             #6e2724;   /* warm-crimson corridor runner */
+  --velvet:             #2c5240;   /* deep teal-green velvet upholstery */
+
+  /* ── Shimmer ────────────────────────────────────────────────── */
+  --shimmer:            #8cc8ff;   /* cool-blue, re-displayed collected items only */
+
+  /* ── Text ───────────────────────────────────────────────────── */
+  --cream:              #fff4d8;   /* narration voice, italic Cormorant */
+  --text-speaker:       #f0c898;   /* speaker tags, UI labels */
+  --text-prompt:        #c8a878;   /* action hints */
+  --text-faint:         #8a7858;   /* setting labels, footnotes */
+
+  /* ── UI panels ──────────────────────────────────────────────── */
+  --panel-bg:           rgba(8, 6, 12, 0.92);
+  --panel-bg-deeper:    rgba(20, 16, 32, 0.92);
+  --panel-border:       #3a4068;
+
+  /* ── Region accent (Estonia Ch1) ────────────────────────────── */
+  --region-accent:      #ff5050;   /* window geraniums */
+}

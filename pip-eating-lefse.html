@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The Last Bites — Pip Eating Lefse</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Special+Elite&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    height: 100%;
+    background: #000;
+    font-family: 'Cormorant Garamond', serif;
+    color: #c8a878;
+    overflow: hidden;
+    user-select: none;
+  }
+
+  #wrap {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  #stage {
+    width: min(96vw, calc(94vh * 16/9));
+    height: min(94vh, calc(96vw * 9/16));
+    background: #000;
+    box-shadow: 0 0 80px rgba(0,0,0,1);
+    position: relative;
+  }
+
+  canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+
+  #caption {
+    font-family: 'Special Elite', monospace;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: #8a7858;
+    text-transform: uppercase;
+    text-align: center;
+  }
+
+  #phase-display {
+    font-family: 'Special Elite', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: #c8a878;
+    text-transform: uppercase;
+    text-align: center;
+    font-style: italic;
+  }
+
+  #controls {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 11px;
+    color: #6a5848;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="stage">
+    <canvas id="c" width="320" height="180"></canvas>
+  </div>
+  <div id="phase-display"></div>
+  <div id="caption">Pip's first taste · lefse · Henrik's kitchen, Cabin 646 ship</div>
+  <div id="controls">Press SPACE to replay · animation loops on its own</div>
+</div>
+
+<script>
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+const phaseDisplay = document.getElementById('phase-display');
+ctx.imageSmoothingEnabled = false;
+
+// ============================================================
+// PALETTE
+// ============================================================
+const C = {
+  bgDeep:       '#0e1a3a',
+  bgBase:       '#1c2858',
+  bgShadow:     '#5a4878',
+  floor:        '#1a2848',
+  floorEdge:    '#0a1428',
+
+  warmAmber:    '#ffc868',
+  warmDeep:     '#c87830',
+  warmGlow:     '#ffe088',
+  warmBright:   '#fff4d8',
+
+  // Pip
+  pipBody:      '#f0f8ff',
+  pipBodyDim:   '#c8d8ff',
+  pipEye:       '#1a1428',
+  pipBlush:     '#ff9888',
+  pipGlow:      '#a8c0ff',
+  pipWarmGlow:  '#ffe088',   // warmer halo when emotionally moved
+
+  // Lefse — a soft round Norwegian flatbread, beige/cream with darker speckles
+  lefseLight:   '#f8e8c4',
+  lefseMid:     '#e8d4a4',
+  lefseEdge:    '#c8a878',
+  lefseSpeckle: '#9a7848',
+
+  // Plate
+  plateLight:   '#a89878',
+  plateMid:     '#7a6858',
+  plateDark:    '#3a2818',
+
+  // Counter
+  counterLight: '#5a3820',
+  counterMid:   '#3a2410',
+  counterDark:  '#1a1008'
+};
+
+function rect(x, y, w, h, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y, w, h);
+}
+function px(x, y, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y, 1, 1);
+}
+
+// ============================================================
+// BACKGROUND — Henrik's kitchen counter, warmer than the cabin
+// ============================================================
+function drawBackground(time) {
+  // Wall gradient — warmer than cabin (this is Henrik's kitchen, not the dark cabin)
+  const grad = ctx.createLinearGradient(0, 0, 0, 180);
+  grad.addColorStop(0, '#1a1428');         // deep top
+  grad.addColorStop(0.5, '#2a1f2a');        // warmer mid (kitchen warmth)
+  grad.addColorStop(0.78, '#1a1408');       // counter shadow
+  grad.addColorStop(1, '#0a0604');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 320, 180);
+
+  // Warm lamp glow from off-screen — comes from the right
+  // (suggests Henrik's overhead kitchen lamp)
+  const lampGrad = ctx.createRadialGradient(280, 60, 0, 280, 60, 220);
+  lampGrad.addColorStop(0, 'rgba(255, 200, 104, 0.25)');
+  lampGrad.addColorStop(0.4, 'rgba(255, 200, 104, 0.10)');
+  lampGrad.addColorStop(1, 'rgba(255, 200, 104, 0)');
+  ctx.fillStyle = lampGrad;
+  ctx.fillRect(0, 0, 320, 180);
+
+  // Counter line — Pip is standing in front of a wooden counter
+  const counterY = 142;
+
+  // Counter wood grain — horizontal bands
+  ctx.fillStyle = C.counterMid;
+  ctx.fillRect(0, counterY, 320, 38);
+  // Lighter top edge of counter
+  rect(0, counterY, 320, 1, C.counterLight);
+  rect(0, counterY + 1, 320, 1, C.counterLight);
+  // Wood grain horizontal subtle lines
+  for (let i = counterY + 4; i < 178; i += 3) {
+    ctx.fillStyle = 'rgba(0,0,0,0.15)';
+    ctx.fillRect(0, i, 320, 1);
+  }
+
+  // Vignette
+  const vig = ctx.createRadialGradient(160, 90, 60, 160, 90, 180);
+  vig.addColorStop(0, 'rgba(0, 0, 0, 0)');
+  vig.addColorStop(1, 'rgba(0, 0, 0, 0.6)');
+  ctx.fillStyle = vig;
+  ctx.fillRect(0, 0, 320, 180);
+
+  return counterY;
+}
+
+// ============================================================
+// PLATE WITH LEFSE — sits on the counter
+// ============================================================
+function drawPlateWithLefse(x, y, hasLefse, lefseSize = 1) {
+  // Plate — circular, viewed from slight angle (ellipse)
+  // Plate base shadow
+  rect(x - 13, y + 1, 26, 1, 'rgba(0,0,0,0.4)');
+  // Plate rim
+  rect(x - 13, y, 26, 1, C.plateLight);
+  rect(x - 13, y, 1, 2, C.plateDark);
+  rect(x + 12, y, 1, 2, C.plateDark);
+  // Plate surface (slight ellipse)
+  rect(x - 12, y - 1, 24, 1, C.plateLight);
+  rect(x - 11, y - 2, 22, 1, C.plateMid);
+  rect(x - 10, y - 3, 20, 1, C.plateMid);
+
+  if (hasLefse) {
+    // Lefse — a soft round flatbread, slightly folded
+    // Size 0 = invisible (eaten), 1 = full size
+    const halfW = Math.round(8 * lefseSize);
+    const halfH = Math.round(3 * lefseSize);
+
+    if (halfW < 1) return;
+
+    // Lefse body — beige with darker speckles
+    rect(x - halfW, y - 3 - halfH, halfW * 2, halfH * 2, C.lefseMid);
+    // Top highlight
+    rect(x - halfW + 1, y - 3 - halfH, halfW * 2 - 2, 1, C.lefseLight);
+    // Edge
+    rect(x - halfW, y - 3 - halfH + halfH * 2 - 1, halfW * 2, 1, C.lefseEdge);
+
+    // Speckles (the toasted spots characteristic of lefse)
+    if (halfW >= 3) {
+      px(x - 4, y - 4, C.lefseSpeckle);
+      px(x + 2, y - 5, C.lefseSpeckle);
+      px(x + 5, y - 3, C.lefseSpeckle);
+      px(x - 2, y - 3, C.lefseSpeckle);
+    }
+
+    // Slight fold suggestion (lefse is folded into quarters traditionally)
+    if (halfW >= 4) {
+      ctx.fillStyle = 'rgba(0,0,0,0.15)';
+      ctx.fillRect(x, y - 3 - halfH, 1, halfH * 2);
+    }
+  }
+}
+
+// ============================================================
+// LEFSE PIECE IN HAND — smaller, in Pip's arm
+// ============================================================
+function drawLefseBite(x, y, size = 1) {
+  // A torn piece of lefse — irregular shape
+  const halfW = Math.round(4 * size);
+  if (halfW < 1) return;
+  rect(x - halfW, y, halfW * 2, 2, C.lefseMid);
+  rect(x - halfW + 1, y, halfW * 2 - 2, 1, C.lefseLight);
+  if (halfW >= 2) {
+    px(x - 1, y, C.lefseSpeckle);
+    px(x + 1, y + 1, C.lefseSpeckle);
+  }
+}
+
+// ============================================================
+// PIP — extended version with optional arms and food-in-belly
+// ============================================================
+// State:
+//   armReach: 0 = no arms visible, 0..1 = arms extending, 1 = arms fully out
+//   armAngle: -1 = arms reaching down to plate, 0 = arms at chest, 1 = arms at face
+//   foodInBelly: 0..1, lefse glowing inside Pip's translucent body
+//   warmGlow: 0..1, the warmer halo when emotionally moved (taste-memory)
+//   mouthOpen: bool, mouth open for biting
+function drawPipEating(x, y, state) {
+  const baseY = y - 24;
+  const bobOffset = Math.round(Math.sin(state.time / 600) * 0.6);
+  const bY = baseY - bobOffset;
+
+  // ---- Cool glow underneath ----
+  const glowGrad = ctx.createRadialGradient(x + 8, y + 1, 0, x + 8, y + 1, 14);
+  glowGrad.addColorStop(0, 'rgba(168, 192, 255, 0.5)');
+  glowGrad.addColorStop(0.5, 'rgba(168, 192, 255, 0.18)');
+  glowGrad.addColorStop(1, 'rgba(168, 192, 255, 0)');
+  ctx.fillStyle = glowGrad;
+  ctx.fillRect(x - 8, y - 4, 32, 12);
+
+  // ---- Body halo — gets warmer when emotionally moved ----
+  const haloOuter = state.warmGlow > 0
+    ? `rgba(255, 224, 136, ${0.25 * state.warmGlow})`
+    : 'rgba(240, 248, 255, 0.25)';
+  const haloGrad = ctx.createRadialGradient(x + 8, bY + 12, 0, x + 8, bY + 12, 18 + state.warmGlow * 6);
+  haloGrad.addColorStop(0, haloOuter);
+  haloGrad.addColorStop(1, 'rgba(240, 248, 255, 0)');
+  ctx.fillStyle = haloGrad;
+  ctx.fillRect(x - 10, bY - 6, 36, 36);
+
+  // ---- Body silhouette ----
+  // Draw body in two passes: first the body shape, then the food-glow inside if applicable
+  drawPipBody(x, bY);
+
+  // ---- Food in belly — visible glow through translucent body ----
+  if (state.foodInBelly > 0) {
+    // Lefse-warm color, glowing through Pip's body
+    ctx.globalAlpha = state.foodInBelly;
+    const bellyGrad = ctx.createRadialGradient(x + 8, bY + 15, 0, x + 8, bY + 15, 7);
+    bellyGrad.addColorStop(0, 'rgba(255, 220, 140, 0.85)');
+    bellyGrad.addColorStop(0.6, 'rgba(255, 200, 104, 0.5)');
+    bellyGrad.addColorStop(1, 'rgba(255, 200, 104, 0)');
+    ctx.fillStyle = bellyGrad;
+    ctx.fillRect(x - 2, bY + 8, 20, 14);
+    ctx.globalAlpha = 1;
+  }
+
+  // ---- Falling food — lefse traveling down through Pip's body ----
+  if (state.foodFall !== null) {
+    // foodFall.y is current y position; foodFall.startY top, foodFall.endY belly
+    const ff = state.foodFall;
+    ctx.globalAlpha = 0.85;
+    drawLefseBite(x + 8, ff.y, 0.6);
+    ctx.globalAlpha = 1;
+    // Trailing shimmer
+    for (let i = 1; i <= 3; i++) {
+      ctx.globalAlpha = 0.3 - i * 0.08;
+      drawLefseBite(x + 8, ff.y - i * 2, 0.4);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  // ---- Eyes ----
+  if (state.eyesClosed) {
+    // Closed in a soft curve when tasting
+    rect(x + 4, bY + 8, 2, 1, C.pipEye);
+    rect(x + 10, bY + 8, 2, 1, C.pipEye);
+  } else {
+    rect(x + 4, bY + 7, 2, 2, C.pipEye);
+    rect(x + 10, bY + 7, 2, 2, C.pipEye);
+  }
+
+  // ---- Blush — warmer/brighter when eating ----
+  const blushColor = state.warmGlow > 0.3 ? '#ffa090' : C.pipBlush;
+  rect(x + 3, bY + 10, 2, 1, blushColor);
+  rect(x + 11, bY + 10, 2, 1, blushColor);
+
+  // ---- Mouth ----
+  if (state.mouthOpen) {
+    // Open mouth — small dark oval
+    rect(x + 7, bY + 10, 2, 2, C.pipEye);
+    rect(x + 7, bY + 10, 2, 1, '#3a2828');
+  } else if (state.smiling) {
+    // Small upward curve
+    rect(x + 6, bY + 10, 4, 1, C.pipEye);
+    px(x + 6, bY + 11, C.pipEye);
+    px(x + 9, bY + 11, C.pipEye);
+  } else {
+    rect(x + 7, bY + 10, 2, 1, C.pipEye);
+  }
+
+  // ---- ARMS ----
+  // Arms extend out from the body sides when reaching for food.
+  // armReach: 0..1 controls how far they extend out
+  // handY: the y position of the hand (anchored to wherever the lefse is)
+  if (state.armReach > 0) {
+    drawPipArms(x, bY, state);
+  }
+}
+
+function drawPipBody(x, bY) {
+  // Single rounded ghost shape — same as canonical Pip
+  rect(x + 4, bY + 0, 8, 1, C.pipBody);
+  rect(x + 3, bY + 1, 10, 1, C.pipBody);
+  rect(x + 2, bY + 2, 12, 1, C.pipBody);
+  for (let row = 3; row <= 20; row++) {
+    rect(x + 1, bY + row, 14, 1, C.pipBody);
+  }
+  // Waves
+  rect(x + 1, bY + 21, 4, 1, C.pipBody);
+  rect(x + 6, bY + 21, 4, 1, C.pipBody);
+  rect(x + 11, bY + 21, 4, 1, C.pipBody);
+  rect(x + 1, bY + 22, 3, 1, C.pipBody);
+  rect(x + 7, bY + 22, 2, 1, C.pipBody);
+  rect(x + 12, bY + 22, 3, 1, C.pipBody);
+}
+
+function drawPipArms(x, bY, state) {
+  // Pip's arms emerge from his ghostly body and extend toward whatever
+  // he's holding. The arms are the same color as his body (translucent
+  // white) — they're part of his ghost form, summoned for the task.
+  //
+  // state.armReach: 0..1 (length of arms beyond body)
+  // state.targetX, state.targetY: where the hands should be
+  // state.armPhase: 'reaching' | 'holding' | 'biting' | 'retracting'
+
+  // Shoulder anchor points (sides of body, at chest level)
+  const shoulderLY = bY + 11;
+  const shoulderLX = x + 1;   // left side of body
+  const shoulderRY = bY + 11;
+  const shoulderRX = x + 14;  // right side of body
+
+  // Target positions for left and right hands
+  // They converge to roughly the same target, slightly offset for two hands
+  const handLX = state.handLX;
+  const handLY = state.handLY;
+  const handRX = state.handRX;
+  const handRY = state.handRY;
+
+  // Draw arms as simple lines from shoulder to hand, with a slight curve
+  // and a small "hand" cluster at the end.
+  drawArm(shoulderLX, shoulderLY, handLX, handLY, true);
+  drawArm(shoulderRX, shoulderRY, handRX, handRY, false);
+
+  // Hands — small 2×2 ghostly clusters at the end of each arm
+  drawGhostHand(handLX, handLY);
+  drawGhostHand(handRX, handRY);
+}
+
+function drawArm(sx, sy, hx, hy, isLeft) {
+  // Draw a line of pixels from (sx, sy) to (hx, hy)
+  // using Bresenham-style approach with translucent ghost color.
+  const steps = Math.max(Math.abs(hx - sx), Math.abs(hy - sy)) + 1;
+
+  ctx.globalAlpha = 0.8;
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps;
+    const px_ = Math.round(sx + (hx - sx) * t);
+    const py_ = Math.round(sy + (hy - sy) * t);
+    // Slight curve — arms bow outward slightly
+    const curve = Math.sin(t * Math.PI) * (isLeft ? -1 : 1);
+    ctx.fillStyle = C.pipBody;
+    ctx.fillRect(px_ + Math.round(curve), py_, 1, 1);
+    // Second pixel for thickness
+    if (i < steps - 1) {
+      ctx.fillRect(px_ + Math.round(curve), py_ + 1, 1, 1);
+    }
+  }
+  ctx.globalAlpha = 1;
+}
+
+function drawGhostHand(hx, hy) {
+  // Small hand — 3-pixel cluster
+  ctx.globalAlpha = 0.85;
+  rect(hx - 1, hy - 1, 2, 2, C.pipBody);
+  px(hx, hy - 2, C.pipBody);
+  ctx.globalAlpha = 1;
+}
+
+// ============================================================
+// ANIMATION SEQUENCE
+// ============================================================
+// Phases of the eating animation:
+//
+// 0. IDLE         — Pip stands, plate with full lefse on counter.    [1.5s]
+// 1. NOTICE       — Pip looks at the lefse (head tilt).               [1.0s]
+// 2. REACH        — Arms emerge from body, reach toward plate.        [1.2s]
+// 3. PICK_UP      — Hands grab a piece, lift it up.                   [1.0s]
+// 4. RAISE        — Lefse rises toward mouth.                         [0.8s]
+// 5. BITE         — Mouth opens, lefse goes in (decreases in size).   [0.6s]
+// 6. SWALLOW      — Food visibly travels down through body to belly,  [1.2s]
+//                   warm glow appears in belly area.
+// 7. TASTE_MEMORY — Pip's halo turns warm-amber. Eyes close softly.   [2.0s]
+//                   Foreshadows the cinematic shimmer.
+// 8. SMILE        — Halo cools back. Pip smiles. Hands retract.       [1.5s]
+// 9. RESET        — Everything fades back. Lefse on plate restored.   [1.0s]
+
+const PHASES = [
+  { name: 'idle',          duration: 1500 },
+  { name: 'noticing',      duration: 1000 },
+  { name: 'reaching',      duration: 1200 },
+  { name: 'lifting',       duration: 1000 },
+  { name: 'raising',       duration:  800 },
+  { name: 'biting',        duration:  600 },
+  { name: 'swallowing',    duration: 1200 },
+  { name: 'tasting',       duration: 2000 },
+  { name: 'smiling',       duration: 1500 },
+  { name: 'reset',         duration: 1000 }
+];
+
+let phaseIdx = 0;
+let phaseStart = 0;
+let firstFrame = true;
+
+function lerp(a, b, t) { return a + (b - a) * t; }
+function clamp(v, min, max) { return Math.min(max, Math.max(min, v)); }
+function easeInOut(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+
+document.addEventListener('keydown', (e) => {
+  if (e.code === 'Space') {
+    e.preventDefault();
+    phaseIdx = 0;
+    phaseStart = performance.now();
+  }
+});
+
+// ============================================================
+// RENDER LOOP
+// ============================================================
+function render(now) {
+  if (firstFrame) {
+    phaseStart = now;
+    firstFrame = false;
+  }
+
+  const phase = PHASES[phaseIdx];
+  const elapsed = now - phaseStart;
+  const t = clamp(elapsed / phase.duration, 0, 1);
+
+  if (elapsed >= phase.duration) {
+    phaseIdx = (phaseIdx + 1) % PHASES.length;
+    phaseStart = now;
+  }
+
+  // ---- Compute state per phase ----
+  // Pip stands at x=140, plate at x=180 on the counter
+  const pipX = 140;
+  const plateX = 188;
+  const counterY = 142;
+  const plateY = counterY - 2;
+
+  // State to pass to drawPipEating
+  const state = {
+    time: now,
+    armReach: 0,
+    handLX: pipX + 1,
+    handLY: 999,  // off-screen by default
+    handRX: pipX + 14,
+    handRY: 999,
+    eyesClosed: false,
+    mouthOpen: false,
+    smiling: false,
+    foodInBelly: 0,
+    foodFall: null,
+    warmGlow: 0
+  };
+
+  // Lefse-on-plate size: full unless mid-eating
+  let plateLefseSize = 1;
+  // Lefse-in-hand: position and visibility
+  let handLefseX = null;
+  let handLefseY = null;
+  let handLefseSize = 1;
+
+  switch (phase.name) {
+    case 'idle': {
+      // Just standing, plate full
+      break;
+    }
+    case 'noticing': {
+      // Pip looks down at the plate — eyes don't have direction at this scale,
+      // so this is just a brief pause and a head-tilt suggestion via blush
+      break;
+    }
+    case 'reaching': {
+      // Arms extend out and down toward the plate
+      state.armReach = easeInOut(t);
+      const reachX = lerp(pipX + 8, plateX, state.armReach);
+      const reachY = lerp(140, plateY - 4, state.armReach);
+      state.handLX = Math.round(reachX - 3);
+      state.handLY = Math.round(reachY);
+      state.handRX = Math.round(reachX + 3);
+      state.handRY = Math.round(reachY);
+      break;
+    }
+    case 'lifting': {
+      // Hands grab and lift slightly off the plate
+      state.armReach = 1;
+      const liftY = lerp(plateY - 4, plateY - 10, easeInOut(t));
+      state.handLX = plateX - 3;
+      state.handLY = Math.round(liftY);
+      state.handRX = plateX + 3;
+      state.handRY = Math.round(liftY);
+      // Plate's lefse shrinks slightly (Pip is taking a piece)
+      plateLefseSize = lerp(1, 0.7, t);
+      // Hand-held lefse appears
+      handLefseX = plateX;
+      handLefseY = Math.round(liftY) + 1;
+      handLefseSize = lerp(0, 1, easeInOut(t));
+      break;
+    }
+    case 'raising': {
+      // Lefse rises toward Pip's face
+      state.armReach = 1;
+      // Hand position moves from plate area to face
+      const fromX = plateX;
+      const toX = pipX + 8;
+      const fromY = plateY - 10;
+      const toY = (146 - 24) + 10;  // Pip's face area
+      const handX = lerp(fromX, toX, easeInOut(t));
+      const handY = lerp(fromY, toY, easeInOut(t));
+
+      state.handLX = Math.round(handX - 3);
+      state.handLY = Math.round(handY);
+      state.handRX = Math.round(handX + 3);
+      state.handRY = Math.round(handY);
+
+      plateLefseSize = 0.7;
+      handLefseX = Math.round(handX);
+      handLefseY = Math.round(handY) + 1;
+      handLefseSize = 1;
+      break;
+    }
+    case 'biting': {
+      // Mouth opens, lefse shrinks as it goes in
+      state.armReach = 1;
+      state.mouthOpen = true;
+      state.handLX = pipX + 5;
+      state.handLY = (146 - 24) + 10;
+      state.handRX = pipX + 11;
+      state.handRY = (146 - 24) + 10;
+
+      plateLefseSize = 0.7;
+      handLefseX = pipX + 8;
+      handLefseY = (146 - 24) + 11;
+      handLefseSize = lerp(1, 0, t);
+      break;
+    }
+    case 'swallowing': {
+      // The lefse becomes a glowing piece that travels down through Pip's
+      // translucent body to his belly. Arms retract slightly.
+      state.armReach = lerp(1, 0.4, t);
+      state.handLX = lerp(pipX + 5, pipX + 1, t);
+      state.handLY = lerp((146 - 24) + 10, (146 - 24) + 13, t);
+      state.handRX = lerp(pipX + 11, pipX + 14, t);
+      state.handRY = lerp((146 - 24) + 10, (146 - 24) + 13, t);
+
+      plateLefseSize = 0.7;
+
+      // Food falls from mouth to belly
+      const startY = (146 - 24) + 10;
+      const endY = (146 - 24) + 15;
+      state.foodFall = {
+        y: Math.round(lerp(startY, endY, easeInOut(t)))
+      };
+      // Belly glow ramps up as food arrives
+      state.foodInBelly = easeInOut(t) * 0.7;
+
+      // Eyes start to soften
+      if (t > 0.6) state.eyesClosed = true;
+      break;
+    }
+    case 'tasting': {
+      // The taste-memory moment. Halo turns warm. Eyes closed.
+      // This is the visual foreshadowing of the cinematic 6a/6b shimmer.
+      state.armReach = 0;
+      state.eyesClosed = true;
+      state.foodInBelly = 0.7;
+
+      // Warm glow ramps up and holds
+      if (t < 0.3) {
+        state.warmGlow = t / 0.3;
+      } else if (t < 0.8) {
+        state.warmGlow = 1;
+      } else {
+        state.warmGlow = 1 - (t - 0.8) / 0.2;
+      }
+      break;
+    }
+    case 'smiling': {
+      // Halo cools back, Pip smiles
+      state.armReach = 0;
+      state.smiling = true;
+      state.foodInBelly = lerp(0.7, 0.2, t);
+      break;
+    }
+    case 'reset': {
+      // Everything fades back to idle — lefse on plate restored
+      state.armReach = 0;
+      state.foodInBelly = lerp(0.2, 0, t);
+      plateLefseSize = lerp(0.7, 1, t);
+      break;
+    }
+  }
+
+  // ---- Render ----
+  drawBackground(now);
+  drawPlateWithLefse(plateX, plateY, true, plateLefseSize);
+
+  drawPipEating(pipX, 146, state);
+
+  // Hand-held lefse — drawn on top of arms, between hands
+  if (handLefseX !== null && handLefseSize > 0) {
+    drawLefseBite(handLefseX, handLefseY, handLefseSize);
+  }
+
+  // Dust motes
+  ctx.fillStyle = 'rgba(255, 244, 216, 0.04)';
+  for (let i = 0; i < 25; i++) {
+    ctx.fillRect((Math.random() * 320) | 0, (Math.random() * 180) | 0, 1, 1);
+  }
+
+  // Phase display
+  phaseDisplay.textContent = phase.name;
+
+  requestAnimationFrame(render);
+}
+
+requestAnimationFrame(render);
+</script>
+</body>
+</html>

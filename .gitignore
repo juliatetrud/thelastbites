@@ -2,3 +2,6 @@
 .DS_Store
 node_modules/
 *.log
+
+# Music licence documents: kept on disk, not published (the repo is public). See design-docs/RULINGS.md, B1.
+game/assets/Licenses/

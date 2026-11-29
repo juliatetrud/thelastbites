@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The Last Bites — Register A test: Pip + Pätu</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Special+Elite&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --text-prompt: #c8a878;
+    --text-faint: #8a7858;
+  }
+
+  html, body {
+    height: 100%;
+    background: #000;
+    font-family: 'Cormorant Garamond', serif;
+    color: #c8a878;
+    overflow: hidden;
+    user-select: none;
+  }
+
+  #wrap {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  #stage {
+    width: min(96vw, calc(96vh * 16/9));
+    height: min(96vh, calc(96vw * 9/16));
+    background: #000;
+    box-shadow: 0 0 80px rgba(0,0,0,1);
+    position: relative;
+  }
+
+  canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+
+  #caption {
+    font-family: 'Special Elite', monospace;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--text-faint);
+    text-transform: uppercase;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="stage">
+    <canvas id="c" width="320" height="180"></canvas>
+  </div>
+  <div id="caption">Register A · Pip + Pätu · 320×180 internal, canvas-rendered, ctx.fillRect only</div>
+</div>
+
+<script>
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+ctx.imageSmoothingEnabled = false;
+
+// ============================================================
+// PALETTE — pulled from 03-art-and-aesthetic.md locked tokens
+// ============================================================
+const C = {
+  // Background — moonlit blue
+  bgDeep:       '#0e1a3a',
+  bgBase:       '#1c2858',
+  bgShadow:     '#5a4878',
+  floor:        '#1a2848',
+  floorEdge:    '#0a1428',
+
+  // Warm pool (lamplight)
+  warmAmber:    '#ffc868',
+  warmDeep:     '#c87830',
+  warmGlow:     '#ffe088',
+
+  // Pip
+  pipBody:      '#f0f8ff',
+  pipBodyDeep:  '#c8d8ff',
+  pipApron:     '#e8d8b0',
+  pipApronDark: '#a89868',
+  pipHair:      '#4a3020',
+  pipEye:       '#1a1428',
+  pipBlush:     '#ff9888',
+  pipGlow:      '#a8c0ff',
+
+  // Pätu — locked: gray tabby with yellow eyes
+  catLight:     '#7a8298',
+  catMid:       '#5a6278',
+  catDark:      '#2a2f3a',
+  catBelly:     '#8a92a8',
+  catEye:       '#ffd84a',
+  catEyeBright: '#ffe88a',
+  catNose:      '#6a3a3a',
+  catMouth:     '#1a0808',
+  catGlow:      'rgba(255, 216, 74, 0.3)'
+};
+
+function px(x, y, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y, 1, 1);
+}
+
+function rect(x, y, w, h, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y, w, h);
+}
+
+// ============================================================
+// BACKGROUND — moonlit-blue ship interior, single warm lamp
+// ============================================================
+function drawBackground() {
+  // Vertical gradient — ceiling darker, floor area lighter base
+  const grad = ctx.createLinearGradient(0, 0, 0, 180);
+  grad.addColorStop(0, C.bgDeep);
+  grad.addColorStop(0.55, C.bgBase);
+  grad.addColorStop(0.78, C.floor);
+  grad.addColorStop(1, C.floorEdge);
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 320, 180);
+
+  // Floor line — subtle, where wall meets floor
+  rect(0, 142, 320, 1, '#0a0a1a');
+
+  // Lamp hanging from above — small amber dot with a thin glow column
+  const lampX = 160;
+  const lampY = 38;
+
+  // Thin light-beam column (top-down warm pool through the air)
+  const beamGrad = ctx.createLinearGradient(0, lampY, 0, 144);
+  beamGrad.addColorStop(0, 'rgba(255, 200, 104, 0.18)');
+  beamGrad.addColorStop(0.6, 'rgba(255, 200, 104, 0.06)');
+  beamGrad.addColorStop(1, 'rgba(255, 200, 104, 0)');
+  ctx.fillStyle = beamGrad;
+  ctx.fillRect(lampX - 1, lampY, 2, 106);
+
+  // Lamp wire from ceiling
+  rect(lampX, 0, 1, lampY - 1, '#3a2818');
+
+  // Lamp bulb itself — small warm orb
+  rect(lampX - 2, lampY - 2, 4, 4, C.warmDeep);
+  rect(lampX - 1, lampY - 2, 2, 4, C.warmAmber);
+  rect(lampX - 1, lampY - 1, 2, 2, C.warmGlow);
+  px(lampX, lampY - 1, '#ffffff');
+
+  // Warm pool on the floor where the beam lands
+  const floorPoolGrad = ctx.createRadialGradient(lampX, 144, 0, lampX, 144, 50);
+  floorPoolGrad.addColorStop(0, 'rgba(255, 200, 104, 0.25)');
+  floorPoolGrad.addColorStop(0.5, 'rgba(255, 200, 104, 0.08)');
+  floorPoolGrad.addColorStop(1, 'rgba(255, 200, 104, 0)');
+  ctx.fillStyle = floorPoolGrad;
+  ctx.fillRect(lampX - 50, 130, 100, 30);
+
+  // Vignette corners — subtle darkening at edges
+  const vig = ctx.createRadialGradient(160, 90, 60, 160, 90, 180);
+  vig.addColorStop(0, 'rgba(0, 0, 0, 0)');
+  vig.addColorStop(1, 'rgba(0, 0, 0, 0.7)');
+  ctx.fillStyle = vig;
+  ctx.fillRect(0, 0, 320, 180);
+}
+
+// ============================================================
+// PIP — canvas pixel sprite, matching the existing prototype
+// Drawn at standing position. ~16x24 pixels.
+// Origin (x, y) is the bottom-left of the sprite bounding box.
+// ============================================================
+function drawPip(x, y, bobOffset = 0) {
+  // bobOffset is a small vertical offset for idle animation
+  const baseY = y - 24 - bobOffset;
+
+  // Soft cool glow underneath — drawn first, behind the sprite
+  const glowGrad = ctx.createRadialGradient(x + 8, y + 1, 0, x + 8, y + 1, 14);
+  glowGrad.addColorStop(0, 'rgba(168, 192, 255, 0.5)');
+  glowGrad.addColorStop(0.5, 'rgba(168, 192, 255, 0.18)');
+  glowGrad.addColorStop(1, 'rgba(168, 192, 255, 0)');
+  ctx.fillStyle = glowGrad;
+  ctx.fillRect(x - 8, y - 4, 32, 12);
+
+  // Soft halo around the whole body
+  const haloGrad = ctx.createRadialGradient(x + 8, baseY + 12, 0, x + 8, baseY + 12, 16);
+  haloGrad.addColorStop(0, 'rgba(240, 248, 255, 0.25)');
+  haloGrad.addColorStop(1, 'rgba(240, 248, 255, 0)');
+  ctx.fillStyle = haloGrad;
+  ctx.fillRect(x - 8, baseY - 4, 32, 32);
+
+  // Body silhouette — single rounded ghost shape with wavy bottom.
+  // Pip is a bald ghost — no hair, no apron. His human details
+  // (hair, chef's apron) belong to the boy he used to be and only
+  // appear in memory cinematics, not in the gameplay sprite.
+
+  // Row 0 (top of head): narrow
+  rect(x + 4, baseY + 0, 8, 1, C.pipBody);
+  // Row 1
+  rect(x + 3, baseY + 1, 10, 1, C.pipBody);
+  // Row 2
+  rect(x + 2, baseY + 2, 12, 1, C.pipBody);
+  // Row 3-5: head full width
+  rect(x + 1, baseY + 3, 14, 1, C.pipBody);
+  rect(x + 1, baseY + 4, 14, 1, C.pipBody);
+  rect(x + 1, baseY + 5, 14, 1, C.pipBody);
+  // Row 6-8: still full width (face area)
+  rect(x + 1, baseY + 6, 14, 1, C.pipBody);
+  rect(x + 1, baseY + 7, 14, 1, C.pipBody);
+  rect(x + 1, baseY + 8, 14, 1, C.pipBody);
+  // Row 9 onwards: body — full width
+  rect(x + 1, baseY + 9, 14, 1, C.pipBody);
+  rect(x + 1, baseY + 10, 14, 1, C.pipBody);
+  rect(x + 1, baseY + 11, 14, 1, C.pipBody);
+  rect(x + 1, baseY + 12, 14, 1, C.pipBody);
+  rect(x + 1, baseY + 13, 14, 1, C.pipBody);
+  rect(x + 1, baseY + 14, 14, 1, C.pipBody);
+  rect(x + 1, baseY + 15, 14, 1, C.pipBody);
+  rect(x + 1, baseY + 16, 14, 1, C.pipBody);
+  rect(x + 1, baseY + 17, 14, 1, C.pipBody);
+  rect(x + 1, baseY + 18, 14, 1, C.pipBody);
+  rect(x + 1, baseY + 19, 14, 1, C.pipBody);
+  rect(x + 1, baseY + 20, 14, 1, C.pipBody);
+  // Row 21 (start of waves) - three humps
+  rect(x + 1, baseY + 21, 4, 1, C.pipBody);
+  rect(x + 6, baseY + 21, 4, 1, C.pipBody);
+  rect(x + 11, baseY + 21, 4, 1, C.pipBody);
+  // Row 22 (bottom of waves)
+  rect(x + 1, baseY + 22, 3, 1, C.pipBody);
+  rect(x + 7, baseY + 22, 2, 1, C.pipBody);
+  rect(x + 12, baseY + 22, 3, 1, C.pipBody);
+
+  // Eyes — two dark dots
+  rect(x + 4, baseY + 7, 2, 2, C.pipEye);
+  rect(x + 10, baseY + 7, 2, 2, C.pipEye);
+
+  // Blush — small pink under each eye
+  rect(x + 3, baseY + 10, 2, 1, C.pipBlush);
+  rect(x + 11, baseY + 10, 2, 1, C.pipBlush);
+
+  // Mouth — single dark pixel, slightly open
+  rect(x + 7, baseY + 10, 2, 1, C.pipEye);
+}
+
+// ============================================================
+// PÄTU — canvas pixel sprite, gray tabby cat
+// Sitting pose, three-quarter view facing right.
+// ~30 pixels wide, ~22 pixels tall (within bible's 28-36 range).
+// Origin (x, y) is bottom-left of bounding box.
+// ============================================================
+function drawPatu(x, y, breathOffset = 0) {
+  // breathOffset is a small scale for breathing animation
+  const baseY = y - 22;
+
+  // Soft warm glow underneath (smaller than Pip's, no spirit signature)
+  const shadowGrad = ctx.createRadialGradient(x + 14, y - 1, 0, x + 14, y - 1, 12);
+  shadowGrad.addColorStop(0, 'rgba(0, 0, 0, 0.35)');
+  shadowGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+  ctx.fillStyle = shadowGrad;
+  ctx.fillRect(x + 2, y - 3, 24, 6);
+
+  // === BODY (sitting, three-quarter view facing right) ===
+  // Body is a rounded triangle-ish shape, wider at base.
+  // Tail wraps around feet on the right.
+
+  // Tail (drawn first, behind body) — curls from back-left around the front
+  rect(x + 2, baseY + 16, 1, 1, C.catMid);
+  rect(x + 2, baseY + 17, 2, 1, C.catMid);
+  rect(x + 3, baseY + 18, 3, 1, C.catMid);
+  rect(x + 5, baseY + 19, 4, 1, C.catMid);
+  rect(x + 8, baseY + 20, 5, 1, C.catMid);
+  // Tail tip — slightly darker
+  rect(x + 2, baseY + 16, 1, 1, C.catDark);
+
+  // Body — sitting cat silhouette
+  // Top of body (where it meets head)
+  rect(x + 12, baseY + 8, 8, 1, C.catMid);
+  rect(x + 11, baseY + 9, 10, 1, C.catMid);
+  rect(x + 10, baseY + 10, 12, 1, C.catMid);
+  rect(x + 9, baseY + 11, 13, 1, C.catMid);
+  rect(x + 8, baseY + 12, 14, 1, C.catMid);
+  rect(x + 8, baseY + 13, 14, 1, C.catMid);
+  rect(x + 7, baseY + 14, 15, 1, C.catMid);
+  rect(x + 7, baseY + 15, 15, 1, C.catMid);
+  rect(x + 7, baseY + 16, 15, 1, C.catMid);
+  rect(x + 7, baseY + 17, 15, 1, C.catMid);
+  rect(x + 7, baseY + 18, 15, 1, C.catMid);
+  rect(x + 7, baseY + 19, 15, 1, C.catMid);
+  // Front legs/paws
+  rect(x + 9, baseY + 20, 3, 1, C.catMid);
+  rect(x + 14, baseY + 20, 3, 1, C.catMid);
+  rect(x + 9, baseY + 21, 3, 1, C.catDark);
+  rect(x + 14, baseY + 21, 3, 1, C.catDark);
+
+  // Belly highlight (lighter underside)
+  rect(x + 11, baseY + 17, 6, 1, C.catBelly);
+  rect(x + 11, baseY + 18, 6, 1, C.catBelly);
+
+  // Tabby stripes on body — dark thin marks
+  rect(x + 11, baseY + 11, 4, 1, C.catDark);
+  rect(x + 17, baseY + 11, 3, 1, C.catDark);
+  rect(x + 10, baseY + 14, 3, 1, C.catDark);
+  rect(x + 16, baseY + 14, 4, 1, C.catDark);
+
+  // === HEAD ===
+  // Head is positioned on top-left of body
+  // ~10x10 area
+  rect(x + 8, baseY + 0, 1, 1, C.catMid);  // left ear inner edge
+  rect(x + 14, baseY + 0, 1, 1, C.catMid); // right ear inner edge
+
+  // Ear tips
+  rect(x + 7, baseY + 1, 2, 1, C.catMid);  // left ear
+  rect(x + 14, baseY + 1, 2, 1, C.catMid); // right ear
+  rect(x + 7, baseY + 2, 3, 1, C.catMid);
+  rect(x + 13, baseY + 2, 3, 1, C.catMid);
+
+  // Inner ear (warm pink)
+  rect(x + 8, baseY + 2, 1, 1, '#8a4a4a');
+  rect(x + 14, baseY + 2, 1, 1, '#8a4a4a');
+
+  // Top of head
+  rect(x + 7, baseY + 3, 9, 1, C.catMid);
+  rect(x + 6, baseY + 4, 11, 1, C.catMid);
+  rect(x + 6, baseY + 5, 11, 1, C.catMid);
+  rect(x + 6, baseY + 6, 11, 1, C.catMid);
+  rect(x + 7, baseY + 7, 9, 1, C.catMid);
+  // Jaw / under-chin
+  rect(x + 8, baseY + 8, 5, 1, C.catMid);
+
+  // Forehead M stripe — three small darker marks
+  rect(x + 8, baseY + 3, 1, 1, C.catDark);
+  rect(x + 11, baseY + 3, 1, 1, C.catDark);
+  rect(x + 14, baseY + 3, 1, 1, C.catDark);
+
+  // EYES — yellow, catch the warm light, locked color
+  rect(x + 8, baseY + 5, 2, 2, C.catEye);
+  rect(x + 13, baseY + 5, 2, 2, C.catEye);
+  // Eye pupils — tiny dark slits
+  rect(x + 8, baseY + 5, 1, 2, C.catMouth);
+  rect(x + 14, baseY + 5, 1, 2, C.catMouth);
+  // Eye highlights — single bright pixel
+  px(x + 9, baseY + 5, C.catEyeBright);
+  px(x + 13, baseY + 5, C.catEyeBright);
+
+  // Nose — single warm pink pixel
+  rect(x + 11, baseY + 7, 1, 1, C.catNose);
+
+  // Mouth hint — small dark mark
+  rect(x + 11, baseY + 8, 1, 1, C.catMouth);
+}
+
+// ============================================================
+// DUST MOTES — drifting particulate
+// ============================================================
+const dustMotes = [];
+for (let i = 0; i < 14; i++) {
+  dustMotes.push({
+    x: Math.random() * 320,
+    y: Math.random() * 140,
+    speed: 0.05 + Math.random() * 0.08,
+    drift: -0.02 - Math.random() * 0.02,
+    life: Math.random() * 200,
+    maxLife: 200 + Math.random() * 100
+  });
+}
+
+function drawDust() {
+  dustMotes.forEach(d => {
+    d.x += d.speed;
+    d.y += d.drift;
+    d.life++;
+
+    if (d.life > d.maxLife || d.x > 320 || d.y < 0) {
+      d.x = Math.random() * 60;
+      d.y = 100 + Math.random() * 40;
+      d.life = 0;
+      d.maxLife = 200 + Math.random() * 100;
+    }
+
+    const alpha = Math.sin((d.life / d.maxLife) * Math.PI) * 0.6;
+    if (alpha > 0.05) {
+      ctx.fillStyle = `rgba(255, 244, 216, ${alpha})`;
+      ctx.fillRect(Math.floor(d.x), Math.floor(d.y), 1, 1);
+    }
+  });
+}
+
+// ============================================================
+// RENDER LOOP
+// ============================================================
+let frame = 0;
+function render() {
+  frame++;
+
+  // Pip's bob — sine wave, 1 pixel up and down
+  const pipBob = Math.round(Math.sin(frame / 30) * 0.6);
+
+  // Pätu's breath — very subtle
+  const patuBreath = Math.sin(frame / 50) * 0.5;
+
+  drawBackground();
+  drawDust();
+
+  // Pip stands a bit left of center, Pätu sits a bit right
+  drawPip(140, 142, pipBob);
+  drawPatu(176, 144, patuBreath);
+
+  // Subtle film grain — sparse random pixels
+  ctx.fillStyle = 'rgba(255, 244, 216, 0.04)';
+  for (let i = 0; i < 30; i++) {
+    ctx.fillRect(Math.random() * 320 | 0, Math.random() * 180 | 0, 1, 1);
+  }
+
+  requestAnimationFrame(render);
+}
+
+render();
+</script>
+</body>
+</html>

@@ -177,7 +177,7 @@ Pätu is alive. She sits, crouches, perches, naps. The contrast between her free
 
 ### Greenpoint Family
 
-#### Babcia (Marta)
+#### Babcia
 
 **Role:** Pip's grandmother. Living. Grieving.
 **Chapter:** Brief appearance Ch1 (leaves with Pip's body). Glimpsed in flashes across the game. Final chapter.
@@ -188,13 +188,13 @@ Pätu is alive. She sits, crouches, perches, naps. The contrast between her free
 **Crying overlay:** Available (dev-toggleable in gallery). Light-blue tear pools form under her eyes, drip slowly, cycle ~3.5 s per eye, two eyes slightly out of sync.
 **Movement register:** See Table C.
 
-Her full name is Marta. Pip called her Babcia. Polish immigrant grandmother, raised Pip in Greenpoint after his parents died. Her love language was food — pierogis at Christmas, golabki on Sundays. She saved for years to take Pip on the cruise. She is mourning him throughout the entire game.
+*(Her first name was retired on 2026-11-28 and must not appear in the game.)* Pip called her Babcia. Polish immigrant grandmother, raised Pip in Greenpoint after his parents died. Her love language was food — pierogis at Christmas, golabki on Sundays. She saved for years to take Pip on the cruise. She is mourning him throughout the entire game.
 
 She does not know Pip is still there. That's the gut-punch the whole game builds toward.
 
 ---
 
-#### Dziadek (Jan)
+#### Dziadek
 
 **Role:** Pip's grandfather. Living. Grieving.
 **Chapter:** Brief appearance Ch1. Glimpsed in flashes.
@@ -203,7 +203,7 @@ She does not know Pip is still there. That's the gut-punch the whole game builds
 **Silhouette tell:** Flat cap. Narrower silhouette than Babcia. The cream/red patch-squares on his coat echo Babcia's quilting — the patches carry her with him.
 **Movement register:** See Table C.
 
-Full name Jan. Dziadek. His quilt-patches match Babcia's coat fabric — a visual signal that they are a unit even when shown separately.
+*(His first name was retired on 2026-11-28 and must not appear in the game.)* Dziadek. His quilt-patches match Babcia's coat fabric — a visual signal that they are a unit even when shown separately.
 
 ---
 
@@ -442,6 +442,30 @@ She gives Pip the **memory-gifting** ability: receive a memory through her fathe
 
 ### Monsters
 
+> **Creature types and fight resolutions (Julia, 2026-11-28).** Every chapter has one real-time boss fight. The table below overrides any older "Resolution" line in the entries that follow. Gallery draw functions (`art/galleries/character-gallery.html`) remain the source of truth for appearance.
+
+| Ch | Creature | Type | How the fight ends |
+|---|---|---|---|
+| 1 | Mother echo-spider | Mischievous | Tangled in her own silk; scuttles off sheepishly. |
+| 2 | Haldjas | Misguided | She guards Leida's family line and thinks Pip is a threat to Pätu and the family. The fight ends when she sees he isn't; she softens to gold and stays with Leida. |
+| 3 | Black Shuck | Mischievous | A huge frightening dog who is mostly playing. He bounds off, pleased with himself. |
+| 4 | Karakoncolos | Misguided | Pip keeps a candle lit while he blows; Pätu charges and routs him. His line "I don't remember" stays; it returns in the Shadow's voice. |
+| 5 | Mamlambo | Evil | The first seal. Its pull fails because Pip is already dead; Pip sends the warm Iris-family memory into it. Sealed for good; its jar stays dark. |
+| 6 | Pocong | Misguided | Seen through his eyes, the seal reads as rest. Released at peace in Chapter 8. |
+| 7 | Boitatá | Evil | Sealed for good. It burns in home's own amber, which is why Chapter 7 unsettles. |
+| 8 | The Shadow | Pip himself | Each joyful memory Pip lands overrides a painful one. The final dissolve is into Pip: answered, not killed, not sealed. |
+
+**Possess, chant, seal (Ch5–7).** Weaken, then possess the stunned creature (3 to 6 seconds through its eyes), then the chant, then the seal into a container from that chapter's kitchen. Evil jars go dark; misguided jars glow faintly.
+
+#### Mother echo-spider (Ch1 boss)
+
+**Role:** The Chapter 1 boss. Approved by Julia 2026-11-28; first built in `demos/proof-slice-v2.html`.
+**Type:** Mischievous.
+**Door-fraction:** about 0.58 (64 px from foot to crown, with legs).
+**Color signature:** the echo register at boss scale: warm-amber translucent `#ffc868`, two glinting eyes.
+**Silhouette tell:** round abdomen, smaller head, eight jointed legs. Her babies are the small echo-spiders below.
+**Resolution:** tangled in her own silk; she wriggles free and scuttles off sheepishly into a vent.
+
 #### Pocong
 
 **Role:** Monster for Ch6 (Indonesia, TBD specific port). The simplest monster — pure icon.
@@ -461,7 +485,8 @@ An Indonesian folkloric entity — a corpse-shroud. The Indonesian cultural cont
 #### The Haldjas
 
 **Role:** Estonian house-spirit. Monster (sympathetic) for Ch2. Guards Leida's family line.
-**Chapter:** Ch2 (Tallinn).
+**Chapter:** Ch2 (Käsmu).
+**Type (2026-11-28):** Misguided. She softens to gold when she sees Pip is no threat, and stays with Leida.
 **Door-fraction:** N/A — particle cluster, not humanoid.
 **Color signature:** Warm gold-amber sparkles `#ffe088`. See Table A. Distinct from Pip's cool-white.
 **Silhouette tell:** Drifting warm-amber sparks in the corner of a room.
@@ -519,7 +544,7 @@ The Mamlambo's brain-suck pull backfires on Pip — he's already dead — and in
 **Silhouette tell:** Giant ghost-dog, low-to-ground silhouette, glowing amber eyes in the dark.
 **Movement register:** See Table C. Heavy breathing (chest pulse); tail sweep. Single open-mouth held frame when "speaking" (a deep satisfied bark after feeding).
 
-The omen who can be fed. Resolution: Pip feeds the Black Shuck. He does not fight it.
+**Type (2026-11-28):** Mischievous. A huge frightening dog who is mostly playing. The fight ends with him bounding off, pleased with himself. *(Superseded: "Pip feeds the Black Shuck. He does not fight it.")*
 
 ---
 

@@ -2,6 +2,61 @@
 
 How the game actually plays. Mechanics, loops, puzzle types, and structural patterns.
 
+## Redesign of 28 November 2026 (overrides what follows where they disagree)
+
+Julia's decisions of 2026-11-28, built in Sprint 54 (`sprint-54-full-rebuild.md`). Open details are tagged DRAFT in `RULINGS.md`.
+
+### The loop
+Each chapter runs: **wordless walk → creature → cook → meal → Henrik**. Target 15 to 30 minutes a chapter.
+- Silence on the wordless walk, a monster track for the fight, the chef track for the meal.
+- The creature is shown once before the fight.
+- At least 3 things to inspect in every room, hung on drawn props. 3 to 6 treats a chapter, each with the wrapper flash and horn.
+- No more than 4 lines of text before the player moves or chooses. Narration advances on Space, click or tap.
+- Henrik's hand-off line starts every chapter, and every chapter card shows the notebook count ("3 of 8").
+
+### How Pip fights
+
+Pip's one power is **possession**, and it grows:
+
+1. **Chapters 1–4: objects.** Pip slips into nearby props that show a cool glow (lamps, pots, hatches, ropes, candles, crates) and tricks each with one action: drop, swing, slam, spill, light, snuff. A trick stuns or traps the creature for a few seconds. Each creature has one winning trick tied to how its fight ends. While Pip is inside an object his ghost form is safe, but the object can be hit, which throws him out. Possessing is never a hiding place.
+2. **End of Chapter 4 (the midpoint):** Henrik teaches the sealing chant, and Pip's possession grows strong enough to enter a creature.
+3. **Chapters 5–7: creatures.** Weaken the creature by stunning it with object tricks. While it is stunned Pip possesses it: 3 to 6 seconds seen through its eyes, which shows one thing about it. Then the chant (a ring of symbols, forgiving, retried on a miss without losing the fight) and the seal into a container from that chapter's kitchen. Evil jars go dark, misguided jars glow faintly. All jars sit on a shelf in Cabin 646.
+4. **Chapter 8:** Pip throws joyful meal memories at the Shadow. Each hit overrides one painful memory, ending in reintegration.
+
+Pip never punches, shoots or hurts anything directly. All damage comes from objects, memories or the seal.
+
+Possessable props use a **cool glow**. Warm amber still means "Pip can pass through"; no glow means inert.
+
+**Controls for possession (DRAFT):** ↑ slips into a glowing prop in reach, Space does its trick, ↓ slips out.
+
+### Fight rules
+- One real-time, side-scrolling boss fight per chapter, 2 or 3 phases, plus the possession phase from Chapter 5.
+- Every attack has a wind-up that can be seen and heard, at least half a second long. If the player fails, they should know why.
+- Pip's meter runs 0 to 100. A hit takes 25, so four hits lose. About a second of flicker follows each hit, in which nothing can hit.
+- Floating is never a safe hiding place. Neither is possessing.
+- **Losing:** Pip fades and re-forms at the start of the fight in under 2 seconds. No lives, no lost progress, no text.
+- **Gentle mode** drops the last phase and makes every wind-up half as long again. It is a setting in the pause menu.
+- Target 60 to 150 seconds for a first win, most players winning within three tries. Fights get longer and richer chapter by chapter.
+
+### The creatures
+
+| Ch | Creature | Type | How the fight ends |
+|---|---|---|---|
+| 1 | Mother echo-spider | Mischievous | Tangled in her own silk; scuttles off sheepishly. |
+| 2 | Haldjas | Misguided | She guards Leida's family line and thinks Pip is a threat to Pätu and the family. The fight ends when she sees he isn't; she softens to gold and stays with Leida. |
+| 3 | Black Shuck | Mischievous | A huge frightening dog who is mostly playing. He bounds off, pleased with himself. |
+| 4 | Karakoncolos | Misguided | Pip keeps a candle lit while he blows; Pätu charges and routs him. His line "I don't remember" stays; it returns in the Shadow's voice. |
+| 5 | Mamlambo | Evil | The first seal. Its pull fails because Pip is already dead; Pip sends the warm Iris-family memory into it. Sealed for good; its jar stays dark. |
+| 6 | Pocong | Misguided | Seen through his eyes, the seal reads as rest. Released at peace in Chapter 8. |
+| 7 | Boitatá | Evil | Sealed for good. It burns in home's own amber, which is why Chapter 7 unsettles. |
+| 8 | The Shadow | Pip himself | Each joyful memory Pip lands overrides a painful one. The final dissolve is into Pip: answered, not killed, not sealed. |
+
+### Engine rules that replace known bugs
+- Every room names its left and right entry points and exits. A blocked exit always says why, in Pip's voice.
+- A scene is marked done only when it ends.
+- The game saves at room entry and at fight start. A reload mid-fight resumes at the fight's start.
+- The pause menu has Gentle mode, volume, and Restart Chapter (in place, no page reload). The game pauses when the tab is hidden.
+
 ---
 
 ## Core Gameplay Loop
@@ -73,7 +128,7 @@ Designed to be playable with one hand on the keyboard. Mobile-friendly tap contr
 
 Context-sensitive key bindings are *always* shown in a persistent controls strip at the bottom of the screen (see `03b-ui-spec.md` §1). Whenever the meaning of a key changes — space-bar floats in room mode but selects in dialogue, etc. — the strip updates to reflect the current context.
 
-No combat. No fast reflex requirements (the wordless traversal is gentle, not twitchy). This is a thinking-and-feeling game.
+~~No combat. No fast reflex requirements.~~ *(Superseded 2026-11-28: each chapter has one real-time boss fight. The wordless walk stays gentle. See the redesign section at the top.)*
 
 ---
 
@@ -108,7 +163,9 @@ This is the SCUMM verb-grid expanding over time, but rendered contextually inste
 
 Two to four per moment. Each choice should be *meaningfully different* — not "look at door / examine door / inspect door." Each choice should lead somewhere that the others don't.
 
-### No fail state
+### No fail state in puzzles and dialogue
+
+*(2026-11-28: fights can be lost. Pip then fades and re-forms at the fight's start with nothing lost. The rule below still holds for choices and puzzles.)*
 
 Wrong choices in a puzzle never kill or set back the player. The chef gives a hint. The monster grumbles. The player tries again. This rule is absolute.
 
@@ -270,6 +327,8 @@ Pip discovers in Beat 8 of Chapter 1 that he can rise from the ground deliberate
 ---
 
 ## The Monster Encounter
+
+> **Superseded 2026-11-28.** The monster encounter is now a real-time fight (see the redesign section at the top). The text below describes the older cleverness-puzzle design and is kept for history.
 
 Each chapter from Ch2 onward features a folkloric monster who blocks Pip's path to the chef. The monster is **not an enemy** — they are an unwilling guide, a folk-creature with something to give. Defeating, appeasing, or feeding the monster yields the clue Pip needs to find the chef.
 

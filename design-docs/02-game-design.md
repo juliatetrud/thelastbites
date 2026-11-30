@@ -13,6 +13,7 @@ Each chapter runs: **wordless walk → creature → cook → meal → Henrik**. 
 - At least 3 things to inspect in every room, hung on drawn props. 3 to 6 treats a chapter, each with the wrapper flash and horn.
 - No more than 4 lines of text before the player moves or chooses. Narration advances on Space, click or tap.
 - Henrik's hand-off line comes before every chapter, and every chapter card shows the notebook count ("3 of 8"). *(Sprint 59: he says it in his kitchen aboard the ship, at the end of the chapter before; the card itself says nothing.)*
+- **Snacks make Pip stronger in that chapter's fight** (Sprint 60). Each snack eaten in a chapter adds a hit in its fight (two in Chapters 5 to 7) and one light of power, full again at every attempt. Snacks from another port do not count, and no fight needs any. Power pays for three special moves, each costing one light: **the slip** (E, from Chapter 2: a dart through an attack, 0.4 s in which nothing can hit him), **the held trick** (Q from inside a thing, from Chapter 4: the thing's trick, and a creature held still for 2 s if that earns a mark) and **the cold push** (R, from Chapter 6: knocks aside what is thrown). None hurts anything, earns a mark, skips a phase or is needed. Chapter 1 has none. The numbers live in `const DIFF` and `const MOVES` in `game/index.html`.
 - **Between ports Pip is back on the ship** (Sprint 59): Cabin 646, the passage, Henrik's kitchen, and then the stairs down to the next port. No fight happens there.
 
 ### How Pip fights

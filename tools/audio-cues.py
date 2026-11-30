@@ -45,6 +45,13 @@ OLD_WHAT = {'S-collect': 'two rising sine notes (the old game\'s pick-up chime)'
             'S-phase': 'a falling sine, 600 to 160 Hz (the old game\'s walk-through-a-wall sound)'}
 WHAT = {'S-shiphorn': 'the ship\'s horn: two blasts of about 4 s, 0.9 s apart. Each is three sawtooth reeds (62 Hz, one 10 cents sharp, one a major third above) through a lowpass that opens from 170 to 560 Hz; band-passed noise for the breath; a scoop up into the pitch; three feedback delays (0.53, 0.89 and 1.37 s) for the echo off the fjord walls',
         'S-departure': 'under the horn: noise through a 140 Hz lowpass, throbbing at 1.7 Hz (the engines), and noise around 800 Hz that comes and goes (water)',
+        'S-stronger': 'three rising triangle notes (520, 660, 880 Hz), half a second after a snack is eaten: the meter has grown',
+        'S-wind': 'a short rising sine, 260 to 520 Hz: the wind-up of any special move',
+        'S-slip': 'a rush of high noise with a rising sine under it: Pip darts through',
+        'S-charge': 'a triangle tone climbing two octaves, then a tick of bright noise: the held trick takes',
+        'S-held': 'four quick, high triangle notes, each higher than the last, like ice forming: a creature is caught and held',
+        'S-push': 'a burst of low noise with a falling sine: a shove of cold air',
+        'S-nopower': 'one short low square note: not enough power for that move',
         'S-chantok': 'one triangle note per arrow, each a whole tone above the last', 'S-chitter': 'four quick clicks of high noise',
         'S-chimes': 'three triangle notes going up, like bamboo knocking', 'S-tangle': 'five falling triangle notes, then one rising sine',
         'S-inline-mamlambo-2': 'a low sine, 90 to 60 Hz, held for as long as the pull lasts'}

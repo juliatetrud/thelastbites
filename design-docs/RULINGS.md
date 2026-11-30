@@ -1,6 +1,6 @@
 # Rulings wanted from Julia
 
-Last updated 29 Nov 2026. Sprint 54 (issues #148, #149), Sprint 55 (issue #150), Sprint 56 (issue #151), Sprint 57 (issue #152), Sprint 58 (issue #153), the Chapter 3 family renamed (issue #155), and the ship between ports (issue #156).
+Last updated 29 Nov 2026. Sprint 54 (issues #148, #149), Sprint 55 (issue #150), Sprint 56 (issue #151), Sprint 57 (issue #152), Sprint 58 (issue #153), the Chapter 3 family renamed (issue #155), the ship between ports (issue #156), and snacks and special moves (issue #157).
 
 **What this file is.** Everything in the rebuilt game that the spec and the older docs did not settle. I wrote each one so the build could keep moving. None of them is decided. They are yours.
 
@@ -10,7 +10,32 @@ Last updated 29 Nov 2026. Sprint 54 (issues #148, #149), Sprint 55 (issue #150),
 
 ## Still open: 37 questions, most important first
 
-### Newest: the ship between ports, Chapter 3's names, Sprint 57, and the next design step
+### Newest: snacks and moves, the ship between ports, Chapter 3's names, Sprint 57
+
+**39. Snacks and special moves: the numbers, the keys, the moves, and one thing I could not do** (Sprint 60, issue #157; rows G1 to G9). **This closes question 33.**
+- **Now, snacks:** each snack eaten in a chapter adds hits in that chapter's fight: one hit in Chapters 1 to 4 and 8, two in Chapters 5 to 7. Base hits are as you approved them. Another port's snacks do not count. With no snacks every fight is exactly as it was.
+- **The problem:** in Chapters 5, 6 and 7 only **one** of the three snacks can be eaten before the fight. The other two are ashore, past it. So a full set cannot help there today. I did not move any snack: their notebook notes say where they were found ("from Tirta's table", "dropped on the forest path").
+
+  | Ch | No snacks | With the snacks that come before the fight | If all of them did |
+  |---|---|---|---|
+  | 1 | 8 | 10 (2 of 4) | 12 |
+  | 2 | 7 | 9 (2 of 3) | 10 |
+  | 3 | 6 | 8 (2 of 3) | 9 |
+  | 4 | 6 | 8 (2 of 3) | 9 |
+  | 5 | 5 | 7 (1 of 3) | 11 |
+  | 6 | 5 | 7 (1 of 3) | 11 |
+  | 7 | 4 | 6 (1 of 3) | 10 |
+  | 8 | 7 | 9 (2 of 3) | 10 |
+- **Now, the moves.** Each snack eaten in a chapter is also one cold light of power in that chapter's fight, full again at every attempt. Each move costs one.
+
+  | Move | Key | Touch button | Arrives | What it does |
+  |---|---|---|---|---|
+  | The slip | E | ≫ | Chapter 2 | Pip darts a short way the way he is facing, straight through anything. Nothing can hit him for 0.4 s |
+  | The held trick | Q, from inside a thing | ✦ | Chapter 4 | The thing does its trick. If a mark is earned in the next 3 s, the creature is held still for 2 s |
+  | The cold push | R | ◌ | Chapter 6 | A shove of cold air knocks aside what is thrown: the Pocong's ring of smoke, the Boitatá's flame along the planks, the Shadow's lash. A dark memory is only pushed back, and still has to be answered |
+- **Where I chose:** E, Q and R, because they sit beside the movement keys and none was in use (F is still refused by the checker as the old "F = fight" key) · the slip arriving in Chapter 2 and not 3 · one light per move · no move in Chapter 1 · the hold lasting 2 s.
+- **Suggested:** say whether to move the two ashore snacks of Chapters 5, 6 and 7 onto those chapters' lower decks. That is what makes a full set matter there. Then play a fight from Chapter 4 on with `?dev`, where the list sets snacks and power.
+- **If you choose differently:** hits per snack are one number per row of `const DIFF`; each move's key, first chapter, cost and timing are one row of `const MOVES`.
 
 **38. The ship between ports: where I had to choose** (Sprint 59, issue #156; rows F1 to F13)
 - **Now:** after each of Chapters 1 to 7 Pip is back in Cabin 646, walks the passage to Henrik's kitchen, hears the hand-off there, and leaves by the stairs. The card that follows is silent.
@@ -53,7 +78,7 @@ Last updated 29 Nov 2026. Sprint 54 (issues #148, #149), Sprint 55 (issue #150),
 - **Suggested:** play the spider again on Normal, then say which numbers to move. Each is one number on one line of `const DIFF` in `game/index.html`.
 - **If you choose differently:** any hint line is one line in `DRAFT_TEXT`. The pulse, the offer and the checkpoint are each a few lines in the fight engine.
 
-**33. More to do in the later fights** (your note after the proof slice; numbered 33 so the other questions keep their numbers; logged 29 Nov 2026, nothing built)
+**33. ~~More to do in the later fights~~. Closed by Sprint 60: see question 39.** Two of the three options below were built (the slip, and the held trick in a simpler form), and the cold push became a third move. What follows is the question as it stood.
 - **Since then:** you played Chapter 1 on Normal and lost repeatedly. Sprint 57 made every fight fairer (question 36). The "Now" below was written before that; the three options still stand.
 - **Now:** in every fight Pip has the same five things: move, float (hold Space), slip into a thing that glows cold (↑), do its trick (Space), slip out (↓). Chapters 5 to 7 add the chant's arrows at the end. You said the Chapter 1 spider fight is right as it is, and that later fights should give him more.
 - **Three options.** Each keeps the rule that Pip never hurts anything directly: every opening still comes from an object, a memory or the seal. They can be taken singly or stacked, one new thing every couple of chapters.
@@ -271,7 +296,7 @@ Last updated 29 Nov 2026. Sprint 54 (issues #148, #149), Sprint 55 (issue #150),
 | A5 | Possession controls | ↑ slips into a cool-glowing prop in reach, Space does its trick, ↓ slips out. On a phone: ▲, the round button, ▼ | The addendum names the power, not the keys |
 | A6 | Thrown out of an object | When a possessed prop is hit, Pip is thrown out and cannot possess again for one second. He takes no damage | "His ghost form is safe but the object can be hit, which throws him out" |
 | A7 | One hint line for possession | "Some things on this ship glow cold. Pip could fit inside one. (Up.)" | The addendum allows one DRAFT hint line |
-| A8 | Hits and strength | ~~A hit takes 25 of 100. One second of flicker after a hit.~~ *Sprint 57, Julia's rule (D20):* the meter empties in 8, 7, 6, 6, 5, 5 and 4 hits in Chapters 1 to 7, and 7 for the Shadow; 1.2 seconds of flicker after a hit. Every attempt starts at full strength | Carried from the Sprint 53 slice; replaced on 29 Nov 2026 |
+| A8 | Hits and strength | *(Sprint 60: each snack eaten in a chapter adds hits in its fight: G1.)* ~~A hit takes 25 of 100. One second of flicker after a hit.~~ *Sprint 57, Julia's rule (D20):* the meter empties in 8, 7, 6, 6, 5, 5 and 4 hits in Chapters 1 to 7, and 7 for the Shadow; 1.2 seconds of flicker after a hit. Every attempt starts at full strength | Carried from the Sprint 53 slice; replaced on 29 Nov 2026 |
 | A9 | Gentle mode | In the pause menu. Drops the last phase of each fight and makes every tell half as long again. In Ch5–7 the possession and seal still happen | The spec's rule; the Ch5–7 detail is mine |
 | A10 | Dark rooms | 65% dark with a 72 px aura (the game's Sprint 50 setting), not the slice's 80% and 55 px | No slice notes were on record; the doc rule is "never frustrating-dark" |
 | A11 | Seal containers | Ch5 **Henrik's jam jar**, the one he teaches the chant on in Chapter 4 (changed in stage 6: the Mamlambo is fought aboard, before Pip ever reaches Johannes's kitchen). Ch6 **Henrik's pickle jar** (changed in stage 7, for the same reason: the grove comes before the warung). Ch7 **Henrik's oil bottle, the one with the cork** (changed in stage 8: the dock comes before the house). So all three containers come from Henrik's own galley, and he names each one in his hand-off | "A container from that chapter's kitchen (Claude Code chooses; DRAFT)" |
@@ -656,6 +681,20 @@ All of it is in `DRAFT_TEXT.ship` in `game/index.html`. Lists there are numbered
 | F11 | Cabin 646 | The bed is made. The notebook's count is read from the notebook on the desk. The jars stand on the shelf from Chapter 5. One keepsake is added after each port and stays: Henrik's candle, a saucer for Pätu, the matches, the walnuts, the switchblade, a strip of banana leaf, the stub of the match | Each is a thing the story already put in Pip's hands |
 | F12 | Pätu | She is in six of the seven visits. After Chapter 1 she is not aboard yet: she joins at the end of Chapter 2 | Could not be done as asked without changing the story |
 | F13 | Restart Chapter, in a visit | Goes back to the start of that chapter's port. A visit belongs to the chapter before it | A save in a visit resumes in the visit, as asked |
+
+## G. Snacks and special moves (Sprint 60, issue #157)
+
+| # | What | Built as (DRAFT) | Why |
+|---|---|---|---|
+| G1 | Hits from snacks | `const DIFF`, column `snack`: 1 in Chapters 1 to 4 and 8, 2 in Chapters 5 to 7. `fightLife(ch)` is base hits plus that for each of the chapter's snacks eaten. Base hits are unchanged | Julia: a little in the early chapters, a real advantage in 5 to 7; never required; fights no harder |
+| G2 | Showing it | A row of small lights beside the stomach meter, one for each hit the fight allows; the ones a snack added are warm. They show for a few seconds when Pip eats, the new ones flaring while the meter swells, and all through a fight, going out from the end as he is hit | "The existing stomach meter should make it obvious" |
+| G3 | The first snack | `snackFirst`: "A sweet thing, eaten. In the corner a new light comes on beside Pip’s face: one more knock he can take in this port’s fight. Sweets from other ports do not count." Said once in the whole game | One DRAFT line allowed |
+| G4 | Power | One cold light under the lights of life for each of the chapter's snacks eaten. Full at every attempt. Spent ones are hollow. With no power a move's key gives a low note and the lights shake red | "A small power meter", "a small not-enough cue" |
+| G5 | The slip (E, Chapter 2 on) | `moveSlip`: "New, now that he has eaten here: the slip. (E.) Pip darts straight through whatever is coming at him. It costs one of the cold lights under his meter." Wind-up 0.12 s, then 84 px in 0.22 s the way he faces. Nothing can hit him from the wind-up to the end | A ghost dash that passes through an attack |
+| G6 | The held trick (Q inside a thing, Chapter 4 on) | `moveCharge`: "New: the held trick. (Q, from inside a thing.) The thing does its trick, and whatever the trick catches stays caught a while longer. One cold light." Wind-up 0.25 s while the thing flares, then its own trick. A mark earned within 3 s holds the creature, and everything it has thrown, still for 2 s. Thrown out of the thing before it takes: nothing is spent | A charged possession that makes a trick stun for longer |
+| G7 | The cold push (R, Chapter 6 on) | `movePush`: "New: the cold push. (R.) A shove of cold air that knocks aside what is thrown at him. One cold light." Wind-up 0.15 s, then a shove 110 px ahead. Each fight says what it knocks aside (`shove()`): the Pocong's ring, the Boitatá's flame on the planks, the Shadow's lash; a dark memory is pushed back 110 px | A ghostly push that deflects something thrown |
+| G8 | What no move does | None earns a mark, skips a phase or wins a fight. The longest Pip cannot be hit is 0.4 s. Chapter 1 has none: its keys do nothing there | Julia's rule 6, and Chapter 1 left exactly as it is |
+| G9 | Touch | Three buttons above the round one, shown only in a fight that has the move, dim when there is no power: ≫ ✦ ◌ | "Each on its own key with a matching touch button" |
 
 ## E. Where a doc still disagrees with the spec (found 29 Nov 2026; listed, not changed)
 

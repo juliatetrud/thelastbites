@@ -8,11 +8,13 @@
      N  the dialogue, cinematic or scene on screen runs to its end, as if it had played
      K  the fight is won here and now, by its own ending        J  the fight's next phase
    The corner label shows the chapter and the beat; click or tap it for the list, which has buttons for all of these.
+   The list also sets how many of the chapter's snacks Pip has eaten and how much power he has (Sprint 60), so a fight
+   can be tried with none, some or all. What is set there is kept through every jump until the page is loaded again.
    While this mode is on, the game saves under its own key, so a real save is never touched.
 
    tools/walk.js loads this file as well: the walk records the beats through devHooks(), and then jumps to every one. */
 
-const DEVS = { beats: [], index: {}, at: -1, sub: 0, ff: false, open: false, sel: 0, update: null, chip: null, list: null };
+const DEVS = { beats: [], index: {}, at: -1, sub: 0, ff: false, open: false, sel: 0, update: null, chip: null, list: null, snacks: null, power: null, set: null };   // snacks, power: null leaves them as the bot had them
 
 /* ---- what a beat is: said once, for the walk that records them and the page that follows them ----
    emit({ kind, id, ch, sub, raw }) is called as each begins. A room, a scene, a fight and a phase start from a saved
@@ -107,13 +109,25 @@ function devJump(i) {
   if (!readSave()) throw new Error('The test mode could not write its save for beat ' + b.id + ' (is storage blocked?)');
   showTitle();
   titleContinue();
+  devApply();
   if (s.x !== undefined) { pip.x = s.x; CAM.x = camFollow(); FADE.a = 0; FADE.to = 0; }   // a scene or a fight begins with the room already in view, as it does in play
   if (s.k === 'scene') playScene(s.id);
-  else if (s.k === 'fight') fightStart(s.id, false);
+  else if (s.k === 'fight') { fightStart(s.id, false); if (DEVS.power !== null) F.power = DEVS.power; }
   if (b.sub) devFF(() => DEVS.sub >= b.sub || !RUN.it);     // on into the scene, to the beat
   DEVS.at = i;
   devLabel();
 }
+/* ---- snacks and power (Sprint 60): how many of this chapter's snacks count as eaten, and how many lights of power ---- */
+function devChapterSnacks() { return Object.keys(TREATS).filter(t => TREATS[t].ch === G.chapter); }
+function devApply() {
+  if (UI.mode !== 'play') return;
+  const all = devChapterSnacks();
+  if (DEVS.snacks !== null) { G.treats = G.treats.filter(t => all.indexOf(t) < 0).concat(all.slice(0, DEVS.snacks)); saveGame(); }
+  if (F.on) F.power = DEVS.power !== null ? DEVS.power : snacksEaten(F.def.ch);
+  devLabel();
+}
+function devSnacks(d) { if (UI.mode !== 'play') return; DEVS.snacks = Math.max(0, Math.min(devChapterSnacks().length, (DEVS.snacks === null ? snacksEaten(G.chapter) : DEVS.snacks) + d)); devApply(); }
+function devPower(d) { if (UI.mode !== 'play') return; DEVS.power = Math.max(0, Math.min(9, (DEVS.power === null ? (F.on ? F.power : snacksEaten(G.chapter)) : DEVS.power) + d)); devApply(); }
 function devStep(d) { if (DEVS.beats.length) devJump(Math.max(0, Math.min(DEVS.beats.length - 1, DEVS.at + d))); }
 
 function devSkip() {                                       // N
@@ -147,6 +161,7 @@ function devLabel() {
   if (!DEVS.chip) return;
   const b = DEVS.beats[DEVS.at];
   DEVS.chip.textContent = !DEVS.beats.length ? 'DEV · no beats' : b ? 'DEV · ' + CHAPTERS[b.ch].num + ' · ' + devName(b) + ' · ' + (DEVS.at + 1) + '/' + DEVS.beats.length : 'DEV · ' + DEVS.beats.length + ' beats';
+  if (DEVS.set) DEVS.set.textContent = UI.mode !== 'play' ? 'snacks and power: jump to a beat first' : 'snacks eaten in this chapter: ' + snacksEaten(G.chapter) + ' of ' + devChapterSnacks().length + (DEVS.snacks === null ? '' : ' (set)') + ' · power: ' + (DEVS.power !== null ? DEVS.power + ' (set)' : F.on ? F.power : 'as many as snacks');
 }
 function devListShow(open) {
   if (!DEVS.list || DEVS.open === open) return;
@@ -187,6 +202,15 @@ function devBuild() {
     btn.addEventListener('click', (e) => { e.stopPropagation(); devListShow(false); devDo(fn); });
     bar.appendChild(btn);
   }
+  for (const [label, fn] of [['snacks −', () => devSnacks(-1)], ['snacks +', () => devSnacks(1)], ['power −', () => devPower(-1)], ['power +', () => devPower(1)]]) {   // these keep the list open
+    const btn = document.createElement('button');
+    btn.textContent = label;
+    btn.addEventListener('click', (e) => { e.stopPropagation(); devDo(fn); });
+    bar.appendChild(btn);
+  }
+  DEVS.set = document.createElement('span');
+  DEVS.set.style.cssText = 'align-self:center;color:#fd7';
+  bar.appendChild(DEVS.set);
   let ch = 0;
   DEVS.beats.forEach((b, i) => {
     if (b.ch !== ch) { ch = b.ch; const h = document.createElement('div'); h.className = 'dev-ch'; h.textContent = CHAPTERS[ch].num + ' · ' + CHAPTERS[ch].place; rows.appendChild(h); }
@@ -214,17 +238,19 @@ function devBoot() {
   devHooks((e) => { const i = DEVS.index[e.ch + ':' + e.kind + ':' + e.id]; if (i !== undefined) { DEVS.at = i; devLabel(); } });
   DEVS.update = update;
   globalThis.update = function (dt) { if (!DEVS.open) DEVS.update(dt); };   // time stands still while the list is open
+  const start = fightStart;
+  globalThis.fightStart = function (id, resume) { start(id, resume); if (DEVS.power !== null) F.power = DEVS.power; };   // a power that was set is kept through every attempt
   const tick = musicTick;
   globalThis.musicTick = function (dt) { if (!DEVS.ff) tick(dt); };          // and the music is not dragged through a skipped scene
   window.addEventListener('keydown', devOnKey, true);
   const s = document.createElement('script');
   s.src = 'dev-beats.js';
-  const start = () => {
+  const begin = () => {
     DEVS.beats = typeof DEV_BEATS === 'undefined' ? [] : DEV_BEATS;
     DEVS.beats.forEach((b, i) => { DEVS.index[devKey(b)] = i; });
     devBuild();
   };
-  s.onload = start; s.onerror = start;
+  s.onload = begin; s.onerror = begin;
   document.head.appendChild(s);
 }
 if (DEV) devBoot();

@@ -13,6 +13,7 @@ Nobody has seen or heard this game yet. A robot has walked it from title to cred
 | Slip into a thing that glows cold · do its trick · slip out | ↑ · Space · ↓ | ▲ · ● · ▼ |
 | Next line of text | Space, Enter or a click | tap the picture, or ● |
 | Pause · notebook | Esc or P · Tab | ⏸ · ☰ |
+| In a fight, from Chapter 2: the slip · the held trick (inside a thing) · the cold push | E · Q · R | ≫ · ✦ · ◌ |
 
 - **Gentle mode** is in the pause menu, second line. It drops each fight's last phase and slows every warning. Switch it on for one fight you found hard, and say whether it was enough.
 - **Fights (changed in Sprint 57, after your first try at the spider):** the meter now takes 8 hits in Chapter 1, then 7, 6, 6, 5, 5 and 4, and 7 for the Shadow. Warnings are longer and the creatures slower in the early chapters. The first time you meet each phase, one line says what to do. If ten seconds pass with no progress, the thing you need pulses brighter. Say which fights are now fair, which are now too easy, and whether each line told you enough.
@@ -23,6 +24,24 @@ Nobody has seen or heard this game yet. A robot has walked it from title to cred
 - **Music (new in Sprint 56):** there should be music almost everywhere now. Your title track on the title (Sprint 57); the polka on the ship, from the moment Pip wakes in the hallway, and ashore; a low drone in the unlit rooms; a monster tune in each fight; the cooks' tune in the kitchens and at meals, and the same tune quieter inside a memory. Each change should cross over in about a second. Five tunes are stand-ins until the new tracks exist (`design-docs/AUDIO-CUES.md`, at the top). **If you hear no music at all,** tell me the browser, and whether you pressed a key, clicked, or tapped an on-screen button at "Press any key to begin".
 - **The horn alone:** open https://juliatetrud.github.io/thelastbites/game/index.html?horn, press a key at "Press any key to begin", then press **H** (or click the picture). The title is silent in that mode so nothing covers it. Press H again when it has finished to hear it again.
 - **On the phone** the line of words under the picture is hidden. You get an arrow on the picture when the game wants a key, but not the words. Note every place that left you unsure what to press.
+
+## Snacks and special moves (new in Sprint 60)
+
+- **Snacks now matter.** Each snack you eat in a chapter adds a hit in that chapter's fight (two in Chapters 5 to 7). When you eat one, small lights show beside Pip's face in the corner and the new one flares warm. In a fight those lights are his life: they go out one by one.
+- **Another port's snacks do not count,** and no fight needs any.
+- **Power.** Each snack is also one cold light under the row. It pays for a special move:
+  - **E, the slip** (from Chapter 2): Pip darts through whatever is coming.
+  - **Q, the held trick** (from Chapter 4), from inside a thing: it does its trick, and if that earns a mark the creature is held still for two seconds.
+  - **R, the cold push** (from Chapter 6): knocks aside the Pocong's ring of smoke, the Boitatá's flame along the planks, the Shadow's lash.
+- **With no power** the key gives a low note and the lights shake. Nothing else happens.
+- **Known gap:** in Chapters 5, 6 and 7 only one of the three snacks comes before the fight (question 39 in `RULINGS.md`).
+
+- [ ] Is it obvious, when you eat, that Pip got stronger?
+- [ ] Can you read how much life is left in a fight?
+- [ ] Is each move worth a light? Too strong, too weak, hard to time?
+- [ ] On the phone, do the three buttons appear only when they should, and can your thumb reach them?
+
+To try a fight with any number of snacks: the test mode's list has **snacks −/+** and **power −/+**.
 
 ## Between ports: back on the ship (new in Sprint 59)
 
@@ -53,6 +72,7 @@ Players never see any of this. It is only there when the address ends in `?dev`.
 | `` ` `` (backtick, top left of the keyboard) | The list of all 226 beats, by chapter. ↑ ↓ to pick, Enter to jump, `` ` `` or Esc to close |
 | `N` | Skip the dialogue, cinematic or scene on screen to its end, as if it had played |
 | `K` | Win the fight now. Its normal ending follows |
+| in the list: **snacks −/+**, **power −/+** | Set how many of the chapter's snacks count as eaten, and the power, before jumping to a fight. Kept until the page is loaded again |
 | `J` | The fight's next phase |
 
 - **On a phone:** tap the DEV label. The list opens, with buttons for previous, next, skip, win and next phase. Tap a line to jump there.

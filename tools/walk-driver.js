@@ -4,9 +4,12 @@
    (update, render, onKey …) and reads its own state (G, ROOM, F, SEAL …). It presses the same
    keys a player would, with these differences, each of which is a deliberate test aid:
      - it answers narration at once and always takes the first choice;
-     - in a fight it cannot be hurt. It loses on purpose three times to test the retry, the
-       checkpoint and the Gentle offer, and wins by calling the fight's own cheat(), which must
-       grant an opening through the same code a real trick uses;
+     - in a fight it cannot be hurt. It wins every fight twice, in each mode, by calling the
+       fight's own cheat(), which must grant an opening through the same code a real trick uses:
+       first with none of the chapter's snacks eaten and no special move, then again from the
+       moment before the fight with every one of them eaten, using each special move that fight
+       has. In that second round it also loses on purpose three times, to test the retry, the
+       checkpoint and the Gentle offer;
      - it presses the lit arrow in a chant (after one deliberate miss).
 
    It fails, loudly, on: any exception; Pip leaving the room; narration, a scene or a fight that
@@ -19,7 +22,7 @@
 
 const DT = 1 / 30;
 const WALK_DENSE = 8;                                      // Sprint 55: the chapters whose rooms have had the denser pass. Raise it as each chapter is done
-const WALK = { frames: 0, edges: {}, rooms: {}, epoch: {}, doors: {}, looked: 0, taken: 0, wayOut: 0, held: 0, requit: {}, toyed: {}, possessed: 0, retries: 0, seals: 0, saves: 0, notes: [], gentle: false, sinceProgress: 0, sig: '', pulsed: 0, offers: 0, hints: 0, hintNode: null, ship: {}, handoffs: {} };
+const WALK = { frames: 0, edges: {}, rooms: {}, epoch: {}, doors: {}, looked: 0, taken: 0, wayOut: 0, held: 0, requit: {}, toyed: {}, possessed: 0, retries: 0, seals: 0, saves: 0, notes: [], gentle: false, sinceProgress: 0, sig: '', pulsed: 0, offers: 0, hints: 0, hintNode: null, ship: {}, handoffs: {}, rounds: false, treatsReal: null, moved: { slip: 0, charge: 0, push: 0 }, moveHints: 0 };
 
 /* ---- Sprint 58: the test mode's beats, recorded on this bot's own route (the Normal run) ----
    game/dev.js says what a beat is (devHooks). Here each one is kept the first time it happens in its chapter: for a
@@ -36,6 +39,7 @@ function recCanon(o) { return o && typeof o === 'object' && !Array.isArray(o) ? 
 function recState() {                                      // the saved game as it stands
   const g = clone(G);
   for (const id in g.fstat) { g.fstat[id].lost = 0; g.fstat[id].asked = false; }   // the losses this bot takes on purpose are its own business, not the story's
+  if (WALK.treatsReal) g.treats = WALK.treatsReal.slice();  // and so are the snacks it puts aside or is handed for its two rounds of a fight
   return g;
 }
 function recKeep(b, g) {
@@ -110,6 +114,113 @@ function where() {
 
 /* ---- fights ---- */
 const FOUGHT = {};
+/* Sprint 60: every fight is won twice. Round one: none of the chapter's snacks eaten, so no extra hits and no power, and
+   no special move. When it is won, the game is put back to the moment before the fight, every snack of the chapter is
+   counted as eaten, and round two is fought with the moves. Afterwards the snacks are what the bot had really found. */
+function fightState(id) { return FOUGHT[id] || (FOUGHT[id] = { t: 0, round: 0, wins: 0, resumed: false, props: false, pulse: false, third: false, edge: false, moves: false, cheats: 0, sinceCheat: 0, hints: {} }); }
+const gameFightStart = fightStart, gameFightWin = fightWin;
+fightStart = function (id, resume) {
+  const st = fightState(id), ch = FIGHTS[id].ch;
+  if (WALK.rounds && !resume && !st.round) {
+    st.round = 1; st.real = G.treats.slice(); st.at = { g: JSON.stringify(G), x: pip.x, room: ROOM.id };
+    G.treats = G.treats.filter(t => TREATS[t].ch !== ch);
+    WALK.treatsReal = st.real;
+  }
+  gameFightStart(id, resume);
+  if (WALK.rounds && st.round === 1 && (F.power !== 0 || fightLife(ch) !== DIFF[ch].hits)) throw new Error('Round one of fight ' + id + ' should have no snacks: life ' + fightLife(ch) + ', power ' + F.power);
+};
+fightWin = function () {
+  const id = F.def.id, st = fightState(id), ch = F.def.ch;
+  if (WALK.rounds && st.round === 1 && (F.power !== 0 || F.move || snacksEaten(ch))) throw new Error('Fight ' + id + ' was to be won with no snacks and no moves, and was not');
+  gameFightWin();
+  if (!WALK.rounds) return;
+  st.wins++;
+  if (st.round === 1) {                                    // again, from the moment before it, with every snack of the chapter eaten
+    st.round = 2; st.t = 0; st.sinceCheat = 0;
+    G = JSON.parse(st.at.g);
+    for (const t in TREATS) if (TREATS[t].ch === ch && G.treats.indexOf(t) < 0) G.treats.push(t);
+    enterRoom(st.at.room, G.entry); pip.x = st.at.x;
+    UI.textRun = 0;                                        // the bot's own rewind is not something the player sat through
+    fightStart(id, false);
+    const all = Object.keys(TREATS).filter(t => TREATS[t].ch === ch).length;
+    if (F.power !== all || fightLife(ch) !== DIFF[ch].hits + DIFF[ch].snack * all) throw new Error('Round two of fight ' + id + ': ' + all + ' snacks should give life ' + (DIFF[ch].hits + DIFF[ch].snack * all) + ' and power ' + all + ', not ' + fightLife(ch) + ' and ' + F.power);
+  } else {                                                 // both rounds won: the snacks are the ones the bot really found
+    if (!st.moves) throw new Error('Fight ' + id + ' was won a second time without its special moves being tried');
+    G.treats = st.real.slice(); WALK.treatsReal = null; saveGame();
+  }
+};
+/* The special moves, each tried once in round two of a fight that has it. A move must cost one light, do its one thing,
+   and do nothing at all when there is no light for it. In Chapter 1 the keys must do nothing. */
+function tryMoves(id) {
+  const ch = F.def.ch, A = F.def.arena, key = (k) => { POSS.cool = 0; onKey(k); }, run = (n) => { for (let i = 0; i < n && F.move; i++) { settle1(); tick(1); } };   // a hint line may come up in the middle: it is answered, and the move goes on
+  if (ch < MOVES.slip.from) {                              // Chapter 1: no move exists
+    const pw = F.power; key('KeyE'); key('KeyR');
+    if (F.move || F.power !== pw) throw new Error('A special move worked in Chapter ' + ch + ', before any has arrived');
+    return;
+  }
+  if (POSS.prop) possLeave(true);
+  // not enough power: the key does nothing but its small cue
+  const pw0 = F.power; F.power = 0; key('KeyE');
+  if (F.move || !(F.noPower > 0)) throw new Error('With no power, the slip in fight ' + id + ' did not just say "not enough"');
+  F.power = pw0; F.noPower = 0;
+  // the slip
+  pip.x = (A.minX + A.maxX) / 2; pip.body.facing = 'right'; pip.float.altitude = 0;
+  const x0 = pip.x; key('KeyE');
+  if (!F.move || F.move.id !== 'slip') throw new Error('E did not start the slip in fight ' + id + ' (' + where() + ')');
+  tick(5); F.hurtT = 0; const h0 = F.hits; fightHurt();
+  if (F.hits !== h0) throw new Error('Pip was hit in the middle of a slip, in fight ' + id);
+  run(30);
+  if (pip.x - x0 < 50 || F.power !== pw0 - 1) throw new Error('The slip in fight ' + id + ' moved Pip ' + Math.round(pip.x - x0) + ' px and left ' + F.power + ' of ' + pw0 + ' lights');
+  tick(12); F.hurtT = 0; fightHurt();
+  if (F.hits !== h0 + 1) throw new Error('After a slip Pip could still not be hit: it is to last less than half a second');
+  F.hits = h0; pip.stomach.value = pip.stomach.max; F.hurtT = 2;
+  WALK.moved.slip++;
+  // the held trick
+  if (ch >= MOVES.charge.from && PROPS.length) {
+    for (let i = 0; i < 200 && !(isFree() && /^p\d/.test(F.state) && PROPS.some(q => !q.locked && !(q.spent > 0))); i++) { settle1(); tick(1); }
+    const p = PROPS.find(q => !q.locked && !(q.spent > 0));
+    if (!p || !F.on) throw new Error('No prop to make the held trick from, in fight ' + id + ' (' + where() + ')');
+    pip.x = p.x; pip.float.altitude = clamp(FLOOR_Y - p.y - 18, 0, floatCap()); key('ArrowUp');
+    if (POSS.prop !== p) throw new Error('Could not slip into ' + p.id + ' for the held trick');
+    p.busy = 0; const pw = F.power; onKey('KeyQ');
+    if (!F.move || F.move.id !== 'charge') throw new Error('Q inside a thing did not start the held trick in fight ' + id);
+    run(30);
+    if (!(F.charge > 0 || F.hold > 0) || F.power !== pw - 1) throw new Error('The held trick in fight ' + id + ' did not take (charge ' + F.charge + ', power ' + F.power + ' of ' + pw + ')');
+    let held = F.hold > 0;                                 // its own trick may have earned the mark; if not, the bot earns one inside its three seconds
+    for (let i = 0; i < 300 && !held && F.on; i++) { settle1(); if (/^p\d/.test(F.state)) { F.charge = Math.max(F.charge, 1); F.def.cheat(); } held = F.hold > 0; if (!held) tick(1); }
+    if (!held) throw new Error('A mark earned after a held trick did not hold the creature, in fight ' + id + ' (' + where() + ')');
+    for (let i = 0; i < 200 && (dialogue.active || UI.wantKey); i++) { settle1(); tick(1); }
+    const state = F.state, ft = F.t; if (F.hold > 0.5 && !SEAL.on) tick(10);
+    if (F.hold > 0 && !SEAL.on && (F.state !== state || F.t !== ft)) throw new Error('The creature moved while it was held, in fight ' + id);
+    WALK.moved.charge++;
+    let held2 = 0;                                         // narration stops the fight's clock, and the hold with it: only frames of the fight count
+    for (let i = 0; i < 600 && F.hold > 0; i++) { if (dialogue.active || UI.wantKey || SEAL.on) settle1(); else held2++; tick(1); }
+    if (F.hold > 0 || held2 > 75) throw new Error('The hold after a held trick lasted more than two seconds (' + held2 + ' frames)');
+    if (POSS.prop) possLeave(true);
+  }
+  // the cold push: something thrown is put in front of him, and must be gone
+  if (ch >= MOVES.push.from && F.on) {
+    for (let i = 0; i < 300 && !(isFree() && /^p\d/.test(F.state) && !F.move); i++) { settle1(); tick(1); }
+    if (POSS.prop) possLeave(true);
+    pip.x = A.minX + 40; pip.body.facing = 'right'; pip.float.altitude = 0; F.power = Math.max(F.power, 1);
+    const V = F.v, pw = F.power;
+    if (id === 'pocong') V.ring = { x: pip.x + 70, r: 10 };
+    else if (id === 'boitata') V.wave = { x: pip.x + 80, dir: -1 };
+    else if (id === 'shadow') V.lash = { x: pip.x + 80, y: SH.lowY };
+    else throw new Error('Fight ' + id + ' has the cold push but the walk does not know what it throws');
+    onKey('KeyR');
+    if (!F.move || F.move.id !== 'push') throw new Error('R did not start the cold push in fight ' + id + ' (' + where() + ')');
+    tick(6);
+    if (V.ring || V.wave || V.lash || F.power !== pw - 1) throw new Error('The cold push in fight ' + id + ' did not knock aside what was thrown');
+    run(30);
+    WALK.moved.push++;
+  }
+}
+function settle1() {                                       // one step of answering whatever has come up, inside a fight
+  if (dialogue.active) { if (!dialogue.closing) { if (dialogue.showingChoices) confirmChoice(0); else onKey('Space'); } }
+  else if (UI.wantKey) onKey(UI.wantKey);
+  else if (SEAL.on && SEAL.step === 'chant') onKey(ARROWS[SEAL.seq[SEAL.idx]]);
+}
 function offerUp() { return dialogue.active && !!dialogue.node && dialogue.node.id === 'gentle-offer'; }
 function loseOnPurpose(id) {                               // take this chapter's number of hits; time the retry; the fight must come back at the start of the phase it was in
   const phase = F.phase, t0 = WALK.frames, n = fightLife(F.def.ch);
@@ -128,8 +239,8 @@ function loseOnPurpose(id) {                               // take this chapter'
   WALK.retries++;
 }
 function driveFight() {
-  const id = F.def.id, st = FOUGHT[id] || (FOUGHT[id] = { t: 0, resumed: false, props: false, pulse: false, third: false, edge: false, cheats: 0, sinceCheat: 0, hints: {} });
-  const fs = fightStat(id), last = F.def.phases;
+  const id = F.def.id, st = fightState(id);
+  const fs = fightStat(id), last = F.def.phases, two = st.round === 2;
   if (typeof F.def.cheat !== 'function') throw new Error('Fight ' + id + ' has no cheat() for the walk to win it with');
   st.t += DT;
   if (st.t > 400) throw new Error('Fight ' + id + ' ran for 400 seconds without ending (' + where() + ')');
@@ -173,12 +284,17 @@ function driveFight() {
     WALK.pulsed++;
     return;
   }
-  if (!WALK.gentle && fs.lost === 0 && st.t > 3) {         // the first loss: the retry, timed. One loss is not enough for the offer
+  if (two && !st.moves && isFree() && (WALK.gentle ? st.t > 1.5 : id === 'shuck' ? fs.lost >= 1 : st.third)) {   // round two, once: each special move this fight has. In Normal, after the losses on purpose (the Shuck's last loss ends its fight, so there it comes before)
+    st.moves = true;
+    tryMoves(id);
+    return;
+  }
+  if (two && !WALK.gentle && fs.lost === 0 && st.t > 3) {  // the first loss: the retry, timed. One loss is not enough for the offer
     loseOnPurpose(id);
     if (offerUp()) throw new Error('Gentle mode was offered after one loss in fight ' + id);
     return;
   }
-  if (!WALK.gentle && !st.resumed && fs.lost >= 1 && F.phase >= 2) {   // once, past the first checkpoint: leave to the title and come back
+  if (two && !WALK.gentle && !st.resumed && fs.lost >= 1 && F.phase >= 2) {   // once, past the first checkpoint: leave to the title and come back
     st.resumed = true;
     const phase = F.phase;
     showTitle();
@@ -190,7 +306,7 @@ function driveFight() {
   /* The second loss, after a mark in a later phase: the fight comes back at that phase, not at its start, and Gentle is
      offered. The spider's bot says yes in phase 2 and plays on; the Shuck's says yes in the last phase, which Gentle
      leaves out, so the fight must end there; every other bot says no. Gentle is switched back off for the rest of this run. */
-  if (!WALK.gentle && fs.lost === 1 && F.phase === (id === 'shuck' ? last : 2) && (F.marks >= 1 || F.def.need === 1)) {
+  if (two && !WALK.gentle && fs.lost === 1 && F.phase === (id === 'shuck' ? last : 2) && (F.marks >= 1 || F.def.need === 1)) {
     loseOnPurpose(id);
     if (!offerUp()) throw new Error('Two losses in fight ' + id + ' and Gentle mode was not offered (' + where() + ')');
     const yes = id === 'spider' || id === 'shuck', phase = F.phase;
@@ -202,7 +318,7 @@ function driveFight() {
     WALK.offers++;
     return;
   }
-  if (!WALK.gentle && fs.lost === 2 && !st.third) {        // a third loss: it is not offered again in this fight, whatever the answer was
+  if (two && !WALK.gentle && fs.lost === 2 && !st.third) {        // a third loss: it is not offered again in this fight, whatever the answer was
     st.third = true;
     loseOnPurpose(id);
     if (offerUp()) throw new Error('Gentle mode was offered a second time in fight ' + id);
@@ -225,6 +341,7 @@ function settle() {
     if (dialogue.active) {
       if (UI.mode === 'card') throw new Error('A chapter card spoke (' + (dialogue.node ? dialogue.node.id : '?') + '): Henrik’s hand-off belongs in his kitchen');
       if (dialogue.node && /^handoff-\d$/.test(dialogue.node.id)) WALK.handoffs[dialogue.node.id] = ROOM.id;   // where each hand-off was said
+      if (dialogue.node && dialogue.node.id === 'move-hint' && dialogue.node !== WALK.hintNode) { WALK.hintNode = dialogue.node; WALK.moveHints++; }
       if (dialogue.node && dialogue.node.id === 'fight-hint' && dialogue.node !== WALK.hintNode) {   // a fight's hint line: counted by fight and phase
         WALK.hintNode = dialogue.node;
         if (!F.on || !FOUGHT[F.def.id]) throw new Error('A fight hint came up outside a fight');
@@ -449,6 +566,7 @@ function musicCheck() {
 }
 function fullRun(gentle) {
   WALK.gentle = gentle;
+  WALK.rounds = true; WALK.treatsReal = null; WALK.moveHints = 0;
   REC.on = !gentle;                                        // Normal has every phase of every fight
   WALK.rooms = {}; WALK.epoch = {}; WALK.edges = {}; WALK.doors = {}; WALK.toyed = {}; WALK.slots = {}; WALK.ship = {}; WALK.handoffs = {}; WALK.sig = ''; WALK.sinceProgress = 0;   // each run starts knowing nothing
   STORE = {};
@@ -473,13 +591,16 @@ function fullRun(gentle) {
   for (const id in FIGHTS) {                               // Sprint 57: every phase that was played showed its one hint line, once, however many times it was lost
     const st = FOUGHT[id], played = FIGHTS[id].phases - (gentle ? 1 : 0);
     for (let n = 1; n <= FIGHTS[id].phases; n++) {
-      const got = (st && st.hints[n]) || 0, want = n <= played ? 1 : 0;
+      const got = (st && st.hints[n]) || 0, want = n <= played ? 2 : 0;   // once in each of the two rounds; never again after a loss
       if (got !== want) throw new Error('Fight ' + id + ', phase ' + n + ': its hint line came up ' + got + ' time(s), not ' + want + (gentle ? ' (Gentle)' : ''));
       WALK.hints += got;
     }
     if (!gentle && fightStat(id).lost !== (id === 'shuck' ? 2 : 3)) throw new Error('Fight ' + id + ' was lost ' + fightStat(id).lost + ' times; the walk loses each on purpose a set number of times');
   }
   if (SET.gentle !== gentle) throw new Error('Gentle mode ended the run ' + (SET.gentle ? 'on' : 'off'));
+  for (const id in FIGHTS) if (!FOUGHT[id] || FOUGHT[id].wins !== 2) throw new Error('Fight ' + id + ' was won ' + (FOUGHT[id] ? FOUGHT[id].wins : 0) + ' time(s); it is to be won twice, without snacks and with them');
+  if (WALK.moveHints !== 3 || !G.flags['knows-slip'] || !G.flags['knows-charge'] || !G.flags['knows-push']) throw new Error('The three special moves were taught ' + WALK.moveHints + ' time(s) in this run, not once each');
+  WALK.rounds = false;
   for (let n = 1; n <= 7; n++) {                           // Sprint 59: every ship visit was crossed, and keeps the rules
     const kitchen = n <= 3 ? 's' + n + '_galley' : 'ch' + n + '_galley', rooms = ['s' + n + '_cabin', 's' + n + '_hall', kitchen].map(id => ROOMS[id]);
     if (rooms.some(r => !r || r.ch !== n)) throw new Error('Ship visit ' + n + ' lacks its cabin, its passage or its kitchen');
@@ -581,6 +702,14 @@ function devCheck() {
   const sc = DEV_BEATS.findIndex(b => b.k === 'scene' && !b.again), fi = DEV_BEATS.findIndex(b => b.k === 'fight');
   devJump(sc); key('KeyN');
   if (!G.done[DEV_BEATS[sc].id]) throw new Error('The N key did not carry a scene to its end');
+  // Sprint 60: snacks and power, set in the list and kept through a jump to a fight
+  const f5 = DEV_BEATS.findIndex(b => b.k === 'fight' && b.ch === 5);
+  devJump(f5); devSnacks(-9); devSnacks(1); devSnacks(1); devPower(-9); devPower(1);
+  devJump(f5);
+  if (snacksEaten(5) !== 2 || fightLife(5) !== DIFF[5].hits + 2 * DIFF[5].snack || F.power !== 1) throw new Error('The test mode set 2 snacks and 1 power for the Chapter 5 fight; the game has ' + snacksEaten(5) + ' snacks, life ' + fightLife(5) + ', power ' + F.power);
+  DEVS.snacks = 0; DEVS.power = null; devJump(f5);
+  if (snacksEaten(5) !== 0 || F.power !== 0 || fightLife(5) !== DIFF[5].hits) throw new Error('The test mode set no snacks for the Chapter 5 fight, and it still has some');
+  DEVS.snacks = null;
   devJump(fi); key('KeyJ');
   if (!F.on || F.phase !== 2) throw new Error('The J key did not go to the next phase');
   key('KeyK');
@@ -600,6 +729,7 @@ if (RECORD) {
   quit(0);
 }
 fullRun(true);
+if (WALK.moved.slip !== 14 || WALK.moved.charge !== 8 || WALK.moved.push !== 6) throw new Error('The special moves were tried ' + JSON.stringify(WALK.moved) + ' times; expected the slip in 7 fights, the held trick in 4 and the cold push in 3, in each mode');
 const dev = devCheck();
 print('WALK OK');
 print('DEV OK · ' + DEV_BEATS.length + ' beats jumped to · ' + dev.scenes + ' scenes skipped to their end · ' + dev.fights + ' fights won from the test mode');
@@ -607,6 +737,7 @@ print('  chapters built: ' + (CHAPTERS.length - 1) + ' · rooms: ' + first.rooms
 print('  looked at ' + WALK.looked + ' things · took ' + WALK.taken + ' treats · possessed ' + WALK.possessed + ' props · ' + WALK.retries + ' retries timed · ' + WALK.saves + ' save resumes');
 print('  ' + WALK.held + ' fights leaned on at the edge · ' + WALK.wayOut + ' saves checked on the way out of a room');
 print('  7 ship visits crossed in each mode · new things to look at in each: ' + WALK.shipFresh.join(', ') + ' · 7 hand-offs said in Henrik’s kitchen, none on a card');
-print('  ' + WALK.hints + ' fight hints shown once each · ' + WALK.pulsed + ' goals pulsed · ' + WALK.offers + ' Gentle offers answered');
+print('  every fight won twice in each mode: with no snacks and no moves, then with all snacks · moves tried: ' + WALK.moved.slip + ' slips, ' + WALK.moved.charge + ' held tricks, ' + WALK.moved.push + ' cold pushes');
+print('  ' + WALK.hints + ' fight hints shown, once in each round · ' + WALK.pulsed + ' goals pulsed · ' + WALK.offers + ' Gentle offers answered');
 print('  normal run: ' + (first.frames * DT / 60).toFixed(1) + ' game-minutes at the bot’s pace · gentle run: ' + ((WALK.frames - first.frames) * DT / 60).toFixed(1) + ' · ' + DRAW_CALLS + ' draw calls checked');
 for (const n of WALK.notes) print('  note: ' + n);

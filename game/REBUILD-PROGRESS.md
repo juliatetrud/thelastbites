@@ -26,10 +26,35 @@ addendum at its end), not from memory. Update this file after every stage.
 | — | Sprint 58: a test mode behind `?dev` (#153) | **Done** 2026-11-29 |
 | — | Chapter 3 family renamed (#155) | **Done** 2026-11-29 |
 | — | Sprint 59: the ship between ports (#156) | **Done** 2026-11-29 |
+| — | Sprint 60: snacks and special moves (#157) | **Done** 2026-11-29 |
 
 **The build is finished and waiting for Julia's playthrough in a browser.** Nothing here has been seen on a real screen or a phone.
 
 **Next:** Julia plays it with `design-docs/PLAYTEST.md`, then rules on the questions at the top of `design-docs/RULINGS.md` (37 open, 6 ruled). Issue #148 stays open until then.
+
+## Sprint 60: snacks make Pip stronger, and special moves (29 Nov 2026, issue #157)
+
+The request is `design-docs/sprint-60-snacks-and-moves.md`. How things stood before it is on the issue.
+
+| Thing | Where |
+|---|---|
+| Hits per snack | `snack` in each row of `const DIFF`. `snacksEaten(ch)` counts that chapter's treats in `G.treats`; `fightLife(ch)` is what `fightHurt()` empties the meter over |
+| The lights of life | `drawLife(t)`, called by `drawHud()`: beside the stomach meter, one per hit, warm for a snack's. `LIFEFX` times the flare and the meter's swell after a snack |
+| The first snack | `collectTry()` says `DRAFT_TEXT.snackFirst` once (`G.flags.snack`) |
+| The moves | `const MOVES` (key, first chapter, cost, wind-up, the hint line, the touch button). `moveTry(code)` from `onKey()`; `moveTickSpecial(dt)` from `fightTick()`; `drawMoves()` and `drawPower()` |
+| Power | `F.power`, set to `snacksEaten(ch)` by every `fightStart()` |
+| The slip | `F.slip`: `fightHurt()` does nothing while it runs |
+| The held trick | `F.charge` (3 s, armed) and `F.hold` (2 s): `fightMark()` turns one into the other; `fightTick()` stops the creature's states and what it has thrown while `F.hold` runs |
+| The cold push | `shove(x, dir, reach)` on the Pocong, the Boitatá and the Shadow |
+| Teaching | `fightTick()` says a move's line the first time Pip has the power for it in a fight that has it (`G.flags['knows-…']`) |
+| Touch | three `.touch-move` buttons; `movesUi()` shows and dims them |
+| Test mode | `devSnacks()`, `devPower()`, `devApply()` in `game/dev.js` |
+
+**How it is checked.** The walk wins every fight twice in each mode. Round one: none of the chapter's snacks, so base hits, no power and no move (asserted). Round two: the game is put back to the moment before the fight with every snack of the chapter eaten, and the bot tries each move the fight has: the slip must move Pip, cost one light and stop a hit only while it lasts; the held trick must hold the creature still for two seconds and no longer; the cold push must clear what was thrown. With no power the key must only say so, and in Chapter 1 the keys must do nothing. The deliberate losses take the larger number of hits.
+
+**Not checked.** How any of it feels, and whether the lights read on a phone.
+
+**Could not do.** A full set of snacks cannot help in Chapters 5, 6 and 7, because two of the three are past the fight there (question 39).
 
 ## Sprint 59: the ship between ports (29 Nov 2026, issue #156)
 

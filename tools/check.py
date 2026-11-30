@@ -7,8 +7,8 @@ Checks that need no run: the script parses; every element the script asks for by
 no function is defined twice; no external address except the recipe links; new draw code names colour
 tokens and never a raw colour; no debug switch; retired names and known slips do not appear; every
 DRAFT_TEXT entry is used; every line of the Chapter 1 playscript is in the game word for word; the cue sheet is in
-step; the music engine passes tools/music-test.js.
-Then it runs the headless walk (tools/walk.js).
+step; the music engine passes tools/music-test.js; the test mode (game/dev.js) is reachable only behind ?dev.
+Then it runs the headless walk (tools/walk.js), which also jumps to every beat of the test mode.
 No dependencies. Python 3 and the Mac's built-in JavaScript shell."""
 import os, re, subprocess, sys, tempfile
 
@@ -65,6 +65,26 @@ for n, ln in enumerate(lines):
     if re.search(r'\?dev=|\?debug=|DEBUG_WARP|debugWarp|Shift\+Minus|KeyF\b', ln) and 'or by ?dev=1 URL flag' not in ln:   # KeyF: the slice's "F = fight" key, removed for good (Julia, 29 Nov 2026)
         bad('Debug switch, game/index.html:%d: %s' % (n + first_line, ln.strip()[:90]))
 
+# 6b. the test mode (Sprint 58) is allowed, and only behind ?dev. The game may name DEV in exactly three lines: where it
+#     reads the address, where it picks the save key, and where it fetches dev.js. Nothing else in the game may ask
+#     whether the mode is on, and dev.js may start itself only when it is.
+DEV_LINES = [r"^const DEV = typeof location !== 'undefined' && /\[\?&\]dev\\b/\.test\(location\.search \|\| ''\);",
+             r"^const SAVE_KEY = DEV \? 'tlb-save-v3-dev' : 'tlb-save-v3', SET_KEY = 'tlb-settings-v3';",
+             r"^  if \(DEV\) \{ const s = document\.createElement\('script'\); s\.src = 'dev\.js'; document\.body\.appendChild\(s\); \}$"]
+dev_seen = [0, 0, 0]
+for n, ln in enumerate(lines):
+    code = re.sub(r'//.*$', '', ln)
+    if not re.search(r'\bDEV\b|dev\.js|dev-beats|\bdev[A-Z]\w*\(', code): continue
+    hit = [i for i, pat in enumerate(DEV_LINES) if re.search(pat, ln)]
+    if hit: dev_seen[hit[0]] += 1
+    else: bad('The test mode is named outside its three guarded lines, game/index.html:%d: %s' % (n + first_line, ln.strip()[:90]))
+if dev_seen != [1, 1, 1]: bad('The test mode\'s three guarded lines are not each in the game exactly once (found %s)' % dev_seen)
+dev_js = open(os.path.join(ROOT, 'game', 'dev.js'), encoding='utf-8').read()
+if not dev_js.rstrip().endswith('if (DEV) devBoot();') or dev_js.count('devBoot()') != 2:   # its definition, and that one guarded call
+    bad('game/dev.js must start itself in one place only, its last line: if (DEV) devBoot();')
+for m in re.finditer(r'^(?!const |function |if \(DEV\) devBoot\(\);|/\*|   |  |\}|$).*$', dev_js, re.M):
+    bad('game/dev.js runs something as it loads, outside the ?dev guard: ' + m.group(0)[:80])
+
 # 7. retired names and known slips, in anything the player can read
 for word, why in [(r'\bMarta\b', 'retired name'), (r'\bJan\b', 'retired name'), (r'Dundee', 'the Chapter 3 family is Duncan (Julia, 29 Nov 2026)'), (r'\bTallinn\b', 'the port is Käsmu'),
                   (r'\btwelve years old\b|\bwas twelve\b|\bis twelve\b', 'Pip is 11'), (r'murdered', 'the cause of death is his heart')]:
@@ -98,8 +118,9 @@ for m in re.finditer(r'^- \*\*(.+?)\*\* (.*)$', md, re.M):
 for p in problems: print('PROBLEM: ' + p)
 print('check.py: %d static problem(s) in %d script lines' % (len(problems), len(lines)))
 
-# 10. the headless walk
+# 10. the headless walk. After its two runs it jumps to every beat of the test mode (game/dev-beats.js): each must load
+#     without an error, in the right room. Its last lines are WALK OK and DEV OK.
 r = subprocess.run([JSC, 'tools/walk.js'], capture_output=True, text=True, cwd=ROOT)
 print(r.stdout.rstrip())
 if r.stderr.strip(): print(r.stderr.strip()[:2000])
-sys.exit(0 if not problems and 'WALK OK' in r.stdout else 1)
+sys.exit(0 if not problems and 'WALK OK' in r.stdout and 'DEV OK' in r.stdout else 1)

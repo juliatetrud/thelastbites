@@ -24,6 +24,26 @@ Nobody has seen or heard this game yet. A robot has walked it from title to cred
 - **The horn alone:** open https://juliatetrud.github.io/thelastbites/game/index.html?horn, press a key at "Press any key to begin", then press **H** (or click the picture). The title is silent in that mode so nothing covers it. Press H again when it has finished to hear it again.
 - **On the phone** the line of words under the picture is hidden. You get an arrow on the picture when the game wants a key, but not the words. Note every place that left you unsure what to press.
 
+## Test mode: skip to any part of the game (Sprint 58)
+
+**Open:** https://juliatetrud.github.io/thelastbites/game/index.html?dev and press a key at "Press any key to begin". A small label in the top left corner says DEV.
+
+Players never see any of this. It is only there when the address ends in `?dev`. It keeps its own save, so your real save is never touched. For the horn as well, use `?dev&horn`.
+
+| Key | What it does |
+|---|---|
+| `]` | Next beat |
+| `[` | Previous beat |
+| `` ` `` (backtick, top left of the keyboard) | The list of all 226 beats, by chapter. ↑ ↓ to pick, Enter to jump, `` ` `` or Esc to close |
+| `N` | Skip the dialogue, cinematic or scene on screen to its end, as if it had played |
+| `K` | Win the fight now. Its normal ending follows |
+| `J` | The fight's next phase |
+
+- **On a phone:** tap the DEV label. The list opens, with buttons for previous, next, skip, win and next phase. Tap a line to jump there.
+- **A beat** is each room, scene, cinematic, memory, fight, fight phase, meal and chapter end, in the order the test robot met them.
+- **What state you land in:** the robot's own game at that point. It had looked at everything, taken every treat and always picked the first choice. Nothing is set by hand.
+- **Not tried by a person yet.** The robot presses every key and jumps to every beat on each check, but nobody has seen the label or the list on a real screen.
+
 ## In every chapter, the things only you can judge
 
 - [ ] **Look:** does each room read at a glance? Anything floating, cut off, too dark, or text too small?

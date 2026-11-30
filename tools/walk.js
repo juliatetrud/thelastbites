@@ -96,6 +96,7 @@ function makeEl(tag, id) {
 var document = {
   hidden: false,
   body: makeEl('body', 'body'),
+  head: makeEl('head', 'head'),
   getElementById: function (id) {
     if (!PAGE_IDS[id]) return null;                      // an id the page does not have is null, as in a browser
     if (!ELS[id]) ELS[id] = makeEl('div', id);
@@ -144,13 +145,23 @@ function AudioContext() {
 
 /* ---- run the game, then the driver, in one scope so the driver can see the game's own names ---- */
 var DRIVER_SRC = readFile('tools/walk-driver.js');
-var GAME_LINES = GAME_SRC.split('\n').length;
+/* Sprint 58: the test mode. game/dev.js is loaded here as the page loads it with ?dev, so the walk can record the beats
+   through its hooks and then jump to every one. `jsc tools/walk.js -- record` prints the beats for tools/dev-beats.py
+   instead of checking the ones on disk. */
+var RECORD = typeof arguments !== 'undefined' && Array.prototype.indexOf.call(arguments, 'record') >= 0;
+var DEV_SRC = readFile('game/dev.js'), BEATS_SRC = 'var DEV_BEATS = [];';
+try { BEATS_SRC = readFile('game/dev-beats.js'); } catch (e) { /* not made yet: tools/dev-beats.py makes it */ }
+var PARTS = [['game/index.html', GAME_SRC, SCRIPT_LINE - 1], ['game/dev.js', DEV_SRC, 0], ['game/dev-beats.js', BEATS_SRC, 0], ['tools/walk-driver.js', DRIVER_SRC, 0]];
 function whereIs(line) {                                 // a line in the combined source → a place a person can open
-  if (line <= GAME_LINES) return 'game/index.html:' + (line + SCRIPT_LINE - 1);
-  return 'tools/walk-driver.js:' + (line - GAME_LINES);
+  for (var i = 0; i < PARTS.length; i++) {
+    var n = PARTS[i][1].split('\n').length;
+    if (line <= n) return PARTS[i][0] + ':' + (line + PARTS[i][2]);
+    line -= n;
+  }
+  return '?';
 }
 try {
-  (0, eval)(GAME_SRC + '\n' + DRIVER_SRC);
+  (0, eval)(PARTS.map(function (p) { return p[1]; }).join('\n'));
 } catch (e) {
   print('WALK FAILED: ' + e);
   if (e && e.line) print('  at ' + whereIs(e.line));

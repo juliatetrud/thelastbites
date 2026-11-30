@@ -143,7 +143,7 @@ Rooms storing one entry point while the code reads a left/right pair; Ch2 and Ch
 9. **Chapter 8, Greenpoint.** Shadow fight with memory attacks; reintegration; Pocong released; pierogi with Henrik; Pip's last bite; the locked final line; credits; the eight real recipe links.
 10. **Whole-game pass.**
     - Headless walk title to credits.
-    - Remove every debug switch (`?dev=1`, `?debug=…`, `DEBUG_WARP`, Shift+Minus) or confirm each is off.
+    - Remove every debug switch (`?dev=1`, `?debug=…`, `DEBUG_WARP`, Shift+Minus) or confirm each is off. **(Since then Julia has asked for two switches of her own: `?horn`, Sprint 56, and the test mode `?dev`, Sprint 58. Neither does anything without its word in the address.)**
     - Run a correctness review of the full file.
     - Finish RULINGS.md and REBUILD-PROGRESS.md.
     - Push.

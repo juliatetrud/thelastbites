@@ -8,7 +8,7 @@ Pip is an 11-year-old from Greenpoint who dies in his sleep on the first night o
 
 ## Where things stand (29 Nov 2026)
 
-The whole game was rebuilt in Sprint 54 (issue #148): title → eight chapters → credits, all in `game/index.html`. Sprint 55 (issue #150) applied Julia's notes from the proof slice to every chapter: denser rooms, more to look at, toys, and the cinematics restaged. Sprint 56 (issue #151) wired the music map and gave the departure a ship's horn. Sprint 57 (issue #152) put Julia's title track back on the title and made the fights fairer after her first playthrough. It passes the headless walk in Normal and Gentle mode. **Nobody has played the rebuilt game in a browser yet.**
+The whole game was rebuilt in Sprint 54 (issue #148): title → eight chapters → credits, all in `game/index.html`. Sprint 55 (issue #150) applied Julia's notes from the proof slice to every chapter: denser rooms, more to look at, toys, and the cinematics restaged. Sprint 56 (issue #151) wired the music map and gave the departure a ship's horn. Sprint 57 (issue #152) put Julia's title track back on the title and made the fights fairer after her first playthrough. Sprint 58 (issue #153) added a test mode for skipping through the game. It passes the headless walk in Normal and Gentle mode. **Nobody has played the rebuilt game in a browser yet.**
 
 Next, in this order:
 1. Julia plays it, on desktop and phone, with `design-docs/PLAYTEST.md`.
@@ -29,6 +29,7 @@ Next, in this order:
 - **Treats** (three per chapter, four in Chapter 1). In every room, at least five things to look at and two things to slip into just for fun, each with one small harmless trick (Sprint 55). Never more than four lines of text before the player does something.
 - **Music follows one table.** `const MUSIC` in `game/index.html` maps thirteen slots (title, main, chefs, the two fight pieces, memory, shadow, ending, seal, resolved, ashore, dark, intro) to files. Six are stand-ins waiting for their own tracks: change the file name on a slot's line to give it one. `design-docs/AUDIO-CUES.md` opens with the map (Sprint 56, issue #151).
 - **The ship's horn** in the cold open is made in the browser, with no audio file. To hear it alone, open `game/index.html?horn`, press a key at the gate, then press H.
+- **A test mode for skipping through the game** (Sprint 58). Open `game/index.html?dev`. `]` and `[` step through 226 beats (each room, scene, cinematic, memory, fight, fight phase, meal and chapter end); `` ` `` opens the list; `N` skips the scene on screen to its end; `K` wins the fight; `J` goes to its next phase. On a phone, tap the DEV label. It lives in `game/dev.js`, which the game fetches only when the address has `?dev`, and it keeps its own save. Each beat's state is the walk bot's own, in `game/dev-beats.js`: after changing rooms, scenes or fights, run `python3 tools/dev-beats.py`.
 - **The cinematics are played in the rooms themselves** with a close camera, and each memory is a place built like a room (Sprint 55, issue #150). Before-and-after pictures of every room and scene are in `tools/shots/review-ch1/` to `review-ch8/`; open `contact-sheet.png` in each.
 
 ### The creatures, and how each fight ends
@@ -73,11 +74,11 @@ From the repo root, with nothing installed:
 python3 tools/check.py
 ```
 
-It runs the static checks and a test of the music engine, and then plays the whole game headlessly, title to credits, in both modes. It must end with `WALK OK`. It cannot judge how anything looks, sounds or feels: that is the playtest.
+It runs the static checks and a test of the music engine, plays the whole game headlessly, title to credits, in both modes, and then jumps to every beat of the test mode. It must end with `WALK OK` and `DEV OK`. It cannot judge how anything looks, sounds or feels: that is the playtest.
 
 ## Folders
 
-- `game/`: the game (`index.html`), its audio and images (`assets/`), and `REBUILD-PROGRESS.md`.
+- `game/`: the game (`index.html`), its audio and images (`assets/`), the test mode (`dev.js`, `dev-beats.js`: loaded only with `?dev`), and `REBUILD-PROGRESS.md`.
 - `tools/`: the checker, the headless walk, the picture renderer, and the helpers that carry code in from the archive and the galleries. `tools/README.md` says what each is.
 - `design-docs/`: the spec, the rulings, the playtest sheet, the story bible, and the older design package.
 - `chapter-specs/`: the chapter outlines from before the rebuild (story still useful, gameplay superseded).

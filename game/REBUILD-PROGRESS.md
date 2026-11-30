@@ -23,10 +23,30 @@ addendum at its end), not from memory. Update this file after every stage.
 | — | Sprint 55: denser rooms, toys, cinematics in the rooms (#150) | **Done** 2026-11-29 |
 | — | Sprint 56: the music map and the ship's horn (#151) | **Done** 2026-11-29 |
 | — | Sprint 57: title music back; fights made fair (#152) | **Done** 2026-11-29 |
+| — | Sprint 58: a test mode behind `?dev` (#153) | **Done** 2026-11-29 |
 
 **The build is finished and waiting for Julia's playthrough in a browser.** Nothing here has been seen on a real screen or a phone.
 
 **Next:** Julia plays it with `design-docs/PLAYTEST.md`, then rules on the questions at the top of `design-docs/RULINGS.md` (36 open, 6 ruled). Issue #148 stays open until then.
+
+## Sprint 58: a test mode so Julia can skip through the game (29 Nov 2026, issue #153)
+
+The request is saved verbatim as `design-docs/sprint-58-test-mode.md`. The controls are in `design-docs/PLAYTEST.md`.
+
+| Thing | Where |
+|---|---|
+| The switch | `const DEV` in `game/index.html`: true only when the address has `?dev`. The game names it in three lines and no more: where it reads the address, where it picks the save key (`tlb-save-v3-dev`), and where `boot()` fetches `dev.js`. `tools/check.py` (step 6b) fails if the game names it anywhere else |
+| The mode itself | `game/dev.js`. It is never fetched without `?dev`. Its last line, `if (DEV) devBoot();`, is the only thing it runs as it loads |
+| What a beat is | `devHooks(emit)` in `dev.js`, by wrapping the game's own `enterRoom`, `playScene`, `fightStart`, `fightNextPhase`, `cutTo`, `vigShow`, `vigTo`, `viewTo` and `endChapter`. The game is not changed. The walk and the page both use it, so they agree |
+| The beats | `game/dev-beats.js`, written by `python3 tools/dev-beats.py`: the walk's Normal run, recording. A room, a scene, a fight and a phase keep what changed in the saved game since the beat before. A cinematic, a memory, a meal and a chapter's end are inside a scene: they keep which scene and how far into it. A scene's later run is kept as its own beat only when something new happens in it (four of Henrik's talks) |
+| A jump | `devJump(i)`: the recorded save is written under the test mode's key, then the game's own `showTitle()` and `titleContinue()` load it. A scene or a fight is then started by its own function; a beat inside a scene is reached by running that scene forward |
+| Running forward | `devFF(done)`: `update()` without drawing, narration ended, the first choice taken, a wanted key pressed, the chant said, sound effects off. It stops when the player has the controls, so it never fights |
+| N, K, J | `devSkip()`, `devWin()` (the last phase's checkpoint, then the fight's own `finish()`), `devPhase()` (the next phase's checkpoint: the Sprint 57 path) |
+| On the page | a corner label and a list, built by `dev.js` outside the game's frame. While the list is open the game hears no key and time stands still |
+
+**How it is checked.** At the end of the walk: every beat in `dev-beats.js` is jumped to and must land in the bot's room and mode; every scene is skipped to its end with N and must be done; every fight is taken to phase 2 with J and won with K by its own ending. Then the mode is started on the stand-in page and each key is pressed; fifteen of the game's own keys must pass through untouched. If the beats the bot met differ from the file, the check says to run `tools/dev-beats.py`.
+
+**Not checked.** The label, the list and the touch buttons have not been seen in a browser or on a phone.
 
 ## Sprint 57: title music, and fights that are fair (29 Nov 2026, issue #152)
 
@@ -67,7 +87,7 @@ The request is saved verbatim as `design-docs/sprint-56-music-and-horn.md`. The 
 | The `dark` slot | `droneSet(level)`: a Web Audio drone on the music volume |
 | The unlock | `audioWake()` runs on every real key, click and lifted finger: wakes the sound context, opens each player once, retries a refused start. The gate starts the title's music inside its own gesture |
 | The ship's horn | `sfxShipHorn()` and `sfxDeparture(sec)` in the sound building blocks; played by `ch1_wake`. Smoke is drawn by `drawTitleScene` from `HORN.t0`. The cold open's picture holds about 3 s longer than before |
-| The horn alone | open `game/index.html?horn`, pass the gate, press **H** or click the picture. The title is silent in that mode. This is the one dev switch in the game, added at Julia's request |
+| The horn alone | open `game/index.html?horn`, pass the gate, press **H** or click the picture. The title is silent in that mode. This was the one dev switch in the game until Sprint 58 added the test mode; both were added at Julia's request |
 | Removed | the carried-over `playMusic`, `resolveSrc`, `MUSIC_TRACKS`, `MONSTER_TRACKS`, and the unused `<audio id="title-track">`, which made every visitor download `title.mp3` |
 
 **How it is checked**

@@ -10,7 +10,8 @@ Nothing is installed and nothing outside the repo is needed.
 |---|---|
 | `check.py` | **The one command: `python3 tools/check.py`.** Static checks on `game/index.html` (syntax, duplicate functions, external URLs, raw colours, debug switches, retired names, unused text, Chapter 1 against the playscript, the cue sheet, the music engine test), then the headless walk. Must end `WALK OK` |
 | `walk.js` | The headless walk's harness: stub canvas, DOM, audio and storage, then loads the game. Run by `check.py` |
-| `walk-driver.js` | The bot that plays the game, title to credits, in Normal and Gentle mode. What it tests is listed at its top |
+| `walk-driver.js` | The bot that plays the game, title to credits, in Normal and Gentle mode. What it tests is listed at its top. On its Normal run it records the test mode's beats; at the end it jumps to every beat in `game/dev-beats.js` and tries each of the test mode's keys |
+| `dev-beats.py` | Writes `game/dev-beats.js`, the beats of the test mode (`game/index.html?dev`), from the walk bot's own route: `python3 tools/dev-beats.py`. Run it after changing rooms, scenes or fights; `check.py` says when the file is out of date |
 | `audio-cues.py` | Keeps `design-docs/AUDIO-CUES.md` and the `// AUDIO:` comments in the game in step, and rebuilds the sheet's Music section from the game's `const MUSIC` table. Run it after adding or moving any sound or changing the table; `check.py` fails if it has not been run |
 | `music-test.js` | The music engine, lifted out of the game and tried against two stand-in players that behave like a browser's: crossfades, a refused start and its retry, a piece that plays once, a phone's hard cut. Run by `check.py`; prints `MUSIC OK` |
 | `jsc-probe.js` | Prints what this Mac's `jsc` offers (`readFile`, generators, `eval`). Run it with `jsc tools/jsc-probe.js` if the walk stops working after a system update |

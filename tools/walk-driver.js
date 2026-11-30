@@ -19,6 +19,66 @@ const DT = 1 / 30;
 const WALK_DENSE = 8;                                      // Sprint 55: the chapters whose rooms have had the denser pass. Raise it as each chapter is done
 const WALK = { frames: 0, edges: {}, rooms: {}, epoch: {}, doors: {}, looked: 0, taken: 0, wayOut: 0, held: 0, requit: {}, toyed: {}, possessed: 0, retries: 0, seals: 0, saves: 0, notes: [], gentle: false, sinceProgress: 0, sig: '', pulsed: 0, offers: 0, hints: 0, hintNode: null };
 
+/* ---- Sprint 58: the test mode's beats, recorded on this bot's own route (the Normal run) ----
+   game/dev.js says what a beat is (devHooks). Here each one is kept the first time it happens in its chapter: for a
+   room, a scene, a fight and a phase, what changed in the saved game since the beat before; for a beat inside a scene,
+   which scene and how far into it. Nothing is written by hand: a jump in the test mode loads what this bot's game held. */
+const REC = { on: false, beats: [], at: {}, prev: {}, proof: {}, scene: -1, meals: {}, fresh: [], run: null };
+function recDiff(a, b, path, out) {                        // every place b differs from a: [path, value], or [path] where b has no such key
+  if (a && b && typeof a === 'object' && typeof b === 'object' && !Array.isArray(a) && !Array.isArray(b)) {
+    for (const k in b) recDiff(a[k], b[k], path.concat(k), out);
+    for (const k in a) if (!(k in b)) out.push([path.concat(k)]);
+  } else if (JSON.stringify(a) !== JSON.stringify(b)) out.push([path, b]);
+}
+function recCanon(o) { return o && typeof o === 'object' && !Array.isArray(o) ? '{' + Object.keys(o).sort().map(k => JSON.stringify(k) + ':' + recCanon(o[k])).join(',') + '}' : JSON.stringify(o); }
+function recState() {                                      // the saved game as it stands
+  const g = clone(G);
+  for (const id in g.fstat) { g.fstat[id].lost = 0; g.fstat[id].asked = false; }   // the losses this bot takes on purpose are its own business, not the story's
+  return g;
+}
+function recKeep(b, g) {
+  b.d = []; recDiff(REC.prev, g, [], b.d); REC.prev = g;
+  devPatch(REC.proof, b.d);                                // the changes, put back together, must be the game that was saved
+  if (recCanon(REC.proof) !== recCanon(g)) throw new Error('The recorded changes for beat ' + devKey(b) + ' do not rebuild its saved game');
+  REC.at[devKey(b)] = REC.beats.length;
+  REC.beats.push(b);
+}
+function recEmit(e) {
+  if (!REC.on) return;
+  const key = e.ch + ':' + e.kind + ':' + e.id, seen = key in REC.at;
+  const b = { k: e.kind, id: e.id, ch: e.ch, room: ROOM ? ROOM.id : null };
+  if (e.kind === 'scene') {                                // a scene played a second time (Henrik's stories come a run at a time) is kept only if something new happens in it
+    b.x = Math.round(pip.x);
+    REC.scene = seen ? -1 : REC.beats.length;
+    REC.run = seen ? { b, g: recState() } : null;
+  }
+  if (seen) return;
+  if (e.sub) {                                             // inside a scene: reached by playing that scene from its start
+    if (REC.scene < 0 && REC.run && REC.run.b.id === RUN.id) { REC.run.b.again = true; REC.scene = REC.beats.length; recKeep(REC.run.b, REC.run.g); REC.run = null; }
+    const sc = REC.beats[REC.scene];
+    if (!sc || sc.k !== 'scene' || sc.id !== RUN.id) throw new Error('The beat ' + key + ' happened outside the scene the recorder is in (' + where() + ')');
+    b.of = REC.scene; b.sub = e.sub; b.raw = e.raw;
+    REC.fresh.push(b);                                     // where it leaves the game is read when this frame is over (a scene may do two things in one instant)
+    REC.at[key] = REC.beats.length;
+    REC.beats.push(b);
+  } else {
+    if (e.kind === 'fight') b.x = Math.round(pip.x);
+    recKeep(b, recState());
+  }
+}
+function recTick() {                                       // a meal: the dish held up in the scene where it is eaten
+  if (!REC.on) return;
+  for (const b of REC.fresh) { b.room = ROOM ? ROOM.id : null; if (UI.mode !== 'play') b.m = UI.mode; }
+  REC.fresh.length = 0;
+  for (const n of G.meals) if (!REC.meals[n]) {
+    REC.meals[n] = true;
+    const b = REC.beats.find(q => q.of === REC.scene && q.raw === 'vig');
+    if (!b) throw new Error('Meal ' + n + ' was eaten in a scene with no held picture of the dish: the test mode has no beat to give it');
+    b.k = 'meal'; b.n = n;
+  }
+}
+devHooks(recEmit);
+
 function tick(n) {
   for (let i = 0; i < (n || 1); i++) {
     advanceTimers(DT * 1000);
@@ -27,6 +87,7 @@ function tick(n) {
     render(NOW);
     WALK.frames++;
     musicCheck();
+    recTick();
     if (inScene && !RUN.it && UI.mode === 'play' && TRANS.on && !TRANS.swapped) {   // a scene has just ended by sending Pip elsewhere
       const d = readSave();
       if (!d || d.g.room !== TRANS.to) throw new Error('A scene ended on the way to ' + TRANS.to + ', but the save is in ' + (d ? d.g.room : 'no room'));
@@ -363,6 +424,7 @@ function musicCheck() {
 }
 function fullRun(gentle) {
   WALK.gentle = gentle;
+  REC.on = !gentle;                                        // Normal has every phase of every fight
   WALK.rooms = {}; WALK.epoch = {}; WALK.edges = {}; WALK.doors = {}; WALK.toyed = {}; WALK.slots = {}; WALK.sig = ''; WALK.sinceProgress = 0;   // each run starts knowing nothing
   STORE = {};
   SET.gentle = gentle;
@@ -420,11 +482,89 @@ function fullRun(gentle) {
   if (built >= 8 && readSave()) throw new Error('Finishing the game left a save behind: Continue would lead nowhere');
 }
 
+/* ---- Sprint 58: the test mode, tried. Every beat in game/dev-beats.js is jumped to: it must load without an error, in
+   the room and the mode the bot was in. Every scene is then skipped to its end (N) and must be done; every fight is
+   taken to its next phase (J) and won (K), and must be won. ---- */
+function devCheck() {
+  const want = REC.beats.map(devKey), have = DEV_BEATS.map(devKey);
+  const missing = want.filter(k => have.indexOf(k) < 0), extra = have.filter(k => want.indexOf(k) < 0);
+  if (missing.length || extra.length) throw new Error('game/dev-beats.js is out of date (' + (missing.length ? 'missing ' + missing.slice(0, 4).join(', ') : 'no longer in the game: ' + extra.slice(0, 4).join(', ')) + '). Run: python3 tools/dev-beats.py');
+  WALK.gentle = false; SET.gentle = false;
+  DEVS.beats = DEV_BEATS;
+  const n = { scenes: 0, fights: 0 };
+  for (let i = 0; i < DEV_BEATS.length; i++) {
+    const b = DEV_BEATS[i], at = 'beat ' + (i + 1) + ', ' + b.k + ' ' + b.id;
+    devJump(i);
+    if (b.sub && DEVS.sub < b.sub) throw new Error('The test mode did not reach ' + at + ': its scene ended first (' + where() + ')');
+    const here = b.of === undefined ? G.room : ROOM ? ROOM.id : null;   // a scene may cut to a stage in its first instant: its room is the one Pip is standing in
+    if (UI.mode !== (b.m || 'play') || here !== b.room) throw new Error('The test mode jumped to ' + at + ' and is in ' + here + ', mode ' + UI.mode + '; the bot was in ' + b.room + ', mode ' + (b.m || 'play'));
+    if (b.of === undefined && G.chapter !== b.ch) throw new Error('The test mode jumped to ' + at + ' and is in chapter ' + G.chapter);
+    for (let k = 0; k < 3; k++) { advanceTimers(DT * 1000); update(DT); render(NOW); }   // and it runs, and draws
+    if (b.k === 'scene') {                                 // N: to the end, as if it had played
+      devSkip();
+      if (!G.done[b.id]) throw new Error('N did not carry scene ' + b.id + ' to its end (' + where() + ')');
+      n.scenes++;
+    }
+    if (b.k === 'fight') {                                 // J, then K, then the fight's own ending
+      devPhase();
+      if (!F.on || F.phase !== 2 || F.marks !== 0) throw new Error('J did not take fight ' + b.id + ' to phase 2 (' + where() + ')');
+      devWin();
+      if (/^p\d/.test(F.state)) throw new Error('K did not end fight ' + b.id + ' (' + where() + ')');
+      WALK.gentle = true;                                  // the bot only watches now: no losses on purpose
+      for (let k = 0; k < 6000 && F.on; k++) { settle(); if (F.on) tick(1); }
+      WALK.gentle = false;
+      if (!G.done['fight-' + b.id]) throw new Error('K did not win fight ' + b.id + ' by its own ending (' + where() + ')');
+      n.fights++;
+    }
+  }
+  /* The page's side of it, on the stand-in page: the mode starts itself as it does with ?dev, builds its label and its
+     list, and each key does its one job. Keys that are not its own are left for the game. */
+  showTitle();
+  DEVS.at = -1;                                           // as a page is when it has just loaded
+  devBoot();
+  const loader = document.head.children.filter(c => c.src === 'dev-beats.js')[0];
+  if (!loader || typeof loader.onload !== 'function') throw new Error('The test mode did not ask for dev-beats.js');
+  loader.onload();
+  if (!DEVS.chip || !/^DEV/.test(DEVS.chip.textContent) || !DEVS.list) throw new Error('The test mode built no label or no list');
+  let taken = false;
+  const key = (code) => { taken = false; devOnKey({ code, repeat: false, preventDefault() { taken = true; }, stopImmediatePropagation() {} }); return taken; };
+  for (const code of ['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Enter', 'Escape', 'Tab', 'KeyP', 'KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyH', 'Digit1']) {
+    if (key(code)) throw new Error('The test mode took the key ' + code + ', which is the game\'s');
+  }
+  if (!key('BracketRight') || DEVS.at !== 0 || UI.mode !== 'play') throw new Error('] from the title did not go to the first beat');
+  key('BracketRight'); key('BracketRight'); key('BracketLeft');
+  if (DEVS.at !== 1) throw new Error('] ] [ did not land on the second beat');
+  key('Backquote');
+  const clock = UI.clock;
+  update(DT);
+  if (!DEVS.open || UI.clock !== clock) throw new Error('The list did not open, or the game ran on under it');
+  if (!key('ArrowDown') || !key('Space')) throw new Error('With the list open, a key reached the game');
+  key('ArrowDown'); key('Enter');
+  if (DEVS.open || DEVS.at !== 3) throw new Error('Enter in the list did not jump to the beat picked (' + DEVS.at + ')');
+  const sc = DEV_BEATS.findIndex(b => b.k === 'scene' && !b.again), fi = DEV_BEATS.findIndex(b => b.k === 'fight');
+  devJump(sc); key('KeyN');
+  if (!G.done[DEV_BEATS[sc].id]) throw new Error('The N key did not carry a scene to its end');
+  devJump(fi); key('KeyJ');
+  if (!F.on || F.phase !== 2) throw new Error('The J key did not go to the next phase');
+  key('KeyK');
+  if (/^p\d/.test(F.state)) throw new Error('The K key did not end the fight');
+  showTitle();
+  return n;
+}
+
 if (CHAPTERS.length === 1) throw new Error('No chapter is built');
 fullRun(false);
+REC.on = false;
 const first = { frames: WALK.frames, rooms: Object.keys(ROOMS).length };
+if (RECORD) {
+  for (const b of REC.beats) delete b.raw;
+  print('DEV-BEATS:' + JSON.stringify(REC.beats));
+  quit(0);
+}
 fullRun(true);
+const dev = devCheck();
 print('WALK OK');
+print('DEV OK · ' + DEV_BEATS.length + ' beats jumped to · ' + dev.scenes + ' scenes skipped to their end · ' + dev.fights + ' fights won from the test mode');
 print('  chapters built: ' + (CHAPTERS.length - 1) + ' · rooms: ' + first.rooms + ' · scenes: ' + Object.keys(SCENES).length + ' · fights: ' + Object.keys(FIGHTS).length);
 print('  looked at ' + WALK.looked + ' things · took ' + WALK.taken + ' treats · possessed ' + WALK.possessed + ' props · ' + WALK.retries + ' retries timed · ' + WALK.saves + ' save resumes');
 print('  ' + WALK.held + ' fights leaned on at the edge · ' + WALK.wayOut + ' saves checked on the way out of a room');

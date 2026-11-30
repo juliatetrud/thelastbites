@@ -2504,7 +2504,8 @@ window.addEventListener('error', (e) => showError(e.error || e.message));
 /* ---- what is saved ----
    Saved at every room entry, at every fight start, when a scene ends and when a treat is taken.
    A scene is marked done only when it ends, so quitting in the middle of one replays it. */
-const SAVE_KEY = 'tlb-save-v3', SET_KEY = 'tlb-settings-v3';
+const DEV = typeof location !== 'undefined' && /[?&]dev\b/.test(location.search || '');   // the test mode (Sprint 58): on only when the address has ?dev. Everything it does is in dev.js, which is fetched only then
+const SAVE_KEY = DEV ? 'tlb-save-v3-dev' : 'tlb-save-v3', SET_KEY = 'tlb-settings-v3';        // the test mode keeps its own save, so a real one is never touched
 function freshGame() {
   return {
     chapter: 1, room: null, entry: 'start',
@@ -16219,6 +16220,7 @@ function boot() {
   window.addEventListener('resize', layout);
   validateRooms();
   requestAnimationFrame(frame);
+  if (DEV) { const s = document.createElement('script'); s.src = 'dev.js'; document.body.appendChild(s); }
 }
 try { boot(); } catch (err) { showError(err); }
 </script>

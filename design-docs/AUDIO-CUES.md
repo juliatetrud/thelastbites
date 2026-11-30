@@ -552,6 +552,7 @@ All of these are made in the browser from tones and filtered noise. None is an a
 | `S-squeak` | `sfxSqueak` | sine tone, 1500 to 2100 Hz, 0.09 s; sine tone, 1500 to 2100 Hz, 0.09 s, after 0.16 s | `sfxSqueak()` |
 | `S-static` | `sfxStatic` | square tone, 60 to 58 Hz, 0.5 s; noise around 3200 Hz, 0.5 s | fight `shadow` · `begin`; fight `shadow` · `p0_rest` |
 | `S-steam` | `sfxSteam` | noise around 2600 Hz, 0.5 s | `sfxSqueak()`; `btTip()`; fight `boitata` · `p0_lunge` |
+| `S-stronger` | `sfxStronger` | triangle tone, 520 Hz, 0.12 s; triangle tone, 660 Hz, 0.12 s, after 0.1 s; triangle tone, 880 Hz, 0.3 s, after 0.2 s | **nowhere: defined but never played** |
 | `S-stun` | `sfxStun` | sine tone, 700 to 350 Hz, 0.5 s; sine tone, 760 to 380 Hz, 0.5 s, after 0.12 s | `spSwing()`; fight `spider` · `p1_charge` |
 | `S-swish` | `sfxSwish` | noise around 1000 Hz, 0.3 s | **nowhere: defined but never played** |
 | `S-tangle` | `sfxTangle` | five falling triangle notes, then one rising sine | `spTangle()` |

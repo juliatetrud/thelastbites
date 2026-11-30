@@ -913,6 +913,7 @@ const DRAFT_TEXT = {
     ],
     /* DRAFT */ patu6:      'Pätu has found the drawer the photograph went into. She is sitting in front of it like a guard.',
   },
+  /* DRAFT */ snackFirst:   'A sweet thing, eaten. In the corner a new light comes on beside Pip’s face: one more knock he can take in this port’s fight. Sweets from other ports do not count.',
   /* DRAFT */ gentleOffer:  '*That’s twice. I could do this the gentle way. Nobody is keeping count.',
   /* DRAFT */ gentleYes:    'Yes, gently. (Gentle mode: longer warnings, and the last round of each fight is left out.)',
   /* DRAFT */ gentleNo:     'No. Again, as it is.',
@@ -2905,8 +2906,29 @@ function collectTry() {
   gainStrength(10);
   playCollectSfx(); _playCelebratoryHorn();   // AUDIO: S-collect, S-horn
   TREATFX.t = 0; TREATFX.treat = tr;
+  LIFEFX.t = 0; LIFEFX.n = DIFF[G.chapter].snack;          // the meter shows what it was worth: a light or two more, lit warm
+  later(0.5, sfxStronger);   // AUDIO: S-stronger
+  if (!G.flags.snack) { G.flags.snack = true; say('first-snack', [DRAFT_TEXT.snackFirst]); }   // said once in the whole game
   saveGame();
   return true;
+}
+
+/* ---- how much he can take (Sprint 60): a row of small lights beside the stomach meter, one for each hit this chapter's
+   fight allows. The ones a snack added burn warm. In a fight they go out from the end as he is hit. Outside a fight
+   they show for a few seconds when he eats, with the new ones flaring, and the meter itself swells. ---- */
+const LIFEFX = { t: 9, n: 0, scale: '' };
+function sfxStronger() { fxTone('triangle', 520, 520, 0.12, 0.12); fxTone('triangle', 660, 660, 0.12, 0.12, 0.1); fxTone('triangle', 880, 880, 0.3, 0.14, 0.2); }   // AUDIO: S-stronger (definition)
+function drawLife(t) {
+  const sc = LIFEFX.t < 0.8 ? 'scale(' + (1 + 0.3 * Math.sin(LIFEFX.t / 0.8 * Math.PI)).toFixed(2) + ')' : '';
+  if (sc !== LIFEFX.scale) { LIFEFX.scale = sc; document.getElementById('stomach-indicator').style.transform = sc; }
+  if (UI.mode !== 'play' || !(F.on || LIFEFX.t < 3.5)) return;
+  const ch = F.on ? F.def.ch : G.chapter, base = DIFF[ch].hits, life = fightLife(ch), left = F.on ? Math.max(0, life - F.hits) : life;
+  for (let i = 0; i < life; i++) {
+    const x = 47 + (i % 8) * 7, y = 16 + Math.floor(i / 8) * 7, lit = i < left, warm = i >= base, fresh = LIFEFX.t < 1.6 && i >= life - LIFEFX.n;
+    const col = lit ? (warm ? C.dcWarm : C.pipBody) : ca(C.dcSilk, 0.22);
+    if (fresh) softGlow(x, y, 7 + Math.round(3 * Math.sin(LIFEFX.t * 9)), C.dcWarm, 0.5 * (1 - LIFEFX.t / 1.6));
+    rect(ctx, x, y - 2, 1, 1, col); rect(ctx, x - 1, y - 1, 3, 1, col); rect(ctx, x - 2, y, 5, 1, col); rect(ctx, x - 1, y + 1, 3, 1, col); rect(ctx, x, y + 2, 1, 1, col);
+  }
 }
 
 /* ---- Pätu: from the end of Chapter 2 she walks with Pip wherever he goes. A room may say noPatu. ---- */
@@ -3245,20 +3267,22 @@ function fight(def) {
   FIGHTS[def.id] = def;
 }
 /* ---- how hard each chapter's fight is: the one place to edit (Sprint 57) ----
-     hits   how many hits empty the meter and end an attempt
+     hits   how many hits empty the meter and end an attempt, with no snacks eaten
+     snack  hits added by each snack Pip has eaten in this chapter (Sprint 60). Another port's snacks do not count,
+            and no fight needs them: with none, the fight is exactly as it was
      tell   no warning is shorter than this, in seconds
      speed  the creature's clock: how fast it moves and how soon its next attack comes. 1 is each fight as it was
             written; 0.75 is a quarter slower
    Gentle mode applies on top of the row: every tell half as long again, and the last phase dropped. */
 const DIFF = {
-  1: { hits: 8, tell: 0.9,  speed: 0.75 },   // the mother spider
-  2: { hits: 7, tell: 0.85, speed: 0.8 },    // the Haldjas
-  3: { hits: 6, tell: 0.75, speed: 0.85 },   // the Black Shuck
-  4: { hits: 6, tell: 0.7,  speed: 0.9 },    // the Karakoncolos
-  5: { hits: 5, tell: 0.65, speed: 0.9 },    // the Mamlambo
-  6: { hits: 5, tell: 0.55, speed: 0.95 },   // the Pocong
-  7: { hits: 4, tell: 0.5,  speed: 1 },      // the Boitatá: every fight was like this before Sprint 57
-  8: { hits: 7, tell: 0.85, speed: 0.8 },    // the Shadow: a story, not a test
+  1: { hits: 8, snack: 1, tell: 0.9,  speed: 0.75 },   // the mother spider
+  2: { hits: 7, snack: 1, tell: 0.85, speed: 0.8 },    // the Haldjas
+  3: { hits: 6, snack: 1, tell: 0.75, speed: 0.85 },   // the Black Shuck
+  4: { hits: 6, snack: 1, tell: 0.7,  speed: 0.9 },    // the Karakoncolos
+  5: { hits: 5, snack: 2, tell: 0.65, speed: 0.9 },    // the Mamlambo
+  6: { hits: 5, snack: 2, tell: 0.55, speed: 0.95 },   // the Pocong
+  7: { hits: 4, snack: 2, tell: 0.5,  speed: 1 },      // the Boitatá: every fight was like this before Sprint 57
+  8: { hits: 7, snack: 1, tell: 0.85, speed: 0.8 },    // the Shadow: a story, not a test
 };
 const F = {
   on: false, def: null, state: 'off', t: 0, phase: 0, marks: 0, hits: 0, stall: 0,
@@ -3269,6 +3293,8 @@ const F = {
 };
 const INVULN = 1.2, STALL = 10;                                         // seconds safe after a hit; seconds without a mark before the goal pulses
 function diff() { return DIFF[F.def.ch]; }
+function snacksEaten(ch) { let n = 0; for (const id of G.treats) if (TREATS[id] && TREATS[id].ch === ch) n++; return n; }   // this chapter's snacks only
+function fightLife(ch) { return DIFF[ch].hits + DIFF[ch].snack * snacksEaten(ch); }                                          // how many hits empty the meter in that chapter's fight
 function tellK() { return SET.gentle ? 1.5 : 1; }                       // Gentle: every tell half as long again
 function tell(sec) { const D = diff(); return Math.max(sec, D.tell * D.speed) * tellK(); }   // a tell, on the creature's clock: on the player's it is never shorter than D.tell
 function fightStat(id) { return G.fstat[id] || (G.fstat[id] = { phase: 1, lost: 0, asked: false, hinted: 0 }); }   // saved with the game: the checkpoint, the losses, whether Gentle was offered, the hints shown
@@ -3314,7 +3340,7 @@ function fightHurt() {
   F.hurtT = INVULN;                                      // a little over a second of flicker in which nothing can hit him: hits cannot chain
   sfxHurt(); shake(1, 0.15);   // AUDIO: S-hurt
   F.hits++;
-  pip.stomach.value = pip.stomach.max * Math.max(0, 1 - F.hits / diff().hits);   // the meter empties in exactly this chapter's number of hits
+  pip.stomach.value = pip.stomach.max * Math.max(0, 1 - F.hits / fightLife(F.def.ch));   // the meter empties in exactly this chapter's number of hits, and one or two more for each snack
   loseStrength(0);                                       // carried over: it redraws the meter, and at 0 it calls triggerBlinkBack(), which is the retry
 }
 /* The retry: no lives, no text, and only this phase to do again. One second from 0 strength to play. */
@@ -3601,6 +3627,7 @@ function drawHud(t) {
     softGlow(W / 2, 238, 16, C.dcWarm, 0.25 * a);
     glyph(W / 2, 238 + (dir === 'down' ? Math.round(a * 2) : 0), dir, ca(C.echoHi, a), 2);
   }
+  drawLife(t);
   if (UI.mode === 'play' && !RUN.it) {                    // the notebook, top right: a small book and how many treats it holds
     const x = W - 30, y = 8;
     rect(ctx, x, y, 14, 11, C.frameOuter); rect(ctx, x + 1, y + 1, 12, 9, C.paper); rect(ctx, x + 6, y + 1, 1, 9, C.frameOuter);
@@ -4203,6 +4230,7 @@ function update(dt) {
   floatTick(dt, free && F.slowT <= 0);                     // webbed or slowed: too heavy to rise
   possTick(dt);
   if (TREATFX.t >= 0) { TREATFX.t += dt; if (TREATFX.t > 1.4) TREATFX.t = -1; }
+  LIFEFX.t += dt;
   fightTick(dt);
   sealTick(dt);
   afterFightTick(dt);

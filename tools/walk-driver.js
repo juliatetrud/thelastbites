@@ -112,7 +112,7 @@ function where() {
 const FOUGHT = {};
 function offerUp() { return dialogue.active && !!dialogue.node && dialogue.node.id === 'gentle-offer'; }
 function loseOnPurpose(id) {                               // take this chapter's number of hits; time the retry; the fight must come back at the start of the phase it was in
-  const phase = F.phase, t0 = WALK.frames, n = DIFF[F.def.ch].hits;
+  const phase = F.phase, t0 = WALK.frames, n = fightLife(F.def.ch);
   if (POSS.prop) possLeave(true);
   POSS.cool = 0;
   for (let i = 1; i <= n; i++) {                           // the meter empties on hit n, and not before

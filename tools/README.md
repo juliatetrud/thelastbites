@@ -25,6 +25,7 @@ Nothing is installed and nothing outside the repo is needed.
 | `shots/review-ch1.js` … | Sprint 55's before-and-after specs: `view()` for each room, `storyboard()` for each scene. The same file photographs the game before and after a pass: give `shot.js` a third argument naming an older copy of the game (`git show <commit>:game/index.html > old.html`) |
 | `contact.py` | Makes a review folder from two folders of pictures: `before-*.png`, `after-*.png` and one `contact-sheet.png`. `python3 tools/contact.py <before> <after> tools/shots/review-chN "CHAPTER N"` |
 | `shots/review-ch1/` … | The review folders themselves. Open `contact-sheet.png` |
+| `shots/review-ship.js`, `shots/review-ship/` | The seven ship visits between ports (Sprint 59): Cabin 646, the passage at the door and at the stairs, and Henrik's kitchen, for each. These rooms were not in the game before, so the sheet's BEFORE rows are empty |
 
 ## Carrying code in
 

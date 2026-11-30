@@ -146,6 +146,8 @@ def analyse(lines):
         m = re.search(r"\bmusic: (\(\) => \(.*?\)\)|\(\) => [^,]+|'\w+')", c)
         if m and kind in ('room', 'fight') and (kind == 'room' or 'phases' in c):
             ids.append(('M-%s-%s' % (kind, name), 'musicprop', m.group(1)))
+        ms = re.search(r"\bmusic: ('\w+'),\s*// AUDIO: (M-room-ship-\w+)", lines[i])
+        if ms and kind == 'fn': ids.append((ms.group(2), 'musicprop', ms.group(1)))   # the ship's rooms between ports are made by shipVisit(), not written out one by one
         for n in sfx_names:
             if re.search(r'(?<![\w$.])' + re.escape(n) + r'\(', c):
                 ids.append((sid[n], 'def' if re.match(r'function\s+' + re.escape(n) + r'\b', c) else 'call', n))

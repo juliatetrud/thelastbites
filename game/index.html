@@ -854,6 +854,65 @@ const DRAFT_TEXT = {
   /* DRAFT */ titleNew:     'Start over',
   /* DRAFT */ titleAbout:   'About',
   /* DRAFT */ recipeLink:   'the recipe',
+  ship: {                                                 // the ship between ports (Sprint 59): what is seen and said aboard after each chapter. Lists are by the chapter just finished; [0] is not used
+    /* DRAFT */ hintNext:   '↑ ask where the ship is bound',
+    /* DRAFT */ hintDown:   '↑ go down to the lower deck',
+    /* DRAFT */ hintGang:   '↑ go down to the gangway',
+    /* DRAFT */ gateLeave:  '*Not yet. Henrik will want to hear how it went. His kitchen is at the other end of the passage.',
+    /* DRAFT */ wayDown:    'HENRIK| “The stairs are at the end of the passage, past your cabin. Go down when you are ready.”',
+    /* DRAFT */ henrikDone: ['Henrik has gone back to his board. He has said what he had to say.'],
+    /* DRAFT */ notebook:   'The notebook, open on the desk. Meals written in it: {n} of 8.',
+    /* DRAFT */ notice:     'A card in a brass frame by the stairs: “NEXT PORT: {port}.”',
+    /* DRAFT */ bed:        ['The bed is made. It has been made since Bergen.'],
+    /* DRAFT */ flowers:    ['Fresh flowers on the table, though the ship has been at sea. Somebody aboard knows a trick.'],
+    /* DRAFT */ picture:    ['A lighthouse, painted by someone who had clearly been glad to see it.'],
+    /* DRAFT */ bear:       ['The bear is still on the trolley. Nobody has come for it.'],
+    /* DRAFT */ stove:      ['The range ticks as it cools. It is never quite off.'],
+    /* DRAFT */ rail:       ['Ladles on a rail, in order of size. One hook is empty, and has been for years.'],
+    /* DRAFT */ aboard: [null,
+      ['Cabin 646. The ship is under way. Bergen is behind her, and the sea outside the window has gone pale.', 'The notebook is on the desk. It has one meal in it.'],
+      ['Cabin 646 again. It is raining on a grey sea.', 'Pätu walks the whole cabin once, and then takes the pillow.'],
+      ['Cabin 646. Snow is falling into a black sea, and the ship is heading east.', 'Pätu sits on the desk and watches the flakes as if they owed her something.'],
+      ['Cabin 646. The city’s lights are going down behind the ship. Ahead, the sea is the purple of a bruise getting better.', 'Pätu steps over the walnuts twice, and pretends not to count them.'],
+      ['Cabin 646. The air is warm and wet, and the glass has fogged at its edges.', 'Pätu looks at the jar on the shelf, and then looks somewhere else.'],
+      ['Cabin 646. The ship is working her way out of the bay. No moon tonight, and the water is as black as oil.', 'Pätu lies down across the notebook, which is her way of saying it has had a long day.'],
+      ['Cabin 646. The river is letting the ship go. Ahead the sea is grey, all the way to a low line of lights that Pip knows.', 'Pätu sits by the door. She has been ready for some time.'],
+    ],
+    /* DRAFT */ sea: [null,
+      ['The Baltic, before the light comes. A pale band lies along the water.'],
+      ['Rain on the glass. Somewhere out there another ship is showing her lamps.'],
+      ['Snow on a winter sea. The flakes are gone the moment they touch it.'],
+      ['Twilight on the southern ocean. A long, low headland, and no lights on it at all.'],
+      ['Haze. The fishing boats have hung out their lamps before it is properly dark.'],
+      ['The mouth of a very wide river. The far bank is all trees.'],
+      ['Grey water, and towers beyond it with their windows lit.'],
+    ],
+    /* DRAFT */ keep: [null,
+      ['Henrik’s candle, on the desk. It has never been lit.'],
+      ['A saucer of water on the floor. Nobody remembers putting it there. Pätu drinks from it as if she did.'],
+      ['A box of matches from a Southampton newsstand, beside Henrik’s candle. They look as if they belong together.'],
+      ['A leather pouch of walnuts. A thing that had forgotten what it was for dropped them, and ran.'],
+      ['A switchblade with a worn handle. It was Iris’s father’s. It is Pip’s to look after now.'],
+      ['A strip of banana leaf, folded small, marking a page near the back of the notebook. The pages after it are darker than the rest.'],
+      ['The stub of a match, burnt down to his fingers. He has kept it.'],
+    ],
+    /* DRAFT */ henrik: [null,
+      ['Henrik is where he said he would be. There is a second stool at the counter.', 'HENRIK| “You came back.”', 'He says it like a man who had decided not to count on it.', 'PIP| “You said you would be in the kitchen.”'],
+      ['Pätu walks into the kitchen ahead of Pip, tail up, and inspects it as far as the stove.', 'HENRIK| “Leida’s cat. So she has sent someone to keep an eye on me.”', 'PIP| “The pan is home, Henrik. She cooked in it.”', 'HENRIK| “Nine winters. Good. A thing ought to go back where it is loved.”'],
+      ['Pätu jumps up onto the second stool, and sits as if it had been put there for her.', 'PIP| “He was dead, Henrik. And he still goes home every Tuesday to cook for them.”', 'HENRIK| “And do they know he is there?” His knife has stopped on the board.', 'PIP| “Not quite. But one of them nearly heard him.”'],
+    ],
+    /* DRAFT */ chalk: [null,
+      ['The chalkboard: “Today — lapskaus. Tomorrow — whatever Estonia sends aboard.”'],
+      ['The chalkboard: “Today — fish soup. No, there are no meatballs. Do not ask.”'],
+      ['The chalkboard: “Today — something with limes. Suggestions to the cook, in writing.”'],
+    ],
+    /* DRAFT */ pot: [null,
+      ['A second stool at the counter. It was not there yesterday.'],
+      ['A saucer of cream by the flour sacks, set down before anybody asked for it.'],
+      ['Limes, a whole crate of them, come aboard at Southampton. Henrik has not decided what they are for.'],
+    ],
+    /* DRAFT */ patu6:      'Pätu has found the drawer the photograph went into. She is sitting in front of it like a guard.',
+  },
   /* DRAFT */ gentleOffer:  '*That’s twice. I could do this the gentle way. Nobody is keeping count.',
   /* DRAFT */ gentleYes:    'Yes, gently. (Gentle mode: longer warnings, and the last round of each fight is left out.)',
   /* DRAFT */ gentleNo:     'No. Again, as it is.',
@@ -3705,8 +3764,9 @@ function recipeUrlFor(id) {
 
 /* ---- chapters ----
    chapter({ n, num, place, sub, room, entry, handoff, dish, recipe })
-   A chapter opens on its card (numeral, place, the notebook count) with Henrik's hand-off line
-   spoken over it, then puts Pip in its first room. */
+   A chapter opens on its card (numeral, place, the notebook count), then puts Pip in its first room.
+   handoff is what Henrik says about that port; he says it in his kitchen at the end of the chapter before
+   (handOff(), in "the ship between ports"). */
 const CHAPTERS = [null];
 function chapter(def) { CHAPTERS[def.n] = def; }
 const CARD = { t: 0, said: false, n: 0 };
@@ -3731,14 +3791,10 @@ function showCard(n) {
   setMusic('none');   // AUDIO: M-card
   FADE.a = 1; FADE.to = 1;
 }
-function cardTick(dt) {
+function cardTick(dt) {                                   // a card says nothing now: Henrik's hand-off is said in his kitchen, before Pip leaves the ship (Sprint 59)
   CARD.t += dt;
-  const def = CHAPTERS[CARD.n];
-  if (!CARD.said && CARD.t >= 1.2) {
-    CARD.said = true;
-    if (def.handoff) say('handoff-' + def.n, def.handoff, cardDone);
-  }
-  if (!def.handoff && CARD.t >= 4) cardDone();            // a card with nothing to say goes on by itself
+  if (CARD.t >= 1.2) CARD.said = true;                     // from here a key or a tap moves it on
+  if (CARD.t >= 4) cardDone();                             // and it goes on by itself
 }
 function cardDone() {
   if (UI.mode !== 'card') return;
@@ -4032,7 +4088,7 @@ function hintTick() {
     else if (isFree()) {
       if (propInReach() && !lookFirst()) h = DRAFT_TEXT.hintPossess;
       else if (nearestProp(lookables(true), 22)) h = DRAFT_TEXT.hintTake;
-      else if (nearestProp(lookables(false), 22)) h = DRAFT_TEXT.hintLook;
+      else if (nearestProp(lookables(false), 22)) { const lk = nearestProp(lookables(false), 22); h = lk.hint ? lk.hint() : DRAFT_TEXT.hintLook; }   // a way off the ship says where it goes
       else if (nearestProp(treatsHere(), 18)) h = DRAFT_TEXT.hintTake;
       else h = G.flags.float ? DRAFT_TEXT.hintMove : DRAFT_TEXT.hintMove.split(' · ')[0];
     }
@@ -7472,6 +7528,7 @@ function kitLemper(g, x, y) { rect(g, x - 5, y - 4, 10, 4, C.bananaDeep); rect(g
    lines) is DRAFT_TEXT.ch1 and is listed in design-docs/RULINGS.md, section C1.
    --------------------------------------------------------------------- */
 const D1 = DRAFT_TEXT.ch1;
+const D0 = DRAFT_TEXT.ship;                                // the ship between ports (Sprint 59); its rooms are after Chapter 8
 
 /* The far layer for every Chapter 1 room with a window: night sky, the fjord's wall, the moon on the water. */
 function ch1NightFar(g, w, moonX, moonY) {
@@ -7681,15 +7738,15 @@ room({
   id: 'ch1_cabin', ch: 1, w: 480, minX: 24, maxX: 456, entry: { left: 50, right: 430, door: 60 },
   music: 'main',   // AUDIO: M-room-ch1_cabin
   exits: { left: { to: 'ch1_hall', entry: 'c646', gate: () => (G.flags.bed ? null : D1.gateCabinLeave) } },
-  paint(L) {
-    ch1NightFar(L.far, L.far.canvas.width, 204, 62);
+  paint(L, voyage) {                                         // voyage: after that chapter, between ports (Sprint 59): that voyage's sea, and the bed made
+    if (voyage) shipFar(L.far, L.far.canvas.width, voyage); else ch1NightFar(L.far, L.far.canvas.width, 204, 62);
     ch1Outside(L.deep, 480);
     kitInterior(L.wall, 0, 480, PAL.cabin, { seed: 46, cover: 'paper', wear: 0.06 });
     kitWindow(L.wall, 150, 44, 84, 62, PAL.cabin);
     kitNightstand(L.wall, 332, FLOOR_Y);
     kitNightstand(L.wall, 280, FLOOR_Y);
-    kitBed(L.wall, 350, FLOOR_Y, 110, true);
-    rect(L.wall, 354, FLOOR_Y - 23, 30, 10, C.m3); rect(L.wall, 354, FLOOR_Y - 23, 30, 1, C.m4); rect(L.wall, 359, FLOOR_Y - 27, 14, 4, C.m3); rect(L.wall, 360, FLOOR_Y - 28, 12, 1, C.m4);   // the blanket is pulled right up over the pillow, and whoever is on it
+    kitBed(L.wall, 350, FLOOR_Y, 110, !voyage);
+    if (!voyage) rect(L.wall, 354, FLOOR_Y - 23, 30, 10, C.m3); rect(L.wall, 354, FLOOR_Y - 23, 30, 1, C.m4); rect(L.wall, 359, FLOOR_Y - 27, 14, 4, C.m3); rect(L.wall, 360, FLOOR_Y - 28, 12, 1, C.m4);   // the blanket is pulled right up over the pillow, and whoever is on it
     kitWardrobe(L.wall, 30, FLOOR_Y);
     kitShelf(L.wall, SHELF_646.x - 4, SHELF_646.y, 72);     // the shelf the jars will stand on
     kitShelf(L.wall, SHELF_646.x - 4, SHELF_646.y - 26, 72);
@@ -10911,7 +10968,7 @@ scene('ch1_offer', function* () {                          // the notebook, and 
   yield S.view({ z: 1, x: 315, y: 80, bars: 16 }, 2.2);    // back, and up to the lights over the water
   yield S.say(['And so the mission begins.']);
   yield S.fade(1, 0.8);
-  endChapter();
+  toShip();
 });
 
 chapter({ n: 1, num: 'I', place: 'BERGEN', sub: D1.cardSub, room: 'ch1_hall', entry: 'start', dish: D1.dish, recipe: 'recipe-lefse-gravlaks', memory: D1.memory });
@@ -11695,7 +11752,7 @@ scene('ch2_altar', function* () {                          // seen from the door
   yield S.say(['Pätu walks to the door. She does not look back.']);
   yield S.fade(1, 0.8);
   G.flags.patu = true;                                     // from here she walks with Pip
-  endChapter();
+  toShip();
 });
 
 chapter({ n: 2, num: 'II', place: 'KÄSMU', sub: 'the captain’s village', room: 'ch2_lower', entry: 'start', handoff: D2.handoff, dish: D2.dish, recipe: 'recipe-kotletid', memory: D2.memory });
@@ -12123,10 +12180,10 @@ scene('ch3_matches', function* () {
   yield S.say(['Pätu taps the box once with her paw. Pip pockets the matches. Somehow these and Henrik’s candle feel like a pair.']);
   G.flags.matches = true; G.flags.patuAway = false;
 });
-scene('ch3_end', function* () {                            // back toward the ship, and the chapter closes
+scene('ch3_end', function* () {                            // back to the ship
   yield S.fade(1, 0.8);
   yield S.wait(0.5);
-  endChapter();
+  toShip();
 });
 
 /* ---- SAM AND KATE’S KITCHEN ---- */
@@ -12972,7 +13029,7 @@ scene('ch4_omer', function* () {                           // the doorbell; a ja
   G.flags.jar4 = true;
   yield S.say(['Pip takes the jar. He hadn’t mentioned Henrik. Muhittin guessed.', 'Pätu walks to the door, looks back at Pip, meows. Time to go.', 'MUHITTIN| "Come back if you’re ever in Istanbul again, ghost-boy. Bring the cat."']);
   G.flags.patuAway4 = false;
-  goRoom('ch4_galley', 'left');
+  toShip();
 });
 
 /* ---- HENRIK'S KITCHEN AGAIN: the photograph, Henrietta, and the chant ---- */
@@ -12985,15 +13042,15 @@ const G4_TALK = [
 room({
   id: 'ch4_galley', ch: 4, w: 720, minX: 30, maxX: 690, entry: { left: 56, right: 664 },
   music: 'chefs',   // AUDIO: M-room-ch4_galley
-  exits: {},
-  blocked: { left: () => D4.gateGalley, right: () => D4.gateGalley },
+  exits: { left: { to: 's4_hall', entry: 'left' } },
+  blocked: { right: () => D4.gateGalley },
   paint(L) { ROOMS.ch1_kitchen.paint(L); },                // the same kitchen, the same painter
   light: ROOMS.ch1_kitchen.light,
   live(camX, t) { drawSmallPlate(Math.round(KIT.plate - camX), 144, false, t); if (G.flags.chantJar) drawJar(ctx, Math.round(300 - camX), 146, { dark: false }, 0, t); },
   glow(camX, t) { ROOMS.ch1_kitchen.glow(camX, t); },
   actors: [{ id: 'henrik', name: 'HENRIK', draw: drawHenrik, x: 330, face: -1 }],
   props: [
-    { id: 'g4-henrik', x: 330, y: 112, when: () => !!G.done.ch4_photo, again: () => true, scene: 'ch4_henrik' },
+    { id: 'g4-henrik', x: 330, y: 112, when: () => !!G.done.ch4_photo, again: () => G.flags.off !== 4, scene: () => (G.flags.off === 4 ? null : 'ch4_henrik'), text: D0.henrikDone },
     { id: 'g4-stove', x: 105, y: 124, text: D4.g4Stove },
     { id: 'g4-chalk', x: 585, y: 48, text: D4.g4Chalk },
     { id: 'g4-dill', x: 200, y: 118, text: D4.g4Dill },
@@ -13018,8 +13075,7 @@ scene('ch4_henrik', function* () {                         // Henrietta, a run a
   yield S.until(() => !SEAL.on);
   UI.textRun = 0;                                          // the chant is something the player did
   yield S.say(D4.chantAfter);
-  yield S.fade(1, 0.8);
-  endChapter();
+  yield* handOff(true);
 });
 
 chapter({ n: 4, num: 'IV', place: 'ISTANBUL', sub: 'the longest night of winter', room: 'ch4_alley', entry: 'start', handoff: D4.handoff, dish: D4.dish, recipe: 'recipe-muhammara', memory: D4.memory });
@@ -13877,7 +13933,7 @@ scene('ch5_meal', function* () {
 scene('ch5_farewell', function* () {
   yield S.say(['Johannes is across the fire, eyes half-closed, spoon paused. He is also remembering.', 'JOHANNES| "Eat well, friend."', 'JOHANNES| "You have a crew? Good. Always feed the crew." He ladles extra into a covered pot. "Take this with you. For your crew, ghost."', 'Pätu leads the way back toward the dock.']);
   G.flags.bagOn = false;
-  goRoom('ch5_galley', 'left');
+  toShip();
 });
 
 /* ---- HENRIK'S KITCHEN: the pot, the cook, the girl from the wreck ---- */
@@ -13890,15 +13946,15 @@ const G5_TALK = [
 room({
   id: 'ch5_galley', ch: 5, w: 720, minX: 30, maxX: 690, entry: { left: 56, right: 664 },
   music: 'chefs',   // AUDIO: M-room-ch5_galley
-  exits: {},
-  blocked: { left: () => D4.gateGalley, right: () => D4.gateGalley },
+  exits: { left: { to: 's5_hall', entry: 'left' } },
+  blocked: { right: () => D4.gateGalley },
   paint(L) { ROOMS.ch1_kitchen.paint(L); },
   light: ROOMS.ch1_kitchen.light,
   live(camX, t) { drawSmallPlate(Math.round(KIT.plate - camX), 144, false, t); const sx = Math.round(300 - camX); rect(ctx, sx - 8, 134, 16, 10, C.neutralDeep); rect(ctx, sx - 9, 132, 18, 3, C.neutralBase); rect(ctx, sx - 2, 129, 4, 3, C.neutralBase); drawJar(ctx, Math.round(326 - camX), 146, JARS.mamlambo, 1, t); },   // the covered pot, and the jar
   glow(camX, t) { ROOMS.ch1_kitchen.glow(camX, t); },
   actors: [{ id: 'henrik', name: 'HENRIK', draw: drawHenrik, x: 350, face: -1 }],
   props: [
-    { id: 'g5-henrik', x: 350, y: 112, when: () => !!G.done.ch5_henrik, again: () => true, scene: 'ch5_henrik_talk' },
+    { id: 'g5-henrik', x: 350, y: 112, when: () => !!G.done.ch5_henrik, again: () => G.flags.off !== 5, scene: () => (G.flags.off === 5 ? null : 'ch5_henrik_talk'), text: D0.henrikDone },
     { id: 'g5-jar', x: 322, y: 126, text: D5.g5Jar },
     { id: 'g5-stove', x: 105, y: 124, text: D5.g5Stove },
     { id: 'g5-chalk', x: 585, y: 48, text: D5.g5Chalk },
@@ -13918,8 +13974,7 @@ scene('ch5_henrik_talk', function* () {
   if (n < G5_TALK.length - 1) { G.flags.talk5 = n + 1; return; }
   yield S.press('ArrowDown', D5.hintStayKitchen);
   yield S.say(['Pip stands in the kitchen, the pot of potjie cooling on the counter, Henrik’s hands working on into the night.']);
-  yield S.fade(1, 0.8);
-  endChapter();
+  yield* handOff(true);
 });
 
 chapter({ n: 5, num: 'V', place: 'SALDANHA BAY', sub: 'the river remembers', room: 'ch5_lower', entry: 'start', handoff: D5.handoff, dish: D5.dish, recipe: 'recipe-potjie', memory: D5.memory });
@@ -14254,7 +14309,7 @@ room({
   treats: [{ id: 'kuelapis', x: 920, y: FLOOR_Y - 35, name: 'Kue lapis', note: D6.treatLapis, kind: 'bar', a: C.banana, b: C.geraniumHi }],
   triggers: [
     { scene: 'ch6_flash', x0: 0, x1: 780, when: () => !!G.done.ch6_farewell },
-    { run() { goRoom('ch6_galley', 'left'); }, x0: 0, x1: 70, when: () => !!G.done.ch6_flash },
+    { run() { toShip(); }, x0: 0, x1: 70, when: () => !!G.done.ch6_flash },
   ],
 });
 scene('ch6_flash', function* () {                          // on the walk back, what he saw through the Pocong's eyes comes again, and he quiets it
@@ -14543,15 +14598,15 @@ const G6_TALK = [
 room({
   id: 'ch6_galley', ch: 6, w: 720, minX: 30, maxX: 690, entry: { left: 56, right: 664 },
   music: 'chefs',   // AUDIO: M-room-ch6_galley
-  exits: {},
-  blocked: { left: () => D4.gateGalley, right: () => D4.gateGalley },
+  exits: { left: { to: 's6_hall', entry: 'left' } },
+  blocked: { right: () => D4.gateGalley },
   paint(L) { ROOMS.ch1_kitchen.paint(L); },
   light: ROOMS.ch1_kitchen.light,
   live(camX, t) { drawSmallPlate(Math.round(KIT.plate - camX), 144, false, t); drawJar(ctx, Math.round(326 - camX), 146, JARS.pocong, 1, t); },
   glow(camX, t) { ROOMS.ch1_kitchen.glow(camX, t); softGlow(326 - camX, 138, 14, C.pocongGlow, 0.25 + 0.1 * Math.sin(t * 1.4)); },
   actors: [{ id: 'henrik', name: 'HENRIK', draw: drawHenrik, x: 350, face: -1 }],
   props: [
-    { id: 'g6-henrik', x: 350, y: 112, when: () => !!G.done.ch6_photo, again: () => true, scene: 'ch6_henrik_talk' },
+    { id: 'g6-henrik', x: 350, y: 112, when: () => !!G.done.ch6_photo, again: () => G.flags.off !== 6, scene: () => (G.flags.off === 6 ? null : 'ch6_henrik_talk'), text: D0.henrikDone },
     { id: 'g6-jar', x: 322, y: 126, text: D6.g6Jar },
     { id: 'g6-drawer', x: 420, y: 150, when: () => !!G.done.ch6_photo, text: D6.g6Drawer },
     { id: 'g6-chalk', x: 585, y: 48, text: D6.g6Chalk },
@@ -14573,8 +14628,7 @@ scene('ch6_henrik_talk', function* () {
   if (n < G6_TALK.length - 1) { G.flags.talk6 = n + 1; return; }
   yield S.press('ArrowDown', D5.hintStayKitchen);
   yield S.say(['At the porthole: the harbor lights of Kolonodale fading. The open sea ahead.']);
-  yield S.fade(1, 0.8);
-  endChapter();
+  yield* handOff(true);
 });
 
 chapter({ n: 6, num: 'VI', place: 'KOLONODALE', sub: 'what mercy costs', room: 'ch6_lower', entry: 'start', handoff: D6.handoff, dish: D6.dish, recipe: 'recipe-lemper', memory: D6.memory });
@@ -15263,7 +15317,7 @@ scene('ch7_departure', function* () {
   yield S.say(['Pip stays. He hovers near the counter. His outline steadies, then — faintly — starts to glow warmer.', 'Pip is at the door. Pätu is already on the path, looking back.', 'JOANA| "Go on, smoke-child. You have somewhere to be."', D7.beatrizFarewell]);
   yield S.press('ArrowLeft', D7.hintTurnBack);
   yield S.say(['Pip turns to go. At the porch edge he turns back once.', 'Joana and Beatriz stand in their doorway. Beatriz’s hand is in Joana’s. Joana’s other hand is at her own heart. Very still. Very settled.', 'Pip carries the image with him. Pätu walks ahead, chest puffed out.']);
-  goRoom('ch7_galley', 'left');
+  toShip();
 });
 
 /* ---- HENRIK'S KITCHEN: Erik's birthday ---- */
@@ -15281,8 +15335,8 @@ const G7_TALK = [                                          // Pip relays between
 room({
   id: 'ch7_galley', ch: 7, w: 720, minX: 30, maxX: 690, entry: { left: 56, right: 664 },
   music: 'none',   // AUDIO: M-room-ch7_galley
-  exits: {},
-  blocked: { left: () => D4.gateGalley, right: () => D4.gateGalley },
+  exits: { left: { to: 's7_hall', entry: 'left' } },
+  blocked: { right: () => D4.gateGalley },
   paint(L) { ROOMS.ch1_kitchen.paint(L); },
   light: ROOMS.ch1_kitchen.light,
   onEnter() { actor('erik').hidden = (G.flags.talkE || 0) > 6; },
@@ -15290,7 +15344,7 @@ room({
   glow(camX, t) { ROOMS.ch1_kitchen.glow(camX, t); },
   actors: [{ id: 'henrik', name: 'HENRIK', draw: drawHenrik, x: 380, face: -1 }, { id: 'erik', name: 'ERIK', draw: drawErik, x: 410, glow: true, face: -1 }],
   props: [
-    { id: 'g7-henrik', x: 392, y: 108, when: () => !!G.done.ch7_erik, again: () => true, scene: () => ((G.flags.talkE || 0) === 4 ? 'ch7_gift' : 'ch7_erik_talk') },
+    { id: 'g7-henrik', x: 392, y: 108, when: () => !!G.done.ch7_erik, again: () => G.flags.off !== 7, scene: () => (G.flags.off === 7 ? null : (G.flags.talkE || 0) === 4 ? 'ch7_gift' : 'ch7_erik_talk'), text: D0.henrikDone },
     { id: 'g7-jar', x: 322, y: 126, text: D7.g7Jar },
     { id: 'g7-photo', x: 440, y: 150, when: () => !!G.done.ch7_erik, text: D7.g7Photo },
     { id: 'g7-chalk', x: 585, y: 48, text: D7.g7Chalk },
@@ -15412,8 +15466,7 @@ scene('ch7_erik_talk', function* () {
   if (n < G7_TALK.length - 1) { G.flags.talkE = n + 1; return; }
   yield S.press('ArrowDown', D5.hintStayKitchen);
   yield S.say(['HENRIK| "Tell me about your day."', 'Pip floats up onto the counter near him — not sitting, just close — and starts to tell him about the Boitatá, and about Joana and Beatriz, and about the moqueca.', 'Henrik listens. Pätu jumps up to the counter beside Pip. The candle Beatriz lit is, somewhere in Pip’s memory, still burning.']);
-  yield S.fade(1, 0.8);
-  endChapter();
+  yield* handOff(true);
 });
 
 chapter({ n: 7, num: 'VII', place: 'ALTER DO CHÃO', sub: 'the fire that guards the forest', room: 'ch7_lower', entry: 'start', handoff: D7.handoff, dish: D7.dish, recipe: 'recipe-moqueca', memory: D7.memory });
@@ -16206,6 +16259,150 @@ CREDITS.blocks = [
   ['', ['For everyone who was fed,', 'and everyone who feeds.']],
 ];
 chapter({ n: 8, num: 'VIII', place: 'GREENPOINT', sub: 'home', room: 'ch8_street', entry: 'start', handoff: D8.handoff, dish: D8.dish, recipe: 'recipe-pierogi', memory: D8.memory });
+/* ---------------------------------------------------------------------
+   THE SHIP BETWEEN PORTS (Sprint 59)
+   After each of Chapters 1 to 7 Pip is back aboard before the next chapter's card. Every one of the seven visits
+   works the same way:
+     Cabin 646 (s<n>_cabin)   he arrives here. The notebook's count, the jars on the shelf, one keepsake from the port
+     the passage (s<n>_hall)  outside his door. The kitchen is at one end, the stairs down at the other
+     Henrik's kitchen         s<n>_galley after Chapters 1 to 3; the existing ch<n>_galley after Chapters 4 to 7.
+                              One scene of Henrik's own, then his hand-off for the next port (handOff())
+     the stairs               ↑ there, once the hand-off is said, ends the chapter: the next chapter's card follows
+   All of it is still chapter n: a save in a visit resumes there, and Restart Chapter goes back to the port.
+   Nothing here paints a room of its own: the cabin, the passage and the kitchen are Chapter 1's painters, with the
+   sea and the light of that voyage outside the glass (VOYAGE, shipFar). No fight happens aboard.
+   --------------------------------------------------------------------- */
+/* The sea and the light on the way to each next port, by the chapter just finished: that port's own colours, on open water. */
+const VOYAGE = [null,
+  { sky: [C.bgDeep, C.dcSea0, C.dcSea1, C.bgBase, C.m3], stars: 50, band: C.dcMoon, bandA: 0.22, sea: C.dcSea1, glint: C.dcSeaGlint, dark: 0.30 },                 // to Käsmu: the Baltic before dawn
+  { sky: [C.sl0, C.sl1, C.sl1, C.sl2, C.sl2], stars: 0, band: C.foam, bandA: 0.08, sea: C.sl1, glint: C.sl4, lamps: 5, dark: 0.40 },                                  // to Southampton: rain, and another ship's lamps
+  { sky: [C.iz0, C.iz0, C.iz1, C.iz1, C.iz2], stars: 60, sea: C.iz0, glint: C.iz3, snow: true, dark: 0.44 },                                                        // to Istanbul: snow on a winter sea
+  { sky: [C.tw0, C.tw1, C.tw2, C.tw3, C.tw4], stars: 40, band: C.jacaHi, bandA: 0.16, shore: C.tw0, sea: C.tw1, glint: C.tw4, dark: 0.34 },                           // to Saldanha Bay: twilight, a low headland
+  { sky: [C.kg0, C.kg1, C.kg1, C.kg2, C.kg3], stars: 14, band: C.cloth, bandA: 0.12, sea: C.kg1, glint: C.kg4, lamps: 7, dark: 0.32 },                                 // to Kolonodale: haze, fishing lamps
+  { sky: [C.am0, C.am0, C.am1, C.am1, C.am2], stars: 10, shore: C.am1, sea: C.am0, glint: C.am3, dark: 0.46 },                                                       // to Alter do Chão: no moon, a far bank of trees
+  { sky: [C.gp1, C.gp1, C.gp2, C.gp2, C.gp3], stars: 0, shore: C.gp1, sea: C.gp2, glint: C.gp4, lamps: 12, dark: 0.34 },                                              // to Greenpoint: overcast, lit towers ahead
+];
+function shipFar(g, w, n) {                                // what a window or a porthole shows on that voyage. The horizon is at y 74, so a porthole holds both sky and sea
+  const v = VOYAGE[n], r = mulberry(590 + n);
+  outSky(g, w, v.sky, v.stars);
+  if (v.band) rect(g, 0, 66, w, 8, ca(v.band, v.bandA));
+  if (v.shore) { let h = 4; for (let x = 0; x < w; x += 6) { h = clamp(h + Math.round((r() - 0.5) * 3), 2, n === 7 ? 13 : 8); rect(g, x, 74 - h, 6, h, v.shore); } }
+  outSea(g, w, 74, v.sea, v.glint);
+  for (let i = 0; i < (v.lamps || 0); i++) px(g, 20 + Math.floor(r() * (w - 40)), 70 + (i % 3), C.dcWarm);
+  if (v.snow) for (let i = 0; i < w / 3; i++) px(g, Math.floor(r() * w), Math.floor(r() * 110), ca(C.snow, 0.5 + 0.4 * r()));
+}
+function toShip() { goRoom('s' + G.chapter + '_cabin', 'door'); }   // a port's last scene ends here: back aboard, in Cabin 646
+function* handOff(later) {                                 // in Henrik's kitchen: the next port, its cook, and what Pip still lacks. Then the stairs will take him. later: a night passes first
+  const n = G.chapter;
+  if (later) { yield S.fade(1, 0.6); yield S.wait(0.6); yield S.fade(0, 0.6); }
+  yield S.press('ArrowUp', D0.hintNext);
+  yield S.say((n === 6 ? [D0.patu6] : []).concat(CHAPTERS[n + 1].handoff, n === 1 ? [D0.wayDown] : []), 'handoff-' + (n + 1));
+  G.flags.off = n;                                         // the hand-off for the next port has been heard
+}
+/* What Pip has brought back so far, drawn in the cabin: one more thing after each port. (sx: the room's x 0 on screen.) */
+function drawKeepsakes(sx, n, t) {
+  const desk = FLOOR_Y - 28, stand = FLOOR_Y - 23;
+  rect(ctx, sx + 218, desk - 3, 10, 3, C.sack); rect(ctx, sx + 218, desk - 3, 10, 1, C.sackHi); rect(ctx, sx + 222, desk - 3, 1, 3, C.twine); rect(ctx, sx + 219, desk - 2, 3, 1, C.paper);   // the notebook
+  rect(ctx, sx + 232, desk - 6, 2, 6, C.dcWax); px(ctx, sx + 232, desk - 7, C.frameOuter);                                                                                          // Henrik's candle
+  if (n >= 2) { rect(ctx, sx + 258, FLOOR_Y - 2, 10, 2, C.paper); rect(ctx, sx + 260, FLOOR_Y - 2, 6, 1, C.printSky); }                                                               // a saucer of water
+  if (n >= 3) { rect(ctx, sx + 236, desk - 3, 6, 3, C.ringRed); rect(ctx, sx + 236, desk - 3, 6, 1, C.paper); }                                                                       // the matches
+  if (n >= 4) { rect(ctx, sx + 204, desk - 5, 7, 5, C.shelfWood); rect(ctx, sx + 205, desk - 7, 5, 2, C.twine); kitDisc(ctx, sx + 213, desk - 2, 2, C.walnut); }                        // the pouch of walnuts
+  if (n >= 5) { rect(ctx, sx + 336, stand - 2, 6, 2, C.shelfDark); rect(ctx, sx + 342, stand - 2, 5, 1, C.tinHi); }                                                                   // the switchblade, on the nightstand
+  if (n >= 6) { rect(ctx, sx + 225, desk - 5, 2, 3, C.banana); px(ctx, sx + 225, desk - 6, C.bananaHi); }                                                                             // a strip of banana leaf in the notebook
+  if (n >= 7) { rect(ctx, sx + 326, stand - 1, 4, 1, C.sack); px(ctx, sx + 330, stand - 1, C.uiInk); }                                                                                // the stub of a match
+}
+const KEEP_AT = [null, [233, 142], [263, 172], [239, 146], [208, 144], [340, 150], [226, 142], [328, 152]];   // where each visit's new keepsake is, to be looked at
+function shipVisit(n) {
+  const cabin = 's' + n + '_cabin', hall = 's' + n + '_hall', own = n <= 3, galley = own ? 's' + n + '_galley' : 'ch' + n + '_galley';
+  const v = VOYAGE[n], next = CHAPTERS[n + 1], gang = next.room.indexOf('_lower') < 0;   // a chapter that opens ashore is reached by the gangway
+  const heard = () => G.flags.off === n, leave = 's' + n + '_leave';
+  room({
+    id: cabin, ch: n, w: 480, minX: 24, maxX: 456, entry: { left: 50, right: 430, door: 60 },
+    music: 'main',   // AUDIO: M-room-ship-cabin
+    exits: { left: { to: hall, entry: 'c646' } },
+    paint(L) { ROOMS.ch1_cabin.paint(L, n); },
+    light: { dark: v.dark, aura: 72, lights: ROOMS.ch1_cabin.light.lights },
+    live(camX, t) {
+      G.jars.forEach((id, i) => { const j = JARS[id]; if (j) drawJar(ctx, SHELF_646.x + 6 + (i % 4) * 16 - camX, SHELF_646.y - (i > 3 ? 26 : 0), j, G.flags['free-' + id] ? 0 : 1, t); });
+      drawKeepsakes(-camX, n, t);
+    },
+    props: [
+      { id: 's' + n + '-keep', x: KEEP_AT[n][0], y: KEEP_AT[n][1], text: D0.keep[n] },
+      { id: 's' + n + '-notebook', x: 222, y: 138, text: () => [D0.notebook.replace('{n}', G.meals.length)] },
+      { id: 's' + n + '-shelf', x: 128, y: 86, text: () => (G.jars.length ? D1.shelfJars : D1.shelfEmpty) },
+      { id: 's' + n + '-window', x: 192, y: 40, text: D0.sea[n] },
+      { id: 'ship-bed', x: 400, y: 150, text: D0.bed },
+    ],
+    possess: [toy('door', 'ship-wardrobe', 61, FLOOR_Y - 47, { w: 15, h: 76, reach: 26 }), toy('drawer', 'ship-drawer', 332, FLOOR_Y - 15, { reach: 18 })],
+    triggers: [{ scene: 's' + n + '_aboard', x0: 0, x1: 480 }],
+  });
+  room({
+    id: hall, ch: n, w: 1440, minX: 900, maxX: 1412, entry: { left: 920, right: 1396, c646: 1164 },
+    music: 'main',   // AUDIO: M-room-ship-hall
+    exits: { left: { to: galley, entry: 'left' } },          // the kitchen is along the passage; he comes into it by its own door, at its left
+    blocked: { right: () => { if (!heard()) return D0.gateLeave; playScene(leave); return null; } },   // walking on into the stairs is the same as ↑ at them
+    paint(L) {
+      ROOMS.ch1_hall.paint(L);
+      shipFar(L.far, L.far.canvas.width, n);
+      rect(L.wall, 1308, 52, 18, 13, C.kRail); rect(L.wall, 1309, 53, 16, 11, C.brassBell); rect(L.wall, 1310, 54, 14, 9, C.paper);                 // the card by the stairs: the next port
+      rect(L.wall, 1312, 56, 10, 1, C.paperInk); rect(L.wall, 1312, 59, 7, 1, C.paperInk);
+    },
+    light: { dark: Math.min(0.5, v.dark + 0.08), aura: 72, lights: ROOMS.ch1_hall.light.lights },
+    glow(camX, t) { ROOMS.ch1_hall.glow(camX, t); },
+    props: [
+      { id: 's' + n + '-646door', x: 1180, y: 100, go: { to: cabin, entry: 'door' } },
+      { id: 's' + n + '-porthole', x: 1100, y: 62, text: D0.sea[n] },
+      { id: 's' + n + '-notice', x: 1317, y: 46, text: () => [D0.notice.replace('{port}', next.place)] },
+      { id: 's' + n + '-stairs', x: 1378, y: 112, again: heard, scene: () => (heard() ? leave : null), text: [D0.gateLeave], hint: () => (heard() ? (gang ? D0.hintGang : D0.hintDown) : DRAFT_TEXT.hintLook) },
+      { id: 'ship-flowers', x: 1238, y: 132, text: D0.flowers },
+      { id: 'ship-picture', x: 987, y: 44, text: D0.picture },
+      { id: 'ship-bear', x: 1030, y: 138, text: D0.bear },
+    ],
+    possess: [toy('bear', 'ship-bear-toy', 1052, FLOOR_Y - 12, { reach: 18 }), toy('clock', 'ship-clock', 944, 116, { reach: 34 })],
+  });
+  if (own) {
+    room({
+      id: galley, ch: n, w: 720, minX: 30, maxX: 690, entry: { left: 56, right: 664 },
+      music: 'chefs',   // AUDIO: M-room-ship-galley
+      exits: { left: { to: hall, entry: 'left' } },
+      blocked: { right: () => D4.gateGalley },
+      paint(L) { ROOMS.ch1_kitchen.paint(L); },
+      light: ROOMS.ch1_kitchen.light,
+      live(camX, t) {
+        drawSmallPlate(Math.round(KIT.plate - camX), 144, false, t);
+        const sx = Math.round(KIT.stool + 36 - camX);
+        rect(ctx, sx - 6, FLOOR_Y - 18, 12, 2, C.shelfHi); rect(ctx, sx - 5, FLOOR_Y - 16, 2, 16, C.shelfWood); rect(ctx, sx + 3, FLOOR_Y - 16, 2, 16, C.shelfWood); rect(ctx, sx - 4, FLOOR_Y - 8, 8, 1, C.shelfWood);   // the second stool
+        if (n >= 2) { const cx = Math.round(566 - camX); rect(ctx, cx - 5, FLOOR_Y - 2, 10, 2, C.paper); rect(ctx, cx - 3, FLOOR_Y - 2, 6, 1, C.bCream); }                                                     // a saucer of cream
+        if (n >= 3) { const lx = Math.round(470 - camX); kitCrate(ctx, lx - 12, 146, 24, 14); for (let i = 0; i < 4; i++) kitDisc(ctx, lx - 7 + i * 5, 131, 2, i % 2 ? C.bananaHi : C.banana); }                 // a crate of limes
+      },
+      glow(camX, t) { ROOMS.ch1_kitchen.glow(camX, t); },
+      actors: [{ id: 'henrik', name: 'HENRIK', draw: drawHenrik, x: 330, face: -1 }],
+      props: [
+        { id: 's' + n + '-henrik', x: 330, y: 112, when: heard, text: D0.henrikDone },
+        { id: 's' + n + '-chalk', x: 585, y: 48, text: D0.chalk[n] },
+        { id: 's' + n + '-pot', x: [0, KIT.stool + 36, 566, 470][n], y: [0, 150, 168, 126][n], text: D0.pot[n] },
+        { id: 'ship-stove', x: 105, y: 124, text: D0.stove },
+        { id: 'ship-rail', x: 69, y: 92, text: D0.rail },
+      ],
+      possess: [toy('kettle', 'ship-kettle', 166, 141, { reach: 20 }), toy('pot', 'ship-pot', 276, 56, { reach: 26 })],
+      triggers: [{ scene: 's' + n + '_henrik', x0: 0, x1: 720 }],
+    });
+    scene('s' + n + '_henrik', function* () {                // Henrik's own step, then the hand-off
+      yield S.wait(0.6);
+      yield S.say(D0.henrik[n]);
+      yield* handOff(false);
+    });
+  }
+  scene('s' + n + '_aboard', function* () {                  // back in the cabin: where the ship is, and what the cat makes of it
+    yield S.wait(0.6);
+    yield S.say(D0.aboard[n]);
+  });
+  scene(leave, function* () {                                // down the stairs: the chapter closes, and the next one's card comes up
+    yield S.fade(1, 0.8);
+    endChapter();
+  });
+}
+for (let n = 1; n <= 7; n++) shipVisit(n);
 /* @@CHAPTERS@@ — each chapter is added above this line */
 
 /* =====================================================================

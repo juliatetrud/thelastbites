@@ -45,7 +45,7 @@ Pip never punches, shoots or hurts anything directly. All damage comes from obje
 - Pip's parents are seeded twice before Chapter 8: a photograph in the grandparents' cabin, and one mention mid-game.
 - "How can you see me?" is answered by Henrik in Chapter 7, after Erik. Each cook gets half a line the first time they notice Pip.
 - Henrik says plainly in Chapter 7 that Henrietta and Erik drowned. The dates are settled once (see `RULINGS.md`).
-- Henrik gives a hand-off line at the start of every chapter: the port, the cook, and what Pip is still missing.
+- Henrik gives a hand-off line before every chapter: the port, the cook, and what Pip is still missing. *(Sprint 59: in his kitchen, during the ship visit that now follows every port.)*
 - Names: **Babcia and Dziadek only.** Their first names are retired (Julia, 28 and 29 Nov 2026) and do not appear in the game or in these docs.
 - The Chapter 2 port is **Käsmu**. The chapter is Estonia.
 

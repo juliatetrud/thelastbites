@@ -75,7 +75,7 @@ Creature visuals and colours: `08-character-reference-sheets.md` and `character-
 - Fix the small slips: Pip is 11 everywhere; Sam everywhere *[as pasted this said "Sam everywhere"; corrected by Julia's ruling of 29 Nov 2026, see the end of this file]*; the port is Käsmu (the chapter is Estonia); "six chairs" matches the people listed; the Ch8 riddle answers describe the real earlier chapters.
 - Names: Babcia and Dziadek are canonical. Marta and Jan are retired and must not appear.
 - Ch1 dialogue follows `ch01-playscript.docx` verbatim, except the new fight, the goal line and the cause-of-death line, which are DRAFT additions listed in RULINGS. Don't reword Julia's lines.
-- Pacing: Henrik hand-off line at each chapter's start (port, cook, what Pip is still missing), and the notebook count on every chapter card ("3 of 8").
+- Pacing: Henrik hand-off line at each chapter's start (port, cook, what Pip is still missing), and the notebook count on every chapter card ("3 of 8"). **(Sprint 59, Julia: the hand-off is said in Henrik's kitchen, in a ship visit after every port. See `design-docs/sprint-59-family-and-ship.md`, Part B.)**
 - Ch7 currently gives away the finale's answer; trim it to a hint.
 
 ### Gameplay rules carried over from the plan

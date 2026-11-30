@@ -24,6 +24,22 @@ Nobody has seen or heard this game yet. A robot has walked it from title to cred
 - **The horn alone:** open https://juliatetrud.github.io/thelastbites/game/index.html?horn, press a key at "Press any key to begin", then press **H** (or click the picture). The title is silent in that mode so nothing covers it. Press H again when it has finished to hear it again.
 - **On the phone** the line of words under the picture is hidden. You get an arrow on the picture when the game wants a key, but not the words. Note every place that left you unsure what to press.
 
+## Between ports: back on the ship (new in Sprint 59)
+
+After every port, Pip is aboard again before the next chapter's card. It works the same way all seven times:
+
+1. **Cabin 646.** He arrives here. Look at the notebook on the desk (it counts the meals), the shelf (the jars stand on it from Chapter 5), the window, and the one new thing he has brought back.
+2. **The passage outside.** Henrik's kitchen is at the left end. The stairs down are at the right end, past the cabin door.
+3. **Henrik's kitchen.** One short scene, then ↑ when the game asks, and he tells Pip about the next port. Pätu is there from the second visit on.
+4. **The stairs.** ↑ at them, or just walk on into them. Before Henrik has spoken, Pip says why not. Then the chapter card comes up; it says nothing and moves on after four seconds.
+
+- [ ] Is each visit worth the walk, or does it drag by the fourth?
+- [ ] Do Henrik's three new scenes (after Bergen, Käsmu and Southampton) sound like him?
+- [ ] Does the sea outside look different each time? Too dark anywhere?
+- [ ] Quit to the title in the middle of a visit and choose Continue: you should be back in the same room.
+
+To see one quickly: open the test mode below, press `` ` ``, and pick `s1_cabin`, `s2_cabin` and so on.
+
 ## Test mode: skip to any part of the game (Sprint 58)
 
 **Open:** https://juliatetrud.github.io/thelastbites/game/index.html?dev and press a key at "Press any key to begin". A small label in the top left corner says DEV.
@@ -58,7 +74,7 @@ Players never see any of this. It is only there when the address ends in `?dev`.
 **I · Bergen, aboard the ship.** Hallway → the cabins → the dark corridor → Henrik's kitchen → the deck.
 **Fight:** the mother spider, on the stair landing below the dark corridor (mend the lights at the fallen lamp first, then "Go down."). Float up, slip into a hanging lamp, swing it when two of her silk lines are near. Three knots a round.
 **Lose on purpose:** stay on the floor when she rears up and taps twice.
-**Also:** the card moves on by itself after four seconds · the ship's horn sounds twice as she leaves, over engines and water, with smoke from both funnels on the first blast; the second blast ends after the picture has gone · four treats · the notebook says 1 of 8 at the end · the hand radio goes into Pip's pocket when he takes it (the notebook has a line for it) and is used from the pocket at the cart in the dark corridor · there is no F key any more.
+**Also:** the card moves on by itself after four seconds, as every chapter's card does now · the ship's horn sounds twice as she leaves, over engines and water, with smoke from both funnels on the first blast; the second blast ends after the picture has gone · four treats · the notebook says 1 of 8 at the end · the hand radio goes into Pip's pocket when he takes it (the notebook has a line for it) and is used from the pocket at the cart in the dark corridor · there is no F key any more.
 Notes: ______________________________________________________________
 ______________________________________________________________________
 

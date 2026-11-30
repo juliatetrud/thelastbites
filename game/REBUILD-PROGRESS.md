@@ -25,10 +25,30 @@ addendum at its end), not from memory. Update this file after every stage.
 | — | Sprint 57: title music back; fights made fair (#152) | **Done** 2026-11-29 |
 | — | Sprint 58: a test mode behind `?dev` (#153) | **Done** 2026-11-29 |
 | — | Chapter 3 family renamed (#155) | **Done** 2026-11-29 |
+| — | Sprint 59: the ship between ports (#156) | **Done** 2026-11-29 |
 
 **The build is finished and waiting for Julia's playthrough in a browser.** Nothing here has been seen on a real screen or a phone.
 
 **Next:** Julia plays it with `design-docs/PLAYTEST.md`, then rules on the questions at the top of `design-docs/RULINGS.md` (37 open, 6 ruled). Issue #148 stays open until then.
+
+## Sprint 59: the ship between ports (29 Nov 2026, issue #156)
+
+The request is `design-docs/sprint-59-family-and-ship.md`, Part B. What happened before it is on the issue: Chapters 4 to 7 ended in a kitchen the player could not leave, Chapters 2 and 3 did not return to the ship at all, and the hand-off was a voice over the next card.
+
+| Thing | Where |
+|---|---|
+| The seven visits | `shipVisit(n)` in the section "THE SHIP BETWEEN PORTS", after Chapter 8. It makes `s<n>_cabin` and `s<n>_hall` for every n, and `s<n>_galley` for n = 1 to 3. Chapters 4 to 7 keep `ch<n>_galley`, which now has a way out to the passage |
+| Getting aboard | `toShip()`. Each port's last scene calls it where it used to call `endChapter()` or go straight to the galley |
+| The hand-off | `handOff(later)`, a generator a kitchen scene ends with: a night passes (for 4 to 7), ↑, the next chapter's `handoff` lines, then `G.flags.off = n` |
+| Leaving | the prop `s<n>-stairs` in the passage, or walking on into the stairs (`blocked.right`). Both play `s<n>_leave`, which calls `endChapter()`. A prop may carry its own hint now (`hint()`), which `hintTick()` shows |
+| The sea and the light | `VOYAGE[n]` and `shipFar()`: the next port's colours on open water, horizon at y 74 so a porthole holds sky and sea. The rooms' darkness comes from the same table |
+| The painters | Chapter 1's own. `ch1_cabin`'s `paint(L, voyage)` makes the bed and takes the voyage's sea when it is given one. Nothing new is painted except a card by the stairs |
+| Cabin 646 | jars from `G.jars`, and `drawKeepsakes()`: one more thing after each port |
+| The cards | `cardTick()` no longer speaks |
+
+**How it is checked.** The walk crosses all seven visits in both modes. In each it quits to the title in the passage and must come back there. Every hand-off must be said in that visit's kitchen and none on a card. Each visit must have three things to look at that are new for it (they have 8 to 11), all looked at, and no fight. In the second visit the bot leaves by walking into the stairs. The test mode's beats were recorded again: 256.
+
+**Not checked.** Whether a visit is worth the walk seven times, and whether Henrik's three new scenes sound like him.
 
 ## Chapter 3 family renamed (29 Nov 2026, issue #155)
 
@@ -454,7 +474,7 @@ A part file may hold `@@GALLERY drawHenrik drawLeida@@` (gallery drawings, with 
 - `afterOwed()`: the after-scene of a fight won in this room that has not played yet. While it is owed, `edgeTick` and
   `lookables` hold still, and `afterFightTick` plays it once the player is free.
 - `saveGame()` writes `TRANS.to` as the room while a fade-out is under way, and does nothing in the credits.
-- A chapter card without a `handoff` closes itself after 4 s.
+- Every chapter card closes itself after 4 s and says nothing (Sprint 59). `handoff` on a chapter is what Henrik says about it in his kitchen, in the visit before.
 
 ## Open DRAFT items
 All in `design-docs/RULINGS.md`: the 32 open questions are at its top, the detail rows below them.

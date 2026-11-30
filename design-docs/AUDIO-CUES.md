@@ -43,8 +43,8 @@ Silence (`none`) is not a slot. It is still asked for in a few places on purpose
 | Slot | Asked for by |
 |---|---|
 | `title` | `M-title` |
-| `main` | `M-credits`, `M-room-ch1_hall`, `M-ch1_wake`, `M-room-ch1_gp`, `M-room-ch1_cabin`, `M-room-ch1_kitchen`, `M-room-ch1_deck`, `M-room-ch2_lower`, `M-room-ch3_lower`, `M-room-ch6_lower`, `M-room-ch7_lower` |
-| `chefs` | `M-room-ch1_kitchen`, `M-ch1_meal`, `M-room-ch2_cottage`, `M-ch2_meal`, `M-room-ch3_kitchen`, `M-ch3_cook`, `M-room-ch4_kitchen`, `M-ch4_cook`, `M-room-ch4_galley`, `M-room-ch5_courtyard`, `M-ch5_cook`, `M-room-ch5_galley`, `M-room-ch6_warung`, `M-ch6_cook`, `M-room-ch6_galley`, `M-room-ch7_house`, `M-ch7_cook`, `M-room-ch8_kitchen`, `M-ch8_cook` |
+| `main` | `M-credits`, `M-room-ch1_hall`, `M-ch1_wake`, `M-room-ch1_gp`, `M-room-ch1_cabin`, `M-room-ch1_kitchen`, `M-room-ch1_deck`, `M-room-ch2_lower`, `M-room-ch3_lower`, `M-room-ch6_lower`, `M-room-ch7_lower`, `M-room-ship-cabin`, `M-room-ship-hall` |
+| `chefs` | `M-room-ch1_kitchen`, `M-ch1_meal`, `M-room-ch2_cottage`, `M-ch2_meal`, `M-room-ch3_kitchen`, `M-ch3_cook`, `M-room-ch4_kitchen`, `M-ch4_cook`, `M-room-ch4_galley`, `M-room-ch5_courtyard`, `M-ch5_cook`, `M-room-ch5_galley`, `M-room-ch6_warung`, `M-ch6_cook`, `M-room-ch6_galley`, `M-room-ch7_house`, `M-ch7_cook`, `M-room-ch8_kitchen`, `M-ch8_cook`, `M-room-ship-galley` |
 | `fightA` | `M-fight-start`, `M-fight-spider`, `M-fight-shuck`, `M-fight-mamlambo`, `M-fight-boitata` |
 | `fightB` | `M-fight-start`, `M-fight-haldjas`, `M-fight-kara`, `M-fight-pocong` |
 | `memory` | every memory stage, through `M-stage`: `mem1_cottage`, `mem1_lefse`, `mem2_kitchen`, `mem2_school`, `mem3_dinner`, `mem4_orchard`, `mem5_dining`, `mem5_veld`, `mem6_yard`, `mem7_chain`, `mem7_birthday`, `mem8_table` |
@@ -107,7 +107,7 @@ A piece that plays once (`ending`, and `seal` and `resolved` when they have file
 |---|---|---|
 | "Press any key to begin" | none | Silence |
 | Title | `M-title` | `title`, faded in: `title.mp3`. It fades out when Play is chosen; the polka (`main`) comes in when Pip wakes in the hallway. (Opened with `?horn` on the address, the title stays silent so the horn can be heard alone) |
-| Chapter card and Henrik's hand-off | `M-card` | Fade to silence. Every chapter begins in silence |
+| Chapter card | `M-card` | Fade to silence. Every chapter begins in silence. (Henrik's hand-off used to be spoken here; since Sprint 59 it is said in his kitchen) |
 | "To be continued" card (not reachable now that all eight chapters exist) | `M-end` | Fade to silence |
 | Credits | `M-credits` | The `ending` piece is left to finish. Arriving any other way, `main` |
 
@@ -120,6 +120,19 @@ A piece that plays once (`ending`, and `seal` and `resolved` when they have file
 | Henrik's galley in Chapter 7 (Erik's birthday) | `M-room-ch7_galley` | The one galley that was silent before. The birthday itself is a memory place and plays `memory` |
 | Pip's kitchen in Chapter 8, after the Shadow and before the pierogi are made | `M-room-ch8_kitchen` | The Pocong's release and Henrik's arrival. Before the Shadow the room plays `dark` |
 | Babcia's kitchen, until the epilogue | `M-room-ch8_babcia` | Pip gives his memory here |
+
+### The ship between ports (Sprint 59)
+
+After each of Chapters 1 to 7 Pip is back aboard before the next chapter's card. The rooms are made by one function, `shipVisit()`, so they are listed here and not in the chapter tables.
+
+| Room | Music when Pip walks in | Cue |
+|---|---|---|
+| Cabin 646 (`s1_cabin` … `s7_cabin`) | `main`: the polka | `M-room-ship-cabin` |
+| The passage outside it (`s1_hall` … `s7_hall`) | `main`: the polka | `M-room-ship-hall` |
+| Henrik's kitchen after Chapters 1 to 3 (`s1_galley` … `s3_galley`) | `chefs` | `M-room-ship-galley` |
+| Henrik's kitchen after Chapters 4 to 7 | The rooms those chapters already had: `chefs` in `ch4_galley`, `ch5_galley`, `ch6_galley`; silence in `ch7_galley` | in each chapter's table |
+
+Henrik's hand-off for the next port is spoken in his kitchen now. The chapter card that follows is silent, as every card is.
 
 ## 4. Sounds that belong to no one chapter
 

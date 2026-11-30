@@ -12,7 +12,8 @@ Each chapter runs: **wordless walk → creature → cook → meal → Henrik**. 
 - The creature is shown once before the fight.
 - At least 3 things to inspect in every room, hung on drawn props. 3 to 6 treats a chapter, each with the wrapper flash and horn.
 - No more than 4 lines of text before the player moves or chooses. Narration advances on Space, click or tap.
-- Henrik's hand-off line starts every chapter, and every chapter card shows the notebook count ("3 of 8").
+- Henrik's hand-off line comes before every chapter, and every chapter card shows the notebook count ("3 of 8"). *(Sprint 59: he says it in his kitchen aboard the ship, at the end of the chapter before; the card itself says nothing.)*
+- **Between ports Pip is back on the ship** (Sprint 59): Cabin 646, the passage, Henrik's kitchen, and then the stairs down to the next port. No fight happens there.
 
 ### How Pip fights
 

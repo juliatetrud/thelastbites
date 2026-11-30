@@ -107,7 +107,7 @@ function devJump(i) {
   if (!readSave()) throw new Error('The test mode could not write its save for beat ' + b.id + ' (is storage blocked?)');
   showTitle();
   titleContinue();
-  if (s.x !== undefined) { pip.x = s.x; CAM.x = camFollow(); }
+  if (s.x !== undefined) { pip.x = s.x; CAM.x = camFollow(); FADE.a = 0; FADE.to = 0; }   // a scene or a fight begins with the room already in view, as it does in play
   if (s.k === 'scene') playScene(s.id);
   else if (s.k === 'fight') fightStart(s.id, false);
   if (b.sub) devFF(() => DEVS.sub >= b.sub || !RUN.it);     // on into the scene, to the beat

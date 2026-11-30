@@ -13,11 +13,13 @@
    never ends; a room edge never crossed; a scene never played; a fight never won; a chapter whose
    meal is not in the notebook; a retry slower than two seconds, or one that does not come back at
    the start of the phase it was lost in; a phase without its one hint line; a Gentle offer that
-   comes early, late or twice; a save that does not resume. */
+   comes early, late or twice; a save that does not resume; a ship visit between ports that is not
+   crossed, has fewer than three new things to look at, loses its place on a quit, or whose hand-off
+   is not said in Henrik's kitchen; a chapter card that speaks. */
 
 const DT = 1 / 30;
 const WALK_DENSE = 8;                                      // Sprint 55: the chapters whose rooms have had the denser pass. Raise it as each chapter is done
-const WALK = { frames: 0, edges: {}, rooms: {}, epoch: {}, doors: {}, looked: 0, taken: 0, wayOut: 0, held: 0, requit: {}, toyed: {}, possessed: 0, retries: 0, seals: 0, saves: 0, notes: [], gentle: false, sinceProgress: 0, sig: '', pulsed: 0, offers: 0, hints: 0, hintNode: null };
+const WALK = { frames: 0, edges: {}, rooms: {}, epoch: {}, doors: {}, looked: 0, taken: 0, wayOut: 0, held: 0, requit: {}, toyed: {}, possessed: 0, retries: 0, seals: 0, saves: 0, notes: [], gentle: false, sinceProgress: 0, sig: '', pulsed: 0, offers: 0, hints: 0, hintNode: null, ship: {}, handoffs: {} };
 
 /* ---- Sprint 58: the test mode's beats, recorded on this bot's own route (the Normal run) ----
    game/dev.js says what a beat is (devHooks). Here each one is kept the first time it happens in its chapter: for a
@@ -221,6 +223,8 @@ function settle() {
     if (UI.mode === 'title' || UI.mode === 'end' || UI.mode === 'credits') return;
     if (PAUSE.open || NOTE.open) throw new Error('A menu was left open');
     if (dialogue.active) {
+      if (UI.mode === 'card') throw new Error('A chapter card spoke (' + (dialogue.node ? dialogue.node.id : '?') + '): Henrik’s hand-off belongs in his kitchen');
+      if (dialogue.node && /^handoff-\d$/.test(dialogue.node.id)) WALK.handoffs[dialogue.node.id] = ROOM.id;   // where each hand-off was said
       if (dialogue.node && dialogue.node.id === 'fight-hint' && dialogue.node !== WALK.hintNode) {   // a fight's hint line: counted by fight and phase
         WALK.hintNode = dialogue.node;
         if (!F.on || !FOUGHT[F.def.id]) throw new Error('A fight hint came up outside a fight');
@@ -329,6 +333,25 @@ function chores() {                                        // look at everything
   }
   tryProps(room, false);
 }
+/* Sprint 59: the ship between ports. In each visit's passage, once: quit to the title and come back, and be in the same
+   place. In the second visit, once the hand-off is said: walk on into the stairs instead of pressing ↑ at them. */
+function shipChecks(room) {
+  const m = /^s(\d)_hall$/.exec(room.id);
+  if (!m || WALK.gentle || !isFree()) return;
+  const n = Number(m[1]);
+  if (!WALK.ship[n]) {
+    WALK.ship[n] = 1;
+    showTitle(); titleContinue(); settle();
+    if (UI.mode !== 'play' || ROOM.id !== room.id || G.chapter !== n) throw new Error('Quitting during ship visit ' + n + ' did not resume in its passage (' + where() + ')');
+    WALK.saves++;
+  }
+  if (n === 2 && G.flags.off === 2 && WALK.ship[2] === 1) {
+    WALK.ship[2] = 2;
+    for (const k in keysHeld) keysHeld[k] = false;
+    tick(2); pip.x = ROOM.maxX - 1; keysHeld.ArrowRight = true; tick(8); keysHeld.ArrowRight = false;
+    if (RUN.id !== 's2_leave' && UI.mode === 'play' && !G.done.s2_leave) throw new Error('Walking on into the stairs after the hand-off did not leave the ship (' + where() + ')');
+  }
+}
 function playThrough() {
   const tries = {};
   for (let guard = 0; guard < 4000; guard++) {
@@ -339,6 +362,8 @@ function playThrough() {
     if (++WALK.sinceProgress > 60) throw new Error('No progress after 60 moves (' + where() + '; done ' + Object.keys(G.done).filter(k => k.indexOf('ch' + G.chapter) === 0 || k.indexOf('fight') === 0).join(',') + '; free ' + isFree() + '; flags ' + JSON.stringify(G.flags).slice(-260) + ')');
     const room = ROOM;
     WALK.rooms[room.id] = (WALK.rooms[room.id] || 0) + 1;
+    shipChecks(room);
+    if (UI.mode !== 'play' || ROOM !== room || RUN.it) continue;
     if (afterOwed()) {                                     // a won fight's after-scene is about to play here: stand still for it
       const sc = afterOwed();
       if (!WALK.gentle && !WALK.requit[sc]) {              // once per fight: quit to the title in that beat and come back. The scene must still be owed, and play
@@ -425,7 +450,7 @@ function musicCheck() {
 function fullRun(gentle) {
   WALK.gentle = gentle;
   REC.on = !gentle;                                        // Normal has every phase of every fight
-  WALK.rooms = {}; WALK.epoch = {}; WALK.edges = {}; WALK.doors = {}; WALK.toyed = {}; WALK.slots = {}; WALK.sig = ''; WALK.sinceProgress = 0;   // each run starts knowing nothing
+  WALK.rooms = {}; WALK.epoch = {}; WALK.edges = {}; WALK.doors = {}; WALK.toyed = {}; WALK.slots = {}; WALK.ship = {}; WALK.handoffs = {}; WALK.sig = ''; WALK.sinceProgress = 0;   // each run starts knowing nothing
   STORE = {};
   SET.gentle = gentle;
   for (const k in FOUGHT) delete FOUGHT[k];
@@ -455,6 +480,18 @@ function fullRun(gentle) {
     if (!gentle && fightStat(id).lost !== (id === 'shuck' ? 2 : 3)) throw new Error('Fight ' + id + ' was lost ' + fightStat(id).lost + ' times; the walk loses each on purpose a set number of times');
   }
   if (SET.gentle !== gentle) throw new Error('Gentle mode ended the run ' + (SET.gentle ? 'on' : 'off'));
+  for (let n = 1; n <= 7; n++) {                           // Sprint 59: every ship visit was crossed, and keeps the rules
+    const kitchen = n <= 3 ? 's' + n + '_galley' : 'ch' + n + '_galley', rooms = ['s' + n + '_cabin', 's' + n + '_hall', kitchen].map(id => ROOMS[id]);
+    if (rooms.some(r => !r || r.ch !== n)) throw new Error('Ship visit ' + n + ' lacks its cabin, its passage or its kitchen');
+    for (const r of rooms) if (!WALK.rooms[r.id]) throw new Error('Ship visit ' + n + ': the walk never stood in ' + r.id);
+    if (!G.done['s' + n + '_aboard'] || !G.done['s' + n + '_leave']) throw new Error('Ship visit ' + n + ' was not walked from its arrival to the stairs');
+    if (WALK.handoffs['handoff-' + (n + 1)] !== kitchen) throw new Error('The hand-off for Chapter ' + (n + 1) + ' was said in ' + WALK.handoffs['handoff-' + (n + 1)] + ', not in Henrik’s kitchen (' + kitchen + ')');
+    const fresh = [].concat(...rooms.map(r => r.props)).filter(p => !p.go && new RegExp('^[sg]' + n + '-').test(p.id) && !/-(henrik|stairs)$/.test(p.id));
+    if (fresh.length < 3) throw new Error('Ship visit ' + n + ' has ' + fresh.length + ' things to look at that are new for it; the rule is three');
+    for (const q of fresh) if (!G.seen[q.id]) throw new Error('Ship visit ' + n + ': ' + q.id + ' was never looked at');
+    if (rooms.some(r => (r.triggers || []).some(t => t.fight))) throw new Error('Ship visit ' + n + ' has a fight in it');
+    if (!gentle && WALK.ship[n] !== (n === 2 ? 2 : 1)) throw new Error('Ship visit ' + n + ': the quit-and-return check did not run');
+  }
   if (!G.flags.radio || !G.flags.paged) throw new Error('The hand radio was never pocketed, or never used at the cart');
   for (const id in MUSIC) if (!WALK.slots[id]) throw new Error('The music slot ' + id + ' was never asked for in a whole playthrough');
   if (!gentle) {
@@ -555,6 +592,7 @@ function devCheck() {
 if (CHAPTERS.length === 1) throw new Error('No chapter is built');
 fullRun(false);
 REC.on = false;
+WALK.shipFresh = [1, 2, 3, 4, 5, 6, 7].map(n => [].concat(ROOMS['s' + n + '_cabin'].props, ROOMS['s' + n + '_hall'].props, ROOMS[n <= 3 ? 's' + n + '_galley' : 'ch' + n + '_galley'].props).filter(p => !p.go && new RegExp('^[sg]' + n + '-').test(p.id) && !/-(henrik|stairs)$/.test(p.id)).length);
 const first = { frames: WALK.frames, rooms: Object.keys(ROOMS).length };
 if (RECORD) {
   for (const b of REC.beats) delete b.raw;
@@ -568,6 +606,7 @@ print('DEV OK · ' + DEV_BEATS.length + ' beats jumped to · ' + dev.scenes + ' 
 print('  chapters built: ' + (CHAPTERS.length - 1) + ' · rooms: ' + first.rooms + ' · scenes: ' + Object.keys(SCENES).length + ' · fights: ' + Object.keys(FIGHTS).length);
 print('  looked at ' + WALK.looked + ' things · took ' + WALK.taken + ' treats · possessed ' + WALK.possessed + ' props · ' + WALK.retries + ' retries timed · ' + WALK.saves + ' save resumes');
 print('  ' + WALK.held + ' fights leaned on at the edge · ' + WALK.wayOut + ' saves checked on the way out of a room');
+print('  7 ship visits crossed in each mode · new things to look at in each: ' + WALK.shipFresh.join(', ') + ' · 7 hand-offs said in Henrik’s kitchen, none on a card');
 print('  ' + WALK.hints + ' fight hints shown once each · ' + WALK.pulsed + ' goals pulsed · ' + WALK.offers + ' Gentle offers answered');
 print('  normal run: ' + (first.frames * DT / 60).toFixed(1) + ' game-minutes at the bot’s pace · gentle run: ' + ((WALK.frames - first.frames) * DT / 60).toFixed(1) + ' · ' + DRAW_CALLS + ' draw calls checked');
 for (const n of WALK.notes) print('  note: ' + n);

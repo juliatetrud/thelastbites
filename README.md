@@ -8,7 +8,7 @@ Pip is an 11-year-old from Greenpoint who dies in his sleep on the first night o
 
 ## Where things stand (29 Nov 2026)
 
-The whole game was rebuilt in Sprint 54 (issue #148): title → eight chapters → credits, all in `game/index.html`. Sprint 55 (issue #150) applied Julia's notes from the proof slice to every chapter: denser rooms, more to look at, toys, and the cinematics restaged. Sprint 56 (issue #151) wired the music map and gave the departure a ship's horn. Sprint 57 (issue #152) put Julia's title track back on the title and made the fights fairer after her first playthrough. Sprint 58 (issue #153) added a test mode for skipping through the game. It passes the headless walk in Normal and Gentle mode. **Nobody has played the rebuilt game in a browser yet.**
+The whole game was rebuilt in Sprint 54 (issue #148): title → eight chapters → credits, all in `game/index.html`. Sprint 55 (issue #150) applied Julia's notes from the proof slice to every chapter: denser rooms, more to look at, toys, and the cinematics restaged. Sprint 56 (issue #151) wired the music map and gave the departure a ship's horn. Sprint 57 (issue #152) put Julia's title track back on the title and made the fights fairer after her first playthrough. Sprint 58 (issue #153) added a test mode for skipping through the game. The Chapter 3 family was renamed (issue #155). Sprint 59 (issue #156) put Pip back aboard the ship between every port. It passes the headless walk in Normal and Gentle mode. **Nobody has played the rebuilt game in a browser yet.**
 
 Next, in this order:
 1. Julia plays it, on desktop and phone, with `design-docs/PLAYTEST.md`.
@@ -18,7 +18,8 @@ Next, in this order:
 ## The game as it is now
 
 - **One file.** `game/index.html` is the whole game: no build step, no frameworks, no installs. The game before the rebuild is kept at `archive/game-v1/index.html`; nothing links to it.
-- **Each chapter runs:** Henrik's hand-off → a wordless walk → the creature (seen once before the fight) → the cook → the meal and its memory → back to Henrik.
+- **Each chapter runs:** a wordless walk → the creature (seen once before the fight) → the cook → the meal and its memory → back aboard the ship.
+- **Between ports Pip is on the Mnemosyne** (Sprint 59). After each of Chapters 1 to 7 he arrives in Cabin 646 (the notebook's count, the jars on the shelf from Chapter 5, one keepsake from each port), walks the passage to Henrik's kitchen, where Henrik's own story moves a step and he gives the hand-off for the next port, and leaves by the stairs. The chapter card follows. The sea outside the windows changes with each voyage. The rooms are made by `shipVisit()` in `game/index.html`; pictures are in `tools/shots/review-ship/`.
 - **A fight in every chapter.** Real time, side-scrolling, two or three phases. Every attack has a tell. When the meter is empty Pip fades and re-forms in under two seconds at the start of the phase he was in, at full strength. **Gentle mode** (pause menu) drops the last phase and makes every tell half as long again; after two losses in one fight the game offers it once.
 - **How hard each fight is comes from one table** (Sprint 57), `const DIFF` in `game/index.html`: for each chapter, how many hits empty the meter, the shortest tell, and the creature's speed. Chapter 1 allows 8 hits, tells of at least 0.9 s, and runs a quarter slower; it ramps to Chapter 7 (4 hits, 0.5 s, full speed); the Shadow sits near Chapter 2. The first time each phase is met, one line says what to do; after ten seconds without progress, the thing that wins the phase pulses.
 - **Pip's one power is possession.** He never punches, shoots or hurts anything directly.

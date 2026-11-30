@@ -11,7 +11,7 @@ touches.
 - **Recipe unlock system.** On completing each chapter, the game presents the unlocked
   recipe with the R02-locked recipe-HUD copy (#40) and a link out to the corresponding
   recipe page on Julia's site. Eight unlocks:
-  Ch1 lefse + gravlaks · Ch2 kodused kotletid · Ch3 Sandy's red curry · Ch4 Muhittin's
+  Ch1 lefse + gravlaks · Ch2 kodused kotletid · Ch3 Sam's red curry · Ch4 Muhittin's
   muhammara · Ch5 Johannes's potjiekos · Ch6 lemper · Ch7 moqueca · Ch8 Babcia's pierogi.
   Unlock state persists in the save; the journal (or chapter-card flow per `03b-ui-spec.md`)
   shows which recipes are unlocked with re-visitable links.

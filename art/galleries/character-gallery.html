@@ -1495,7 +1495,7 @@ function drawHaldjas(ctx, cx, floor, t) {
    on-doctrine (no black outlines). Puzzle overlay is a mechanic render, not a cell.
    ============================================================= */
 
-function drawSandy(ctx, _CX, _FLOOR, _T, _SP) {
+function drawSam(ctx, _CX, _FLOOR, _T, _SP) {
   const sx = _CX, sy = _FLOOR, groundY = _FLOOR, now = _T * 1000, speaking = _SP, looking = _SP, idx = 0;
   const t   = now / 1000;
   const bob = speaking ? Math.round(Math.sin(t * 3.1) * 0.8) : 0;
@@ -1556,7 +1556,7 @@ function drawSandy(ctx, _CX, _FLOOR, _T, _SP) {
   ctx.fillRect(-3, -61 + hb, 6, 2);
   ctx.fillRect(-2, -60 + hb, 4, 1);
 
-  // Hair (red-brown, Sandy's)
+  // Hair (red-brown, Sam's)
   ctx.fillStyle = '#8a3818';
   ctx.fillRect(-9, -70 + hb, 18, 4);
   ctx.fillRect(-10, -68 + hb, 2, 3);
@@ -1566,7 +1566,7 @@ function drawSandy(ctx, _CX, _FLOOR, _T, _SP) {
   ctx.restore();
 }
 
-function drawCaitlin(ctx, _CX, _FLOOR, _T, _SP) {
+function drawKate(ctx, _CX, _FLOOR, _T, _SP) {
   const sx = _CX, sy = _FLOOR, groundY = _FLOOR, now = _T * 1000, speaking = _SP, looking = _SP, idx = 0;
   const t   = now / 1000;
   const bob = speaking ? Math.round(Math.sin(t * 2.8) * 0.6) : 0;
@@ -1620,7 +1620,7 @@ function drawCaitlin(ctx, _CX, _FLOOR, _T, _SP) {
   ctx.restore();
 }
 
-function drawRobert(ctx, _CX, _FLOOR, _T, _SP) {
+function drawHugh(ctx, _CX, _FLOOR, _T, _SP) {
   const sx = _CX, sy = _FLOOR, groundY = _FLOOR, now = _T * 1000, speaking = _SP, looking = _SP, idx = 0;
   const cx = Math.round(sx);
   const cy = Math.round(groundY);
@@ -1655,7 +1655,7 @@ function drawRobert(ctx, _CX, _FLOOR, _T, _SP) {
   ctx.restore();
 }
 
-function drawArchie(ctx, _CX, _FLOOR, _T, _SP) {
+function drawOwen(ctx, _CX, _FLOOR, _T, _SP) {
   const sx = _CX, sy = _FLOOR, groundY = _FLOOR, now = _T * 1000, speaking = _SP, looking = _SP, idx = 0;
   const cx = Math.round(sx);
   const cy = Math.round(groundY);
@@ -1690,7 +1690,7 @@ function drawArchie(ctx, _CX, _FLOOR, _T, _SP) {
   ctx.restore();
 }
 
-function drawBibi(ctx, _CX, _FLOOR, _T, _SP) {
+function drawNell(ctx, _CX, _FLOOR, _T, _SP) {
   const sx = _CX, sy = _FLOOR, groundY = _FLOOR, now = _T * 1000, speaking = _SP, looking = _SP, idx = 0;
   const cx = Math.round(sx);
   const cy = Math.round(groundY);
@@ -1726,7 +1726,7 @@ function drawBibi(ctx, _CX, _FLOOR, _T, _SP) {
   ctx.restore();
 }
 
-function drawMaxGus(ctx, _CX, _FLOOR, _T, _SP) {
+function drawFinnWill(ctx, _CX, _FLOOR, _T, _SP) {
   const sx = _CX, sy = _FLOOR, groundY = _FLOOR, now = _T * 1000, speaking = _SP, looking = _SP, idx = 0;
   for (let m = 0; m < 2; m++) {
     const cx = Math.round(sx) + m * 22;
@@ -2091,7 +2091,7 @@ function drawBrian(ctx, _CX, _FLOOR, _T, _SP) {
   ctx.fillStyle = '#2a1808';
   ctx.fillRect(-4, ht + 4, 1, 1);
   ctx.fillRect(4,  ht + 4, 1, 1);
-  // Sandy-blond hair
+  // Sand-blond hair
   ctx.fillStyle = '#a07830';
   ctx.fillRect(-8, ht - 3, 16, 5);
   ctx.fillRect(-9, ht, 3, 4);
@@ -3556,21 +3556,21 @@ const CHARACTERS = [
     canSpeak: true,
   },
   {
-    id: 'archie', name: 'Archie', chapterTag: 'Ch 3', section: 'chefs', designed: true,
+    id: 'owen', name: 'Owen', chapterTag: 'Ch 3', section: 'chefs', designed: true,
     assetId: 'CH3-CHAR-04',
     frac: 0.62, fracLabel: '0.60–0.68',
     colorSig: 'brown hair / quiet',
-    tells: 'adult, tall, skinny, brown hair, quieter — almost-sees Sandy',
+    tells: 'adult, tall, skinny, brown hair, quieter — almost-sees Sam',
 
     drawFn: (ctx, t, speaking) => {
       drawCellBackground(ctx);
       drawDoorOutline(ctx);
-      drawArchie(ctx, CHAR_CX, FLOOR_Y, t, speaking);
+      drawOwen(ctx, CHAR_CX, FLOOR_Y, t, speaking);
     },
     canSpeak: false,
   },
   {
-    id: 'bibi', name: 'Bibi', chapterTag: 'Ch 3', section: 'chefs', designed: true,
+    id: 'nell', name: 'Nell', chapterTag: 'Ch 3', section: 'chefs', designed: true,
     assetId: 'CH3-CHAR-07',
     frac: 0.38, fracLabel: '0.35–0.40',
     colorSig: 'light brown hair / child',
@@ -3579,12 +3579,12 @@ const CHARACTERS = [
     drawFn: (ctx, t, speaking) => {
       drawCellBackground(ctx);
       drawDoorOutline(ctx);
-      drawBibi(ctx, CHAR_CX, FLOOR_Y, t, speaking);
+      drawNell(ctx, CHAR_CX, FLOOR_Y, t, speaking);
     },
     canSpeak: false,
   },
   {
-    id: 'caitlin', name: 'Caitlin', chapterTag: 'Ch 3', section: 'chefs', designed: true,
+    id: 'kate', name: 'Kate', chapterTag: 'Ch 3', section: 'chefs', designed: true,
     assetId: 'CH3-CHAR-02',
     frac: 0.60, fracLabel: '0.55–0.65',
     colorSig: 'blond pixie cut / kitchen apron',
@@ -3593,40 +3593,40 @@ const CHARACTERS = [
     drawFn: (ctx, t, speaking) => {
       drawCellBackground(ctx);
       drawDoorOutline(ctx);
-      drawCaitlin(ctx, CHAR_CX, FLOOR_Y, t, speaking);
+      drawKate(ctx, CHAR_CX, FLOOR_Y, t, speaking);
     },
     canSpeak: true,
   },
   {
-    id: 'gus', name: 'Gus', chapterTag: 'Ch 3', section: 'chefs', designed: true,
+    id: 'will', name: 'Will', chapterTag: 'Ch 3', section: 'chefs', designed: true,
     assetId: 'CH3-CHAR-06',
     frac: 0.60, fracLabel: '0.55–0.65',
     colorSig: 'brown hair / casual',
-    tells: 'adult, slightly shorter than Archie, brown hair, often with Max',
+    tells: 'adult, slightly shorter than Owen, brown hair, often with Finn',
 
     drawFn: (ctx, t, speaking) => {
       drawCellBackground(ctx);
       drawDoorOutline(ctx);
-      drawMaxGus(ctx, CHAR_CX, FLOOR_Y, t, speaking);
+      drawFinnWill(ctx, CHAR_CX, FLOOR_Y, t, speaking);
     },
     canSpeak: false,
   },
   {
-    id: 'max', name: 'Max', chapterTag: 'Ch 3', section: 'chefs', designed: true,
+    id: 'finn', name: 'Finn', chapterTag: 'Ch 3', section: 'chefs', designed: true,
     assetId: 'CH3-CHAR-05',
     frac: 0.60, fracLabel: '0.55–0.65',
     colorSig: 'brown hair / casual',
-    tells: 'adult, slightly shorter than Archie, brown hair',
+    tells: 'adult, slightly shorter than Owen, brown hair',
 
     drawFn: (ctx, t, speaking) => {
       drawCellBackground(ctx);
       drawDoorOutline(ctx);
-      drawMaxGus(ctx, CHAR_CX, FLOOR_Y, t, speaking);
+      drawFinnWill(ctx, CHAR_CX, FLOOR_Y, t, speaking);
     },
     canSpeak: false,
   },
   {
-    id: 'robert', name: 'Robert', chapterTag: 'Ch 3', section: 'chefs', designed: true,
+    id: 'hugh', name: 'Hugh', chapterTag: 'Ch 3', section: 'chefs', designed: true,
     assetId: 'CH3-CHAR-03',
     frac: 0.62, fracLabel: '0.60–0.68',
     colorSig: 'brown hair / casual',
@@ -3635,7 +3635,7 @@ const CHARACTERS = [
     drawFn: (ctx, t, speaking) => {
       drawCellBackground(ctx);
       drawDoorOutline(ctx);
-      drawRobert(ctx, CHAR_CX, FLOOR_Y, t, speaking);
+      drawHugh(ctx, CHAR_CX, FLOOR_Y, t, speaking);
     },
     canSpeak: false,
   },
@@ -3645,7 +3645,7 @@ const CHARACTERS = [
     assetId: 'CH3-CHAR-09',
     frac: 0.60, fracLabel: '0.55–0.65',
     colorSig: 'French dinner guest / warm dark eyes',
-    tells: 'French man, brief warm presence, dinner guest at Duncan table; Ch3 only — see OQ-A-03',
+    tells: 'French man, brief warm presence, dinner guest at Sam and Kate’s table; Ch3 only — see OQ-A-03',
 
     drawFn: (ctx, t, speaking) => {
       drawCellBackground(ctx);
@@ -3659,7 +3659,7 @@ const CHARACTERS = [
     assetId: 'CH3-CHAR-10',
     frac: 0.60, fracLabel: '0.55–0.65',
     colorSig: 'brunette / dinner guest',
-    tells: 'Brunette, brief warm presence, dinner guest at Duncan table; Ch3 only — see OQ-A-03',
+    tells: 'Brunette, brief warm presence, dinner guest at Sam and Kate’s table; Ch3 only — see OQ-A-03',
 
     drawFn: (ctx, t, speaking) => {
       drawCellBackground(ctx);
@@ -3846,7 +3846,7 @@ const CHARACTERS = [
     canSpeak: true,
   },
   {
-    id: 'sandy-ghost', name: 'Sandy', chapterTag: 'ghost, Ch 3', section: 'ghosts', designed: true,
+    id: 'sam-ghost', name: 'Sam', chapterTag: 'ghost, Ch 3', section: 'ghosts', designed: true,
     assetId: 'CH3-CHAR-01',
     frac: 0.60, fracLabel: '0.55–0.65',
     colorSig: 'warm-amber translucent',
@@ -3855,7 +3855,7 @@ const CHARACTERS = [
     drawFn: (ctx, t, speaking) => {
       drawCellBackground(ctx);
       drawDoorOutline(ctx);
-      drawSandy(ctx, CHAR_CX, FLOOR_Y, t, speaking);
+      drawSam(ctx, CHAR_CX, FLOOR_Y, t, speaking);
     },
     canSpeak: true,
   },

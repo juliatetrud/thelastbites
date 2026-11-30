@@ -331,7 +331,7 @@ isn't in this file or in the tracking issues, it didn't happen.
 >
 > **Begin R06 — Ch3 art reconciliation (`sprints/sprint-R06-ch3-art-reconciliation.md`).**
 > Same derive-into-game pattern: audit Ch3 in-game art vs the R03 gallery; migrate off-model.
-> Ch3 has many characters (Sandy, Caitlin, Robert, Archie, Bibi, Max&Gus, Edie, Michel pair,
+> Ch3 has many characters (Sam, Kate, Hugh, Owen, Nell, Finn&Will, Edie, Michel pair,
 > Black Shuck, fish-echo, echo-deer) — the gallery was ported-from-game in R03, so game≈gallery
 > already (verify, minimal). Shared recurring characters → migrate to `art-source.js` like Pätu;
 > chapter-only → derive in place. Audit first (child issue), one commit per group, `node
@@ -390,7 +390,7 @@ isn't in this file or in the tracking issues, it didn't happen.
 > game renders), composed on-doctrine; wired via `DRAW_FNS` registry + `designed:true`.
 >
 > **ALL Ch2–Ch4 environments DONE** (`e8805a1`, 13 ROOM/BG cells; env designed:true = 43):
-> Ch2 lower decks/cottage/village; Ch3 lower decks, Sandy's kitchen, dockyard, Bevois St,
+> Ch2 lower decks/cottage/village; Ch3 lower decks, Sam's kitchen, dockyard, Bevois St,
 > Edie's shop; Ch4 cat alley, Muhittin's kitchen, harbor, frozen square, walnut orchard.
 > All wired via `DRAW_FNS` + `designed:true`, on-doctrine, node --check PARSE OK. Awaiting
 > Julia's env review (#114), together with frozen-Pätu re-review.
@@ -413,7 +413,7 @@ isn't in this file or in the tracking issues, it didn't happen.
 > **Characters DONE in `character-gallery.html` (all node --check PARSE OK, no black outlines,
 > no dup names, all drawFn refs resolve, 34 designed:true):**
 > - Ch2 (`17ebe29`): Leida, Haldjas.
-> - Ch3 (`567599b`): Sandy, Caitlin, Robert, Archie, Bibi, Max&Gus (pair in both cells), Edie,
+> - Ch3 (`567599b`): Sam, Kate, Hugh, Owen, Nell, Finn&Will (pair in both cells), Edie,
 >   Michel pair (both cells), Black Shuck, fish-echo (cod; haddock/plaice = idx-variants, left
 >   placeholder), echo-deer. `drawShuckPuzzleOverlay` intentionally NOT a cell (mechanic render).
 > - Ch4 (`567599b`): Muhittin, Omer, Brian, Karakoncolos, frozen-Pätu (new `patu-frozen`
@@ -422,7 +422,7 @@ isn't in this file or in the tracking issues, it didn't happen.
 > **REMAINING for R03 (next batches):**
 > 1. **Environments → `environment-gallery.html`** (different gallery, cell fns like
 >    `drawXxxCell`; in-game sources are room-scale: `drawCh2Kasmu`, `drawCh4FrozenSquare`,
->    `drawHenrikFrozen` + Ch3 dockyard/Bevois/Sandy-kitchen + Ch2 village/cottage + Ch4 cat
+>    `drawHenrikFrozen` + Ch3 dockyard/Bevois/Sam-kitchen + Ch2 village/cottage + Ch4 cat
 >    alley/Muhittin kitchen). Room renders need adaptation to the cell format — more involved
 >    than the character wrapper.
 > 2. **Cinematic frames** (object-memory-pan, lunchbox-taste, curry-taste-memory,

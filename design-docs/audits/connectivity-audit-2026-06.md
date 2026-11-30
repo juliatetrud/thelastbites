@@ -85,7 +85,7 @@ All Ch2–8 rooms referenced by `startTransition` are registered in `rooms` (`:1
 |----------|--------|----------------------|
 | Ch1 → Ch2 | ✅ | `deck-henrik` → `henriks-offer` (Cin 8) `onEnd` → `showChapter1End()` `:2525` → `startChapter2()` `:7051` → `currentRoom='ch2LowerDeck'`. |
 | Ch2 → Ch3 | ✅ | `showChapter2End()` → `startChapter3()` `:14394` → `ch3LowerDeck`. |
-| Ch3 → Ch4 | ✅ | `ch3-dedication` `onEnd` → `startChapter4()` `:15726` → `ch4CatAlley`. |
+| Ch3 → Ch4 | ✅ | `showChapter3End()` → `startChapter4()` `:15726` → `ch4CatAlley`. |
 | Ch4 → Ch5 | ✅ | `showChapter4End()` → `startChapter5()` `:17288` → `ch5LowerDeck`. |
 | Ch5 → Ch6 | ✅ | `showChapter5End()` → `startChapter6()` `:18472` → `ch6LowerDeck`. |
 | Ch6 → Ch7 | ✅ | `showChapter6End()` → `startChapter7()` `:19849` → `ch7LowerDeck`. |

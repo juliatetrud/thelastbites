@@ -16,7 +16,7 @@ Small reconciliation tune-up — fixing stale data the Sprint A audit caught. No
 
 3. **Consolidated `ambient-vermin` entry.** This single entry currently covers Ch2 mice, Ch5 rats, and Ch8 urban vermin — three meaningfully different animals. Per OQ-A-13, these should be three separate entries so each can be designed individually. Split `ambient-vermin` into three placeholder entries (mice / rats / urban-vermin) with correct per-chapter `chapterTag`s, `colorSig`, and `tells` drawn from the chapter outlines. Keep all three `designed: false`. Do not draw them.
 
-4. **Max and Gus.** Both Ch3 entries read "shorter, brown hair" — identical. Per OQ-A-12, give each one distinguishing detail in its `tells` field, drawn only from `design-docs/ch03-southampton-outline.md`. If the outline genuinely doesn't distinguish them, leave them and note it back to me — do not invent a difference.
+4. **Finn and Will.** Both Ch3 entries read "shorter, brown hair" — identical. Per OQ-A-12, give each one distinguishing detail in its `tells` field, drawn only from `design-docs/ch03-southampton-outline.md`. If the outline genuinely doesn't distinguish them, leave them and note it back to me — do not invent a difference.
 
 **In `design-docs/01-story-bible.md`:**
 

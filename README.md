@@ -38,7 +38,7 @@ Next, in this order:
 |---|---|---|---|---|---|---|
 | 1 | Bergen (aboard the ship) | Mother echo-spider | Mischievous | Swings the hanging lamps so her own silk lines knot | Tangled in her silk, she scuttles off | Henrik · lefse and gravlaks |
 | 2 | Käsmu | The Haldjas | Misguided | Looks after the house: lights the lanterns, stokes the hearth, rings the family pan | She sees he is no threat, softens to gold and stays with Leida | Leida · kotletid |
-| 3 | Southampton | The Black Shuck | Mischievous | Gives him something better to chase: a buoy, a barrel, a stick | He bounds off, pleased with himself | Sandy Duncan · red curry |
+| 3 | Southampton | The Black Shuck | Mischievous | Gives him something better to chase: a buoy, a barrel, a stick | He bounds off, pleased with himself | Sam · red curry |
 | 4 | Istanbul | The Karakoncolos | Misguided | Keeps Henrik's candle lit while he blows, then flares it | Pätu thaws, charges and routs him | Muhittin · muhammara |
 | 5 | Saldanha Bay | The Mamlambo | Evil | Slams the iron deadlights on its eye | The first seal: the jam jar, which stays dark | Johannes · potjiekos |
 | 6 | Kolonodale | The Pocong | Misguided | Soothes him with the chimes, answers his riddles, cuts his knots | Sealed as rest in the pickle jar, which glows; let out at peace in Chapter 8 | Tirta · lemper |
@@ -49,11 +49,11 @@ Next, in this order:
 
 ### Names that are settled
 
-- The Chapter 3 cook is **Sandy Duncan** (never "Dundee"). The chapter is dedicated to him and his family.
+- The Chapter 3 cook is **Sam** and the other adult is **Kate**. They have no surname and the chapter has no dedication: the family is based on real people and is not to be identifiable (Julia, 29 Nov 2026). The children's names are DRAFT, at the top of `design-docs/RULINGS.md`.
 - Pip's grandparents are **Babcia** and **Dziadek** only. Their first names are retired and appear nowhere in the game.
 - Pip is 11. The Chapter 2 port is Käsmu. Henrik's wife and son, Henrietta and Erik, drowned.
 
-`python3 tools/check.py` fails if a retired name or spelling comes back into the game.
+`python3 tools/check.py` fails if a retired name or spelling comes back into the game, or if one of the Chapter 3 family's old names appears anywhere in the repo.
 
 ## What to read, in order
 

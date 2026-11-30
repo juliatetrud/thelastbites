@@ -296,11 +296,11 @@ No chapter outline cinematics specified beyond the taste-memory sequence and the
 
 **Southampton dockyard at night.** Slate-blue and damp. Modern container cranes silhouetted. Moored boats. Small wine shop on the pier (Edie's place). Working pub at the docks. Single warm-amber streetlamp pool in rain. *(`visual-research-tracker.md` Ch3)*
 
-**Bevois Street.** Narrow residential street rising from harbor. Brick terraced houses on both sides, parked cars, occasional streetlamp. Damp. Echo-deer cross at intervals. Duncan house midway: white walls, big amber windows — the warmest pool on the street. *(`visual-research-tracker.md` Ch3; `ch03-southampton-outline.md`)*
+**Bevois Street.** Narrow residential street rising from harbor. Brick terraced houses on both sides, parked cars, occasional streetlamp. Damp. Echo-deer cross at intervals. Sam and Kate’s house midway: white walls, big amber windows — the warmest pool on the street. *(`visual-research-tracker.md` Ch3; `ch03-southampton-outline.md`)*
 
-**The Duncan kitchen.** Yellow-warm painted walls. Long pine table seats nine (Sandy's chair always at head). Range cooker. Spice jars on shelf. Sandy's traces: YoYo Games hoodie on chair, handwritten recipe card on counter, photograph on fridge (present but not zoomed-in), worn cookbook with marginalia, child's drawing of a dragon on fridge. *(`ch03-southampton-outline.md`)*
+**Sam and Kate’s kitchen.** Yellow-warm painted walls. Long pine table seats nine (Sam's chair always at head). Range cooker. Spice jars on shelf. Sam's traces: a hoodie on a chair, handwritten recipe card on counter, photograph on fridge (present but not zoomed-in), worn cookbook with marginalia, child's drawing of a dragon on fridge. *(`ch03-southampton-outline.md`)*
 
-**Palette.** Regional: slate-blue base with sea-foam accent. Southampton is cool-wet-urban. The Duncan house is the chapter's one warm-amber pool — its windows pour amber into the cool blue street.
+**Palette.** Regional: slate-blue base with sea-foam accent. Southampton is cool-wet-urban. Sam and Kate’s house is the chapter's one warm-amber pool — its windows pour amber into the cool blue street.
 
 **Ship (lower decks).** Brief traversal. Echo-fish drift through the corridor air — warm-amber glowing mid-air fish shapes. Atlantic cod (large, sleek), haddock (black side stripe), plaice (flatfish, broad). Ghostly residue of fish that died for fish-and-chips. *(`ch03-southampton-outline.md`; `visual-research-tracker.md` Ch3)*
 
@@ -308,13 +308,13 @@ No chapter outline cinematics specified beyond the taste-memory sequence and the
 
 ### Characters introduced this chapter
 
-**Sandy Duncan (ghost form).** Very tall (~0.65 H), beer belly, brown hair (`#5a3820`), warm-amber translucent glow (`#ffc868`). Casual rumpled clothes. Stands like he owns the room — slow rocking heel-to-toe idle. Large gestures when speaking. Brighter and fuller than Pip. Translucent like Pip but more present. *(`08-character-reference-sheets.md`; `ch03-southampton-outline.md`)*
+**Sam (ghost form).** Very tall (~0.65 H), beer belly, brown hair (`#5a3820`), warm-amber translucent glow (`#ffc868`). Casual rumpled clothes. Stands like he owns the room — slow rocking heel-to-toe idle. Large gestures when speaking. Brighter and fuller than Pip. Translucent like Pip but more present. *(`08-character-reference-sheets.md`; `ch03-southampton-outline.md`)*
 
-**Sandy (arrival form, from sea).** Same Sandy, ghost-translucent, walking up out of the water onto the dock with paper grocery bag. Purposeful, unhurried. *(`visual-research-tracker.md` Ch3)*
+**Sam (arrival form, from sea).** Same Sam, ghost-translucent, walking up out of the water onto the dock with paper grocery bag. Purposeful, unhurried. *(`visual-research-tracker.md` Ch3)*
 
-**Caitlin.** Middle-aged, short blond pixie haircut, apron over everyday clothes. At the range, the kitchen's center of gravity. *(`ch03-southampton-outline.md`)*
+**Kate.** Middle-aged, short blond pixie haircut, apron over everyday clothes. At the range, the kitchen's center of gravity. *(`ch03-southampton-outline.md`)*
 
-**Family members (Robert, Archie, Max, Gus, Bibi).** Adults (Robert: tall, muscular, brown; Archie: tall, skinny, brown; Max/Gus: slightly shorter, brown) and one child (Bibi: ~Pip's age, long light-brown hair, the youngest). Group tableau at a nine-person kitchen table. *(`ch03-southampton-outline.md`; `08-character-reference-sheets.md`)*
+**Family members (Hugh, Owen, Finn, Will, Nell).** Adults (Hugh: tall, muscular, brown; Owen: tall, skinny, brown; Finn/Will: slightly shorter, brown) and one child (Nell: ~Pip's age, long light-brown hair, the youngest). Group tableau at a nine-person kitchen table. *(`ch03-southampton-outline.md`; `08-character-reference-sheets.md`)*
 
 **Michel and wife.** Brief warm presences at dinner. French man + brunette wife. Period-casual adult attire. *(`ch03-southampton-outline.md`)*
 
@@ -338,7 +338,7 @@ No chapter outline cinematics specified beyond the taste-memory sequence and the
 
 ### Cinematics
 
-No full-canvas cinematics specified in the outline beyond the taste-memory through Sandy's eyes (Register B). That cinematic uses the **house taste-memory pattern: a color-temperature wash in the chef's warm-amber spirit-signature** — the screen shifts to Sandy's warm-amber register, the family table fills the frame. **Locked 2026-06-01** (Decision 4 — house pattern for all taste-memory POV shifts across chapters).
+No full-canvas cinematics specified in the outline beyond the taste-memory through Sam's eyes (Register B). That cinematic uses the **house taste-memory pattern: a color-temperature wash in the chef's warm-amber spirit-signature** — the screen shifts to Sam's warm-amber register, the family table fills the frame. **Locked 2026-06-01** (Decision 4 — house pattern for all taste-memory POV shifts across chapters).
 
 ---
 
@@ -625,7 +625,7 @@ All 14 original open questions from this document were resolved by Julia on 2026
 | 1 | Henrik's quarters — retired or still a beat? | **RETIRED.** Henrik's Quarters as a playable location is retired. Photo/Erik identity surfaces through kitchen encounters (Ch6/Ch7). |
 | 2 | art-checklist single vs. doubled Cinematic 6 | **RESOLVED.** Doubled 6a + 6b both Ch1 canonical. art-checklist patched. |
 | 3 | Ch1 observation-deck treat | **Kvikk Lunsj** (Norwegian chocolate biscuit). |
-| 4 | Sandy's taste-memory POV visual treatment | **Color-temperature wash** in chef's warm-amber spirit-signature. House pattern for all taste-memory POV shifts across chapters. |
+| 4 | Sam's taste-memory POV visual treatment | **Color-temperature wash** in chef's warm-amber spirit-signature. House pattern for all taste-memory POV shifts across chapters. |
 | 5 | Ch6 port — Kolonodale canonical? | **Yes. Kolonodale, Central Sulawesi.** Bible updated. |
 | 6 | Capuchin chapter | **Ch7.** Character sheet updated. |
 | 7 | Karakoncolos eye-glow | **Cold-blue `#88a8c8`.** Character sheet updated. |

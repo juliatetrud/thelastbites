@@ -2,16 +2,16 @@
 
 ## Goal
 
-Bring the character gallery up to date with chapter outlines through Ch3 — rename the Ghost-Children section to Ghosts, reclassify Sandy into it, and add placeholder entries for the eight characters that appear in chapter outlines but have no gallery cell yet (the Doctor from Ch1, plus Sandy's family and Edie from Ch3).
+Bring the character gallery up to date with chapter outlines through Ch3 — rename the Ghost-Children section to Ghosts, reclassify Sam into it, and add placeholder entries for the eight characters that appear in chapter outlines but have no gallery cell yet (the Doctor from Ch1, plus Sam's family and Edie from Ch3).
 
 No new designed sprites. This is structural / informational work only — the gallery becomes complete as a reference document. Designed sprites for these new entries land in follow-up sprints (18.1, 18.2, 18.3).
 
 ## Definition of done
 
 - Section header "Ghost-Children" is renamed to **"Ghosts"** in the gallery
-- Sandy's gallery entry moves from his current section (Ghost-Children) to the renamed Ghosts section
+- Sam's gallery entry moves from his current section (Ghost-Children) to the renamed Ghosts section
 - The Doctor (Ch1) has a new placeholder gallery entry
-- Sandy's family — Caitlin, Robert, Archie, Max, Gus, Bibi — each have new placeholder gallery entries
+- Sam's family — Kate, Hugh, Owen, Finn, Will, Nell — each have new placeholder gallery entries
 - Edie (Ch3 wine shop ghost) has a new placeholder gallery entry
 - All eight new entries follow the existing placeholder pattern: `designed: false`, with `frac`, `fracLabel`, `colorSig`, `tells`, and `chapterTag` fields populated from chapter outlines
 - New entries are placed in the correct sections (Ghosts vs. The Ship vs. Chefs vs. wherever they fit)
@@ -23,7 +23,7 @@ No new designed sprites. This is structural / informational work only — the ga
 
 ## Context from design docs
 
-### From `design-docs/08-character-reference-sheets.md` (Sandy)
+### From `design-docs/08-character-reference-sheets.md` (Sam)
 
 > "Scottish. Brown hair. A beer belly. Very tall. Booming voice. Scottish-looking — broad features, weathered, the kind of presence that fills a room before he says anything. Ghost-translucent like Pip but brighter and fuller. Carries himself like he owns the room he's in, even now. Brash, mid-laugh, mid-story at all times."
 >
@@ -33,16 +33,16 @@ No new designed sprites. This is structural / informational work only — the ga
 
 ### From `design-docs/ch03-southampton-outline.md` (Cast description)
 
-> - **Caitlin** — short blond hair, pixie haircut. At the range, in motion, the household's center of gravity.
-> - **Robert** — Sandy's eldest, from a previous marriage. Tall, brown hair, muscular. An adult.
-> - **Archie** — tall, skinny, brown hair. An adult. Quieter than the others. He almost-sees Sandy.
-> - **Max and Gus** — slightly shorter than Archie, brown hair. Adults.
-> - **Bibi** — the only girl, the youngest. Shorter than the others, skinny, long light brown hair. About Pip's age.
+> - **Kate** — short blond hair, pixie haircut. At the range, in motion, the household's center of gravity.
+> - **Hugh** — Sam's eldest, from a previous marriage. Tall, brown hair, muscular. An adult.
+> - **Owen** — tall, skinny, brown hair. An adult. Quieter than the others. He almost-sees Sam.
+> - **Finn and Will** — slightly shorter than Owen, brown hair. Adults.
+> - **Nell** — the only girl, the youngest. Shorter than the others, skinny, long light brown hair. About Pip's age.
 > - **Edie** — old Cockney ghost, runs a wine shop on the pier. Apron, headscarf, brass-buttoned cardigan. Hands always wet.
 
-### From `sprints/sprint-14-5-gallery-audit.md` (Sandy reclassification flag)
+### From `sprints/sprint-14-5-gallery-audit.md` (Sam reclassification flag)
 
-> "Sandy (ghost): flagged but not moved. Sandy is an adult ghost, not a child, yet he sits in the Ghost-Children section. The ghost-children section was established for Pip, Iris, and Erik; Sandy is misclassified. However, no appropriate existing section exists for adult ghosts, and creating new sections is out of scope for this sprint. Flagged for the gallery expansion sprint — the Ghost-Children section may need to be broadened to 'Ghosts' or a new section added."
+> "Sam (ghost): flagged but not moved. Sam is an adult ghost, not a child, yet he sits in the Ghost-Children section. The ghost-children section was established for Pip, Iris, and Erik; Sam is misclassified. However, no appropriate existing section exists for adult ghosts, and creating new sections is out of scope for this sprint. Flagged for the gallery expansion sprint — the Ghost-Children section may need to be broadened to 'Ghosts' or a new section added."
 
 This sprint resolves the flag: rename to "Ghosts."
 
@@ -98,61 +98,61 @@ The fields to populate for each new entry are below.
 - `colorSig`: 'dark formal coat / cream shirt'
 - `tells`: 'middle-aged adult, formal coat, small medical bag, tired posture'
 
-**Caitlin** (section: 'chefs'; she's the household's cook, sits with the other chef-roles):
-- `id`: 'caitlin'
-- `name`: 'Caitlin'
+**Kate** (section: 'chefs'; she's the household's cook, sits with the other chef-roles):
+- `id`: 'kate'
+- `name`: 'Kate'
 - `chapterTag`: 'Ch 3'
 - `frac`: 0.60
 - `fracLabel`: '0.55–0.65'
 - `colorSig`: 'blond pixie cut / kitchen apron'
 - `tells`: 'middle-aged woman, short blond pixie haircut, apron, in motion'
 
-**Robert** (section: 'chefs' — he's part of the Duncan family ensemble; the existing Sandy's-family placeholder Sprint 14.5 created was a single entry. Replace that single "Sandy's Family" entry with the individual family members, OR keep it as a group entry and add individuals alongside — see "Sandy's Family entry resolution" below):
-- `id`: 'robert'
-- `name`: 'Robert'
+**Hugh** (section: 'chefs' — he's part of Sam and Kate’s family ensemble; the existing Sam's-family placeholder Sprint 14.5 created was a single entry. Replace that single "Sam's Family" entry with the individual family members, OR keep it as a group entry and add individuals alongside — see "Sam's Family entry resolution" below):
+- `id`: 'hugh'
+- `name`: 'Hugh'
 - `chapterTag`: 'Ch 3'
 - `frac`: 0.62
 - `fracLabel`: '0.60–0.68'
 - `colorSig`: 'brown hair / casual'
 - `tells`: 'adult, tall, brown hair, muscular build'
 
-**Archie** (section: 'chefs'):
-- `id`: 'archie'
-- `name`: 'Archie'
+**Owen** (section: 'chefs'):
+- `id`: 'owen'
+- `name`: 'Owen'
 - `chapterTag`: 'Ch 3'
 - `frac`: 0.62
 - `fracLabel`: '0.60–0.68'
 - `colorSig`: 'brown hair / quiet'
-- `tells`: 'adult, tall, skinny, brown hair, quieter — almost-sees Sandy'
+- `tells`: 'adult, tall, skinny, brown hair, quieter — almost-sees Sam'
 
-**Max** (section: 'chefs'):
+**Finn** (section: 'chefs'):
 - `id`: 'max'
-- `name`: 'Max'
+- `name`: 'Finn'
 - `chapterTag`: 'Ch 3'
 - `frac`: 0.60
 - `fracLabel`: '0.55–0.65'
 - `colorSig`: 'brown hair / casual'
-- `tells`: 'adult, slightly shorter than Archie, brown hair'
+- `tells`: 'adult, slightly shorter than Owen, brown hair'
 
-**Gus** (section: 'chefs'):
+**Will** (section: 'chefs'):
 - `id`: 'gus'
-- `name`: 'Gus'
+- `name`: 'Will'
 - `chapterTag`: 'Ch 3'
 - `frac`: 0.60
 - `fracLabel`: '0.55–0.65'
 - `colorSig`: 'brown hair / casual'
-- `tells`: 'adult, slightly shorter than Archie, brown hair, often with Max'
+- `tells`: 'adult, slightly shorter than Owen, brown hair, often with Finn'
 
-**Bibi** (section: 'chefs'):
-- `id`: 'bibi'
-- `name`: 'Bibi'
+**Nell** (section: 'chefs'):
+- `id`: 'nell'
+- `name`: 'Nell'
 - `chapterTag`: 'Ch 3'
 - `frac`: 0.38
 - `fracLabel`: '0.35–0.40'
 - `colorSig`: 'light brown hair / child'
 - `tells`: 'child, about Pip\'s age, skinny, long light brown hair, the only girl'
 
-**Edie** (section: 'ghosts'; she's a ghost, placed in the renamed section alongside Sandy):
+**Edie** (section: 'ghosts'; she's a ghost, placed in the renamed section alongside Sam):
 - `id`: 'edie'
 - `name`: 'Edie'
 - `chapterTag`: 'ghost, Ch 3'
@@ -161,15 +161,15 @@ The fields to populate for each new entry are below.
 - `colorSig`: 'warm-amber / brass-button cardigan'
 - `tells`: 'elderly ghost, apron, headscarf, brass-buttoned cardigan, wet hands'
 
-### Sandy's Family entry resolution
+### Sam's Family entry resolution
 
-The current gallery has a single entry called "Sandy's Family" as a group placeholder (from Sprint 14.5). Replace that single entry with the six individual family member entries listed above (Caitlin, Robert, Archie, Max, Gus, Bibi). Delete the old "Sandy's Family" entry. Each family member gets their own cell.
+The current gallery has a single entry called "Sam's Family" as a group placeholder (from Sprint 14.5). Replace that single entry with the six individual family member entries listed above (Kate, Hugh, Owen, Finn, Will, Nell). Delete the old "Sam's Family" entry. Each family member gets their own cell.
 
 ### Section ordering
 
-The new Ghosts section sits where Ghost-Children currently sits in the section render order — no change to overall section sequence. Within the Ghosts section, entries can be left in their current order; placement of Sandy alongside Pip/Iris/Erik is fine.
+The new Ghosts section sits where Ghost-Children currently sits in the section render order — no change to overall section sequence. Within the Ghosts section, entries can be left in their current order; placement of Sam alongside Pip/Iris/Erik is fine.
 
-Within the Chefs section, place the six Duncan family members together (Caitlin first, then Robert, Archie, Max, Gus, Bibi in that order). Existing chef entries stay where they are.
+Within the Chefs section, place the six members of Sam and Kate’s family together (Kate first, then Hugh, Owen, Finn, Will, Nell in that order). Existing chef entries stay where they are.
 
 ### Character reference sheet (`08-character-reference-sheets.md`)
 
@@ -183,12 +183,12 @@ The Doctor's canonical description (locked this sprint):
 >
 > **What NOT to draw:** the Doctor as cold or clinical — he is *tired and kind*. He cared. He is not a villain; he is a witness.
 
-No reference sheet entries needed for Sandy's family or Edie — they already have canonical descriptions in `ch03-southampton-outline.md` (quoted in Context). The reference sheet's Sandy entry already covers the family in its "Sandy's family" subsection.
+No reference sheet entries needed for Sam's family or Edie — they already have canonical descriptions in `ch03-southampton-outline.md` (quoted in Context). The reference sheet's Sam entry already covers the family in its "Sam's family" subsection.
 
 ## Files to create or modify
 
 **Modify:**
-- `game/character-gallery.html` — section rename, Sandy move, eight new entries, remove old "Sandy's Family" group entry
+- `game/character-gallery.html` — section rename, Sam move, eight new entries, remove old "Sam's Family" group entry
 - `design-docs/06-roadmap-and-open-questions.md` — Sprint History row, Decisions Log entry
 - `design-docs/08-character-reference-sheets.md` — new Doctor entry
 
@@ -196,8 +196,8 @@ No reference sheet entries needed for Sandy's family or Edie — they already ha
 
 ## Out of scope
 
-- **No designed sprites.** All new entries land as `designed: false` placeholders. Designs come in Sprints 18.1 (Doctor + Sandy), 18.2 (Sandy's family), 18.3 (Edie).
-- No changes to Sandy's existing entry beyond moving its section assignment. His current `colorSig` / `fracLabel` / etc. stay as they are.
+- **No designed sprites.** All new entries land as `designed: false` placeholders. Designs come in Sprints 18.1 (Doctor + Sam), 18.2 (Sam's family), 18.3 (Edie).
+- No changes to Sam's existing entry beyond moving its section assignment. His current `colorSig` / `fracLabel` / etc. stay as they are.
 - No changes to existing designed sprites (Pip, Pätu, Henrik, Pocong, Erik) — visual regressions on those are out of scope and should not occur.
 - No re-ordering of the section list itself.
 - No changes to the character reference sheet for any character other than the new Doctor entry.
@@ -214,20 +214,20 @@ After implementation:
 - [ ] Section ID / internal `section: '...'` strings are consistent (all entries pointing to ghosts use the same string)
 - [ ] No other section names changed
 
-### Sandy reclassification
-- [ ] Sandy's gallery cell appears in the Ghosts section, alongside Pip, Iris, and Erik
-- [ ] Sandy's cell content (sprite area, name, color sig, etc.) is unchanged from before — only the section assignment moved
+### Sam reclassification
+- [ ] Sam's gallery cell appears in the Ghosts section, alongside Pip, Iris, and Erik
+- [ ] Sam's cell content (sprite area, name, color sig, etc.) is unchanged from before — only the section assignment moved
 
 ### New entries appear
 - [ ] The Doctor cell appears in The Ship section (alongside Janitor, Passenger)
-- [ ] Caitlin, Robert, Archie, Max, Gus, Bibi cells all appear in Chefs section in that order
+- [ ] Kate, Hugh, Owen, Finn, Will, Nell cells all appear in Chefs section in that order
 - [ ] Edie cell appears in Ghosts section
 - [ ] All eight new cells render as placeholders (no `drawFn`, showing the procedural placeholder visual the gallery uses for `designed: false` entries)
 - [ ] Each new cell has the correct chapter tag in the format established Sprint 14.5
 - [ ] Each new cell shows the populated `colorSig`, `fracLabel`, and `tells` fields
 
 ### Removed entry
-- [ ] The old single "Sandy's Family" group entry is gone — replaced by the six individual entries
+- [ ] The old single "Sam's Family" group entry is gone — replaced by the six individual entries
 
 ### Reference sheet
 - [ ] `08-character-reference-sheets.md` has a new entry for The Doctor with the canonical description quoted above
@@ -235,7 +235,7 @@ After implementation:
 
 ### Doc 06 updates
 - [ ] Sprint History table has a row for Sprint 18 with date 2026-05-17 and a one-line summary
-- [ ] Decisions Log has a 2026-05-17 entry recording the section rename, Sandy reclassification, and the eight new placeholder entries
+- [ ] Decisions Log has a 2026-05-17 entry recording the section rename, Sam reclassification, and the eight new placeholder entries
 
 ### Regressions
 - [ ] Gallery loads with zero console errors
@@ -250,9 +250,9 @@ When Claude Code finishes, please report on:
 
 1. **Section count and length.** With six new family members in Chefs and one new Doctor in The Ship, those sections grow noticeably. Is the gallery still pleasant to scan, or does any section now feel too long? Flag if a future sprint should split a section.
 
-2. **Placeholder sprite repetition.** Six of the new entries are adult brown-haired humans (Doctor, Robert, Archie, Max, Gus) plus blond Caitlin plus child Bibi plus elderly ghost Edie. The current placeholder draws are generic — eight new cells right next to each other may read as a wall of similar blobs. Flag whether this is jarring enough to make the family-design pass (Sprint 18.2) a priority versus letting it sit until Ch3 ships.
+2. **Placeholder sprite repetition.** Six of the new entries are adult brown-haired humans (Doctor, Hugh, Owen, Finn, Will) plus blond Kate plus child Nell plus elderly ghost Edie. The current placeholder draws are generic — eight new cells right next to each other may read as a wall of similar blobs. Flag whether this is jarring enough to make the family-design pass (Sprint 18.2) a priority versus letting it sit until Ch3 ships.
 
-3. **Section name fit.** "Ghosts" now contains Pip (Ch 1–8 protagonist), Iris (Ch 5 child ghost), Erik (Ch 7–8 child ghost), Sandy (Ch 3 adult ghost), and Edie (Ch 3 elderly ghost). Five characters of varying ages, chapter scopes, and roles. Does the section name still read clearly, or does it want a different word (Ghost Cast? The Returned?)?
+3. **Section name fit.** "Ghosts" now contains Pip (Ch 1–8 protagonist), Iris (Ch 5 child ghost), Erik (Ch 7–8 child ghost), Sam (Ch 3 adult ghost), and Edie (Ch 3 elderly ghost). Five characters of varying ages, chapter scopes, and roles. Does the section name still read clearly, or does it want a different word (Ghost Cast? The Returned?)?
 
 4. **Anything that fought you in implementation.** Particularly: the section rename if it required updating multiple internal references, or any field-format issues with the new entries.
 

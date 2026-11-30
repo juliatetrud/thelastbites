@@ -227,7 +227,7 @@ Do not modify:
 - Crying overlay for any character other than Babcia. The mechanism is general but only Babcia uses it this sprint.
 - Mist aura for any character other than Pocong. Each monster gets its own treatment when designed.
 - Pip's eye treatment review. He's the exception (dark dots, no whites) and stays as-is.
-- Any character not in the pilot batch (Sandy, Iris, Karakoncolos, Black Shuck, etc.) — those get their treatments when added to the gallery in future sprints.
+- Any character not in the pilot batch (Sam, Iris, Karakoncolos, Black Shuck, etc.) — those get their treatments when added to the gallery in future sprints.
 - Generalizing Henrik's facial detail layering to other characters. Each character's face is designed individually.
 - Sound, dialogue, or in-game behavior changes — gallery only.
 

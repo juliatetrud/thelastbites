@@ -25,7 +25,7 @@ only thing that needs to change to point at real pages.** Two mirrors kept in sy
 | — | Homepage (`RECIPE_SITE_HOME`) | — | `https://REPLACE-WITH-RECIPE-SITE-HOME/` |
 | 1 | Ch1 · Bergen | Norwegian lefse & gravlaks (`recipe-lefse-gravlaks`) | `RECIPE_SITE_HOME + "#lefse-gravlaks"` |
 | 2 | Ch2 · Käsmu | Kodused kotletid (`recipe-kotletid`) | `RECIPE_SITE_HOME + "#kotletid"` |
-| 3 | Ch3 · Southampton | Sandy's red curry (`recipe-red-curry`) | `RECIPE_SITE_HOME + "#red-curry"` |
+| 3 | Ch3 · Southampton | Sam's red curry (`recipe-red-curry`) | `RECIPE_SITE_HOME + "#red-curry"` |
 | 4 | Ch4 · Istanbul | Muhittin's grandmother's muhammara (`recipe-muhammara`) | `RECIPE_SITE_HOME + "#muhammara"` |
 | 5 | Ch5 · Saldanha Bay | Potjiekos (`recipe-potjie`) | `RECIPE_SITE_HOME + "#potjiekos"` |
 | 6 | Ch6 · Kolonodale | Lemper ayam (`recipe-lemper`) | `RECIPE_SITE_HOME + "#lemper"` |

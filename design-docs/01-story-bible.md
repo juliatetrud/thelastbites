@@ -298,7 +298,7 @@ The ship visits ports across the world. Each port is its own chapter (or part of
 |---|---|---|---|---|
 | 1 | Aboard the Mnemosyne (Bergen) | Lefse and gravlaks with Norwegian pickles | Henrik — Ch1 is the exception to the monster/chef rhythm | ch01-cabin-646-outline.md |
 | 2 | Käsmu, Estonia | Kodused kotletid (home-style meatballs) | The Haldjas (monster) and Leida (chef) | ch02-tallinn-outline.md |
-| 3 | Southampton, England | Sandy's red curry | The Black Shuck (monster) and Sandy Duncan (chef) | ch03-southampton-outline.md |
+| 3 | Southampton, England | Sam's red curry | The Black Shuck (monster) and Sam (chef) | ch03-southampton-outline.md |
 | 4 | Istanbul, Türkiye | Muhittin's grandmother's muhammara | The Karakoncolos (monster) and Muhittin (chef) | ch04-turkiye-outline.md |
 | 5 | Saldanha Bay, South Africa | Johannes Delport's parents' potjiekos | The Mamlambo (monster) and Johannes Delport (chef). *Iris encounter on ship.* | ch05-south-africa-outline.md |
 | 6 | Kolonodale, Central Sulawesi | lemper | The Pocong (monster) and Tirta (chef) | ch06-indonesia-outline.md |

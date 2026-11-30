@@ -72,7 +72,7 @@ ______________________________________________________________________
 **III · Southampton.** Lower deck → the docks → Dock Gate 4 → Bevois Valley (wine from Edie, then the lit house) → the kitchen → back down the street.
 **Fight:** the Black Shuck, at Dock Gate 4. Give him something to chase while he is watching: the buoy on the crane (float up to it), then a barrel, then a stick.
 **Lose on purpose:** stand on the shadow that shows where he will land.
-**Also:** take the matches from the newsstand before you leave · the dedication reads "In memory of Sandy Duncan and his wife Caitlin and children Robert, Archie, Max, Gus, and Bibi."
+**Also:** take the matches from the newsstand before you leave · the chapter closes with no dedication (removed 29 Nov 2026)
 Notes: ______________________________________________________________
 ______________________________________________________________________
 

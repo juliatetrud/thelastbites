@@ -76,7 +76,7 @@ Establish the project's character design vocabulary — locked color signatures,
 
 From `03-art-and-aesthetic.md` ("Sprite-rig layering"):
 
-> Pip's gameplay sprite is rendered as a stack of separately animatable layers on the canvas, not as a single monolithic image. Three layers, drawn back to front: **body** (silhouette, hair, apron, glow), **eyes** (two eye-dots, positioned and scaled independently of the body), **mouth** (small mouth-shape, positioned independently). Each layer can be replaced or animated on its own timeline. […] The same pattern extends to every other character sprite — Henrik, Marta, Jan, Leida, Sandy, Muhittin, Johannes, etc. — when their commissioned art arrives.
+> Pip's gameplay sprite is rendered as a stack of separately animatable layers on the canvas, not as a single monolithic image. Three layers, drawn back to front: **body** (silhouette, hair, apron, glow), **eyes** (two eye-dots, positioned and scaled independently of the body), **mouth** (small mouth-shape, positioned independently). Each layer can be replaced or animated on its own timeline. […] The same pattern extends to every other character sprite — Henrik, Marta, Jan, Leida, Sam, Muhittin, Johannes, etc. — when their commissioned art arrives.
 
 Every designed character in this sprint follows this rig. The body layer can be subdivided where useful (e.g. Henrik's body + apron + pipe-arm as three rendering passes within the body layer), but the *layer separation* of body, eyes, mouth is non-negotiable. It's what makes mouth animation universal and blinking independent.
 
@@ -97,7 +97,7 @@ The principles already implicit in those references:
 From the design conversation that preceded this sprint:
 
 1. **Every named human character gets a locked color signature.** Extends the existing logic (Pip cool-white, Pätu gray, Iris sea-green-blue, Mamlambo blood-iron) to the human cast.
-2. **Spooky lives in the world, not on the warm characters.** Humans and chefs are warm with small spooky accents (a wisp of smoke, a faint translucence, a downcast eye). Monsters and echoes are genuinely spooky/eerie. The named ghost-children (Pip, Iris, Erik, Sandy) sit in between — they're warm-spooky.
+2. **Spooky lives in the world, not on the warm characters.** Humans and chefs are warm with small spooky accents (a wisp of smoke, a faint translucence, a downcast eye). Monsters and echoes are genuinely spooky/eerie. The named ghost-children (Pip, Iris, Erik, Sam) sit in between — they're warm-spooky.
 3. **Personality lives in movement.** Every character has a personal movement register that triggers when they're speaking (the speaker is always identifiable). Eye and mouth expressions are simple but clear.
 4. **No external aesthetic reference fully captures this project.** Pip and Pätu are the in-house style anchors. New characters extend from them.
 
@@ -131,13 +131,13 @@ Every named character in doc 08 gets a row. Pre-locked values (Pip, Pätu, Iris,
 | Dziadek | **`#2a3a5a` wool deep-blue** + dark-charcoal flat cap `#1a1f2a`; patch-squares visible in Babcia's cream/red | New. The patches carry her with him. |
 | Erik (ghost form) | **`#ffd8a8` warm-amber translucent** glow + dark-brown hair `#3a2818` + Norwegian working-family clothes (sweater `#5a4438`, trousers `#3a2818`) | New. Locked Q3. At-peace warm. |
 | Iris | `#88b8b0` sea-green-blue translucent glow + pale-pale hair `#f8f4e8` + Edwardian dress mourning-blue `#1f2a4a` | Locked. Glow is the spirit-color; hair is the albino-looking tell. |
-| Sandy (ghost form) | **`#ffc868` warm-amber translucent** glow + brown hair `#5a3820` + casual rumpled clothes | New. Q8 logic. Locked. |
+| Sam (ghost form) | **`#ffc868` warm-amber translucent** glow + brown hair `#5a3820` + casual rumpled clothes | New. Q8 logic. Locked. |
 | Janitor | Crew uniform muted slate `#3a4458` + brass name-tag accent `#a08664` | New, low-stakes (sprite only). |
 | Passenger | Evening-wear black `#1a1f2a` + white shirt-front `#e8e0d0` + bow-tie or gown accent | New, low-stakes. |
 | Pip's mother | Blonde hair `#d8c890` + pale skin + warm casual `#7a5848` knit | New per Q1. Veil-crossing translucence in warm-amber range. |
 | Pip's father | Brown hair `#3a2818` + olive skin + wool sweater `#3a4438` | New per Q1. Same translucence as mother at veil-crossing. |
 | Leida (elder) | Working apron neutral cream `#d8c8a0` + headscarf in muted Estonian-blue `#3a4858` | New, locked at Ch2 commission time but signature locked here. |
-| Sandy's family | (see character ref for individual descriptions) — household sits in `#ffc868` warm-amber kitchen palette | New. Family-register, not individual signatures. |
+| Sam's family | (see character ref for individual descriptions) — household sits in `#ffc868` warm-amber kitchen palette | New. Family-register, not individual signatures. |
 | Muhittin | Sweater warm-rust `#a85838` + apron cream | New. |
 | Omer | Tennis-casual whites + athletic build | New. |
 | Brian | Tennis-casual blue accent | New. |
@@ -166,7 +166,7 @@ Every named character in doc 08 gets a row. Pre-locked values (Pip, Pätu, Iris,
 | Babcia | Hands clasp and unclasp slightly in her apron (1-px hand-pixel cycle). Soft full-body sway. | Mouth cycle + slight head-bob downward (downcast, looking at her hands). Hands keep clasping. |
 | Dziadek | Hands behind his back; almost-imperceptible body sway. Shoulders shake every 8-10 sec (very small — `1-2 px lateral`). | Mouth cycle + slow nod every 3-4 sec. The shoulder-shake stops while speaking (effort). |
 | Erik (ghost) | Bouncing on the balls of his feet (small recurring vertical pulse, faster than Pip's bob). Translucence shimmers gently. | Mouth cycle + a delighted full-body bounce (slightly bigger amplitude). He's excited to be seen. |
-| Sandy (ghost) | Stands like he owns the room. Slow rocking heel-to-toe (1-2 px horizontal). | Mouth cycle + large gesture (head tilt, shoulder shrug — exaggerated character movement). He's mid-story always. |
+| Sam (ghost) | Stands like he owns the room. Slow rocking heel-to-toe (1-2 px horizontal). | Mouth cycle + large gesture (head tilt, shoulder shrug — exaggerated character movement). He's mid-story always. |
 | Iris | Straight-backed Victorian portrait stillness. Hands loose at sides — fingers occasionally twitch (1-px finger-pixel). When in form-blur state, the body fades to ~50% alpha. | Mouth cycle + chin slightly raised (1 px). The stillness is her personality. |
 | Janitor | Walks with purpose (cycle implies forward motion). | Mouth cycle + nothing else (walks past, weary). |
 | Passenger | Oblivious walk. | Doesn't speak to Pip. |
@@ -179,7 +179,7 @@ Every named character in doc 08 gets a row. Pre-locked values (Pip, Pätu, Iris,
 | Black Shuck | Heavy breathing (chest pulse). Tail occasional sweep. | Speaks once (`a deep, satisfied bark` after feeding). No mouth-cycle — single open-mouth frame held briefly. |
 | Echo-creatures | Per-type movement (skitter, swarm, drift, etc.). | Don't speak. |
 
-The remaining characters (Sandy's family, Muhittin/Omer/Brian, Johannes, Tirta, Joana/Beatriz, Pip's parents, Henrietta if she ever surfaces, the capuchin, Iris's family) get a movement-register entry filled in at their respective sprint times.
+The remaining characters (Sam's family, Muhittin/Omer/Brian, Johannes, Tirta, Joana/Beatriz, Pip's parents, Henrietta if she ever surfaces, the capuchin, Iris's family) get a movement-register entry filled in at their respective sprint times.
 
 ### 2. The character gallery scaffold (`game/character-gallery.html`)
 
@@ -269,7 +269,7 @@ Modify (doc hygiene):
 
 Decisions Log entry to append:
 
-> | 2026-05-13 | **Character visual identity locked.** Color signatures, silhouette tells, and per-character movement registers codified for the full named cast in `08-character-reference-sheets.md` § Character visual identity. The signatures extend the project's spirit-color logic (Pip cool-white, Iris sea-green-blue, etc.) to human characters: Henrik amber-cream, Babcia kerchief-red, Dziadek wool-deep-blue, Sandy warm-amber-with-brown-hair, Erik warm-amber translucent, etc. Movement registers locked per-character: each speaking character has a personal body/gesture flavor on top of universal mouth animation. Pilot batch of six characters (Pip, Pätu, Henrik, Babcia, Erik, Pocong) designed into `game/character-gallery.html` as the visual surface for ongoing cast design. Subsequent character sprints add to this gallery. The project's house style is anchored in Pip and Pätu as in-house references; no external aesthetic dominates. |
+> | 2026-05-13 | **Character visual identity locked.** Color signatures, silhouette tells, and per-character movement registers codified for the full named cast in `08-character-reference-sheets.md` § Character visual identity. The signatures extend the project's spirit-color logic (Pip cool-white, Iris sea-green-blue, etc.) to human characters: Henrik amber-cream, Babcia kerchief-red, Dziadek wool-deep-blue, Sam warm-amber-with-brown-hair, Erik warm-amber translucent, etc. Movement registers locked per-character: each speaking character has a personal body/gesture flavor on top of universal mouth animation. Pilot batch of six characters (Pip, Pätu, Henrik, Babcia, Erik, Pocong) designed into `game/character-gallery.html` as the visual surface for ongoing cast design. Subsequent character sprints add to this gallery. The project's house style is anchored in Pip and Pätu as in-house references; no external aesthetic dominates. |
 
 Do not modify:
 - `game/index.html` (no in-game sprite changes this sprint)

@@ -139,7 +139,7 @@ The lie, in seven lines, each answered by one chef memory:
 → *Pip plays the memory of Leida welcoming Pätu — and through Pätu, him — into her kitchen. A ghost can be welcomed.*
 
 > SHADOW: "You will be forgotten. You already are."
-→ *Pip plays Sandy's family at their table, the empty seat felt and loved. A ghost can be missed.*
+→ *Pip plays Sam's family at their table, the empty seat felt and loved. A ghost can be missed.*
 
 > SHADOW: "You did not get to grow up. You will never become anything."
 → *Pip plays Muhittin — a young man cooking his grandmother's recipe, becoming her by cooking it. Growing up is not the only way to be carried forward.*
@@ -510,7 +510,7 @@ Ch8 *is* the climax. It does not contribute a pair to a future chapter. It consu
 
 ## Open questions for Ch8
 
-- **The exact ordering of override memories — confirm all seven pairs.** Ch1 (gravlaks/lefse + the mirror melting face). Ch2 (kotletid + the Haldjas). Ch3 (Sandy's curry + the Black Shuck). Ch4 (muhammara + the Karakoncolos). Ch5 (potjie + the Mamlambo). Ch6 (lemper + the Pocong infection). Ch7 (moqueca + the Boitatá). Plus the bottom-of-the-well (Babcia teaching small Pip the fold), which is climactic and separate.
+- **The exact ordering of override memories — confirm all seven pairs.** Ch1 (gravlaks/lefse + the mirror melting face). Ch2 (kotletid + the Haldjas). Ch3 (Sam's curry + the Black Shuck). Ch4 (muhammara + the Karakoncolos). Ch5 (potjie + the Mamlambo). Ch6 (lemper + the Pocong infection). Ch7 (moqueca + the Boitatá). Plus the bottom-of-the-well (Babcia teaching small Pip the fold), which is climactic and separate.
 - **Phase 1 (Pong) mechanic detail.** Speed of blobs. Number of returns per round. Whether shadow gets visually more thrashed with each return.
 - **Phase 2 chef memory count — six or seven?** The outline above includes Henrik as the seventh. Confirm.
 - **Phase 3 mechanic — confirm "draw the ending."** Outline above assumes draw-the-ending. Alternatives (hold-and-surface, choose-the-ending) preserved in the working doc.

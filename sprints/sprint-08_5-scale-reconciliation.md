@@ -43,7 +43,7 @@ The user reviewed the visual chart at `game/scale-reference.html` and locked spe
 ### What the user locked, in their own words (preserved for context)
 
 > Pip - should be a little bigger
-> Adult NPC and Sandy are good size.
+> Adult NPC and Sam are good size.
 > Child NPC is a good size.
 > Babcia and Dziadek should be the size of the Adult NPC with Babcia slightly shorter. Pätu should be a bit smaller. The capuchin is good. The Pocong should be bigger. Iris should be smaller. The black shuck should be a little bigger. The Haldjas should be a little bigger.
 > Dialog box is good. The sparkle indicator should be a bit brighter (it should have an aura around the object in addition to the bright light and it should glow as Pip approaches the object instead of just shining when he's directly underneath). The journal looks good for now. The echoes are a good size.
@@ -71,7 +71,7 @@ These replace the relevant rows in doc 03's Scale Anchor table and doc 09's cata
 | **Black Shuck** | 0.30–0.40 | **0.40–0.50** | 44–55 px tall at the shoulder |
 | **Haldjas (sparkle cluster)** | (no fixed size, ~30–40 px spread) | **0.50–0.65 spread** | ~55–72 px diameter when fully materialized |
 | Adult NPC band (Henrik, the passenger, etc.) | 0.55–0.65 | unchanged | 60–72 px |
-| Sandy | 0.65–0.70 | unchanged | 72–77 px (he's the *very tall* outlier) |
+| Sam | 0.65–0.70 | unchanged | 72–77 px (he's the *very tall* outlier) |
 | Child NPC band | 0.40–0.45 | unchanged | 44–50 px |
 | Capuchin | 0.15–0.20 | unchanged | 16–22 px |
 | Echo-creatures | 0.06–0.14 | unchanged | 7–16 px |
@@ -164,7 +164,7 @@ If new discrepancies appear during this sprint's reconciliation work (e.g. an in
 - Does not modify any sprite's animation logic. Bobs, idle cycles, etc. stay as they are — just scaled up.
 - Does not touch cinematic compositions in `game/index.html`. The grandparents' cinematic stays as-is; the only change to *cinematic* handling is the spec language in doc 03.
 - Does not add camera-zoom infrastructure to the game. The spec describes the convention; the actual camera-zoom code is built when the first zoom-style cinematic is implemented (likely Sprint 11+, when the kitchen reveal or mirror cinematic is built).
-- Does not affect characters outside the locked changes — Pip, Pätu, Babcia, Dziadek, Iris, Pocong, Black Shuck, Haldjas are the only character scale adjustments. Henrik, Sandy, child NPCs, the capuchin, echo-creatures, the passenger, the janitor stay at their existing canonical numbers (with the passenger getting bumped in the in-game implementation per Discrepancy #2, but his canonical number doesn't change).
+- Does not affect characters outside the locked changes — Pip, Pätu, Babcia, Dziadek, Iris, Pocong, Black Shuck, Haldjas are the only character scale adjustments. Henrik, Sam, child NPCs, the capuchin, echo-creatures, the passenger, the janitor stay at their existing canonical numbers (with the passenger getting bumped in the in-game implementation per Discrepancy #2, but his canonical number doesn't change).
 - Does not touch `art-asset-list.md`'s cinematic *descriptions* — only updates the sprite-size prompts (Pip, adult NPCs) per Discrepancies #7 and #8.
 
 ## Files to create or modify
@@ -183,7 +183,7 @@ Modify (doc hygiene):
 
 Decisions Log entries to append:
 
-> | 2026-05-13 | **Scale anchor adjustments (Sprint 08.5).** Per user review of `game/scale-reference.html`: Pip bumped slightly (0.35–0.40 door-heights, 38–44 px); Babcia and Dziadek confirmed at Adult NPC band with Babcia at lower end (~0.55, ~60 px) and Dziadek at standard 0.60–0.65 (66–72 px); Pätu reduced slightly (0.18–0.22, 20–24 px); Iris reduced to ~0.35–0.40 (38–44 px, still in Child band but smaller); Pocong bumped to 0.70–0.85 (77–94 px); Black Shuck bumped to 0.40–0.50 (44–55 px); Haldjas sparkle cluster bumped to 0.50–0.65 spread. Adults, children, Sandy, capuchin, echo-creatures unchanged. In-game sprites in `game/index.html` reconciled to new canonical values. |
+> | 2026-05-13 | **Scale anchor adjustments (Sprint 08.5).** Per user review of `game/scale-reference.html`: Pip bumped slightly (0.35–0.40 door-heights, 38–44 px); Babcia and Dziadek confirmed at Adult NPC band with Babcia at lower end (~0.55, ~60 px) and Dziadek at standard 0.60–0.65 (66–72 px); Pätu reduced slightly (0.18–0.22, 20–24 px); Iris reduced to ~0.35–0.40 (38–44 px, still in Child band but smaller); Pocong bumped to 0.70–0.85 (77–94 px); Black Shuck bumped to 0.40–0.50 (44–55 px); Haldjas sparkle cluster bumped to 0.50–0.65 spread. Adults, children, Sam, capuchin, echo-creatures unchanged. In-game sprites in `game/index.html` reconciled to new canonical values. |
 
 > | 2026-05-13 | **Cinematic scale unified with gameplay scale.** The prior allowance (cinematic figures could draw larger, 0.75–0.90 door-heights) is retired. New convention: cinematic figures use the *same* canonical scale as gameplay figures. Cinematic closeness is achieved via procedural camera-zoom on the canonical-scale room (scale a sub-region of the 480×270 frame to fill the canvas), not by redrawing characters at inflated size. Bespoke cinematic compositions (memories of other spaces, dock farewell, etc.) respect canonical inter-character ratios but may not include the canonical door reference. Closes Sprint 08 Discrepancies #5 and #6 without touching the cinematic implementations. Documented in `03-art-and-aesthetic.md` Scale Anchor section. |
 
@@ -200,7 +200,7 @@ Do not modify:
 - Building the camera-zoom infrastructure itself. The spec describes the convention; the code is built when a zoom-style cinematic is implemented.
 - Resolving the echo-creature size exceptions (#9, #10, #11) — those go into the doc as proposals and wait for user confirmation. Don't force a decision here.
 - Touching the Karakoncolos eye-glow color (still `[OPEN]` from Sprint 09 spec).
-- Adjusting any character whose scale the user didn't review (Henrik, Sandy, the chefs of later chapters, etc.).
+- Adjusting any character whose scale the user didn't review (Henrik, Sam, the chefs of later chapters, etc.).
 - Refactoring the prototype's structure or removing any historical files.
 
 ## Test checklist

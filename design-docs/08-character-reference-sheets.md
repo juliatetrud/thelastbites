@@ -39,14 +39,14 @@ Every named character has one primary color or color cluster that functions as t
 | Babcia | **`#8a2a2a` kerchief-red** + quilted-square pattern in cream `#e8d8b0` and brown `#5a3820`; dark coat base `#2a1f28` | The kerchief is the silhouette tell. |
 | Dziadek | **`#2a3a5a` wool deep-blue** + dark-charcoal flat cap `#1a1f2a`; carries the same cream/red patch-squares visible on Babcia's coat | The patches carry her with him. |
 | Erik (ghost form) | **`#ffd8a8` warm-amber translucent** glow + **blond hair `#d8b860`** + blue eyes + fair skin + Norwegian working-family clothes (sweater `#5a4438`, trousers `#3a2818`) + gap tooth | At-peace warm. Alpha 0.7. Locked Decision B, 2026-06-02. |
-| Sandy (ghost form) | **`#ffc868` warm-amber translucent** glow + brown hair `#5a3820` + casual rumpled clothes | Q8 logic. Locked. |
+| Sam (ghost form) | **`#ffc868` warm-amber translucent** glow + brown hair `#5a3820` + casual rumpled clothes | Q8 logic. Locked. |
 | Iris | `#88b8b0` sea-green-blue translucent glow + pale-pale hair `#f8f4e8` + Edwardian dress mourning-blue `#1f2a4a` | Locked. Glow is the spirit-color; hair is the albino-looking tell. |
 | Janitor | Crew uniform muted slate `#3a4458` + brass name-tag accent `#a08664` | Low-stakes ship character. |
 | Passenger | Evening-wear black `#1a1f2a` + white shirt-front `#e8e0d0` + bow-tie or gown accent | Low-stakes. Does not speak to Pip. |
 | Pip's mother | Blonde hair `#d8c890` + pale skin + warm casual knit `#7a5848` | Per Q1. Veil-crossing translucence in warm-amber range. |
 | Pip's father | Brown hair `#3a2818` + olive skin + wool sweater `#3a4438` | Per Q1. Same translucence as mother at veil-crossing. |
 | Leida (elder) | Working apron neutral cream `#d8c8a0` + headscarf muted Estonian-blue `#3a4858` | Signature locked here; sprite commission at Ch2 time. |
-| Sandy's family | Household sits in `#ffc868` warm-amber kitchen palette | Family-register, not individual signatures. |
+| Sam's family | Household sits in `#ffc868` warm-amber kitchen palette | Family-register, not individual signatures. |
 | Muhittin | Sweater warm-rust `#a85838` + cream apron | Real-person reference. Treat warmly. |
 | Omer | Tennis-casual whites + athletic build | Real-person reference (Muhittin's brother). |
 | Brian | Tennis-casual with blue accent | Real-person reference (Julia's brother). |
@@ -77,14 +77,14 @@ One-line key tells per character. For full design notes see the individual chara
 | Babcia | Shorter adult, red kerchief dome on top, wide soft coat with small grid squares |
 | Dziadek | Adult male, flat cap, slightly taller than Babcia, narrower silhouette |
 | Erik (ghost) | Translucent boy with visible **blond** hair, warm-amber glow, gap tooth |
-| Sandy (ghost) | Adult male ghost, casual clothes, no distinguishing hat — moves confidently |
+| Sam (ghost) | Adult male ghost, casual clothes, no distinguishing hat — moves confidently |
 | Iris | Girl ghost, Edwardian collar and skirt hem visible, pale hair |
 | Janitor | Uniformed adult, compact, name-tag glint at chest level |
 | Passenger | Tall adult, formal collar and cuffs |
 | Pip's mother | Slender adult, warm knit, blonde |
 | Pip's father | Broad-shouldered adult, wool, olive skin |
 | Leida | Elder, bent slightly forward, headscarf, apron |
-| Sandy's family | Group — warm kitchen interior, multiple figures |
+| Sam's family | Group — warm kitchen interior, multiple figures |
 | Muhittin | Young adult, casual rust sweater, cream apron |
 | Omer | Athletic, whites, relaxed stance |
 | Brian | Similar build to Omer, blue detail |
@@ -118,7 +118,7 @@ Every speaking character has a personal body/gesture flavor. Mouth animation is 
 | Babcia | Hands clasp and unclasp slightly in her apron (1-px hand-pixel cycle every 2–3 sec). Soft full-body sway. | Mouth cycle + slight head-bob downward (downcast, looking at her hands). Hands keep clasping. |
 | Dziadek | Hands behind his back; almost-imperceptible body sway. Shoulders shake every 8–10 sec (very small — 1–2 px lateral). | Mouth cycle + slow nod every 3–4 sec. The shoulder-shake stops while speaking (effort). |
 | Erik (ghost) | Bouncing on balls of feet (small recurring vertical pulse, faster than Pip's bob). Translucence shimmers gently. | Mouth cycle + a delighted full-body bounce (slightly bigger amplitude). He's excited to be seen. |
-| Sandy (ghost) | Stands like he owns the room. Slow rocking heel-to-toe (1–2 px horizontal). | Mouth cycle + large gesture (head tilt, shoulder shrug — exaggerated). He's mid-story always. |
+| Sam (ghost) | Stands like he owns the room. Slow rocking heel-to-toe (1–2 px horizontal). | Mouth cycle + large gesture (head tilt, shoulder shrug — exaggerated). He's mid-story always. |
 | Iris | Straight-backed Victorian portrait stillness. Fingers occasionally twitch (1-px finger-pixel). Form-blur at ~50% alpha when sad/stubborn. | Mouth cycle + chin slightly raised (1 px). The stillness is her personality. |
 | Janitor | Walks with purpose. | Mouth cycle + nothing else (walks past, weary). |
 | Passenger | Oblivious walk. | Does not speak to Pip. |
@@ -131,7 +131,7 @@ Every speaking character has a personal body/gesture flavor. Mouth animation is 
 | Black Shuck | Heavy breathing (chest pulse). Tail occasional sweep. | Speaks once (deep bark). No mouth-cycle — single open-mouth frame held briefly. |
 | Echo-creatures | Per-type (skitter, swarm, drift). | Don't speak. |
 
-*Characters not listed here (Muhittin, Johannes, Tirta, Joana/Beatriz, Omer, Brian, Pip's parents, Sandy's family, the Capuchin) receive movement-register entries at their respective sprint times.*
+*Characters not listed here (Muhittin, Johannes, Tirta, Joana/Beatriz, Omer, Brian, Pip's parents, Sam's family, the Capuchin) receive movement-register entries at their respective sprint times.*
 
 ---
 
@@ -385,9 +385,9 @@ Older, jolly, chaotic — sings while he cooks, talks to himself and the cat. Ca
 
 ---
 
-#### Sandy's Family
+#### Sam's Family
 
-**Role:** Sandy Duncan's family. He comes home Tuesdays to cook for them.
+**Role:** Sam’s family. He comes home Tuesdays to cook for them.
 **Chapter:** Ch3 (Southampton).
 **Door-fraction:** Group. Household palette `#ffc868` warm-amber kitchen.
 **Silhouette tell:** Multiple figures in a warm kitchen. Warm amber light source.
@@ -412,7 +412,7 @@ Erik moved on long ago. He returns on his birthday because love reaches across. 
 
 ---
 
-#### Sandy Duncan (ghost form)
+#### Sam (ghost form)
 
 **Role:** Ghost-chef. Scottish. Comes home Tuesdays to cook for his family. The first ghost Pip meets who has moved on and chosen to come back.
 **Chapter:** Ch3 (Southampton).
@@ -421,7 +421,7 @@ Erik moved on long ago. He returns on his birthday because love reaches across. 
 **Silhouette tell:** Adult male ghost, casual rumpled clothes, relaxed self-possessed stance.
 **Movement register:** See Table C. Stands like he owns the room; large gestures when speaking.
 
-Sandy is the foreshadow of Erik — the first ghost who *has* moved on and *chooses* to come back. His parting line: *"Life's short, mate."* The chapter ends with a dedication card to Sandy Duncan and his family.
+Sam is the foreshadow of Erik — the first ghost who *has* moved on and *chooses* to come back. His parting line: *"Life's short, mate."*
 
 ---
 

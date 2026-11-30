@@ -111,11 +111,11 @@ Rows marked **[PROPOSED]** are sized by the author of this doc using the Scale A
 | Adult NPC (representative) | 0.55–0.65 H | 60–72 px tall | All adult characters | Canonical. Henrik body, Leida, Muhittin, Johannes, Tirta, Joana, Beatriz, Brian, Passenger, Janitor all in this band. |
 | Henrik (body only) | 0.65 H | 72 px | Ch1+ | Body at top of Adult NPC band. |
 | Henrik (total with chef's toque) | ~0.78 H | ~86 px | Ch1+ | Body 72 px + toque 14 px = 86 px total. Body within Adult NPC band; total figure with chef's toque exceeds the band — Henrik is authoritative-via-hat, not tall-via-body. |
-| Sandy (tall adult, Ch3) | 0.65–0.70 H | 72–77 px tall | Ch3 | Sandy is noticeably taller than other adults. Brown hair, beer belly, Scottish. |
+| Sam (tall adult, Ch3) | 0.65–0.70 H | 72–77 px tall | Ch3 | Sam is noticeably taller than other adults. Brown hair, beer belly, Scottish. |
 | Babcia (gameplay, seated) | ~0.55 H (lower end of Adult NPC band) | ~60 px | Ch1 grandparents room | Visibly shorter than Dziadek/Henrik. Seated figure reads ~0.55 H from top of bun to lap bottom. Impl updated Sprint 08.5. |
 | Dziadek (gameplay, standing) | 0.60–0.65 H | 66–72 px | Ch1 grandparents room | Standard Adult NPC. Impl updated Sprint 08.5. |
 | Passenger (scripted walk) | 0.55–0.65 H | 60–66 px | Ch1 hallway | Top-hatted figure; hat crown adds ~10 px above head. Impl updated Sprint 08.5. |
-| Child NPC representative | 0.35–0.45 H | 38–50 px | Ch1 memory-Pip; Ch2 Bibi etc. | Canonical from `03-art-and-aesthetic.md`. Memory-Pip in cinematic is a human child. |
+| Child NPC representative | 0.35–0.45 H | 38–50 px | Ch1 memory-Pip; Ch2 Nell etc. | Canonical from `03-art-and-aesthetic.md`. Memory-Pip in cinematic is a human child. |
 | Iris (Edwardian ghost child) | 0.35–0.40 H | 38–44 px | Ch5 | From `08-character-reference-sheets.md`. Small Edwardian girl. Smaller than memory-Pip band; confirmed by user review. Not yet implemented. |
 | Erik (Norwegian ghost boy, 11) | 0.40–0.45 H | 44–50 px | Ch7 (first appearance), Ch8 | From `08-character-reference-sheets.md`. Dark hair, slight gap between front teeth, warm-amber at-peace glow. Not yet implemented. |
 | Pätu (gray tabby cat) | 0.18–0.22 H | 20–24 px | Ch2+ (recurring) | Canonical from `03-art-and-aesthetic.md`. Not yet implemented in canvas (CSS-div placeholder exists). |

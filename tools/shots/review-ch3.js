@@ -11,7 +11,7 @@ view('r3-dockgate-01', 'ch3_gate', 'right', { flags: F3, done: D3a, x: 240 });
 view('r4-bevois-01', 'ch3_bevois', 'left', { flags: F3, done: D3a, x: 240 });
 view('r4-bevois-02', 'ch3_bevois', 'left', { flags: F3, done: D3a, x: 520 });
 view('r4-bevois-03', 'ch3_bevois', 'right', { flags: F3, done: D3a });
-const K3F = Object.assign({ wine: true, wine3: true, cooked3: true }, F3), K3D = Object.assign({ ch3_edie: true, ch3_sandy: true, ch3_cook: true, ch3_michel: true }, D3a);
+const K3F = Object.assign({ wine: true, wine3: true, cooked3: true }, F3), K3D = Object.assign({ ch3_edie: true, ch3_sam: true, ch3_cook: true, ch3_michel: true }, D3a);
 view('r5-kitchen-01', 'ch3_kitchen', 'left', { flags: K3F, done: K3D, x: 200 });
 view('r5-kitchen-02', 'ch3_kitchen', 'left', { flags: K3F, done: K3D, x: 520 });
 place('ch3_kitchen', 'left', { flags: K3F, done: K3D, x: 340 }); storyboard('s1-meal', 'ch3_meal', 18);

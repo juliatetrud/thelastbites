@@ -89,8 +89,8 @@ plates, glasses, wine bottles, the small wooden box (Pip's coffin), etc.]
 
 ## Characters
 [table: Pip, Pätu, adults (Babcia/Dziadek/Henrik/passenger/janitor/Leida/Muhittin/
-Omer/Brian/Johannes/Joana/Beatriz/Tirta/Sandy/Caitlin/Sandy's family adults), children
-(Erik/Iris/Bibi/Sandy's-young-family/memory-Pip), monsters (Black Shuck/Pocong/
+Omer/Brian/Johannes/Joana/Beatriz/Tirta/Sam/Kate/Sam's family adults), children
+(Erik/Iris/Nell/Sam's-young-family/memory-Pip), monsters (Black Shuck/Pocong/
 Karakoncolos/Haldjas/Mamlambo/Boitatá), the capuchin, echo-creatures.]
 
 ## UI elements
@@ -213,7 +213,7 @@ Do not modify:
    - Pip standing on a chair would reach roughly door-handle height.
    - The capuchin is smaller than Pätu.
    - The Pocong is taller than an adult NPC.
-   - Sandy is taller than all other adult NPCs.
+   - Sam is taller than all other adult NPCs.
 
 3. Open `design-docs/09-component-scale-reference.md`.
    - **Expected:** every component visible in the HTML chart is also in the markdown table, in the same category, with door-fraction and pixel dims that match what was drawn.

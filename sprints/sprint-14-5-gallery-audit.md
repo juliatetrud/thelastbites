@@ -45,7 +45,7 @@ Examples derived from the bible (verify against outlines):
 - **Pip (Ch 1–8)** — protagonist
 - **Pätu (Ch 1–8)** — ship's cat; appears throughout
 - **Pocong (Ch 6)** — Indonesian folkloric monster
-- **Sandy (Ch 3)** — Southampton chef
+- **Sam (Ch 3)** — Southampton chef
 - **Erik (Ch 1)** — appears in Ch1 (the warm-amber boy memory)
 
 These are illustrative — the actual tags must come from the outline re-read, not from memory.
@@ -150,7 +150,7 @@ Do not modify:
    - Henrik: tag includes Ch 1 (verify via `04-chapter-01-cabin-646.md` Henrik scenes) and at least one other chapter (he's a hub character; should appear in every chapter outline)
    - Babcia: tag includes Ch 1 only, unless an outline explicitly places her in another chapter
    - Pocong: tag is Ch 6 only (Indonesian folklore)
-   - Sandy: tag is Ch 3 only
+   - Sam: tag is Ch 3 only
    - Pip and Pätu: tags are Ch 1–8 (or whatever range is verifiable)
 
 3. **Capuchin in Echo Creatures section.** The Capuchin cell now appears in the Echo Creatures section, not Monsters. Section header reads "Echo Creatures" (or equivalent).

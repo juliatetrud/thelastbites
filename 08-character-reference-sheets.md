@@ -6,7 +6,7 @@ This document does not duplicate the cinematic prompts in `art-asset-list.md`. T
 
 Where this doc and the chapter outlines disagree, **the chapter outlines win** — this doc is downstream of them. Flag any disagreement as an open question.
 
-**This is v2 (locked 2026-05-13).** It supersedes the v1 draft. The Q1–Q12 review locked specific details for Pip's parents, Erik, Henrietta, Iris, Sandy, and the Karakoncolos; those are integrated here. The v1 draft also carried stale Helga references and bad-ghost-detector-beat framing, both of which were retired in earlier decisions; this rebuild excludes them.
+**This is v2 (locked 2026-05-13).** It supersedes the v1 draft. The Q1–Q12 review locked specific details for Pip's parents, Erik, Henrietta, Iris, Sam, and the Karakoncolos; those are integrated here. The v1 draft also carried stale Helga references and bad-ghost-detector-beat framing, both of which were retired in earlier decisions; this rebuild excludes them.
 
 ---
 
@@ -115,7 +115,7 @@ The three Henriks must read as the same man aging. The continuity tells (beard c
 **2. Young-father Henrik (~30s–40s).** Appears in `cin-06b-first-taste-lefse.png`. *"A middle-aged man with the beginnings of a gray beard."* Teaching young Erik to fold lefse in a homey kitchen.
 
 - Beard short and just starting to gray — the bridge between boy Henrik and present Henrik
-- Hair still mostly its original color (light-brown / sandy)
+- Hair still mostly its original color (light-brown / sam)
 - Less stooped than present Henrik — grief hasn't settled into his carriage yet
 - Working-cook clothes (apron, sleeves rolled)
 
@@ -217,7 +217,7 @@ In Ch7 he appears as an eleven-year-old ghost — the age he died at — to visi
 
 **2. The Ch6 photograph.** A small framed photograph of a boy of roughly twelve. Dark hair, slight gap between his front teeth, an open expression — *the face of someone caught laughing*. Standing in a kitchen Pip does not recognize, holding a wooden spoon almost too big for him. The player may suspect; Pip does not yet know. *(From Ch6 outline.)*
 
-**3. Ch7 ghost form (locked 2026-05-13, Q2).** Erik appears as an eleven-year-old ghost on his annual birthday return. **More human than Pip — just translucent.** He sits in Sandy's register, not Pip's bald-three-wave register: hair, recognizable face, the body of the boy in the photograph all present, with translucence as the *only* ghost-tell at first read. Standing behind Henrik with his hand on his father's back. Excited to be seen — *"Finally someone who can see me!"* — bouncing on the balls of his feet.
+**3. Ch7 ghost form (locked 2026-05-13, Q2).** Erik appears as an eleven-year-old ghost on his annual birthday return. **More human than Pip — just translucent.** He sits in Sam's register, not Pip's bald-three-wave register: hair, recognizable face, the body of the boy in the photograph all present, with translucence as the *only* ghost-tell at first read. Standing behind Henrik with his hand on his father's back. Excited to be seen — *"Finally someone who can see me!"* — bouncing on the balls of his feet.
 
 **Register A (gameplay sprite):** Ghost-form Erik at sprite scale. Door-fraction ~0.40–0.45 (child human, not ghost-Pip's compressed scale — Erik appears with body and clothes). Dark hair, slight forelock or fringe, kid-cut clothes (probably late-1990s / early-2000s Norwegian working-family style — sweater, trousers), translucent. **[OPEN]** specific filename in `art-asset-list.md` — to add when Ch7 is commissioned.
 
@@ -227,7 +227,7 @@ In Ch7 he appears as an eleven-year-old ghost — the age he died at — to visi
 - Twelve-year-old boy's height
 - Dark hair, slight forelock or fringe
 - The gap between front teeth (only readable in close-up; not a sprite-scale tell)
-- In ghost form: faint translucence over an otherwise solid human silhouette — more solid than Pip, closer to Sandy
+- In ghost form: faint translucence over an otherwise solid human silhouette — more solid than Pip, closer to Sam
 
 **Color signature (locked 2026-05-13, Q3):** Norwegian palette — pale Nordic skin, dark hair (per the photograph canon), warm-amber undertone in his ghost-glow (he is at peace, in his father's kitchen, surrounded by the warmth of being remembered). *Not* the underwater green-blue of Iris (Iris is stuck; Erik is not). *Not* the cool-white of Pip (Pip is still becoming; Erik has already arrived).
 
@@ -386,26 +386,26 @@ She fed Pätu as a kitten, nursed her when she was sick, watches the cat come an
 
 ---
 
-## Sandy Duncan (Ch3 — Southampton)
+## Sam (Ch3 — Southampton)
 
-**The chapter's tribute character.** Scottish ghost. Brash, funny. Comes home every Tuesday to cook for his family. They cannot see him directly but they sense him. *Dedicated in memory of Sandy Duncan and his wife Caitlin and children Robert, Archie, Max, Gus, and Bibi.* Treat warmly.
+**The chapter's tribute character.** Scottish ghost. Brash, funny. Comes home every Tuesday to cook for his family. They cannot see him directly but they sense him. Treat warmly.
 
 **Canonical description (locked 2026-05-13, Q8):** Scottish. **Brown hair. A beer belly. Very tall. Booming voice. Scottish-looking** — broad features, weathered, the kind of presence that fills a room before he says anything. Ghost-translucent like Pip but *brighter and fuller*. Carries himself like he owns the room he's in, even now. Brash, mid-laugh, mid-story at all times.
 
 **Two visual states:**
 
-**1. The man who walks out of the sea (Ch3 Beat 2).** Sandy's arrival form. Ghost-translucent. Carrying a bag of groceries. Walking out of the sea like he was always there. *The chapter's first ghost-arriving-by-water image.* — sprite-level, no specific commissioned cinematic.
+**1. The man who walks out of the sea (Ch3 Beat 2).** Sam's arrival form. Ghost-translucent. Carrying a bag of groceries. Walking out of the sea like he was always there. *The chapter's first ghost-arriving-by-water image.* — sprite-level, no specific commissioned cinematic.
 
-**2. Sandy in the kitchen.** At Caitlin's left shoulder while she stirs. Ghost-translucent but brighter and fuller than Pip's. Holds himself in a real living room. Holds the wine glass when offered. Sits at the head of the family table at dinner with a translucent bowl — *he doesn't eat. He just sits there with them.*
+**2. Sam in the kitchen.** At Kate's left shoulder while she stirs. Ghost-translucent but brighter and fuller than Pip's. Holds himself in a real living room. Holds the wine glass when offered. Sits at the head of the family table at dinner with a translucent bowl — *he doesn't eat. He just sits there with them.*
 
-**Register A:** Sprite, ~24×42 px; door-fraction ~0.65–0.70 (he's *very tall* — taller than most adults in the cast, so the upper end of the adult band). The existing `sprite-sandy-idle.png` filename and prompt in `art-asset-list.md` should be updated to reflect the locked details (brown hair, beer belly, very tall, booming-voice carriage, Scottish-looking). Translucent but solidly drawn. Per the kitchen description, a YoYo Games hoodie hangs on a chair near him in the kitchen — wardrobe-wise, Sandy probably wears casual rumpled clothing (an open shirt, jeans, sometimes the hoodie itself).
+**Register A:** Sprite, ~24×42 px; door-fraction ~0.65–0.70 (he's *very tall* — taller than most adults in the cast, so the upper end of the adult band). The existing `sprite-sam-idle.png` filename and prompt in `art-asset-list.md` should be updated to reflect the locked details (brown hair, beer belly, very tall, booming-voice carriage, Scottish-looking). Translucent but solidly drawn. Per the kitchen description, a hoodie hangs on a chair near him in the kitchen — wardrobe-wise, Sam probably wears casual rumpled clothing (an open shirt, jeans, sometimes the hoodie itself).
 
 **Register B:** Several cinematics implied:
-- Sandy walking out of the sea (Beat 2)
-- Sandy at Caitlin's shoulder while she cooks (Beat 5)
-- Sandy at the head of the table (Beat 8, holding a translucent bowl)
-- The taste-memory: Pip seeing through Sandy's eyes — Sandy at the stove, the family already gathered (Beat 8)
-- Sandy at the door, saying *Life's short, mate* (Beat 9)
+- Sam walking out of the sea (Beat 2)
+- Sam at Kate's shoulder while she cooks (Beat 5)
+- Sam at the head of the table (Beat 8, holding a translucent bowl)
+- The taste-memory: Pip seeing through Sam's eyes — Sam at the stove, the family already gathered (Beat 8)
+- Sam at the door, saying *Life's short, mate* (Beat 9)
 
 None of these have rows in `art-asset-list.md` yet. **[OPEN]** — add when Ch3 is being commissioned.
 
@@ -418,24 +418,24 @@ None of these have rows in `art-asset-list.md` yet. **[OPEN]** — add when Ch3 
 **Color signature (locked 2026-05-13, Q8 logic):** **warm-amber undertone in his ghost-glow** — he comes back *for warmth*, into a warm kitchen, with his family who are alive and noisy. Same family as Erik's at-peace warm-amber, distinct from Pip's cool-white and the Mamlambo's blood-iron. Not green-blue like Iris (he is not stuck; he chose to come back, and he can leave whenever he wants).
 
 **What NOT to draw:**
-- Sandy looking sad or sick — he's brash and embodied even now
-- The family seeing Sandy directly — they sense him, never see him (with the *almost*-exception of Archie's three small moments)
-- Sandy as slim or short — *very tall, beer belly* is the silhouette and it must read
+- Sam looking sad or sick — he's brash and embodied even now
+- The family seeing Sam directly — they sense him, never see him (with the *almost*-exception of Owen's three small moments)
+- Sam as slim or short — *very tall, beer belly* is the silhouette and it must read
 
 **Appearances:** Ch3 Beats 2, 5, 6, 7, 8, 9. Only chapter.
 
-### Sandy's family (Ch3 — supporting cast)
+### Sam's family (Ch3 — supporting cast)
 
 These characters appear in Ch3 only. Brief NPCs in the kitchen and at dinner. Each gets a one-line locked description from the outline.
 
-- **Caitlin.** Sandy's wife. Short blond pixie haircut. At the range, in motion, the household's center of gravity.
-- **Robert.** Sandy's eldest, from a previous marriage. Adult. Tall, brown hair, muscular.
-- **Archie.** Adult. Tall, skinny, brown hair. Quieter than the others. *He almost-sees Sandy* — three small moments across the kitchen scene.
-- **Max and Gus.** Adults. Slightly shorter than Archie, brown hair. Often together near the doorway.
-- **Bibi.** The youngest. The only girl. About Pip's age. Shorter than the others, skinny, long light brown hair. Brief lines.
+- **Kate.** Sam's wife. Short blond pixie haircut. At the range, in motion, the household's center of gravity.
+- **Hugh.** Sam's eldest, from a previous marriage. Adult. Tall, brown hair, muscular.
+- **Owen.** Adult. Tall, skinny, brown hair. Quieter than the others. *He almost-sees Sam* — three small moments across the kitchen scene.
+- **Finn and Will.** Adults. Slightly shorter than Owen, brown hair. Often together near the doorway.
+- **Nell.** The youngest. The only girl. About Pip's age. Shorter than the others, skinny, long light brown hair. Brief lines.
 - **Michel.** French. Arrives with dessert. Brief warm presence.
 - **Michel's wife.** Brunette. Brief warm presence. *(Both Michel and his wife are real-person tributes — treat warmly.)*
-- **Edie.** Old Cockney ghost. Runs a wine shop on the pier. Apron, headscarf, brass-buttoned cardigan. Hands always wet (washing glasses). Dock-version of Sandy's *being-placed-and-useful*. They never meet on screen.
+- **Edie.** Old Cockney ghost. Runs a wine shop on the pier. Apron, headscarf, brass-buttoned cardigan. Hands always wet (washing glasses). Dock-version of Sam's *being-placed-and-useful*. They never meet on screen.
 
 **[OPEN]** Sprite filenames and cinematic filenames for all of Ch3's cast — none yet in `art-asset-list.md`. To be added when Ch3 is commissioned.
 
@@ -521,7 +521,7 @@ She is also Pip's foreshadow — her arc is what Pip's will rhyme with at the cl
 **Color signature (locked, Decisions Log):** sea-green-blue `#88b8b0`. Underwater light undertone. **Specifically distinct from Pip's cool-white and the Mamlambo's blood-iron** — *they are both ghosts but from different waters.* This applies to her *glow / translucence*, not to her hair or skin themselves (which are pale-pale within the Edwardian palette).
 
 **What NOT to draw:**
-- Iris with Pip's three-wave ghost-tail — she has legs, boots, a human body. She is not a *ghost* in the visual conventions of Pip — she's a *child who is also dead*. The visual register matches Sandy and Erik more than Pip.
+- Iris with Pip's three-wave ghost-tail — she has legs, boots, a human body. She is not a *ghost* in the visual conventions of Pip — she's a *child who is also dead*. The visual register matches Sam and Erik more than Pip.
 - Iris translucent in every scene — translucent is a *state*, not her default. Default is opaque.
 - Iris in modern clothing — period-Edwardian only.
 - Iris with medium-brown or dark hair — her *paleness* is the canonical visual hook; if it goes, the character loses her instant-recognition silhouette.
@@ -846,7 +846,7 @@ Each gets a color signature in the *warm-amber translucent* register — the shi
 
 This document captures the canon as of 2026-05-13. The Q1–Q12 review locked the biggest open creative questions; the remaining items below are second-tier — most are *commission-time* questions to settle when a specific chapter's art is being made, not story questions blocking writing.
 
-1. **Asset-list rows still missing.** For art commissioning, these characters need rows added to `art-asset-list.md` when their chapters are commissioned: `sprite-leida-idle.png` (Ch2), the full Ch3 cast (Sandy with updated description, Caitlin, Robert, Archie, Max, Gus, Bibi, Edie, Michel, Michel's wife), `sprite-pocong.png` (Ch6), `sprite-tirta-idle.png` (Ch6), `sprite-joana-idle.png` and `sprite-beatriz-idle.png` (Ch7), `sprite-capuchin-idle.png` (Ch7), `sprite-boitata.png` (Ch7), `sprite-black-shuck.png` (Ch3), `sprite-haldjas.png` (Ch2). Plus updated prompts for `sprite-karakoncolos.png` (Ch4 — folkloric-hairy direction) and `sprite-sandy-idle.png` (Ch3 — brown hair, beer belly, very tall, Scottish-looking). Plus a sprite row for Ch7 ghost-form Erik.
+1. **Asset-list rows still missing.** For art commissioning, these characters need rows added to `art-asset-list.md` when their chapters are commissioned: `sprite-leida-idle.png` (Ch2), the full Ch3 cast (Sam with updated description, Kate, Hugh, Owen, Finn, Will, Nell, Edie, Michel, Michel's wife), `sprite-pocong.png` (Ch6), `sprite-tirta-idle.png` (Ch6), `sprite-joana-idle.png` and `sprite-beatriz-idle.png` (Ch7), `sprite-capuchin-idle.png` (Ch7), `sprite-boitata.png` (Ch7), `sprite-black-shuck.png` (Ch3), `sprite-haldjas.png` (Ch2). Plus updated prompts for `sprite-karakoncolos.png` (Ch4 — folkloric-hairy direction) and `sprite-sam-idle.png` (Ch3 — brown hair, beer belly, very tall, Scottish-looking). Plus a sprite row for Ch7 ghost-form Erik.
 
 2. **Ch8 grandparents-apartment cinematics in `art-asset-list.md`.** The Ch8 grandparents-apartment scene has no filenames yet. Likely two cinematics: Babcia receiving the gifted memory; Babcia and Dziadek hands-joined at the table with the *He's here, Babciu* beat.
 
@@ -880,4 +880,4 @@ This document captures the canon as of 2026-05-13. The Q1–Q12 review locked th
 
 When this doc is approved, add a Decisions Log entry to `06-roadmap-and-open-questions.md`:
 
-> | 2026-05-13 | **Character reference sheets v2 locked.** `08-character-reference-sheets.md` rebuilt to incorporate Q1–Q12 review answers: Pip's parents (mother blonde-tall-fair, Babcia's daughter; father brown-hair-olive-skin-taller), Erik (more human than Pip, just translucent, Norwegian palette, warm-amber at-peace glow), Henrietta (brunette, larger build, short), Iris (looks albino but isn't — pale-pale hair and skin, normal eye color), Sandy (brown hair, beer belly, very tall, Scottish-looking, warm-amber at-peace glow), Karakoncolos (folkloric hairy creature, dark-furred, stooped with long arms, scary-looking — replaces prior cloaked-shadow direction). Babcia's quilted-square clothing and Dziadek's matching patches locked as family-textile motif. Helga character entry removed (Helga = Pätu). Pätu's bad-ghost-detector beat framing removed (retired canon). Scale Anchor door-fractions integrated per-character. |
+> | 2026-05-13 | **Character reference sheets v2 locked.** `08-character-reference-sheets.md` rebuilt to incorporate Q1–Q12 review answers: Pip's parents (mother blonde-tall-fair, Babcia's daughter; father brown-hair-olive-skin-taller), Erik (more human than Pip, just translucent, Norwegian palette, warm-amber at-peace glow), Henrietta (brunette, larger build, short), Iris (looks albino but isn't — pale-pale hair and skin, normal eye color), Sam (brown hair, beer belly, very tall, Scottish-looking, warm-amber at-peace glow), Karakoncolos (folkloric hairy creature, dark-furred, stooped with long arms, scary-looking — replaces prior cloaked-shadow direction). Babcia's quilted-square clothing and Dziadek's matching patches locked as family-textile motif. Helga character entry removed (Helga = Pätu). Pätu's bad-ghost-detector beat framing removed (retired canon). Scale Anchor door-fractions integrated per-character. |

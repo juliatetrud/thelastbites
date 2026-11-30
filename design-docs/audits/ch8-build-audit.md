@@ -53,7 +53,7 @@ Babcia/Dziadek gift scene fully written. Final line: "Mmmm. That was a perfect l
 | Sneeze = retry (wrong choice) | `resolvePhase1Round(round, false)` → re-prompt | built / reachable |
 | 3 wires fall | narration in resolvePhase1Round | built / in dialogue |
 | Phase 2 Riddle (7 lies, 7 chef memories) | `runPhase2(1)` → 7 dialogue choice rounds | built / reachable |
-| All 7 chef memories referenced | Henrik, Leida, Sandy, Muhittin, Johannes, Tirta, Joana+Beatriz | built / in dialogue |
+| All 7 chef memories referenced | Henrik, Leida, Sam, Muhittin, Johannes, Tirta, Joana+Beatriz | built / in dialogue |
 | "Filip died at eleven; Pip has been alive for seven ports." | Phase 2 mechanic framing | built / in dialogue |
 | 6 wires fall | narration in resolvePhase2Round | built / in dialogue |
 | Phase 3 Completing the Infection (3 fragments) | `runPhase3(1)` → 3 dialogue choice rounds | built / reachable |

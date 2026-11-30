@@ -26,7 +26,7 @@ Chapter 5 is the **midpoint** of the seven-beat arc. Per the bible (`01-story-bi
 
 ## Emotional arc
 
-**What Pip carries in:** Object-memory and taste-memory abilities. The journal with three recipes (gravlaks/lefse, kodused kotletid, Sandy's red curry, Muhittin's muhammara — *four*). The lessons from Ch3 (*the dead can come back to feed the people they love*) and Ch4 (*the dead are alive in the food their grandchildren still cook*). His candle and matches still in his pocket. Pätu is with him.
+**What Pip carries in:** Object-memory and taste-memory abilities. The journal with three recipes (gravlaks/lefse, kodused kotletid, Sam's red curry, Muhittin's muhammara — *four*). The lessons from Ch3 (*the dead can come back to feed the people they love*) and Ch4 (*the dead are alive in the food their grandchildren still cook*). His candle and matches still in his pocket. Pätu is with him.
 
 **What Pip learns:** Some children are stuck because finishing means forgetting — and you can give them back what they're afraid to lose. Memory is *transferable*. He can receive it from an object that someone loved, and he can give it forward to the next person who needs it. *Moving on is not forgetting. Moving on is reconnecting.* He also learns that warmth, used deliberately, is a weapon some monsters cannot survive.
 
@@ -448,7 +448,7 @@ Recipe unlocked: Johannes Delport's parents' potjiekos.
 
 - **Float** — Beat 1, briefly, to clear clusters of echo-rats during the wordless traversal.
 - **Walk-through-walls** — Beat 9, exiting the storage room to the dock. *(Pip phases through the hull rather than backtracking through the corridor.)*
-- **Object-memory** — Beat 4, the switchblade. The chapter's deepest extension of the ability — *touching another ghost's loved object reveals their memory of being loved.* Worth noting: object-memory has now been used on Leida's pan (Ch2), Sandy's recipe card (Ch3, optional), Muhittin's kitchen objects (Ch4, optional), and now Iris's switchblade (Ch5). The progression has been *object → object → object → person's object*.
+- **Object-memory** — Beat 4, the switchblade. The chapter's deepest extension of the ability — *touching another ghost's loved object reveals their memory of being loved.* Worth noting: object-memory has now been used on Leida's pan (Ch2), Sam's recipe card (Ch3, optional), Muhittin's kitchen objects (Ch4, optional), and now Iris's switchblade (Ch5). The progression has been *object → object → object → person's object*.
 - **Taste-memory** — Beat 11, the potjiekos. The chef's child-self watching his parents tend the fire.
 - **Memory-gifting** — Beat 5 (Iris) and Beat 8 (the Mamlambo). **Earned in Beat 5; weaponized in Beat 8.** The chapter's central ability and the bible's locked midpoint mechanic.
 

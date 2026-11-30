@@ -1853,8 +1853,8 @@ const MEAL_MEMORIES = [
   },
   {
     chapter: 3,
-    label:   '"The Dundee table. Nine chairs. A family that stayed loud and warm." — Sandy.',
-    entry:   "Sandy's red curry — don't overcook the vegetables. The Dundee table, and the nine chairs around it.",
+    label:   '"Sam and Kate’s table. Nine chairs. A family that stayed loud and warm." — Sam.',
+    entry:   "Sam's red curry — don't overcook the vegetables. Sam and Kate’s table, and the nine chairs around it.",
   },
   {
     chapter: 4,
@@ -3981,14 +3981,14 @@ function update(dt) {
       ch3State.arrivedBevois = true;
       startTransition('ch3BevoisStreet', 'fromLeft');
     } else if (currentRoom === 'ch3BevoisStreet' && pip.x <= rooms.ch3BevoisStreet.pipMinX + 1
-               && ch3State.sandyFarewellSeen) {
+               && ch3State.samFarewellSeen) {
       startTransition('ch3Dockyard', 'fromRight', rooms.ch3Dockyard.pipMaxX - 40);
     } else if (currentRoom === 'ch3BevoisStreet' && pip.x >= rooms.ch3BevoisStreet.pipMaxX - 1
                && ch3State.arrivedBevois) {
       ch3State.arrivedKitchen = true;
       startTransition('ch3Kitchen', 'fromLeft');
     } else if (currentRoom === 'ch3Kitchen' && pip.x <= rooms.ch3Kitchen.pipMinX + 1
-               && ch3State.sandyFarewellSeen) {
+               && ch3State.samFarewellSeen) {
       startTransition('ch3BevoisStreet', 'fromRight', rooms.ch3BevoisStreet.pipMaxX - 40);
 
     // ---- Ch4 room transitions ----
@@ -4148,16 +4148,16 @@ function update(dt) {
     }
   }
 
-  // Ch3: Sandy intro trigger in kitchen
+  // Ch3: Sam intro trigger in kitchen
   if (currentRoom === 'ch3Kitchen' && ch3State.arrivedKitchen
-      && !ch3State.sandyMet && !dialogue.active && !cinematic.active) {
+      && !ch3State.samMet && !dialogue.active && !cinematic.active) {
     if (pip.x > 120 && pip.x < 280) {
-      triggerSandyIntro();
+      triggerSamIntro();
     }
   }
 
   // Ch3: Chapter end — after farewell + matches (if collected), on walk back to dock
-  if (currentRoom === 'ch3BevoisStreet' && ch3State.sandyFarewellSeen
+  if (currentRoom === 'ch3BevoisStreet' && ch3State.samFarewellSeen
       && ch3State.matchesCollected && !ch3State.chapter3Complete
       && !dialogue.active && !cinematic.active) {
     if (pip.x < 200) {
@@ -8138,10 +8138,10 @@ const CINEMATIC_SCRIPTS = {
     { speaker: null,        text: 'They sit on the step. The wind moves in the birches. No words. Just the warmth of a meatball passed between cold hands.', italic: true },
   ],
 
-  /* Ch3: curry-taste-memory — Pip sees through Sandy's eyes. */
+  /* Ch3: curry-taste-memory — Pip sees through Sam's eyes. */
   'curry-taste-memory': [
-    { speaker: null, text: 'For a held second, Pip sees the kitchen through Sandy\'s eyes.',                      italic: true  },
-    { speaker: null, text: 'A similar dinner from before. Sandy at the stove. The family already gathered.',     italic: false },
+    { speaker: null, text: 'For a held second, Pip sees the kitchen through Sam\'s eyes.',                      italic: true  },
+    { speaker: null, text: 'A similar dinner from before. Sam at the stove. The family already gathered.',     italic: false },
     { speaker: null, text: 'The warmth of doing it. The completeness of being the one who feeds them.',         italic: true  },
     { speaker: null, text: 'The memory holds for a beat. Then Pip is back at the doorway.',                     italic: true  },
   ],
@@ -16042,17 +16042,17 @@ const ch3State = {
   wineBottleHeld:     false,
   arrivedBevois:      false,
   arrivedKitchen:     false,
-  sandyMet:           false,
+  samMet:           false,
   cookingStep:        0,
   mikeAnecdoteDone:   false,
   jesseAnecdoteDone:  false,
   michelArrived:      false,
-  archieShiver1:      false,
-  archieShiver2:      false,
-  archieShiver3:      false,
+  sonShiver1:      false,
+  sonShiver2:      false,
+  sonShiver3:      false,
   dinnerStarted:      false,
   tasteMemorySeen:    false,
-  sandyFarewellSeen:  false,
+  samFarewellSeen:  false,
   matchesCollected:   false,
   chapter3Complete:   false,
 };
@@ -16259,7 +16259,7 @@ function triggerEdie() {
     id: 'edie-wine-shop',
     lines: [
       { speaker: null,  text: 'An old woman stands behind the counter of a wine shop. Ghost-translucent. Apron. Headscarf. Hands always wet.', italic: true },
-      { speaker: 'EDIE', text: '"That man there from the sea comes through on Tuesdays. Cooks for his family. They still miss him like it was the day after he passed. They never let on, but Caitlin always makes too much rice."', italic: false },
+      { speaker: 'EDIE', text: '"That man there from the sea comes through on Tuesdays. Cooks for his family. They still miss him like it was the day after he passed. They never let on, but Kate always makes too much rice."', italic: false },
       { speaker: 'EDIE', text: '"Off you go. And tell that bloody Scotsman he forgot to pick up the wine again."', italic: false },
       { speaker: null,  text: 'She hands Pip a bottle of white wine. It is cold and real.', italic: true },
     ],
@@ -16271,33 +16271,33 @@ function triggerEdie() {
   });
 }
 
-function triggerSandyIntro() {
-  ch3State.sandyMet = true;
+function triggerSamIntro() {
+  ch3State.samMet = true;
   showDialogue({
-    id: 'sandy-intro',
+    id: 'sam-intro',
     lines: [
-      { speaker: null,   text: 'The kitchen is loud. Curry smells. Someone is talking about a fish. Caitlin is at the range.', italic: true },
+      { speaker: null,   text: 'The kitchen is loud. Curry smells. Someone is talking about a fish. Kate is at the range.', italic: true },
       { speaker: null,   text: 'A brash, broad-shouldered ghost turns around. Ghost-translucent, but somehow more present than Pip feels.', italic: true },
-      { speaker: 'SANDY', text: '"Oh hello, mate. You\'re new."', italic: false },
+      { speaker: 'SAM', text: '"Oh hello, mate. You\'re new."', italic: false },
       { speaker: 'PIP',   text: '"Hi, sir. The lady at the wine store said you forgot this and sent me to give it to you."', italic: false },
-      { speaker: 'SANDY', text: '"Well, that\'ll do."', italic: false },
-      { speaker: null,   text: "He uncorks the bottle, pours a glass, sets the rest down for Caitlin. Caitlin reaches for the limes without looking. They're just where the limes are.", italic: true },
+      { speaker: 'SAM', text: '"Well, that\'ll do."', italic: false },
+      { speaker: null,   text: "He uncorks the bottle, pours a glass, sets the rest down for Kate. Kate reaches for the limes without looking. They're just where the limes are.", italic: true },
     ],
     choices: null,
     onEnd() {
       ch3State.wineBottleHeld = false;
       autoSave();
-      setTimeout(() => startSandyCooking(), 600);
+      setTimeout(() => startSamCooking(), 600);
     },
   });
 }
 
-function startSandyCooking() {
+function startSamCooking() {
   ch3State.cookingStep = 1;
   showDialogue({
     id: 'cooking-ch3-start',
     lines: [
-      { speaker: 'SANDY', text: '"Right, then. You want to learn the curry? Push the right ingredients over when I say. Watch Caitlin."', italic: false },
+      { speaker: 'SAM', text: '"Right, then. You want to learn the curry? Push the right ingredients over when I say. Watch Kate."', italic: false },
     ],
     choices: null,
     onEnd: () => showCh3CookingStep1(),
@@ -16307,7 +16307,7 @@ function startSandyCooking() {
 function showCh3CookingStep1() {
   showDialogue({
     id: 'ch3-cooking-step1',
-    lines: [{ speaker: 'SANDY', text: '"What goes in first? The paste, the coconut milk, or the onions?"', italic: false }],
+    lines: [{ speaker: 'SAM', text: '"What goes in first? The paste, the coconut milk, or the onions?"', italic: false }],
     choices: [
       {
         text: 'Red curry paste — coat the tofu and vegetables in it first.',
@@ -16316,7 +16316,7 @@ function showCh3CookingStep1() {
           showDialogue({
             id: 'ch3-cooking-step1-right',
             lines: [
-              { speaker: 'SANDY', text: '"Exactly. The paste is the base. Everything else answers to it."', italic: false },
+              { speaker: 'SAM', text: '"Exactly. The paste is the base. Everything else answers to it."', italic: false },
             ],
             choices: null,
             onEnd: () => showCh3CookingStep2(),
@@ -16328,7 +16328,7 @@ function showCh3CookingStep1() {
         onSelect() {
           showDialogue({
             id: 'ch3-cooking-step1-wrong',
-            lines: [{ speaker: 'SANDY', text: '"No no no — coconut milk last. The paste goes first. Try again."', italic: false }],
+            lines: [{ speaker: 'SAM', text: '"No no no — coconut milk last. The paste goes first. Try again."', italic: false }],
             choices: null,
             onEnd: () => showCh3CookingStep1(),
           });
@@ -16342,7 +16342,7 @@ function showCh3CookingStep1() {
 function showCh3CookingStep2() {
   showDialogue({
     id: 'ch3-cooking-step2',
-    lines: [{ speaker: 'SANDY', text: '"Next — the vegetables go in with the paste. Which ones?"', italic: false }],
+    lines: [{ speaker: 'SAM', text: '"Next — the vegetables go in with the paste. Which ones?"', italic: false }],
     choices: [
       {
         text: 'Onions, ginger, garlic, chilis, bell pepper.',
@@ -16351,13 +16351,13 @@ function showCh3CookingStep2() {
           showDialogue({
             id: 'ch3-cooking-step2-right',
             lines: [
-              { speaker: 'SANDY', text: '"Right. Trick is, don\'t overcook them. My mate Mike never learned that. Cooks his steak till it\'s leather. Like he\'s punishing it."', italic: false },
-              { speaker: 'SANDY', text: '"I tell him — you don\'t grill a cow, you have a conversation with it. He doesn\'t listen. Loves him anyway. Just don\'t ever let him cook your dinner."', italic: false },
+              { speaker: 'SAM', text: '"Right. Trick is, don\'t overcook them. My mate Mike never learned that. Cooks his steak till it\'s leather. Like he\'s punishing it."', italic: false },
+              { speaker: 'SAM', text: '"I tell him — you don\'t grill a cow, you have a conversation with it. He doesn\'t listen. Loves him anyway. Just don\'t ever let him cook your dinner."', italic: false },
             ],
             choices: null,
             onEnd() {
               ch3State.mikeAnecdoteDone = true;
-              if (!ch3State.archieShiver1) triggerArchieShiver1();
+              if (!ch3State.sonShiver1) triggerSonShiver1();
               else showCh3CookingStep3();
             },
           });
@@ -16368,7 +16368,7 @@ function showCh3CookingStep2() {
         onSelect() {
           showDialogue({
             id: 'ch3-cooking-step2-wrong',
-            lines: [{ speaker: 'SANDY', text: '"What do you think this is, a Scottish stew? Onions, ginger, garlic, chilis, bell pepper. Try again."', italic: false }],
+            lines: [{ speaker: 'SAM', text: '"What do you think this is, a Scottish stew? Onions, ginger, garlic, chilis, bell pepper. Try again."', italic: false }],
             choices: null,
             onEnd: () => showCh3CookingStep2(),
           });
@@ -16379,14 +16379,14 @@ function showCh3CookingStep2() {
   });
 }
 
-function triggerArchieShiver1() {
-  ch3State.archieShiver1 = true;
+function triggerSonShiver1() {
+  ch3State.sonShiver1 = true;
   showDialogue({
-    id: 'archie-shiver1',
+    id: 'son-shiver1',
     lines: [
-      { speaker: null,   text: 'Archie pauses mid-cut. He looks toward the room — toward the space where Sandy stands.', italic: true },
-      { speaker: 'ARCHIE', text: '"Did you hear something?"', italic: false },
-      { speaker: null,   text: 'The room glances toward the head of the table. No one says anything. Archie goes back to the fish.', italic: true },
+      { speaker: null,   text: 'Owen pauses mid-cut. He looks toward the room — toward the space where Sam stands.', italic: true },
+      { speaker: 'OWEN', text: '"Did you hear something?"', italic: false },
+      { speaker: null,   text: 'The room glances toward the head of the table. No one says anything. Owen goes back to the fish.', italic: true },
     ],
     choices: null,
     onEnd: () => showCh3CookingStep3(),
@@ -16396,7 +16396,7 @@ function triggerArchieShiver1() {
 function showCh3CookingStep3() {
   showDialogue({
     id: 'ch3-cooking-step3',
-    lines: [{ speaker: 'SANDY', text: '"Stir it. When the paste activates you\'ll smell it — that\'s the signal."', italic: false }],
+    lines: [{ speaker: 'SAM', text: '"Stir it. When the paste activates you\'ll smell it — that\'s the signal."', italic: false }],
     choices: [
       {
         text: 'Stir steadily until hot and fragrant.',
@@ -16405,11 +16405,11 @@ function showCh3CookingStep3() {
           showDialogue({
             id: 'ch3-cooking-step3-right',
             lines: [
-              { speaker: 'SANDY', text: '"Good. Now — last thing. The coconut milk."', italic: false },
+              { speaker: 'SAM', text: '"Good. Now — last thing. The coconut milk."', italic: false },
             ],
             choices: null,
             onEnd() {
-              if (!ch3State.archieShiver2) triggerArchieShiver2();
+              if (!ch3State.sonShiver2) triggerSonShiver2();
               else showCh3CookingStep4();
             },
           });
@@ -16420,7 +16420,7 @@ function showCh3CookingStep3() {
         onSelect() {
           showDialogue({
             id: 'ch3-cooking-step3-wrong',
-            lines: [{ speaker: 'SANDY', text: '"Not yet — stir first. Let the paste speak. Then the coconut milk."', italic: false }],
+            lines: [{ speaker: 'SAM', text: '"Not yet — stir first. Let the paste speak. Then the coconut milk."', italic: false }],
             choices: null,
             onEnd: () => showCh3CookingStep3(),
           });
@@ -16431,13 +16431,13 @@ function showCh3CookingStep3() {
   });
 }
 
-function triggerArchieShiver2() {
-  ch3State.archieShiver2 = true;
+function triggerSonShiver2() {
+  ch3State.sonShiver2 = true;
   showDialogue({
-    id: 'archie-shiver2',
+    id: 'son-shiver2',
     lines: [
-      { speaker: null,   text: 'Sandy passes close to Archie. Archie shivers — a tiny shiver. Then smiles a tiny smile.', italic: true },
-      { speaker: null,   text: 'Caitlin sees it from across the room. Her expression softens. She does not say anything.', italic: true },
+      { speaker: null,   text: 'Sam passes close to Owen. Owen shivers — a tiny shiver. Then smiles a tiny smile.', italic: true },
+      { speaker: null,   text: 'Kate sees it from across the room. Her expression softens. She does not say anything.', italic: true },
     ],
     choices: null,
     onEnd: () => showCh3CookingStep4(),
@@ -16447,7 +16447,7 @@ function triggerArchieShiver2() {
 function showCh3CookingStep4() {
   showDialogue({
     id: 'ch3-cooking-step4',
-    lines: [{ speaker: 'SANDY', text: '"Last. The coconut milk. Pour it in slow."', italic: false }],
+    lines: [{ speaker: 'SAM', text: '"Last. The coconut milk. Pour it in slow."', italic: false }],
     choices: [
       {
         text: 'Pour the coconut milk in steadily.',
@@ -16455,12 +16455,12 @@ function showCh3CookingStep4() {
           showDialogue({
             id: 'ch3-cooking-step4-right',
             lines: [
-              { speaker: 'SANDY', text: '"There. Now it simmers. Good lad."', italic: false },
-              { speaker: null,   text: "Sandy drifts off for a moment. He's looking at something that isn't in the room.", italic: true },
-              { speaker: 'SANDY', text: '"This American lad Jesse I know loves this curry. He\'s been coming up to visit more before..."', italic: false },
+              { speaker: 'SAM', text: '"There. Now it simmers. Good lad."', italic: false },
+              { speaker: null,   text: "Sam drifts off for a moment. He's looking at something that isn't in the room.", italic: true },
+              { speaker: 'SAM', text: '"This American lad Jesse I know loves this curry. He\'s been coming up to visit more before..."', italic: false },
               { speaker: null,   text: 'He trails off. He picks up the spoon and stirs the pan.', italic: true },
-              { speaker: 'SANDY', text: '"Hard man, Jesse. Climbed a mountain with me once after we\'d been drinking till two in the morning. Good lad."', italic: false },
-              { speaker: null,   text: 'Caitlin glances toward the head of the table. She has heard this story before. She loves it.', italic: true },
+              { speaker: 'SAM', text: '"Hard man, Jesse. Climbed a mountain with me once after we\'d been drinking till two in the morning. Good lad."', italic: false },
+              { speaker: null,   text: 'Kate glances toward the head of the table. She has heard this story before. She loves it.', italic: true },
             ],
             choices: null,
             onEnd() {
@@ -16482,8 +16482,8 @@ function triggerMichelArrival() {
   showDialogue({
     id: 'michel-arrival',
     lines: [
-      { speaker: 'SANDY', text: '"Michel should be arriving soon with dessert."', italic: false },
-      { speaker: null,   text: 'The doorbell rings. Caitlin wipes her hands. Robert looks up from his book.', italic: true },
+      { speaker: 'SAM', text: '"Michel should be arriving soon with dessert."', italic: false },
+      { speaker: null,   text: 'The doorbell rings. Kate wipes her hands. Hugh looks up from his book.', italic: true },
       { speaker: null,   text: 'A French man and his brunette wife walk in with dessert. Greetings. Coats off.', italic: true },
       { speaker: null,   text: 'The table now has nine settings instead of seven. It looks right.', italic: true },
     ],
@@ -16497,25 +16497,25 @@ function triggerDinner() {
   showDialogue({
     id: 'dinner-start',
     lines: [
-      { speaker: null, text: "Caitlin ladles the curry into bowls. Nine seats. All filled. Sandy at the head, holding a translucent bowl. He doesn't eat. He just sits there with them.", italic: true },
-      { speaker: null, text: "Bibi narrates her own meal. Robert continues something about a fishing trip. Michel is warmly part of the table.", italic: true },
-      { speaker: null, text: "Caitlin set a small bowl aside for Pip, without knowing quite why she did.", italic: true },
+      { speaker: null, text: "Kate ladles the curry into bowls. Nine seats. All filled. Sam at the head, holding a translucent bowl. He doesn't eat. He just sits there with them.", italic: true },
+      { speaker: null, text: "Nell narrates her own meal. Hugh continues something about a fishing trip. Michel is warmly part of the table.", italic: true },
+      { speaker: null, text: "Kate set a small bowl aside for Pip, without knowing quite why she did.", italic: true },
     ],
     choices: null,
     onEnd() {
-      if (!ch3State.archieShiver3) triggerArchieShiver3();
+      if (!ch3State.sonShiver3) triggerSonShiver3();
       else triggerCh3TasteMemory();
     },
   });
 }
 
-function triggerArchieShiver3() {
-  ch3State.archieShiver3 = true;
+function triggerSonShiver3() {
+  ch3State.sonShiver3 = true;
   showDialogue({
-    id: 'archie-shiver3',
+    id: 'son-shiver3',
     lines: [
-      { speaker: null,   text: "At the dinner table, Archie's eyes drift to the head of the table. They stay there a beat too long.", italic: true },
-      { speaker: null,   text: "Caitlin's hand finds his shoulder. No one says anything. The curry is still warm.", italic: true },
+      { speaker: null,   text: "At the dinner table, Owen's eyes drift to the head of the table. They stay there a beat too long.", italic: true },
+      { speaker: null,   text: "Kate's hand finds his shoulder. No one says anything. The curry is still warm.", italic: true },
     ],
     choices: null,
     onEnd: () => triggerCh3TasteMemory(),
@@ -16540,20 +16540,20 @@ function triggerCh3TasteMemory() {
             { speaker: null, text: 'The chair is always occupied. The chair will always be occupied as long as Tuesdays come.', italic: true },
           ],
           choices: null,
-          onEnd: () => triggerSandyFarewell(),
+          onEnd: () => triggerSamFarewell(),
         });
       });
     },
   });
 }
 
-function triggerSandyFarewell() {
-  ch3State.sandyFarewellSeen = true;
+function triggerSamFarewell() {
+  ch3State.samFarewellSeen = true;
   showDialogue({
-    id: 'sandy-farewell',
+    id: 'sam-farewell',
     lines: [
-      { speaker: null,    text: "The kids clear their plates. Sandy walks Pip to the door. He's quieter than before — the way he was at the end of nights.", italic: true },
-      { speaker: 'SANDY', text: '"Right then. On you go, ghost-boy. And listen — you\'re not actually gone if you just keep showing up. Doesn\'t matter how. Just show up. Life\'s short, mate."', italic: false },
+      { speaker: null,    text: "The kids clear their plates. Sam walks Pip to the door. He's quieter than before — the way he was at the end of nights.", italic: true },
+      { speaker: 'SAM', text: '"Right then. On you go, ghost-boy. And listen — you\'re not actually gone if you just keep showing up. Doesn\'t matter how. Just show up. Life\'s short, mate."', italic: false },
       { speaker: null,    text: "Pip walks out. Pätu is on the front step. She has been there a while. She always knows when to come back.", italic: true },
     ],
     choices: null,
@@ -16592,7 +16592,7 @@ function addCurryRecipe() {
   depositMealMemory(3);   // R13b (#128) — the chapter's meal moment enters the journal
   notebook.items.push({
     id:         'recipe-red-curry',
-    name:       "Sandy's red curry",
+    name:       "Sam's red curry",
     annotation: "Red curry paste, tofu, onions, ginger, garlic, chilis, bell pepper, coconut milk. Don't overcook the vegetables.",
     kind:       'recipe',
     sprite:     'curry',
@@ -16604,15 +16604,15 @@ function addCurryRecipe() {
 function showChapter3End() {
   ch3State.chapter3Complete = true;
   autoSave();
-  // Dedication card then Ch4 stub
-  showDialogue({
-    id:    'ch3-dedication',
-    lines: [
-      { speaker: null, text: 'In memory of Sandy Duncan and his wife Caitlin and children Robert, Archie, Max, Gus, and Bibi.', italic: true },
-    ],
-    choices: null,
-    onEnd: () => startChapter4(),
-  });
+  // The card that used to close this chapter was removed on 29 Nov 2026: straight on to Ch4.
+  startChapter4();
+  //
+  //
+  //
+  //
+  //
+  //
+  //
 }
 
 /* ----------------------------------------------------------------
@@ -16622,7 +16622,7 @@ function showChapter3End() {
 function drawCurryTasteMemoryCinematic(now) {
   const t = now / 1000;
 
-  // Sandy's eyes — warm yellow kitchen, family at table
+  // Sam's eyes — warm yellow kitchen, family at table
   ctx.fillStyle = '#1a1000';
   ctx.fillRect(0, 0, W, H);
 
@@ -16665,7 +16665,7 @@ function drawCurryTasteMemoryCinematic(now) {
     ctx.beginPath(); ctx.arc(sx + 12, 74, 12, 0, Math.PI * 2); ctx.fill();
   }
 
-  // Sandy at head (ghost-translucent, blue-white)
+  // Sam at head (ghost-translucent, blue-white)
   ctx.globalAlpha = 0.55 + Math.sin(t * 1.5) * 0.08;
   ctx.fillStyle = '#c8d8f0';
   ctx.fillRect(412, 68, 32, 62);
@@ -16695,8 +16695,8 @@ function drawCurryTasteMemoryCinematic(now) {
    Ch3 character draw functions
    ---------------------------------------------------------------- */
 
-/* Sandy — ghost-translucent, brash, broader than Pip, ~58px tall. */
-function drawSandy(sx, groundY, now, speaking) {
+/* Sam — ghost-translucent, brash, broader than Pip, ~58px tall. */
+function drawSam(sx, groundY, now, speaking) {
   const t   = now / 1000;
   const bob = speaking ? Math.round(Math.sin(t * 3.1) * 0.8) : 0;
   const cx  = Math.round(sx);
@@ -16756,7 +16756,7 @@ function drawSandy(sx, groundY, now, speaking) {
   ctx.fillRect(-3, -61 + hb, 6, 2);
   ctx.fillRect(-2, -60 + hb, 4, 1);
 
-  // Hair (red-brown, Sandy's)
+  // Hair (red-brown, Sam's)
   ctx.fillStyle = '#8a3818';
   ctx.fillRect(-9, -70 + hb, 18, 4);
   ctx.fillRect(-10, -68 + hb, 2, 3);
@@ -16766,8 +16766,8 @@ function drawSandy(sx, groundY, now, speaking) {
   ctx.restore();
 }
 
-/* Caitlin — blond pixie cut, at range, ~52px tall. */
-function drawCaitlin(sx, groundY, now, speaking) {
+/* Kate — blond pixie cut, at range, ~52px tall. */
+function drawKate(sx, groundY, now, speaking) {
   const t   = now / 1000;
   const bob = speaking ? Math.round(Math.sin(t * 2.8) * 0.6) : 0;
   const cx  = Math.round(sx);
@@ -16820,8 +16820,8 @@ function drawCaitlin(sx, groundY, now, speaking) {
   ctx.restore();
 }
 
-/* Robert — tall muscular, brown hair, ~60px tall. */
-function drawRobert(sx, groundY, now) {
+/* Hugh — tall muscular, brown hair, ~60px tall. */
+function drawHugh(sx, groundY, now) {
   const cx = Math.round(sx);
   const cy = Math.round(groundY);
   ctx.save();
@@ -16855,8 +16855,8 @@ function drawRobert(sx, groundY, now) {
   ctx.restore();
 }
 
-/* Archie — tall skinny, brown hair, ~60px tall. */
-function drawArchie(sx, groundY, now, looking) {
+/* Owen — tall skinny, brown hair, ~60px tall. */
+function drawOwen(sx, groundY, now, looking) {
   const cx = Math.round(sx);
   const cy = Math.round(groundY);
   ctx.save();
@@ -16890,8 +16890,8 @@ function drawArchie(sx, groundY, now, looking) {
   ctx.restore();
 }
 
-/* Bibi — shortest, long light brown hair, ~44px tall. */
-function drawBibi(sx, groundY, now) {
+/* Nell — shortest, long light brown hair, ~44px tall. */
+function drawNell(sx, groundY, now) {
   const cx = Math.round(sx);
   const cy = Math.round(groundY);
   ctx.save();
@@ -16926,8 +16926,8 @@ function drawBibi(sx, groundY, now) {
   ctx.restore();
 }
 
-/* Max and Gus — drawn as a pair, side by side, ~48px tall each. */
-function drawMaxGus(sx, groundY, now) {
+/* Finn and Will — drawn as a pair, side by side, ~48px tall each. */
+function drawFinnWill(sx, groundY, now) {
   for (let m = 0; m < 2; m++) {
     const cx = Math.round(sx) + m * 22;
     const cy = Math.round(groundY);
@@ -17419,11 +17419,11 @@ function drawCh3Dockyard(camX, now) {
     }
   }
 
-  // Sandy (man from sea) heading to Bevois at far right
+  // Sam (man from sea) heading to Bevois at far right
   if (ch3State.manFromSeaSeen && !ch3State.shuckDefeated) {
     const manSX = Math.round(900 - camX);
     if (manSX > -40 && manSX < W + 40) {
-      drawSandy(manSX, FLOOR_Y, now, false);
+      drawSam(manSX, FLOOR_Y, now, false);
     }
   }
 
@@ -17472,7 +17472,7 @@ function drawCh3BevoisStreet(camX, now) {
     ctx.fillRect(hsx + hw / 2 - 3, FLOOR_Y - hh - 12, 7, 14);
   }
 
-  // Dundee house at far right — warmest pool (world-x 820-1060)
+  // Sam and Kate’s house at far right — warmest pool (world-x 820-1060)
   const dundSX = Math.round(940 - camX);
   if (dundSX > -150 && dundSX < W + 80) {
     ctx.fillStyle = '#e8e0d8';
@@ -17507,7 +17507,7 @@ function drawCh3BevoisStreet(camX, now) {
 
   // Newsstand with matches (world-x 820)
   const newsSX = Math.round(820 - camX);
-  if (newsSX > -30 && newsSX < W + 30 && ch3State.sandyFarewellSeen) {
+  if (newsSX > -30 && newsSX < W + 30 && ch3State.samFarewellSeen) {
     ctx.fillStyle = '#2a2018';
     ctx.fillRect(newsSX - 14, FLOOR_Y - 32, 28, 32);
     ctx.fillStyle = '#382810';
@@ -17523,7 +17523,7 @@ function drawCh3BevoisStreet(camX, now) {
 
   // Pätu
   if (ch3State.arrivedBevois) {
-    const patuLead = ch3State.sandyFarewellSeen
+    const patuLead = ch3State.samFarewellSeen
       ? pip.x - 38
       : Math.min(pip.x + 55, rooms.ch3BevoisStreet.pipMaxX - 30);
     renderPatu(Math.round(patuLead - camX), FLOOR_Y, now);
@@ -17531,7 +17531,7 @@ function drawCh3BevoisStreet(camX, now) {
 }
 
 function drawCh3Kitchen(camX, now) {
-  // Dundee kitchen — yellow-warm walls
+  // Sam and Kate’s kitchen — yellow-warm walls
   const wallG = ctx.createLinearGradient(0, 0, 0, FLOOR_Y);
   wallG.addColorStop(0,   '#2a2008');
   wallG.addColorStop(0.6, '#342808');
@@ -17598,7 +17598,7 @@ function drawCh3Kitchen(camX, now) {
     ctx.fillRect(fridgeSX - 14, FLOOR_Y - 80, 1, 20);
   }
 
-  // Sandy's hoodie on chair (world-x 180)
+  // Sam's hoodie on chair (world-x 180)
   const hoodieSX = Math.round(180 - camX);
   if (hoodieSX > -30 && hoodieSX < W + 20) {
     ctx.fillStyle = '#384868';
@@ -17608,29 +17608,29 @@ function drawCh3Kitchen(camX, now) {
   }
 
   // Characters — render based on state
-  const caitlinSX = Math.round(80 - camX);
-  if (caitlinSX > -30 && caitlinSX < W + 30 && ch3State.arrivedKitchen) {
+  const kateSX = Math.round(80 - camX);
+  if (kateSX > -30 && kateSX < W + 30 && ch3State.arrivedKitchen) {
     const caitSpeaking = dialogue.active && dialogue.node && dialogue.node.lines &&
       dialogue.node.lines[dialogue.lineIndex] &&
-      dialogue.node.lines[dialogue.lineIndex].speaker === 'CAITLIN';
-    drawCaitlin(caitlinSX, FLOOR_Y, now, caitSpeaking);
+      dialogue.node.lines[dialogue.lineIndex].speaker === 'KATE';
+    drawKate(kateSX, FLOOR_Y, now, caitSpeaking);
   }
 
-  if (ch3State.sandyMet) {
-    const sandySX = Math.round(130 - camX);
-    if (sandySX > -30 && sandySX < W + 30) {
-      const sandySpeaking = dialogue.active && dialogue.node && dialogue.node.lines &&
+  if (ch3State.samMet) {
+    const samSX = Math.round(130 - camX);
+    if (samSX > -30 && samSX < W + 30) {
+      const samSpeaking = dialogue.active && dialogue.node && dialogue.node.lines &&
         dialogue.node.lines[dialogue.lineIndex] &&
-        dialogue.node.lines[dialogue.lineIndex].speaker === 'SANDY';
-      drawSandy(sandySX, FLOOR_Y, now, sandySpeaking);
+        dialogue.node.lines[dialogue.lineIndex].speaker === 'SAM';
+      drawSam(samSX, FLOOR_Y, now, samSpeaking);
     }
     // Family at the table (after cooking starts)
     if (ch3State.cookingStep >= 1) {
-      drawRobert(Math.round(285 - camX), FLOOR_Y, now);
-      const lookingNow = ch3State.archieShiver3 && !ch3State.tasteMemorySeen;
-      drawArchie(Math.round(330 - camX), FLOOR_Y, now, lookingNow);
-      drawMaxGus(Math.round(390 - camX), FLOOR_Y, now);
-      drawBibi(Math.round(460 - camX), FLOOR_Y, now);
+      drawHugh(Math.round(285 - camX), FLOOR_Y, now);
+      const lookingNow = ch3State.sonShiver3 && !ch3State.tasteMemorySeen;
+      drawOwen(Math.round(330 - camX), FLOOR_Y, now, lookingNow);
+      drawFinnWill(Math.round(390 - camX), FLOOR_Y, now);
+      drawNell(Math.round(460 - camX), FLOOR_Y, now);
     }
     // Michel and wife at dinner
     if (ch3State.michelArrived) {
@@ -18501,7 +18501,7 @@ function drawBrian(sx, groundY, now) {
   ctx.fillStyle = '#2a1808';
   ctx.fillRect(-4, ht + 4, 1, 1);
   ctx.fillRect(4,  ht + 4, 1, 1);
-  // Sandy-blond hair
+  // Sand-blond hair
   ctx.fillStyle = '#a07830';
   ctx.fillRect(-8, ht - 3, 16, 5);
   ctx.fillRect(-9, ht, 3, 4);
@@ -20405,7 +20405,7 @@ function runPocongKnot(knot) {
       choices: [
         { text: 'Lunchbox-taste memory — young Leida sharing kotletid with the starving boy on the cold step. No name in that house, no kin.', correct: true,
           right: 'He exhales. Something that sounds like thank you in a language Pip does not know.' },
-        { text: 'Sandy\'s curry — the table was for family.', correct: false,
+        { text: 'Sam\'s curry — the table was for family.', correct: false,
           wrong: '"Closer. But that table was already theirs. I had no kin there, no claim. Show me a stranger let in."' },
         { text: 'Johannes\'s potjie — the fire, strangers fed.', correct: false,
           wrong: '"Closer. But those two were already a family. I was not anyone\'s. Show me one let in from the cold."' },
@@ -23014,7 +23014,7 @@ const PHASE2_LIES = [
     shadow: '"You will be forgotten. You already are."',
     choices: [
       {
-        text: "Sandy and her family in Southampton. An empty seat at the table. They felt its shape. A ghost can be missed.",
+        text: "Sam and her family in Southampton. An empty seat at the table. They felt its shape. A ghost can be missed.",
         correct: true,
       },
       {

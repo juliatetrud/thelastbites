@@ -34,16 +34,16 @@ art-reconciliation sprints (R05–R07) derive from.
 - Cinematic frames: object-memory-pan; lunchbox-taste (winter schoolhouse).
 
 **Chapter 3 — Southampton, England** (`ch3-build-audit.md`)
-- Characters: **Sandy** (brash, ghost-translucent, brighter than Pip), **Caitlin** (blond
-  pixie cut), **Robert** (tallest, muscular, brown hair), **Archie** (tall, skinny),
-  **Bibi** (shortest, long brown hair), **Max & Gus** (pair), **Edie** (ghost-translucent,
+- Characters: **Sam** (brash, ghost-translucent, brighter than Pip), **Kate** (blond
+  pixie cut), **Hugh** (tallest, muscular, brown hair), **Owen** (tall, skinny),
+  **Nell** (shortest, long brown hair), **Finn & Will** (pair), **Edie** (ghost-translucent,
   apron, headscarf), **Michel pair**, **Black Shuck** (massive, glowing red eyes),
   **fish-echo**, **echo-deer**.
 - Environments: Ch3 lower deck (crimson carpet, sea-blue portholes); dockyard (streetlamp
-  amber, cranes, moored boat, Edie's wine shop); Bevois Street (row houses, Duncan house
-  glow, newsstand); Sandy's kitchen (yellow walls, range, pine table, fridge drawing,
+  amber, cranes, moored boat, Edie's wine shop); Bevois Street (row houses, Sam and Kate’s house
+  glow, newsstand); Sam's kitchen (yellow walls, range, pine table, fridge drawing,
   hoodie on chair).
-- Cinematic frame: curry-taste-memory (warm yellow POV, family at table, Sandy ghost).
+- Cinematic frame: curry-taste-memory (warm yellow POV, family at table, Sam ghost).
 
 **Chapter 4 — Istanbul, Türkiye** (`ch4-build-audit.md`)
 - Characters: **Muhittin** (young, curly dark hair, apron), **Omer**, **Brian**,

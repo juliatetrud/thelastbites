@@ -64,7 +64,7 @@ Per-chapter echo-creature roster (from story bible — each is a CHAR):
 Ch1 spiders, Ch2 mice, Ch3 fish & deer, Ch4 cats, Ch5 rats, Ch6 tarsiers, Ch7 mosquitoes, Ch8 urban vermin.
 
 Locked chefs/monsters already named (from story bible — reconcile, don't invent):
-- Chefs: Henrik (Ch1, recurring), Leida (Ch2), Muhittin (Ch4), Johannes Delport (Ch5), Tirta (Ch6), Joana & Beatriz (Ch7). Ch3 centers on Sandy Duncan + family (Caitlin, Robert, Archie, Max, Gus, Bibi) and Edie. Ch8 is the Greenpoint climax (grandparents, Pip's parents).
+- Chefs: Henrik (Ch1, recurring), Leida (Ch2), Muhittin (Ch4), Johannes Delport (Ch5), Tirta (Ch6), Joana & Beatriz (Ch7). Ch3 centers on Sam + family (Kate, Hugh, Owen, Finn, Will, Nell) and Edie. Ch8 is the Greenpoint climax (grandparents, Pip's parents).
 - Monsters: Karakoncolos (Ch4), Mamlambo (Ch5), Pocong (Ch6), Boitatá (Ch7). Ch1–3 monsters: confirm from outlines; if a chapter's "monster" is unnamed in the outline, record it by description and flag in Open Questions.
 
 ## Implementation notes

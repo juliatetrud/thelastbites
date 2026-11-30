@@ -271,7 +271,7 @@ A scene with "no change" plays under whatever the room or an earlier scene set. 
 | `ch3_edie` | `ch3_bevois` | no change | — | — |
 | `ch3_matches` | `ch3_bevois` | no change | — | — |
 | `ch3_end` | `ch3_bevois` | no change | — | — |
-| `ch3_sandy` | `ch3_kitchen` | no change | — | — |
+| `ch3_sam` | `ch3_kitchen` | no change | — | — |
 | `ch3_cook` | `ch3_kitchen` | → `chefs` (chefs.mp3) (`M-ch3_cook`) | — | — |
 | `ch3_michel` | `ch3_kitchen` | no change | — | — |
 | `ch3_meal` | `ch3_kitchen` | no change | dishView foodCurry | `S-eat` |

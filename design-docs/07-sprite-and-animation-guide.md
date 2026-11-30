@@ -68,7 +68,7 @@ See `03-art-and-aesthetic.md` §"Visual Registers" for full register definitions
 
 ## The three-layer sprite rig (canonical pattern for any speaking/reacting character)
 
-This pattern is locked in `05-tech-architecture.md` and is the canonical way to build any character who needs expression. Use it for Pip, Henrik, Leida, Babcia, Dziadek, Iris, Muhittin, Sandy, Johannes — anyone who speaks or reacts.
+This pattern is locked in `05-tech-architecture.md` and is the canonical way to build any character who needs expression. Use it for Pip, Henrik, Leida, Babcia, Dziadek, Iris, Muhittin, Sam, Johannes — anyone who speaks or reacts.
 
 The three layers:
 

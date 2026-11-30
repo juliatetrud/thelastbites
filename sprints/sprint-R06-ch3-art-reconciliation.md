@@ -13,16 +13,16 @@ from the approved galleries, and get Ch3 its first in-browser verification.
 - Written Ch3 art audit in the issue (every asset from `art-asset-master-list.md` +
   `ch3-build-audit.md`, classified, off-model items mapped to gallery functions).
 - Every off-model asset replaced with gallery-derived art; no foreign style remains.
-- Ch3 plays end-to-end (lower deck → dockyard → Edie → Bevois Street → Shuck → Sandy's
-  kitchen → curry taste → dedication card); no beat broken.
+- Ch3 plays end-to-end (lower deck → dockyard → Edie → Bevois Street → Shuck → Sam's
+  kitchen → curry taste → closing card); no beat broken.
 - Julia checks off the Ch3 block of **#78** in-browser: lower deck (crimson carpet,
   sea-blue portholes, fish echoes); dockyard (streetlamp pool, cranes, moored boat, wine
-  shop); Bevois Street (row houses, echo deer, Duncan glow, newsstand); kitchen (yellow
-  walls, range, fridge drawing, hoodie on chair); drawSandy, drawCaitlin, drawRobert,
-  drawArchie (incl. looking-shift when `archieShiver3` active), drawBibi, drawMaxGus,
+  shop); Bevois Street (row houses, echo deer, the house's glow, newsstand); kitchen (yellow
+  walls, range, fridge drawing, hoodie on chair); drawSam, drawKate, drawHugh,
+  drawOwen (incl. looking-shift when `sonShiver3` active), drawNell, drawFinnWill,
   drawEdie, drawMichelPair, drawBlackShuck, drawFishEcho, drawEchoDeer; Shuck mini-game
   visuals (conveyor, scroll, throw zone, feed counter); curry-taste-memory cinematic;
-  dedication card in `showChapter3End`.
+  closing card in `showChapter3End` (removed 29 Nov 2026).
 - Known audit item to verify while in-file: the `ch3BevoisStreet → ch3Kitchen` gate
   (`edieMet` AND `shuckDefeated`) — confirm the Edie trigger zone can't be walked past;
   widen the x-range if Julia's playthrough shows a miss. (Traversal fix allowed here since

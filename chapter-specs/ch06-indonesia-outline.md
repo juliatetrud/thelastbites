@@ -25,7 +25,7 @@ Chapter 6 is the **first chapter of the post-midpoint half**. Per the bible (`01
 
 ## Emotional arc
 
-**What Pip carries in:** All five abilities through memory-gifting. The journal with five recipes (gravlaks/lefse, kodused kotletid, Sandy's red curry, Muhittin's muhammara, Johannes's potjiekos) and one earlier-Ch5 entry (Iris's family memory). Iris's father's switchblade in his pocket. The candle and matches still pocketed but unused. Pätu is with him. The lesson from Ch5: *moving on is reconnecting.*
+**What Pip carries in:** All five abilities through memory-gifting. The journal with five recipes (gravlaks/lefse, kodused kotletid, Sam's red curry, Muhittin's muhammara, Johannes's potjiekos) and one earlier-Ch5 entry (Iris's family memory). Iris's father's switchblade in his pocket. The candle and matches still pocketed but unused. Pätu is with him. The lesson from Ch5: *moving on is reconnecting.*
 
 **What Pip learns:** Mercy has weight. Helping a suffering soul costs the helper something — not as punishment, but as the *price of the thing*. Some grief is transferable, and once you've taken it on, you have to learn to live alongside it. The same warm memories you give to others are the ones you reach for to steady yourself. *Care for strangers is reconnection too* — Tirta's lemper memory completes the lesson Iris began. And quietly: Henrik had a son.
 
@@ -148,7 +148,7 @@ A real cleverness puzzle, keyed to the Pocong's idiom. *He has been bound so lon
 *(Cross-reference: this riddle requires the Ch2 outline's lunchbox taste-memory beat. Both docs updated together. See doc 06 Decisions Log.)*
 
 **Wrong-answer hints (sample):**
-- If Sandy's red curry (Ch3) selected: *"Closer. But that table was for kin. I had no kin there."*
+- If Sam's red curry (Ch3) selected: *"Closer. But that table was for kin. I had no kin there."*
 - If Johannes's potjiekos (Ch5) selected: *"Closer. But those two were already a family. I wasn't anyone's, then."*
 - Other wrong selections: *"Sing me one who was let in. Not one who already belonged."*
 

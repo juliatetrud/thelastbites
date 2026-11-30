@@ -980,8 +980,8 @@ const DRAFT_TEXT = {
     /* DRAFT */ k3Spice:        ['Alphabetical, as far as cumin.'],
     /* DRAFT */ k3Coats:        ['More coats than hooks. The loser is on the floor, as usual.'],
     /* DRAFT */ handoff:        ['HENRIK| “Southampton. Rain, cranes, and a street called Bevois Valley.”', 'HENRIK| “There is a Scotsman there who cooks for his family every Tuesday. He has been dead a while. Nobody has told the curry.”', 'HENRIK| “Two tastes of eight. And mind the dog. They say it is all teeth and no harm. They say.”'],
-    /* DRAFT */ dish:           'Sandy’s red curry',
-    /* DRAFT */ memory:         'The kitchen through Sandy’s eyes: an earlier dinner, the family already gathered, and him the one who feeds them.',
+    /* DRAFT */ dish:           'Sam’s red curry',
+    /* DRAFT */ memory:         'The kitchen through Sam’s eyes: an earlier dinner, the family already gathered, and him the one who feeds them.',
     /* DRAFT */ hintGive:       '↓ hand him the bottle',
     /* DRAFT */ hintStir:       '↓ stir',
     /* DRAFT */ hintTable:      '→ come to the table',
@@ -1007,7 +1007,10 @@ const DRAFT_TEXT = {
     /* DRAFT */ bvNews:         ['The newsstand is shut. The headlines are about the weather, the football, and a very large dog.'],
     /* DRAFT */ bvPostbox:      ['A pillar box. Pip posts his hand through the slot, just to see. Nothing happens. He is a little disappointed.'],
     /* DRAFT */ k3Photo:        ['A photograph: seven people on top of a mountain, all squinting, none of them dressed for it.'],
-    /* DRAFT */ k3Fish:         ['A painting of a fish. The little brass plate under it says: “THE ONE ROBERT SAYS HE CAUGHT.”'],
+    /* DRAFT */ kid1:           'Hugh',                    // Sam and Kate's children, as the game names them (Julia, 29 Nov 2026: new names, to be approved). The eldest: the book, the fishing trip, the fish on the wall
+    /* DRAFT */ kid2:           'Owen',                    // the one who half-hears his father
+    /* DRAFT */ kid3:           'Nell',                    // the one who narrates her own meal
+    /* DRAFT */ k3Fish:         ['A painting of a fish. The little brass plate under it says: “THE ONE HUGH SAYS HE CAUGHT.”'],   // kid1 again, in capitals
     /* DRAFT */ k3Chair:        ['The chair at the head of the table. Nobody living sits in it, and nobody ever moves it.'],
     /* DRAFT */ k3Window:       ['Rain on the glass. The kitchen is so bright the street cannot be seen at all.'],
     /* DRAFT */ treatJelly:     'Jelly babies — a paper cone of them, left on the luggage trolley.',
@@ -1275,7 +1278,7 @@ const DRAFT_TEXT = {
     /* DRAFT */ pongHit:        'The memory travels outward from Pip — warm, specific, true. It hits the dark blob and it dissolves. A wire falls away from the shadow.',
     /* DRAFT */ mem7:           '"The same arm. The same pour. The unbroken chain of it." — Joana and Beatriz, the moqueca kitchen.',
     /* DRAFT */ riddle1:        'Henrik’s kitchen, the first night. Lefse and gravlaks. Henrik fed a ghost. A ghost can come to the table.',
-    /* DRAFT */ riddle3:        'Sandy and his family in Southampton. An empty seat at the table. They felt its shape. A ghost can be missed.',
+    /* DRAFT */ riddle3:        'Sam and his family in Southampton. An empty seat at the table. They felt its shape. A ghost can be missed.',
     /* DRAFT */ riddle6:        'Tirta in Kolonodale. She wraps lemper for children she will never meet. Care for strangers is also legacy.',
     /* DRAFT */ tableChairs:    '*A kitchen table. All five chairs filled.',
     /* DRAFT */ releaseOpen:    'Pip takes the lid off the pickle jar. Three unfinished things rise out of it, one at a time.',
@@ -5404,7 +5407,7 @@ function drawEchoMice(ctx, cx, floor, t, speaking) {
   });
 }
 /* ── art/galleries/character-gallery.html:1498-1567 ── */
-function drawSandy(ctx, _CX, _FLOOR, _T, _SP) {
+function drawSam(ctx, _CX, _FLOOR, _T, _SP) {
   const sx = _CX, sy = _FLOOR, groundY = _FLOOR, now = _T * 1000, speaking = _SP, looking = _SP, idx = 0;
   const t   = now / 1000;
   const bob = speaking ? Math.round(Math.sin(t * 3.1) * 0.8) : 0;
@@ -5465,7 +5468,7 @@ function drawSandy(ctx, _CX, _FLOOR, _T, _SP) {
   ctx.fillRect(-3, -61 + hb, 6, 2);
   ctx.fillRect(-2, -60 + hb, 4, 1);
 
-  // Hair (red-brown, Sandy's)
+  // Hair (red-brown, Sam's)
   ctx.fillStyle = '#8a3818';
   ctx.fillRect(-9, -70 + hb, 18, 4);
   ctx.fillRect(-10, -68 + hb, 2, 3);
@@ -5476,7 +5479,7 @@ function drawSandy(ctx, _CX, _FLOOR, _T, _SP) {
 }
 
 /* ── art/galleries/character-gallery.html:1569-1621 ── */
-function drawCaitlin(ctx, _CX, _FLOOR, _T, _SP) {
+function drawKate(ctx, _CX, _FLOOR, _T, _SP) {
   const sx = _CX, sy = _FLOOR, groundY = _FLOOR, now = _T * 1000, speaking = _SP, looking = _SP, idx = 0;
   const t   = now / 1000;
   const bob = speaking ? Math.round(Math.sin(t * 2.8) * 0.6) : 0;
@@ -5531,7 +5534,7 @@ function drawCaitlin(ctx, _CX, _FLOOR, _T, _SP) {
 }
 
 /* ── art/galleries/character-gallery.html:1623-1656 ── */
-function drawRobert(ctx, _CX, _FLOOR, _T, _SP) {
+function drawHugh(ctx, _CX, _FLOOR, _T, _SP) {
   const sx = _CX, sy = _FLOOR, groundY = _FLOOR, now = _T * 1000, speaking = _SP, looking = _SP, idx = 0;
   const cx = Math.round(sx);
   const cy = Math.round(groundY);
@@ -5567,7 +5570,7 @@ function drawRobert(ctx, _CX, _FLOOR, _T, _SP) {
 }
 
 /* ── art/galleries/character-gallery.html:1658-1691 ── */
-function drawArchie(ctx, _CX, _FLOOR, _T, _SP) {
+function drawOwen(ctx, _CX, _FLOOR, _T, _SP) {
   const sx = _CX, sy = _FLOOR, groundY = _FLOOR, now = _T * 1000, speaking = _SP, looking = _SP, idx = 0;
   const cx = Math.round(sx);
   const cy = Math.round(groundY);
@@ -5603,7 +5606,7 @@ function drawArchie(ctx, _CX, _FLOOR, _T, _SP) {
 }
 
 /* ── art/galleries/character-gallery.html:1693-1727 ── */
-function drawBibi(ctx, _CX, _FLOOR, _T, _SP) {
+function drawNell(ctx, _CX, _FLOOR, _T, _SP) {
   const sx = _CX, sy = _FLOOR, groundY = _FLOOR, now = _T * 1000, speaking = _SP, looking = _SP, idx = 0;
   const cx = Math.round(sx);
   const cy = Math.round(groundY);
@@ -5640,7 +5643,7 @@ function drawBibi(ctx, _CX, _FLOOR, _T, _SP) {
 }
 
 /* ── art/galleries/character-gallery.html:1729-1762 ── */
-function drawMaxGus(ctx, _CX, _FLOOR, _T, _SP) {
+function drawFinnWill(ctx, _CX, _FLOOR, _T, _SP) {
   const sx = _CX, sy = _FLOOR, groundY = _FLOOR, now = _T * 1000, speaking = _SP, looking = _SP, idx = 0;
   for (let m = 0; m < 2; m++) {
     const cx = Math.round(sx) + m * 22;
@@ -6003,7 +6006,7 @@ function drawBrian(ctx, _CX, _FLOOR, _T, _SP) {
   ctx.fillStyle = '#2a1808';
   ctx.fillRect(-4, ht + 4, 1, 1);
   ctx.fillRect(4,  ht + 4, 1, 1);
-  // Sandy-blond hair
+  // Sand-blond hair
   ctx.fillStyle = '#a07830';
   ctx.fillRect(-8, ht - 3, 16, 5);
   ctx.fillRect(-9, ht, 3, 4);
@@ -11837,7 +11840,7 @@ room({
   onEnter() { actor('man').hidden = true; },
   light: { dark: 0.46, aura: 72, lights: (camX) => [[263 - camX, FLOOR_Y - 98, 86, 0.75, 0.2], [591 - camX, FLOOR_Y - 98, 86, 0.75, 0.2]] },
   glow(camX, t) { softGlow(263 - camX, FLOOR_Y - 98, 40, C.foam, 0.2); softGlow(591 - camX, FLOOR_Y - 98, 40, C.foam, 0.2); rainOver(camX, t); },
-  actors: [{ id: 'man', name: 'SANDY', draw: drawSandy, x: 0, hidden: true, alpha: 0.6 }],
+  actors: [{ id: 'man', name: 'SAM', draw: drawSam, x: 0, hidden: true, alpha: 0.6 }],
   props: [
     { id: 'dk-bollard', x: 150, y: 156, text: D3.dkBollard },
     { id: 'dk-crates', x: 488, y: 138, text: D3.dkCrates },
@@ -12080,7 +12083,7 @@ room({
     rect(g, 480, FLOOR_Y - 14, 84, 2, C.shelfHi); rect(g, 512, FLOOR_Y - 18, 9, 4, C.dcFlame); rect(g, 512, FLOOR_Y - 18, 9, 1, C.geranium);              // the counter, and a box of matches on it
     rect(g, 610, FLOOR_Y - 40, 16, 40, C.geranium); rect(g, 608, FLOOR_Y - 44, 20, 5, C.geranium); rect(g, 610, FLOOR_Y - 40, 2, 40, C.geraniumHi); rect(g, 612, FLOOR_Y - 30, 12, 2, C.sl0); rect(g, 606, FLOOR_Y - 2, 24, 2, C.sl0);   // a pillar box
     outBrickRow(g, 650, 110, 100, [false, true, false]);
-    outBrickRow(g, 780, 150, 110, [true, true, true], 40);                                                                                             // the Duncan house: every window lit
+    outBrickRow(g, 780, 150, 110, [true, true, true], 40);                                                                                             // Sam and Kate’s house: every window lit
     outGeraniums(g, 790, FLOOR_Y - 34, 20);
     rect(g, 700, FLOOR_Y - 110, 3, 110, C.sl4); rect(g, 692, FLOOR_Y - 118, 19, 9, C.sl3); rect(g, 695, FLOOR_Y - 116, 13, 6, C.foam); rect(g, 695, FLOOR_Y - 116, 13, 1, C.pipBody);
     for (const [x, w] of [[140, 34], [440, 26], [730, 40]]) { rect(g, x, FLOOR_Y + 7, w, 2, C.sl3); rect(g, x + 4, FLOOR_Y + 7, w - 12, 1, C.slHi); }
@@ -12096,7 +12099,7 @@ room({
   light: { dark: 0.42, aura: 72, lights: (camX) => [[701 - camX, FLOOR_Y - 112, 90, 0.75, 0.2], [854 - camX, FLOOR_Y - 70, 110, 0.85, 0.3], [270 - camX, FLOOR_Y - 36, 50, 0.5, 0.2], [339 - camX, FLOOR_Y - 78, 34, 0.5, 0.2]] },
   live(camX, t) {
     if (G.done.ch3_farewell && !G.flags.matches) drawPatuAt(BV.news + 18 - camX, FLOOR_Y, t, -1);            // Pätu, patting at something on the newsstand
-    else if (G.flags.patuAway && G.done.ch3_shuck_after) drawPatuAt(BV.door + 40 - camX, FLOOR_Y - 5, t, -1);   // or waiting on the Duncans' step
+    else if (G.flags.patuAway && G.done.ch3_shuck_after) drawPatuAt(BV.door + 40 - camX, FLOOR_Y - 5, t, -1);   // or waiting on Sam and Kate’s step
   },
   glow(camX, t) { softGlow(701 - camX, FLOOR_Y - 112, 40, C.foam, 0.2); softGlow(854 - camX, FLOOR_Y - 70, 70, C.dcWarm, 0.16); rainOver(camX, t); },
   actors: [{ id: 'edie', name: 'EDIE', draw: drawEdie, x: 269, alpha: 0.75 }],
@@ -12113,26 +12116,25 @@ room({
   triggers: [{ scene: 'ch3_end', x0: 0, x1: 66, when: () => !!G.done.ch3_farewell && !!G.flags.matches }],
 });
 scene('ch3_edie', function* () {
-  yield S.say(['An old woman stands behind the counter of a wine shop. Ghost-translucent. Apron. Headscarf. Hands always wet.', 'EDIE| "That man there from the sea comes through on Tuesdays. Cooks for his family. They still miss him like it was the day after he passed. They never let on, but Caitlin always makes too much rice."', 'EDIE| "Off you go. And tell that bloody Scotsman he forgot to pick up the wine again."', 'She hands Pip a bottle of white wine. It is cold and real.']);
+  yield S.say(['An old woman stands behind the counter of a wine shop. Ghost-translucent. Apron. Headscarf. Hands always wet.', 'EDIE| "That man there from the sea comes through on Tuesdays. Cooks for his family. They still miss him like it was the day after he passed. They never let on, but Kate always makes too much rice."', 'EDIE| "Off you go. And tell that bloody Scotsman he forgot to pick up the wine again."', 'She hands Pip a bottle of white wine. It is cold and real.']);
   G.flags.wine = true;
 });
 scene('ch3_matches', function* () {
   yield S.say(['Pätu taps the box once with her paw. Pip pockets the matches. Somehow these and Henrik’s candle feel like a pair.']);
   G.flags.matches = true; G.flags.patuAway = false;
 });
-scene('ch3_end', function* () {                            // back toward the ship; the chapter closes on its dedication
+scene('ch3_end', function* () {                            // back toward the ship, and the chapter closes
   yield S.fade(1, 0.8);
   yield S.wait(0.5);
-  yield S.say(['In memory of Sandy Duncan and his wife Caitlin and children Robert, Archie, Max, Gus, and Bibi.']);
   endChapter();
 });
 
-/* ---- THE DUNCAN KITCHEN ---- */
+/* ---- SAM AND KATE’S KITCHEN ---- */
 /* ── archive/game-v1/index.html:16622-16692 ── */
 function drawCurryTasteMemoryCinematic(now) {
   const t = now / 1000;
 
-  // Sandy's eyes — warm yellow kitchen, family at table
+  // Sam's eyes — warm yellow kitchen, family at table
   ctx.fillStyle = '#1a1000';
   ctx.fillRect(0, 0, W, H);
 
@@ -12175,7 +12177,7 @@ function drawCurryTasteMemoryCinematic(now) {
     ctx.beginPath(); ctx.arc(sx + 12, 74, 12, 0, Math.PI * 2); ctx.fill();
   }
 
-  // Sandy at head (ghost-translucent, blue-white)
+  // Sam at head (ghost-translucent, blue-white)
   ctx.globalAlpha = 0.55 + Math.sin(t * 1.5) * 0.08;
   ctx.fillStyle = '#c8d8f0';
   ctx.fillRect(412, 68, 32, 62);
@@ -12251,7 +12253,7 @@ room({
     kitFloorFade(g, 0, 720);
     for (let x = 0; x < L.near.canvas.width; x += 430) { rect(L.near, x, 244, 150, 26, C.gal0); rect(L.near, x, 244, 150, 1, C.gal3); }
   },
-  onEnter() { if (G.done.ch3_michel) { actor('michel').hidden = false; actor('michel').x = 660; actor('sandy').x = G.done.ch3_after_taste ? 196 : 624; actor('caitlin').x = 330; } },
+  onEnter() { if (G.done.ch3_michel) { actor('michel').hidden = false; actor('michel').x = 660; actor('sam').x = G.done.ch3_after_taste ? 196 : 624; actor('kate').x = 330; } },
   light: { dark: 0.22, aura: 72, lights: (camX, t) => [[420 - camX, 70, 150, 0.9, 0.3], [540 - camX, 70, 150, 0.9, 0.3], [111 - camX, 160, 70, 0.7 * flick(t, 3), 0.2], [200 - camX, 100, 90, 0.5, 0.3]] },
   live(camX, t) {
     if (G.done.ch3_michel && !G.flags.meal3) { const sx = Math.round(340 - camX); kitEllipse(ctx, sx, FLOOR_Y - 37, 9, 3, C.ringWhite); kitEllipse(ctx, sx, FLOOR_Y - 38, 7, 2, C.curryRed); px(ctx, sx - 2, FLOOR_Y - 39, C.rice); }   // the small bowl set aside
@@ -12259,16 +12261,16 @@ room({
   },
   glow(camX, t) { softGlow(420 - camX, 50, 44, C.dcWarm, 0.28); softGlow(540 - camX, 50, 44, C.dcWarm, 0.28); softGlow(111 - camX, 162, 30, C.dcWarm, 0.22 * flick(t, 3)); },
   actors: [
-    { id: 'caitlin', name: 'CAITLIN', draw: drawCaitlin, x: 124 },
-    { id: 'sandy', name: 'SANDY', draw: drawSandy, x: 196, alpha: 0.78 },
-    { id: 'robert', name: 'ROBERT', draw: drawRobert, x: 366 }, { id: 'archie', name: 'ARCHIE', draw: drawArchie, x: 430 },
-    { id: 'bibi', name: 'BIBI', draw: drawBibi, x: 490 }, { id: 'maxgus', draw: drawMaxGus, x: 556 },
+    { id: 'kate', name: 'KATE', draw: drawKate, x: 124 },
+    { id: 'sam', name: 'SAM', draw: drawSam, x: 196, alpha: 0.78 },
+    { id: 'hugh', name: D3.kid1.toUpperCase(), draw: drawHugh, x: 366 }, { id: 'owen', name: D3.kid2.toUpperCase(), draw: drawOwen, x: 430 },
+    { id: 'nell', name: D3.kid3.toUpperCase(), draw: drawNell, x: 490 }, { id: 'twins', draw: drawFinnWill, x: 556 },
     { id: 'michel', draw: drawMichelPair, x: 60, hidden: true },
   ],
   props: [
-    { id: 'k3-range', x: 150, y: 110, when: () => !!G.done.ch3_sandy && !G.flags.cooked3, scene: 'ch3_cook' },
+    { id: 'k3-range', x: 150, y: 110, when: () => !!G.done.ch3_sam && !G.flags.cooked3, scene: 'ch3_cook' },
     { id: 'k3-bowl', x: 340, y: 128, down: true, when: () => !!G.done.ch3_michel && !G.flags.meal3, scene: 'ch3_meal' },
-    { id: 'k3-sandy', x: 196, y: 108, when: () => !!G.done.ch3_after_taste, scene: 'ch3_farewell' },
+    { id: 'k3-sam', x: 196, y: 108, when: () => !!G.done.ch3_after_taste, scene: 'ch3_farewell' },
     { id: 'k3-spice', x: 198, y: 84, text: D3.k3Spice },
     { id: 'k3-coats', x: 66, y: 96, text: D3.k3Coats },
     { id: 'k3-photo', x: 393, y: 50, text: D3.k3Photo },
@@ -12278,16 +12280,16 @@ room({
   ],
   possess: [toy('pot', 'k3-pot', 256, 56, { reach: 26 }), toy('clock', 'k3-clock', 606, 60, { reach: 34 })],
   triggers: [
-    { scene: 'ch3_sandy', x0: 70, x1: 720 },
+    { scene: 'ch3_sam', x0: 70, x1: 720 },
     { scene: 'ch3_michel', x0: 250, x1: 720, when: () => !!G.flags.cooked3 },
     { scene: 'ch3_after_taste', x0: 0, x1: 720, when: () => !!G.flags.meal3 },
   ],
 });
-scene('ch3_sandy', function* () {
-  yield S.say(['The kitchen is loud. Curry smells. Someone is talking about a fish. Caitlin is at the range.', 'A brash, broad-shouldered ghost turns around. Ghost-translucent, but somehow more present than Pip feels.', 'SANDY| "Oh hello, mate. You’re new."', 'PIP| "Hi, sir. The lady at the wine store said you forgot this and sent me to give it to you."']);
+scene('ch3_sam', function* () {
+  yield S.say(['The kitchen is loud. Curry smells. Someone is talking about a fish. Kate is at the range.', 'A brash, broad-shouldered ghost turns around. Ghost-translucent, but somehow more present than Pip feels.', 'SAM| "Oh hello, mate. You’re new."', 'PIP| "Hi, sir. The lady at the wine store said you forgot this and sent me to give it to you."']);
   yield S.press('ArrowDown', D3.hintGive);
   G.flags.wine3 = true;
-  yield S.say(['SANDY| "Well, that’ll do."', 'He uncorks the bottle, pours a glass, sets the rest down for Caitlin. Caitlin reaches for the limes without looking. They’re just where the limes are.', 'SANDY| "Right, then. You want to learn the curry? Push the right ingredients over when I say. Watch Caitlin."']);
+  yield S.say(['SAM| "Well, that’ll do."', 'He uncorks the bottle, pours a glass, sets the rest down for Kate. Kate reaches for the limes without looking. They’re just where the limes are.', 'SAM| "Right, then. You want to learn the curry? Push the right ingredients over when I say. Watch Kate."']);
 });
 function* askUntil(line, options, wrong) {                 // a cook's question: the wrong answer is only asked again
   for (;;) {
@@ -12297,35 +12299,35 @@ function* askUntil(line, options, wrong) {                 // a cook's question:
   }
 }
 scene('ch3_cook', function* () {                           // four questions at the range, as the old game asked them
-  yield* askUntil('SANDY| "What goes in first? The paste, the coconut milk, or the onions?"', ['Red curry paste — coat the tofu and vegetables in it first.', 'Coconut milk first — it is the main ingredient.'], 'SANDY| "No no no — coconut milk last. The paste goes first. Try again."');
-  yield S.say(['SANDY| "Exactly. The paste is the base. Everything else answers to it."']);
-  yield* askUntil('SANDY| "Next — the vegetables go in with the paste. Which ones?"', ['Onions, ginger, garlic, chilis, bell pepper.', 'Potatoes and cream.'], 'SANDY| "What do you think this is, a Scottish stew? Onions, ginger, garlic, chilis, bell pepper. Try again."');
-  yield S.say(['SANDY| "Right. Trick is, don’t overcook them. My mate Mike never learned that. Cooks his steak till it’s leather. Like he’s punishing it."', 'SANDY| "I tell him — you don’t grill a cow, you have a conversation with it. He doesn’t listen. Loves him anyway. Just don’t ever let him cook your dinner."']);
+  yield* askUntil('SAM| "What goes in first? The paste, the coconut milk, or the onions?"', ['Red curry paste — coat the tofu and vegetables in it first.', 'Coconut milk first — it is the main ingredient.'], 'SAM| "No no no — coconut milk last. The paste goes first. Try again."');
+  yield S.say(['SAM| "Exactly. The paste is the base. Everything else answers to it."']);
+  yield* askUntil('SAM| "Next — the vegetables go in with the paste. Which ones?"', ['Onions, ginger, garlic, chilis, bell pepper.', 'Potatoes and cream.'], 'SAM| "What do you think this is, a Scottish stew? Onions, ginger, garlic, chilis, bell pepper. Try again."');
+  yield S.say(['SAM| "Right. Trick is, don’t overcook them. My mate Mike never learned that. Cooks his steak till it’s leather. Like he’s punishing it."', 'SAM| "I tell him — you don’t grill a cow, you have a conversation with it. He doesn’t listen. Loves him anyway. Just don’t ever let him cook your dinner."']);
   yield S.press('ArrowDown', D3.hintStir);
-  yield S.say(['Archie pauses mid-cut. He looks toward the room — toward the space where Sandy stands.', 'ARCHIE| "Did you hear something?"', 'The room glances toward the head of the table. No one says anything. Archie goes back to the fish.']);
-  yield* askUntil('SANDY| "Stir it. When the paste activates you’ll smell it — that’s the signal."', ['Stir steadily until hot and fragrant.', 'Add the coconut milk now.'], 'SANDY| "Not yet — stir first. Let the paste speak. Then the coconut milk."');
-  yield S.say(['SANDY| "Good. Now — last thing. The coconut milk."', 'Sandy passes close to Archie. Archie shivers — a tiny shiver. Then smiles a tiny smile.', 'Caitlin sees it from across the room. Her expression softens. She does not say anything.']);
-  yield S.ask(['SANDY| "Last. The coconut milk. Pour it in slow."'], ['Pour the coconut milk in steadily.']);
-  yield S.say(['SANDY| "There. Now it simmers. Good lad."', 'Sandy drifts off for a moment. He’s looking at something that isn’t in the room.', 'SANDY| "This American lad Jesse I know loves this curry. He’s been coming up to visit more before..."']);
+  yield S.say([D3.kid2 + ' pauses mid-cut. He looks toward the room — toward the space where Sam stands.', D3.kid2.toUpperCase() + '| "Did you hear something?"', 'The room glances toward the head of the table. No one says anything. ' + D3.kid2 + ' goes back to the fish.']);
+  yield* askUntil('SAM| "Stir it. When the paste activates you’ll smell it — that’s the signal."', ['Stir steadily until hot and fragrant.', 'Add the coconut milk now.'], 'SAM| "Not yet — stir first. Let the paste speak. Then the coconut milk."');
+  yield S.say(['SAM| "Good. Now — last thing. The coconut milk."', 'Sam passes close to ' + D3.kid2 + '. ' + D3.kid2 + ' shivers — a tiny shiver. Then smiles a tiny smile.', 'Kate sees it from across the room. Her expression softens. She does not say anything.']);
+  yield S.ask(['SAM| "Last. The coconut milk. Pour it in slow."'], ['Pour the coconut milk in steadily.']);
+  yield S.say(['SAM| "There. Now it simmers. Good lad."', 'Sam drifts off for a moment. He’s looking at something that isn’t in the room.', 'SAM| "This American lad Jesse I know loves this curry. He’s been coming up to visit more before..."']);
   yield S.press('ArrowDown', D3.hintStir);
-  yield S.say(['He trails off. He picks up the spoon and stirs the pan.', 'SANDY| "Hard man, Jesse. Climbed a mountain with me once after we’d been drinking till two in the morning. Good lad."', 'Caitlin glances toward the head of the table. She has heard this story before. She loves it.']);
+  yield S.say(['He trails off. He picks up the spoon and stirs the pan.', 'SAM| "Hard man, Jesse. Climbed a mountain with me once after we’d been drinking till two in the morning. Good lad."', 'Kate glances toward the head of the table. She has heard this story before. She loves it.']);
   G.flags.cooked3 = true;
   setMusic('chefs');   // AUDIO: M-ch3_cook
 });
 scene('ch3_michel', function* () {
   const m = actor('michel');
-  yield S.say(['SANDY| "Michel should be arriving soon with dessert."', 'The doorbell rings. Caitlin wipes her hands. Robert looks up from his book.']);
+  yield S.say(['SAM| "Michel should be arriving soon with dessert."', 'The doorbell rings. Kate wipes her hands. ' + D3.kid1 + ' looks up from his book.']);
   m.hidden = false; m.x = 40;
   yield S.move(m, 300, 70);
   yield S.say(['A French man and his brunette wife walk in with dessert. Greetings. Coats off.', 'The table now has nine settings instead of seven. It looks right.']);
-  const s = actor('sandy'), c = actor('caitlin');
+  const s = actor('sam'), c = actor('kate');
   yield S.move(m, 660, 90);
   yield S.move(s, 624, 80);
   yield S.move(c, 330, 70);
   yield S.press('ArrowRight', D3.hintTable);
-  yield S.say(['Caitlin ladles the curry into bowls. Nine seats. All filled. Sandy at the head, holding a translucent bowl. He doesn’t eat. He just sits there with them.', 'Bibi narrates her own meal. Robert continues something about a fishing trip. Michel is warmly part of the table.', 'Caitlin set a small bowl aside for Pip, without knowing quite why she did.']);
+  yield S.say(['Kate ladles the curry into bowls. Nine seats. All filled. Sam at the head, holding a translucent bowl. He doesn’t eat. He just sits there with them.', D3.kid3 + ' narrates her own meal. ' + D3.kid1 + ' continues something about a fishing trip. Michel is warmly part of the table.', 'Kate set a small bowl aside for Pip, without knowing quite why she did.']);
 });
-/* Chapter 3's memory (Sprint 55): the same kitchen, an earlier Tuesday, with Sandy alive at the stove. A stage. */
+/* Chapter 3's memory (Sprint 55): the same kitchen, an earlier Tuesday, with Sam alive at the stove. A stage. */
 stage({ id: 'mem3_dinner', w: 720,
   paint(L) { ROOMS.ch3_kitchen.paint(L); },
   light: { dark: 0.08, aura: 0, lights: (camX, t) => [[420 - camX, 70, 160, 0.95, 0.3], [540 - camX, 70, 160, 0.95, 0.3], [111 - camX, 150, 90, 0.8 * flick(t, 3), 0.2]] },
@@ -12335,28 +12337,28 @@ stage({ id: 'mem3_dinner', w: 720,
   },
   glow(camX, t) { softGlow(420 - camX, 50, 50, C.dcWarm, 0.34); softGlow(540 - camX, 50, 50, C.dcWarm, 0.34); softGlow(111 - camX, 150, 40, C.dcWarm, 0.3); const a = ctx.globalAlpha; ctx.globalAlpha = a * 0.26; drawMemoryMist(t * 1000); ctx.globalAlpha = a; },
   actors: [
-    { id: 'sandy', name: 'SANDY', draw: drawSandy, x: 150, face: 1 },
-    { id: 'caitlin', name: 'CAITLIN', draw: drawCaitlin, x: 320 },
-    { id: 'robert', draw: drawRobert, x: 366 }, { id: 'archie', draw: drawArchie, x: 430 }, { id: 'bibi', draw: drawBibi, x: 490 }, { id: 'maxgus', draw: drawMaxGus, x: 556 },
+    { id: 'sam', name: 'SAM', draw: drawSam, x: 150, face: 1 },
+    { id: 'kate', name: 'KATE', draw: drawKate, x: 320 },
+    { id: 'hugh', draw: drawHugh, x: 366 }, { id: 'owen', draw: drawOwen, x: 430 }, { id: 'nell', draw: drawNell, x: 490 }, { id: 'twins', draw: drawFinnWill, x: 556 },
   ],
 });
 scene('ch3_meal', function* () {
   camHold(240);
-  yield S.view({ z: 2, x: 440, y: 126, bars: 16 }, 0.9);     // Archie, at the table
+  yield S.view({ z: 2, x: 440, y: 126, bars: 16 }, 0.9);     // the son who half-hears his father, at the table
   yield S.view({ x: 606, y: 126 }, 2.2);                      // and where his eyes go: the head of the table
-  yield S.say(['At the dinner table, Archie’s eyes drift to the head of the table. They stay there a beat too long.']);
-  yield S.move(actor('caitlin'), 408, 46);
+  yield S.say(['At the dinner table, ' + D3.kid2 + '’s eyes drift to the head of the table. They stay there a beat too long.']);
+  yield S.move(actor('kate'), 408, 46);
   yield S.view({ x: 432, y: 126 }, 1.4);
-  yield S.say(['Caitlin’s hand finds his shoulder. No one says anything. The curry is still warm.']);
+  yield S.say(['Kate’s hand finds his shoulder. No one says anything. The curry is still warm.']);
   vigTo((g, t) => dishView(g, t, foodCurry));
   yield S.wait(0.9);
   yield S.press('ArrowDown', D1.hintBite);
   playEatSfx();   // AUDIO: S-eat
   yield S.say(['Pip takes a bite.']);
   yield S.fade(1, 0.4); vigHide(); viewTo({ z: 2, x: 150, y: 124, bars: 16 }, 0); cutTo('mem3_dinner'); yield S.fade(0, 0.6);
-  yield S.say(['*For a held second, Pip sees the kitchen through Sandy’s eyes.']);
+  yield S.say(['*For a held second, Pip sees the kitchen through Sam’s eyes.']);
   yield S.timed(2.8, (t) => { const k = easeIO(clamp(t / 2.8, 0, 1)); CAM.lock = 240 * k; VIEW.x = 150 + 330 * k; });   // from the stove to the table, as he would have looked up
-  yield S.say(['A similar dinner from before. Sandy at the stove. The family already gathered.', '*The warmth of doing it. The completeness of being the one who feeds them.']);
+  yield S.say(['A similar dinner from before. Sam at the stove. The family already gathered.', '*The warmth of doing it. The completeness of being the one who feeds them.']);
   yield S.press('ArrowDown', D1.hintBite);
   playEatSfx();   // AUDIO: S-eat
   yield S.say(['*The memory holds for a beat. Then Pip is back at the doorway.']);
@@ -12369,11 +12371,11 @@ scene('ch3_meal', function* () {
 });
 scene('ch3_after_taste', function* () {
   yield S.say(['He is back at the doorway, watching the family eat the curry he just helped make.', 'The chair is always occupied. The chair will always be occupied as long as Tuesdays come.']);
-  const s = actor('sandy');
+  const s = actor('sam');
   yield S.move(s, 196, 90);
 });
 scene('ch3_farewell', function* () {
-  yield S.say(['The kids clear their plates. Sandy walks Pip to the door. He’s quieter than before — the way he was at the end of nights.', 'SANDY| "Right then. On you go, ghost-boy. And listen — you’re not actually gone if you just keep showing up. Doesn’t matter how. Just show up. Life’s short, mate."', 'Pip walks out. Pätu is on the front step. She has been there a while. She always knows when to come back.']);
+  yield S.say(['The kids clear their plates. Sam walks Pip to the door. He’s quieter than before — the way he was at the end of nights.', 'SAM| "Right then. On you go, ghost-boy. And listen — you’re not actually gone if you just keep showing up. Doesn’t matter how. Just show up. Life’s short, mate."', 'Pip walks out. Pätu is on the front step. She has been there a while. She always knows when to come back.']);
   goRoom('ch3_bevois', 'house');
 });
 
@@ -14011,7 +14013,7 @@ const PC_RIDDLES = [
     options: ['Johannes’s parents — the fire, the child watching.', 'Gravlaks memory — Henrik as a small boy with his grandfather, learning to slice salmon. A patient hand on his.', 'Leida’s lunchbox — the boy on the cold step.'],
     answers: ['POCONG| "Closer. But that child only watched. I want the one whose hand was held and guided. Show me the lesson given."', 'The Pocong stills. His shoulders soften. His head tips back. He is ready.', 'POCONG| "Closer. But that was a door opened, not a hand teaching. I want a child being shown how."'] },
   { q: 'POCONG| "I came to a house that was not my own. No name on my tongue, no kin, no home. The bowl was filled before I could speak — show me a door opened to one who was weak."', right: 2,
-    options: ['Sandy’s curry — the table was for family.', 'Johannes’s potjie — the fire, strangers fed.', 'Lunchbox-taste memory — young Leida sharing kotletid with the starving boy on the cold step. No name in that house, no kin.'],
+    options: ['Sam’s curry — the table was for family.', 'Johannes’s potjie — the fire, strangers fed.', 'Lunchbox-taste memory — young Leida sharing kotletid with the starving boy on the cold step. No name in that house, no kin.'],
     answers: ['POCONG| "Closer. But that table was already theirs. I had no kin there, no claim. Show me a stranger let in."', 'POCONG| "Closer. But those two were already a family. I was not anyone’s. Show me one let in from the cold."', 'He exhales. Something that sounds like thank you in a language Pip does not know.'] },
   { q: 'POCONG| "Two stood close where the dark pressed in. No walls between them, only the night. They tended a flame that the cold could not reach — show me the fire they kept alight."', right: 0,
     options: ['Johannes’s potjie memory — his parents tending a fire together in the veld clearing. Two against the dark.', 'Iris’s dining room — warm, but indoors, many at the table.', 'Muhammara orchard — grandmother and two boys.'],
@@ -15567,7 +15569,7 @@ const KT = { shadowX: 356, tableX: 190, pantryX: 436, stoveX: 300 };
 const SH_MEM = {
   1: '"Food carries the story of the person who made it." — Henrik, the first taste.',
   2: '"Kodused kotletid — homemade. A kitchen that remembers you." — Leida, Käsmu.',
-  3: '"The Duncan table. Nine chairs. A family that stayed loud and warm." — Sandy.',
+  3: '"Sam and Kate’s table. Nine chairs. A family that stayed loud and warm." — Sam.',
   4: '"A grandmother’s hands teaching two boys in the orchard." — Muhittin, the walnuts.',
   5: '"Eat well, friend." — Johannes at the fire, Saldanha Bay. The slow pot.',
   6: '"In case you meet another chef. Pass it on." — Tirta, the lemper, the long table.',

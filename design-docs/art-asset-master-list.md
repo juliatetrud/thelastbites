@@ -218,39 +218,39 @@
 
 ### CH3 Characters
 
-- **CH3-CHAR-01 — Sandy Duncan (ghost).** Scottish ghost-chef; YoYo Games hoodie (identity marker), tall, kind, freckled; structural inversion — the ghost is the chef rather than the monster.
-  source: ch03-southampton-outline.md; 08-character-reference-sheets.md §Sandy.
+- **CH3-CHAR-01 — Sam (ghost).** Scottish ghost-chef; a hoodie (his marker), tall, kind, freckled; structural inversion — the ghost is the chef rather than the monster.
+  source: ch03-southampton-outline.md; 08-character-reference-sheets.md §Sam.
   gallery: existing (designed: true — ported R03, 2026-07-10).
 
-- **CH3-CHAR-02 — Caitlin.** Sandy's wife; center-of-gravity presence; warm and sharp; Duncan kitchen.
-  source: ch03-southampton-outline.md; 08-character-reference-sheets.md §Caitlin.
+- **CH3-CHAR-02 — Kate.** Sam's wife; center-of-gravity presence; warm and sharp; Sam and Kate’s kitchen.
+  source: ch03-southampton-outline.md; 08-character-reference-sheets.md §Kate.
   gallery: existing (designed: true — ported R03, 2026-07-10).
 
-- **CH3-CHAR-03 — Robert.** Sandy's eldest son; tall, muscular, brown hair; Duncan kitchen.
-  source: ch03-southampton-outline.md; 08-character-reference-sheets.md §Robert.
+- **CH3-CHAR-03 — Hugh.** Sam's eldest son; tall, muscular, brown hair; Sam and Kate’s kitchen.
+  source: ch03-southampton-outline.md; 08-character-reference-sheets.md §Hugh.
   gallery: existing (designed: true — ported R03, 2026-07-10).
 
-- **CH3-CHAR-04 — Archie.** Sandy's second son; tall, skinny, brown hair; "almost-sees Sandy" beat.
-  source: ch03-southampton-outline.md; 08-character-reference-sheets.md §Archie.
+- **CH3-CHAR-04 — Owen.** Sam's second son; tall, skinny, brown hair; "almost-sees Sam" beat.
+  source: ch03-southampton-outline.md; 08-character-reference-sheets.md §Owen.
   gallery: existing (designed: true — ported R03, 2026-07-10).
 
-- **CH3-CHAR-05 — Max.** Sandy's son; shorter, brown hair; Duncan kitchen background figure.
-  source: ch03-southampton-outline.md; 08-character-reference-sheets.md §Max.
+- **CH3-CHAR-05 — Finn.** Sam's son; shorter, brown hair; Sam and Kate’s kitchen background figure.
+  source: ch03-southampton-outline.md; 08-character-reference-sheets.md §Finn.
   gallery: existing (designed: true — ported R03, 2026-07-10).
 
-- **CH3-CHAR-06 — Gus.** Sandy's son; shorter, brown hair; Duncan kitchen background figure.
-  source: ch03-southampton-outline.md; 08-character-reference-sheets.md §Gus.
+- **CH3-CHAR-06 — Will.** Sam's son; shorter, brown hair; Sam and Kate’s kitchen background figure.
+  source: ch03-southampton-outline.md; 08-character-reference-sheets.md §Will.
   gallery: existing (designed: true — ported R03, 2026-07-10).
 
-- **CH3-CHAR-07 — Bibi.** Sandy's youngest daughter; long light-brown hair; Pip's approximate age; most receptive to Sandy's presence.
-  source: ch03-southampton-outline.md; 08-character-reference-sheets.md §Bibi.
+- **CH3-CHAR-07 — Nell.** Sam's youngest daughter; long light-brown hair; Pip's approximate age; most receptive to Sam's presence.
+  source: ch03-southampton-outline.md; 08-character-reference-sheets.md §Nell.
   gallery: existing (designed: true — ported R03, 2026-07-10).
 
 - **CH3-CHAR-08 — Edie.** Old Cockney ghost; pier wine shop; apron, headscarf, brass-buttoned cardigan; gives Pip a bottle and a cryptic line.
   source: ch03-southampton-outline.md; 08-character-reference-sheets.md §Edie.
   gallery: existing (designed: true — ported R03, 2026-07-10).
 
-- **CH3-CHAR-09 — Michel.** French dinner guest at the Duncan table; warm dark eyes; brief warm presence; Ch3 only.
+- **CH3-CHAR-09 — Michel.** French dinner guest at Sam and Kate’s table; warm dark eyes; brief warm presence; Ch3 only.
   source: ch03-southampton-outline.md.
   gallery: existing (designed: true — authored R03, 2026-07-10). (No physical description beyond "French man" — see Open Questions #3.)
 
@@ -277,7 +277,7 @@
 - **CH3-ROOM-01 — The Mnemosyne lower decks (Ch3 traversal).** Cramped corridor; crimson carpet, echo-fish drifting along walls and floor; feels submerged.
   source: ch03-southampton-outline.md (Traversal beat).
 
-- **CH3-ROOM-02 — The Duncan kitchen.** Warm, large; pine table seating 9; Sandy's chair at the head; wood-burning Aga range; family gathered.
+- **CH3-ROOM-02 — Sam and Kate’s kitchen.** Warm, large; pine table seating 9; Sam's chair at the head; wood-burning Aga range; family gathered.
   source: ch03-southampton-outline.md (Chef encounter).
 
 ---
@@ -287,7 +287,7 @@
 - **CH3-BG-01 — Southampton dockyard at night.** Slate-blue; industrial cranes, single streetlamp pool, harbor water; port approach.
   source: ch03-southampton-outline.md.
 
-- **CH3-BG-02 — Bevois Street approach.** Residential Southampton street; amber glow from the Duncan kitchen window at far end; echo-deer on pavement.
+- **CH3-BG-02 — Bevois Street approach.** Residential Southampton street; amber glow from Sam and Kate’s kitchen window at far end; echo-deer on pavement.
   source: ch03-southampton-outline.md.
 
 - **CH3-BG-03 — Edie's pier wine shop.** Small shopfront on the harbor pier; Edie's ghost-translucent silhouette behind the counter.
@@ -297,10 +297,10 @@
 
 ### CH3 Props
 
-- **CH3-PROP-01 — Sandy's YoYo Games hoodie.** Draped on his kitchen chair; primary identity cue for Sandy's presence even when he isn't drawn; Ch3 throughout.
-  source: ch03-southampton-outline.md; 08-character-reference-sheets.md §Sandy.
+- **CH3-PROP-01 — Sam's hoodie.** Draped on his kitchen chair; primary identity cue for Sam's presence even when he isn't drawn; Ch3 throughout.
+  source: ch03-southampton-outline.md; 08-character-reference-sheets.md §Sam.
 
-- **CH3-PROP-02 — Sandy's handwritten recipe card.** On the Duncan kitchen counter; central prop for the chef encounter arc.
+- **CH3-PROP-02 — Sam's handwritten recipe card.** On Sam and Kate’s kitchen counter; central prop for the chef encounter arc.
   source: ch03-southampton-outline.md.
 
 - **CH3-PROP-03 — Wine bottle (Edie's gift).** Given to Pip by Edie; distraction/offering prop for the Black Shuck puzzle.
@@ -679,11 +679,11 @@ CH2-ROOM-01 through CH7-ROOM-01 are all listed as "The Mnemosyne lower decks (Ch
 **OQ-A-10 — Ch8 Shadow: three visual phases, no room doc.**
 CH8-CHAR-01 has three distinct encounter phases (Pong, Riddle of Chefs, Completing the Infection). Each phase likely requires a distinct visual state of the Shadow. No room doc exists for Ch8's "bottom of the well" encounter space. This is the game's finale — it needs dedicated design before any commission work begins.
 
-**OQ-A-11 — Sandy Duncan: ghost appearance vs. memory appearance.**
-CH3-CHAR-01 is "Sandy's ghost." The outline implies a taste-memory that shows Sandy alive (in his kitchen, cooking). His ghost appearance and his alive-memory appearance are likely distinct visual states. The gallery entry ('sandy-ghost') covers the ghost form. Does a "Sandy-alive" form need a separate commissioning brief, or does it count as the same CHAR?
+**OQ-A-11 — Sam: ghost appearance vs. memory appearance.**
+CH3-CHAR-01 is "Sam's ghost." The outline implies a taste-memory that shows Sam alive (in his kitchen, cooking). His ghost appearance and his alive-memory appearance are likely distinct visual states. The gallery entry ('sam-ghost') covers the ghost form. Does a "Sam-alive" form need a separate commissioning brief, or does it count as the same CHAR?
 
-**OQ-A-12 — Sandy's family: Max and Gus share the same description.**
-CH3-CHAR-05 and CH3-CHAR-06 are both described as "shorter, brown hair." No other distinguishing features given. They are brothers and need to read as distinct individuals in the Duncan kitchen ensemble. Needs additional distinguishing detail before commission.
+**OQ-A-12 — Sam's family: Finn and Will share the same description.**
+CH3-CHAR-05 and CH3-CHAR-06 are both described as "shorter, brown hair." No other distinguishing features given. They are brothers and need to read as distinct individuals in Sam and Kate’s kitchen ensemble. Needs additional distinguishing detail before commission.
 
 **OQ-A-13 — Ambient-vermin gallery entry covers three chapters' echo-creatures.**
 The gallery's `ambient-vermin` entry is tagged 'Ch 2, 5, 8' and covers echo-mice, echo-rats, and urban vermin (cockroaches/bedbugs/rats/turkey). These are meaningfully different animals for three different chapters. The Gallery Scaffold sprint should decide whether to split them into three separate entries or keep them consolidated under one multi-chapter entry.

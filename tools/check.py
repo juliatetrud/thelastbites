@@ -5,7 +5,7 @@
 
 Checks that need no run: the script parses; every element the script asks for by id is in the page;
 no function is defined twice; no external address except the recipe links; new draw code names colour
-tokens and never a raw colour; no debug switch; retired names and known slips do not appear; every
+tokens and never a raw colour; no debug switch; retired names and known slips do not appear, and the Chapter 3 family's old names appear in no tracked file; every
 DRAFT_TEXT entry is used; every line of the Chapter 1 playscript is in the game word for word; the cue sheet is in
 step; the music engine passes tools/music-test.js; the test mode (game/dev.js) is reachable only behind ?dev.
 Then it runs the headless walk (tools/walk.js), which also jumps to every beat of the test mode.
@@ -86,10 +86,32 @@ for m in re.finditer(r'^(?!const |function |if \(DEV\) devBoot\(\);|/\*|   |  |\
     bad('game/dev.js runs something as it loads, outside the ?dev guard: ' + m.group(0)[:80])
 
 # 7. retired names and known slips, in anything the player can read
-for word, why in [(r'\bMarta\b', 'retired name'), (r'\bJan\b', 'retired name'), (r'Dundee', 'the Chapter 3 family is Duncan (Julia, 29 Nov 2026)'), (r'\bTallinn\b', 'the port is Käsmu'),
+for word, why in [(r'\bMarta\b', 'retired name'), (r'\bJan\b', 'retired name'), (r'\bTallinn\b', 'the port is Käsmu'),
                   (r'\btwelve years old\b|\bwas twelve\b|\bis twelve\b', 'Pip is 11'), (r'murdered', 'the cause of death is his heart')]:
     for n, ln in enumerate(lines):
         if re.search(word, ln) and not re.match(r'\s*(//|/\*|\*)', ln): bad('%s (%s), game/index.html:%d: %s' % (re.sub(r'\\b', '', word), why, n + first_line, ln.strip()[:80]))
+
+# 7a. the Chapter 3 family's old names (Julia, 29 Nov 2026). The family is based on real people and must not be
+#     identifiable, so the names it had before may not appear in any tracked file: the game, the docs, the galleries,
+#     the tools, the archive. They are kept here as fingerprints, so that this file does not spell them either: the old
+#     first name of the cook, the surname in both its spellings, the other adult's old first name, and a workplace.
+import hashlib
+RETIRED = ['333046d06ee49892', 'a48fdf8507eb98e7', 'aec6e9200847dcb0', 'bcc08a889a92032a', 'da30e45705f79aa7']
+_fp = {}
+def retired(word):
+    w = word.lower()
+    if w not in _fp: _fp[w] = hashlib.sha256(w.encode()).hexdigest()[:16] in RETIRED
+    return _fp[w] or (len(w) > 3 and w.endswith('s') and retired(w[:-1]))
+tracked = subprocess.run(['git', 'ls-files'], capture_output=True, text=True, cwd=ROOT).stdout.split('\n')
+for rel in tracked:
+    path = os.path.join(ROOT, rel)
+    if not rel or not os.path.isfile(path): continue
+    try: text = open(path, encoding='utf-8').read()
+    except (UnicodeDecodeError, OSError): continue          # pictures and sound
+    if not any(retired(w) for w in set(re.findall(r'[A-Z]?[a-z]+|[A-Z]+', text)) | set(re.findall(r'[A-Za-z]+', text))): continue
+    for n, ln in enumerate(text.split('\n'), 1):
+        if any(retired(w) for w in re.findall(r'[A-Z]?[a-z]+|[A-Z]+', ln) + re.findall(r'[A-Za-z]+', ln)):
+            bad('A retired Chapter 3 name is in %s:%d. The family is not to be identifiable: use Sam, Kate, and no surname' % (rel, n))
 
 # 7b. every audio cue point carries its // AUDIO: comment, and design-docs/AUDIO-CUES.md is up to date
 r = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'audio-cues.py'), '--check'], capture_output=True, text=True, cwd=ROOT)

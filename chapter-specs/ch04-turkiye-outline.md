@@ -23,7 +23,7 @@ Chapter 4 is the third chapter of the rising action — Pip's third port, the ch
 
 ## Emotional arc
 
-**What Pip carries in:** Object-memory and taste-memory abilities. The journal with three recipes (gravlaks/lefse, kodused kotletid, Sandy's red curry) and the memory of Pätu and Edie and Sandy. The lesson from Ch3 — *some ghosts come back to feed the people they love.* His candle and his matches in his pocket. Pätu is with him.
+**What Pip carries in:** Object-memory and taste-memory abilities. The journal with three recipes (gravlaks/lefse, kodused kotletid, Sam's red curry) and the memory of Pätu and Edie and Sam. The lesson from Ch3 — *some ghosts come back to feed the people they love.* His candle and his matches in his pocket. Pätu is with him.
 
 **What Pip learns:** Some monsters threaten by *taking what matters to you* (Pätu frozen). Some chefs are kind for the simple reason that *that's who they are*. Recipes are inherited; the dead are alive in the food their grandchildren still cook. *And* — quietly — Henrik had a wife named Henrietta, and there is a story there that Henrik has not yet told all of.
 
@@ -146,7 +146,7 @@ Then, carefully, curiously — recovering fast:
 
 This is the chapter's tonal note for Muhittin: *kind, unafraid, curious.* He's not scared of ghosts. He just wants to know who Pip is and whether something has gone wrong recently in his neighborhood that he should know about.
 
-Pip tells his story. *(Open: the exact wording of Pip's self-introduction. He's done it before — he had to explain himself to Henrik in Ch1, to Leida in Ch2, to Sandy in Ch3 — but this is the first time he's done it to a complete stranger of his own initiative. To be drafted when the chapter is built. The texture: brief, factual, gentle. He says he died, that he's traveling, that he's collecting recipes, that the monster in the square froze his cat.)*
+Pip tells his story. *(Open: the exact wording of Pip's self-introduction. He's done it before — he had to explain himself to Henrik in Ch1, to Leida in Ch2, to Sam in Ch3 — but this is the first time he's done it to a complete stranger of his own initiative. To be drafted when the chapter is built. The texture: brief, factual, gentle. He says he died, that he's traveling, that he's collecting recipes, that the monster in the square froze his cat.)*
 
 Muhittin listens. Nods. Steps back from the door.
 
@@ -347,7 +347,7 @@ Recipe unlocked: Muhittin's grandmother's muhammara.
 - **Monster puzzles can have stakes.** Pätu being frozen is the first time the chapter's puzzle has *something to lose.* Pip didn't fail in Ch3 (the Black Shuck) and the cost was time. Here, Pätu is the cost. The bible's no-fail rule still holds — *Pip can try the candle puzzle as many times as he needs* — but the *narrative* stakes have escalated.
 - **Pätu can be the active agent in the puzzle's resolution.** The player learns Pätu isn't just along for the ride — once thawed, she's the one who routs the monster. *(Confirms what Ch3 hinted at: Pätu chooses.)*
 - **Inventory carries forward.** The candle from Ch1 and the matches from Ch3 *come back* and matter. The player learns to trust that small objects pocketed in earlier chapters will re-appear when they're needed.
-- **Taste-memory can hold warmth and grief at once.** Ch3's taste-memory landed wonder (Pip seeing through Sandy's eyes). Ch4's lands a warm orchard memory whose grief is *inferred* — the player understands the grandmother is gone without being shown her death. The verb's emotional range widens.
+- **Taste-memory can hold warmth and grief at once.** Ch3's taste-memory landed wonder (Pip seeing through Sam's eyes). Ch4's lands a warm orchard memory whose grief is *inferred* — the player understands the grandmother is gone without being shown her death. The verb's emotional range widens.
 - **Other chefs aren't grieving even if their recipes are.** Muhittin is happy. He's making dinner. His grandmother died and he's keeping her alive in the bread and the dip. *This is the bible's central rule shown calmly and forwardly.* The cure for grief is to cook for the next person. Muhittin is doing it.
 - **The Henrik subplot is a slow build.** Ch4 plants seeds and lets Henrietta become a person. Ch5 doesn't pick them up (Iris). Future chapters will. The player learns to *carry information that won't resolve immediately.*
 

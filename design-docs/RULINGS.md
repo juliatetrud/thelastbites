@@ -1,6 +1,6 @@
 # Rulings wanted from Julia
 
-Last updated 29 Nov 2026. Sprint 54 (issues #148, #149), Sprint 55 (issue #150), Sprint 56 (issue #151), Sprint 57 (issue #152) and Sprint 58 (issue #153).
+Last updated 29 Nov 2026. Sprint 54 (issues #148, #149), Sprint 55 (issue #150), Sprint 56 (issue #151), Sprint 57 (issue #152), Sprint 58 (issue #153), and the Chapter 3 family renamed (issue #155).
 
 **What this file is.** Everything in the rebuilt game that the spec and the older docs did not settle. I wrote each one so the build could keep moving. None of them is decided. They are yours.
 
@@ -8,9 +8,27 @@ Last updated 29 Nov 2026. Sprint 54 (issues #148, #149), Sprint 55 (issue #150),
 
 **Where the detail is.** Each question names its rows (A1, C7.2 and so on) in the tables further down, which quote the exact words. Every new line of text sits in one table in the game, `DRAFT_TEXT`, near the top of `game/index.html`, so most answers are a one-line edit.
 
-## Still open: 36 questions, most important first
+## Still open: 37 questions, most important first
 
-### Newest: Sprint 57, and the next design step
+### Newest: Chapter 3's names, Sprint 57, and the next design step
+
+**37. Chapter 3: the children's new names, and details I was unsure about** (your request of 29 Nov 2026, issue #155; C3.1, C3.20)
+- **Now:** the cook is Sam and the other adult is Kate, as you said. There is no surname and no dedication. The five children needed names. I chose ordinary ones that share no initial and no sound with the names they had:
+  - the eldest son (the book, the fishing trip, the fish on the wall): **Hugh**
+  - the son who half-hears his father at the stove: **Owen**
+  - the daughter who narrates her own meal: **Nell**
+  - the two youngest, who are never named aloud in the game: **Finn** and **Will**
+- **Where they are:** in the game, three DRAFT lines (`DRAFT_TEXT.ch3.kid1`, `kid2`, `kid3`); every line that names a child reads them. The brass plate under the fish painting (`k3Fish`) repeats the eldest's name in capitals. Finn and Will are only in the docs and the galleries.
+- **Also changed, because it pointed at the real family:** a hoodie in the docs and the galleries carried the name of a real workplace. It is now a plain hoodie. The game never showed the name.
+- **Left alone, because each is story or dialogue. Say which to change:**
+  - Sam is Scottish. Edie calls him "that bloody Scotsman", he jokes about "a Scottish stew", and the older docs call the chapter "A Scotsman's Red Curry".
+  - His friends, by first name: Mike (who overcooks steak), Jesse (the American who climbed a mountain with him), and Michel, who arrives with dessert, with his wife. An older outline calls these cameos.
+  - He comes home on Tuesdays.
+  - His build, in the older docs: very tall, a beer belly, brown hair.
+  - The street: Bevois Valley (Bevois Street in the older docs), a real place in Southampton. No house number is given anywhere.
+  - Edie, the wine-shop ghost; the photograph of seven people on a mountain; the fishing.
+- **Suggested:** approve or replace the five names, then tell me which of the details above point at the family.
+- **If you choose differently:** a child's name is one line in `DRAFT_TEXT` and a find-and-replace in the docs and galleries. Each of the other details is a line or two.
 
 **36. Sprint 57: the fights made fair. Where your rules left me a choice** (D20 to D25; the hint lines are the last row of each chapter's section: C1.34, C2.20, C3.19, C4.19, C5.20, C6.20, C7.20, C8.28)
 - **Now:** your five rules are built (D20). These are the places I had to choose:
@@ -224,7 +242,7 @@ Last updated 29 Nov 2026. Sprint 54 (issues #148, #149), Sprint 55 (issue #150),
 
 | Row | Ruling (Julia) | Date | Done |
 |---|---|---|---|
-| C3.1 | **The Chapter 3 cook is Sandy Duncan.** Not "Dundee". Changed everywhere | 2026-11-29 | The dedication reads "In memory of Sandy Duncan and his wife Caitlin and children Robert, Archie, Max, Gus, and Bibi." The Duncan house, the Duncan kitchen and the Duncan table in the game, the design docs, the galleries and this file. `tools/check.py` fails if the old spelling comes back |
+| C3.1 | **Chapter 3 family renamed.** The cook is Sam, the other adult is Kate, no surname, no dedication | 2026-11-29 | Applied to the game, the docs, the galleries, the outlines, the sprint notes, the archived old game and the GitHub issues. `tools/check.py` fails if an old name comes back. The children's names are DRAFT: question 37 |
 | C8.7 | **Keep "Dziadku" and "Babciu".** Marta and Jan stay retired | 2026-11-29 | No change to the game. The two lines are tagged `RULED` in `DRAFT_TEXT`. `08-character-reference-sheets.md` and the Chapter 8 outline no longer use the first names |
 | C8.16 | **Keep the epilogue after the final line** (Henrik alone, then Babcia's "Filipek.") | 2026-11-29 | No change to the game |
 | D16 | **The music map.** Twelve slots (thirteen since Sprint 57 added `title`), with stand-ins for the six that have no track yet. It replaces the spec's "silence on wordless walks" | 2026-11-29 | Sprint 56, issue #151. One table in the game, `const MUSIC`. The map as wired is at the top of `design-docs/AUDIO-CUES.md`. What it did not cover is question 35 |
@@ -377,21 +395,21 @@ New text is in `DRAFT_TEXT.ch3`. Old Chapter 3 lines are kept word for word wher
 
 | # | What | Built as (DRAFT) | Why it needed a ruling |
 |---|---|---|---|
-| C3.1 | The dedication | **RULED 2026-11-29: Sandy Duncan.** The chapter closes on: "In memory of Sandy Duncan and his wife Caitlin and children Robert, Archie, Max, Gus, and Bibi." | The spec had said "Sandy Dundee everywhere"; that was the slip, and the old game's line was right. Corrected everywhere, and the checker now guards it |
+| C3.1 | The dedication | **RULED 2026-11-29: removed.** The chapter closes with no card. The family is renamed and has no surname | Julia: the family is based on real people and must not be identifiable |
 | C3.2 | The Black Shuck's trick | He is playing, and plays hard. Pip gives him something better to chase; one thing glows cold in each phase. Phase 1: the buoy on the crane's cable (float up, slip in, swing) and he leaps and hangs off it. Phase 2: a barrel (roll) and he runs it down. Phase 3: a stick of driftwood (throw) and he catches it out of the air. Three each. It counts only while he is watching, and the thing hums when he is. Gentle mode plays 1 and 2 | The addendum: "a thrown or swinging object he chases" |
 | C3.3 | His moves | The pounce: he bows, a shadow marks where he will land (in the air too, if Pip is floating): be somewhere else. The charge, from phase 2: he paws the ground twice and a dotted line runs along it: float over him. Both are aimed at wherever Pip is, including inside a thing | Tells of 0.6 s, seen and heard |
 | C3.4 | The old feeding game is gone | Not used: "You feed an omen-dog to pass him. The dock is covered in scraps.", the line of key instructions, and "The Shuck catches the third piece of meat and chews, slowly, with enormous dignity." In its place, `shuckAfter`: "The Shuck stands a moment longer, with enormous dignity, as if none of that had been his idea." The other two lines of that moment are kept | Pip no longer throws meat; he possesses things |
 | C3.5 | He is shown before the fight | On the lower deck, something very large pads past the open gangway door. No sound, no words | "Show each creature once" |
-| C3.6 | Where things are | Lower deck → the docks (the man from the sea) → Dock Gate 4 (the Shuck) → Bevois Valley (Edie's wine shop, the newsstand, the Duncans' door) → the kitchen. Edie was on the dock in the old game | One street for everything after the gate |
-| C3.7 | Pätu | She runs ahead after the man from the sea, as the old lines say. She watches the fight from the gatepost, waits on the Duncans' step, and after dinner sits patting the matches on the newsstand. Pip cannot go back to the ship without them (`gateMatches`) | The matches are needed in Chapter 4 |
-| C3.8 | How the chapter ends | After Sandy's farewell Pip is back on the street; he takes the matches and walks left toward the ship; the dedication shows; Chapter 4's card follows | Not used: "Walk left to return to the docks." and "Pip already has the matches." |
+| C3.6 | Where things are | Lower deck → the docks (the man from the sea) → Dock Gate 4 (the Shuck) → Bevois Valley (Edie's wine shop, the newsstand, Sam and Kate’s door) → the kitchen. Edie was on the dock in the old game | One street for everything after the gate |
+| C3.7 | Pätu | She runs ahead after the man from the sea, as the old lines say. She watches the fight from the gatepost, waits on Sam and Kate’s step, and after dinner sits patting the matches on the newsstand. Pip cannot go back to the ship without them (`gateMatches`) | The matches are needed in Chapter 4 |
+| C3.8 | How the chapter ends | After Sam's farewell Pip is back on the street; he takes the matches and walks left toward the ship; the picture fades; Chapter 4's card follows | Not used: "Walk left to return to the docks." and "Pip already has the matches." |
 | C3.9 | The kitchen's long scenes, in runs of four or fewer | Keys the game asks for: **↓ hand him the bottle**, **↓ stir** (twice), **→ come to the table**, **↓ take a bite** (twice). The four cooking questions are the old ones, with the old wrong answers | Hints: `hintGive`, `hintStir`, `hintTable` |
 | C3.10 | Henrik's hand-off | "Southampton. Rain, cranes, and a street called Bevois Valley." / "There is a Scotsman there who cooks for his family every Tuesday. He has been dead a while. Nobody has told the curry." / "Two tastes of eight. And mind the dog. They say it is all teeth and no harm. They say." | New |
 | C3.11 | Treats (three, all new) | Jelly babies (on the luggage trolley) · a stick of rock (on the dock crates) · flapjack (on a doorstep) | Ordinary British sweets, not brands |
 | C3.12 | Gate lines | `gateShuck`, `gateMatches`, `gateNoWine` "Every window is lit. It feels rude to turn up with nothing.", `gateDoorAfter` "They have their evening. I’ve had mine.", `gateKitchen3` | |
 | C3.13 | Things to look at | Lower deck: `l3Fish`, `l3Board`, `l3Painting`, `l3Porthole`. Docks: `dkBollard`, `dkCrates`, `dkBoard`, `dkLamp`. Gate: `gtPoster`, `gtLamp`, `gtArch`, `gtArchAfter`. Street: `bvEdie`, `bvNews`, `bvPostbox`. Kitchen: `k3Photo`, `k3Fish`, `k3Chair`, `k3Window` | Three or more per room |
-| C3.14 | Notebook | `dish` "Sandy’s red curry"; `memory` "The kitchen through Sandy’s eyes: an earlier dinner, the family already gathered, and him the one who feeds them." | |
-| C3.15 | Who sees Pip | Sandy and Edie are ghosts themselves, so "Oh hello, mate. You’re new." already does the job of the half-line. The living family never see him | "Each cook gets half a line when first noticing Pip" |
+| C3.14 | Notebook | `dish` "Sam’s red curry"; `memory` "The kitchen through Sam’s eyes: an earlier dinner, the family already gathered, and him the one who feeds them." | |
+| C3.15 | Who sees Pip | Sam and Edie are ghosts themselves, so "Oh hello, mate. You’re new." already does the job of the half-line. The living family never see him | "Each cook gets half a line when first noticing Pip" |
 
 **Sprint 55 (Julia's proof-slice notes, 29 Nov 2026)**
 
@@ -399,8 +417,9 @@ New text is in `DRAFT_TEXT.ch3`. Old Chapter 3 lines are kept word for word wher
 |---|---|---|---|
 | C3.16 | **Ten more things to look at** | Lower deck: `l3Trolley` "Labelled for Southampton, in the hand of somebody who expected to be collecting it." · `l3Door` "Rain, coming in sideways and apologising to nobody." Docks: `dkNet` "Still wet. Whatever went out through that hole was in a hurry." · `dkPuddle` "The lamp is in it, upside down, and seems happier there." Gate: `gtHut` "Gone for his tea, by the look of it. About forty years ago." · `gtBike` "Somebody means to come back for this." Bevois Valley: `bvShop` "Dusty along the top shelf, and drunk from along the bottom." · `bvLamp` "Every moth in Southampton has heard about this lamp." Kitchen: `k3Spice` "Alphabetical, as far as cumin." · `k3Coats` "More coats than hooks. The loser is on the floor, as usual." | Five or more per room |
 | C3.17 | **Toys** | Lower deck: the ship's clock (wind), the bear on the trolley (wave). Docks: a barrel (wobble), the harbour bell (ring). Gate, once the Shuck has gone: the buoy on the crane's cable (swing), a barrel (wobble). Bevois Valley: the wine shop's hanging sign (swing), milk bottles on a step (clink). Kitchen: a hanging pot (clang), the wall clock (wind). Two new words: "wobble", "clink" | Two or more per room |
-| C3.18 | **The meal, staged at the table** | For the two lines before the plate the camera is on Archie, goes where his eyes go (the head of the table, where Sandy stands unseen), and comes back as Caitlin crosses to him. The memory is the same kitchen on an earlier Tuesday: Sandy solid at the stove, a bowl at every place, and the camera travels from the stove to the table as he would have looked up. Lines unchanged; the plate picture unchanged | Julia's note 8 |
+| C3.18 | **The meal, staged at the table** | For the two lines before the plate the camera is on Owen, goes where his eyes go (the head of the table, where Sam stands unseen), and comes back as Kate crosses to him. The memory is the same kitchen on an earlier Tuesday: Sam solid at the stove, a bowl at every place, and the camera travels from the stove to the table as he would have looked up. Lines unchanged; the plate picture unchanged | Julia's note 8 |
 | C3.19 | **The fight's hint lines** (Sprint 57) | Phase 1, `fightHint1`: "He only wants to play, and he plays hard. Leave the shadow before he lands on it. Then float up, slip into the buoy and swing it while he watches." · Phase 2, `fightHint2`: "When he paws the ground, float over his run. Then slip into the barrel and roll it while he watches." · Phase 3, `fightHint3`: "One more game. Slip into the stick and throw it while he watches. He is quicker now." | Julia asked for one line the first time each phase is met. Each names only what the fight already has |
+| C3.20 | **The children's names** (Julia's request, 29 Nov 2026) | `kid1` "Hugh" · `kid2` "Owen" · `kid3` "Nell". Every line that names a child is built from these three. `k3Fish` has the first again, in capitals. Finn and Will, the two youngest, are named only in the docs and the galleries | Julia: new names that share nothing with the old ones, marked DRAFT, for her to approve (question 37) |
 
 ### C4. Chapter 4, Istanbul (stage 5)
 
@@ -541,7 +560,7 @@ New text is in `DRAFT_TEXT.ch8`. Old Chapter 8 lines are kept word for word wher
 | C8.2 | Pip is 11 | "His face — twelve years old, frightened —" and "sobbing — twelve years old and home" | "eleven years old" in both (`shadowFace`, `sobbing`) |
 | C8.3 | Design labels in narration | "his own melting face from the Ch1 mirror"; "in seven chapters"; "the first laugh he has made in this chapter"; "warmer than at any moment in the game"; "The screen holds on them for a long beat." "Fade out." | "from the cabin mirror"; "since he woke on the ship"; "in a long while"; "warmer than it has ever been"; the last two are cut (they were stage directions) |
 | C8.4 | "Six chairs" | "All six chairs filled", three times, each listing Babcia, Dziadek, Pip's mother and father, and small Pip in the high chair | "All five chairs filled" (`tableChairs`, `giftGather`, `babciaTable`) |
-| C8.5 | Riddle answers that misdescribed earlier chapters | "Gravlaks in Cabin 646"; "Sandy and **her** family"; "Tirta… **He** wraps lemper for children **he** will never meet… I taught Henrik the fold tonight." | "Lefse and gravlaks" in Henrik's kitchen; "**his** family"; "**She** wraps lemper for children **she** will never meet" with the last sentence cut, since Pip has not taught Henrik yet (`riddle1`, `riddle3`, `riddle6`) |
+| C8.5 | Riddle answers that misdescribed earlier chapters | "Gravlaks in Cabin 646"; "Sam and **her** family"; "Tirta… **He** wraps lemper for children **he** will never meet… I taught Henrik the fold tonight." | "Lefse and gravlaks" in Henrik's kitchen; "**his** family"; "**She** wraps lemper for children **she** will never meet" with the last sentence cut, since Pip has not taught Henrik yet (`riddle1`, `riddle3`, `riddle6`) |
 | C8.6 | Two of the shadow's throws | "You infected someone else with my grief. You spread the dark into the Pocong." and "The Mamlambo saw what I am. **She** tried…" | `pong6` "The one in the grave-cloth put his grief in you, and you kept it. You carry sickness." (it was the Pocong's grief that went into Pip) and `pong5` with "It" |
 | C8.7 | Retired names | The old game had each grandparent say the other's first name here | **RULED 2026-11-29: keep.** `babciaCalls` "Dziadku." and `dziadekKnows` "He’s here, Babciu." |
 | C8.8 | Who takes the last bite | Henrik ate; Pip said the line | Henrik tries one, as before ("Babcia would be proud."). Then `lastOne`: Henrik: "And the last one is yours, Pip." / "He holds out the fork. Pip has not been able to hold a fork since Bergen. He holds this one." The game asks for **↓ take the last bite**. Then the old lines, and the locked line unchanged: "Mmmm. That was a perfect last bite." |

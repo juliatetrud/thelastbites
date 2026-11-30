@@ -24,10 +24,23 @@ addendum at its end), not from memory. Update this file after every stage.
 | — | Sprint 56: the music map and the ship's horn (#151) | **Done** 2026-11-29 |
 | — | Sprint 57: title music back; fights made fair (#152) | **Done** 2026-11-29 |
 | — | Sprint 58: a test mode behind `?dev` (#153) | **Done** 2026-11-29 |
+| — | Chapter 3 family renamed (#155) | **Done** 2026-11-29 |
 
 **The build is finished and waiting for Julia's playthrough in a browser.** Nothing here has been seen on a real screen or a phone.
 
-**Next:** Julia plays it with `design-docs/PLAYTEST.md`, then rules on the questions at the top of `design-docs/RULINGS.md` (36 open, 6 ruled). Issue #148 stays open until then.
+**Next:** Julia plays it with `design-docs/PLAYTEST.md`, then rules on the questions at the top of `design-docs/RULINGS.md` (37 open, 6 ruled). Issue #148 stays open until then.
+
+## Chapter 3 family renamed (29 Nov 2026, issue #155)
+
+Julia: the Chapter 3 family is based on real people and must not be identifiable. Her request is `design-docs/sprint-59-family-and-ship.md`, Part A, with the old names left out.
+
+- **The cook is Sam; the other adult is Kate; no surname.** "Sam and Kate's house", "Sam and Kate's kitchen", "Sam and Kate's table".
+- **The children** are Hugh, Owen, Nell, Finn and Will: DRAFT, question 37 in `RULINGS.md`. In the game the three who are named aloud are `DRAFT_TEXT.ch3.kid1`, `kid2`, `kid3`, and each line that names one is built from those.
+- **The dedication is gone**: the scene `ch3_end` fades and ends the chapter.
+- **One other detail went**: a real workplace named on a hoodie in the docs and the galleries.
+- **Where:** 48 tracked files: the game, the docs, the outlines, the sprint notes, the three galleries, the art lists, the shot scripts and the archived old game (which is otherwise never edited). Scene, actor and function names changed with them (`ch3_sam`, `drawSam`, `drawKate` and so on), so `game/dev-beats.js` and the cue sheet were rebuilt.
+- **The check:** step 7a of `tools/check.py` fails if one of the old names is in any tracked file. It knows them as fingerprints, so the checker does not spell them.
+- **Not undone:** git history is not rewritten, so old commits still contain the old names.
 
 ## Sprint 58: a test mode so Julia can skip through the game (29 Nov 2026, issue #153)
 
@@ -223,7 +236,7 @@ No change to the game's behaviour or story, and no new DRAFT lines. `game/index.
    the retirement is recorded (spec, RULINGS, roadmap log, `tools/check.py`, `CLAUDE.md`), in Julia's Chapter 1 playscript (hers),
    and in old sprint specs and the dated audit (history).
 2. **One source of truth.** `README.md`, `CLAUDE.md` and the roadmap's opening describe the rebuilt game (fights, possession, the
-   creature table, the Shadow finale, Sandy Duncan, the retired names). 30 older docs carry a SUPERSEDED banner and 10 a PARTLY
+   creature table, the Shadow finale, Sam, the retired names). 30 older docs carry a SUPERSEDED banner and 10 a PARTLY
    SUPERSEDED one; none was deleted. Where a still-current doc disagrees with the spec it is listed in RULINGS section E, not changed.
 3. **Tools kept.** `tools/closure.py`, `tools/jsc-probe.js` and `tools/insert-parts.sh` came out of the temp folder; `tools/README.md`
    says what everything is. `python3 tools/check.py` was run in a clean export of the tracked files (`git archive`), with nothing
@@ -241,7 +254,7 @@ Found on the way and listed in RULINGS, not changed:
 - Two different files are called `08-character-reference-sheets.md` (question 30, E7).
 
 ## After stage 10: Julia's rulings of 29 Nov 2026 (issue #149)
-- Sandy **Duncan** everywhere (game, dedication, docs, galleries, checker). `tools/check.py` now fails on the old spelling.
+- The Chapter 3 cook's name was corrected everywhere. *(Replaced the same day: the family was renamed and the dedication removed. See "Chapter 3 family renamed" below.)*
 - "Dziadku" / "Babciu" kept (C8.7 closed; tagged `RULED` in `DRAFT_TEXT`). The epilogue after the last line kept (C8.16 closed).
 - The rulings are appended to the spec as Addendum 2. Closed rows are listed at the top of `RULINGS.md` under "Ruled".
 
@@ -309,7 +322,7 @@ Found on the way and listed in RULINGS, not changed:
 
 ## Stage 4: what was done
 - Chapter 3: rooms `ch3_lower`, `ch3_dock`, `ch3_gate` (the fight), `ch3_bevois`, `ch3_kitchen`; fight `shuck`; 3 treats. Rulings: C3
-  (C3.1, the dedication's name, needs Julia's eyes).
+  (C3.1, the dedication, needed Julia's eyes; it has since been removed).
 - New for later chapters: `outBrickRow`, `rainOver(camX, t)`, palette `PAL.dock`, `askUntil(line, options, wrong)` (a cook's question
   that is asked again on a wrong answer; use with `yield*`). A room's `noPatu` may be a function. `G.flags.matches` is set here and is
   needed by Chapter 4's candle.
@@ -355,7 +368,7 @@ Found on the way and listed in RULINGS, not changed:
 - One file for the game. No installs, no frameworks, no Node. Commit and push to `main` after every stage.
 - Don't stop for story gaps: write it, tag it `DRAFT`, list it in `RULINGS.md`.
 - Ch1 dialogue follows `design-docs/ch01-playscript.docx` verbatim (text copy: `design-docs/ch01-playscript-extracted.md`).
-- Babcia and Dziadek only. Pip is 11. Sandy Duncan (never "Dundee": Julia, 29 Nov 2026). Käsmu.
+- Babcia and Dziadek only. Pip is 11. Sam and Kate, no surname (Julia, 29 Nov 2026). Käsmu.
 - Pip's art is the unchanged smooth ghost (`drawPip`). New draw code names `C` tokens only. Ported gallery draws keep their own colours.
 - Run `tools/walk.js` after every stage.
 

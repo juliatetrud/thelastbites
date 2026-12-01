@@ -6,7 +6,8 @@
 Checks that need no run: the script parses; every element the script asks for by id is in the page;
 no function is defined twice; no external address except the recipe links; new draw code names colour
 tokens and never a raw colour; no debug switch; retired names and known slips do not appear, and the Chapter 3 family's old names appear in no tracked file; every
-DRAFT_TEXT entry is used; every line of the Chapter 1 playscript is in the game word for word; the cue sheet is in
+DRAFT_TEXT entry is used; every line of the Chapter 1 playscript is in the game word for word, or is listed in the
+rewrite of 29 Nov 2026 (design-docs/script-rewrite.json); the cue sheet is in
 step; the music engine passes tools/music-test.js; the test mode (game/dev.js) is reachable only behind ?dev.
 Then it runs the headless walk (tools/walk.js), which also jumps to every beat of the test mode.
 No dependencies. Python 3 and the Mac's built-in JavaScript shell."""
@@ -130,12 +131,17 @@ for key in re.findall(r'/\* (?:DRAFT|RULED) \*/ (\w+):', block):
 PLAYSCRIPT_NOT_BUILT = {
     'Henrik stands quietly on the deck. He looks out at the water.',   # RULINGS C1: the chapter ends on the line before it
 }
+#    Julia unlocked the playscript for one full rewrite on 29 Nov 2026 (RULINGS R2). A playscript line may now differ from
+#    the game only where design-docs/script-rewrite.json lists it as a line the rewrite changed. Anything else is a slip.
+import json
+REWRITTEN = [e['old'] for e in json.load(open(os.path.join(ROOT, 'design-docs', 'script-rewrite.json'), encoding='utf-8')) if e['ch'] == 1]
 md = open(os.path.join(ROOT, 'design-docs', 'ch01-playscript-extracted.md'), encoding='utf-8').read()
 for m in re.finditer(r'^- \*\*(.+?)\*\* (.*)$', md, re.M):
     text = m.group(2).strip()
     if text in PLAYSCRIPT_NOT_BUILT: continue
-    if text.replace('Tallinn', 'Käsmu') not in script:                # RULINGS C1: the port is Käsmu
-        bad('Playscript line not in the game word for word: ' + text[:90])
+    text = text.replace('Tallinn', 'Käsmu')                           # RULINGS C1: the port is Käsmu
+    if text not in script and not any(text in o for o in REWRITTEN):
+        bad('Playscript line not in the game word for word, and not listed in the rewrite: ' + text[:90])
 
 for p in problems: print('PROBLEM: ' + p)
 print('check.py: %d static problem(s) in %d script lines' % (len(problems), len(lines)))

@@ -2570,10 +2570,10 @@ Every line a player reads that the rewrite changed: 941 of 1486. The old text is
 
 | Old | New |
 |---|---|
-| Two blocks away, Babcia is at her own kitchen table. Dziadek beside her. The pot of water has been turned off. They have not made pierogi yet, but they will. Soon. | A key turns in the door of 2B. Dziadek hangs the laundry bag on its hook. Babcia puts on water for tea, and stops, and takes the flour down instead. |
-| Babcia’s eyes are closed. She is tasting something on the air. | The kitchen smells of butter and onions. Nobody has cooked in it since breakfast. Babcia shuts her eyes. |
+| Two blocks away, Babcia is at her own kitchen table. Dziadek beside her. The pot of water has been turned off. They have not made pierogi yet, but they will. Soon. | The kitchen smells of butter and onions. Nobody has cooked in it since breakfast. |
+| Babcia’s eyes are closed. She is tasting something on the air. | Babcia shuts her eyes. |
 | **BABCIA:** "Filipek." | **BABCIA:** “Filipek.” |
-| Dziadek’s hand tightens on hers. | Dziadek takes her hand, and with the other one he gets down the big pot. |
+| Dziadek’s hand tightens on hers. | Dziadek takes her hand. With the other one he gets down the big pot. |
 
 ## The ship between ports
 

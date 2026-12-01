@@ -6563,14 +6563,14 @@
 "where": "scene ch8_epilogue",
 "line": 16417,
 "old": "Two blocks away, Babcia is at her own kitchen table. Dziadek beside her. The pot of water has been turned off. They have not made pierogi yet, but they will. Soon.",
-"new": "A key turns in the door of 2B. Dziadek hangs the laundry bag on its hook. Babcia puts on water for tea, and stops, and takes the flour down instead."
+"new": "The kitchen smells of butter and onions. Nobody has cooked in it since breakfast."
 },
 {
 "ch": 8,
 "where": "scene ch8_epilogue",
 "line": 16417,
 "old": "Babcia’s eyes are closed. She is tasting something on the air.",
-"new": "The kitchen smells of butter and onions. Nobody has cooked in it since breakfast. Babcia shuts her eyes."
+"new": "Babcia shuts her eyes."
 },
 {
 "ch": 8,
@@ -6584,6 +6584,6 @@
 "where": "scene ch8_epilogue",
 "line": 16417,
 "old": "Dziadek’s hand tightens on hers.",
-"new": "Dziadek takes her hand, and with the other one he gets down the big pot."
+"new": "Dziadek takes her hand. With the other one he gets down the big pot."
 }
 ]

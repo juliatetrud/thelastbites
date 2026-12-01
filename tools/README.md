@@ -8,7 +8,7 @@ Nothing is installed and nothing outside the repo is needed.
 
 | File | What it is |
 |---|---|
-| `check.py` | **The one command: `python3 tools/check.py`.** Static checks on `game/index.html` (syntax, duplicate functions, external URLs, raw colours, debug switches, retired names, unused text, Chapter 1 against the playscript, the cue sheet, the music engine test), then the headless walk. Must end `WALK OK` |
+| `check.py` | **The one command: `python3 tools/check.py`.** Static checks on `game/index.html` (syntax, duplicate functions, external URLs, raw colours, debug switches, retired names, unused text, Chapter 1 against the playscript (a line may differ only where `design-docs/script-rewrite.json` lists it as rewritten on 29 Nov 2026), the cue sheet, the music engine test), then the headless walk. Must end `WALK OK` |
 | `walk.js` | The headless walk's harness: stub canvas, DOM, audio and storage, then loads the game. Run by `check.py` |
 | `walk-driver.js` | The bot that plays the game, title to credits, in Normal and Gentle mode. What it tests is listed at its top. On its Normal run it records the test mode's beats; at the end it jumps to every beat in `game/dev-beats.js` and tries each of the test mode's keys |
 | `script-dump.py` | Every line a player can read, pulled out of the game with its line number and its scene, room or `DRAFT_TEXT` key: `python3 tools/script-dump.py --md out.md`. It wrote `design-docs/script-archive-2026-11-29.md` and fed `design-docs/SCRIPT-AUDIT.md` |

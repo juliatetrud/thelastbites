@@ -49,7 +49,7 @@ Silence (`none`) is not a slot. It is still asked for in a few places on purpose
 | `fightB` | `M-fight-start`, `M-fight-haldjas`, `M-fight-kara`, `M-fight-pocong` |
 | `memory` | every memory stage, through `M-stage`: `mem1_cottage`, `mem1_lefse`, `mem2_kitchen`, `mem2_school`, `mem3_dinner`, `mem4_orchard`, `mem5_dining`, `mem5_veld`, `mem6_yard`, `mem7_chain`, `mem7_birthday`, `mem8_table` |
 | `shadow` | `M-fight-shadow` |
-| `ending` | `M-room-ch8_babcia`, `M-ch8_last_bite` |
+| `ending` | `M-room-ch8_kitchen`, `M-ch8_last_bite` |
 | `seal` | `M-seal` |
 | `resolved` | `M-fight-win` |
 | `ashore` | `M-room-ch2_kasmu`, `M-room-ch2_yard`, `M-room-ch2_cottage`, `M-room-ch3_dock`, `M-room-ch3_gate`, `M-room-ch3_bevois`, `M-room-ch3_kitchen`, `M-room-ch4_alley`, `M-room-ch4_square`, `M-room-ch4_kitchen`, `M-room-ch5_saldanha`, `M-room-ch5_courtyard`, `M-room-ch6_grove`, `M-room-ch6_kolonodale`, `M-room-ch6_warung`, `M-room-ch7_dock`, `M-room-ch7_forest`, `M-room-ch7_house`, `M-room-ch8_street`, `M-room-ch8_hall` |
@@ -119,7 +119,7 @@ A piece that plays once (`ending`, and `seal` and `resolved` when they have file
 | Henrik's kitchen, from the end of his story until Pip leaves the room | `M-ch1_henrik` | The scene stops the music on his last line |
 | Henrik's galley in Chapter 7 (Erik's birthday) | `M-room-ch7_galley` | The one galley that was silent before. The birthday itself is a memory place and plays `memory` |
 | Pip's kitchen in Chapter 8, after the Shadow and before the pierogi are made | `M-room-ch8_kitchen` | The Pocong's release and Henrik's arrival. Before the Shadow the room plays `dark` |
-| Babcia's kitchen, until the epilogue | `M-room-ch8_babcia` | Pip gives his memory here |
+| The laundromat, where Babcia and Dziadek are | `M-room-ch8_babcia` | Pip gives his memory here. (The ending piece plays on in 2B when they come home: `M-room-ch8_kitchen`) |
 
 ### The ship between ports (Sprint 59)
 
@@ -461,8 +461,8 @@ A scene with "no change" plays under whatever the room or an earlier scene set. 
 |---|---|---|---|
 | `ch8_street` | `ashore` (stowaway-polka.mp3) | `M-room-ch8_street` | — |
 | `ch8_hall` | `ashore` (stowaway-polka.mp3) | `M-room-ch8_hall` | — |
-| `ch8_kitchen` | `chefs` (chefs.mp3) or silence or `dark` (drone): `() => (G.flags.pierogi ? 'chefs' : G.done['fight-shadow'] ? 'none' : 'dark')` | `M-room-ch8_kitchen` | — |
-| `ch8_babcia` | `ending` (stowaway-polka.mp3) while `G.flags.epilogue`; otherwise silence | `M-room-ch8_babcia` | — |
+| `ch8_kitchen` | `ending` (stowaway-polka.mp3) or `chefs` (chefs.mp3) or silence or `dark` (drone): `() => (G.flags.epilogue ? 'ending' : G.flags.pierogi ? 'chefs' : G.done['fight-shadow'] ? 'none' : 'dark')` | `M-room-ch8_kitchen` | — |
+| `ch8_babcia` | silence | `M-room-ch8_babcia` | — |
 
 **Fight: `shadow`, in `ch8_kitchen`** · 3 phases · music: `shadow` (monster-2.mp3) (`M-fight-shadow`), from the moment the fight starts (`M-fight-start`) until it is won (`M-fight-win`, a fade to silence). The track does not change between phases, and a retry does not restart it.
 
@@ -493,7 +493,7 @@ A scene with "no change" plays under whatever the room or an earlier scene set. 
 | `ch8_gift` | `ch8_babcia` | no change | — | `S-warm` |
 | `ch8_final` | `ch8_kitchen` | no change | — | — |
 | `ch8_last_bite` | `ch8_kitchen` | → `ending` (stowaway-polka.mp3) (`M-ch8_last_bite`) | dishView foodPierogi | `S-eat` |
-| `ch8_epilogue` | `ch8_babcia` | no change | — | — |
+| `ch8_epilogue` | `ch8_kitchen` | no change | — | — |
 
 ## 6. Every sound effect
 

@@ -2341,11 +2341,17 @@ const DRAFT_TEXT = {
       'Then he washes the pot, the colander and the board, and puts each one back where he found it. He practices the fold once more, on a dish towel.',
       'He takes his coat off the back of the chair. Pätu is at the door before he is. She has a ship to get back to.',
     ],
+    /* DRAFT */ lmDryer:        ['One dryer is going round. Dziadek’s good shirt goes past the little window, waves, and goes round again.'],
+    /* DRAFT */ lmBoard:        ['A cork board. LOST: ONE SOCK, GRAY. The other eleven notices are also about socks.'],
+    /* DRAFT */ lmSoap:         ['A machine that sells soap powder in small boxes. It has had Dziadek’s quarters every week for years, and gives about half of them back in soap.'],
+    /* DRAFT */ lmChairs:       ['Two plastic chairs, bolted to the floor, so that nobody can get comfortable and stay.'],
+    /* DRAFT */ lmBasket:       ['The laundry basket, with the bag folded inside it. The bag has a hook of its own, by a door.'],
+    /* DRAFT */ ktHook:         ['A hook by the door, with nothing on it. The wallpaper under it is worn in the shape of a bag.'],
     /* DRAFT */ s_epilogue: [
-      'A key turns in the door of 2B. Dziadek hangs the laundry bag on its hook. Babcia puts on water for tea, and stops, and takes the flour down instead.',
-      'The kitchen smells of butter and onions. Nobody has cooked in it since breakfast. Babcia shuts her eyes.',
+      'The kitchen smells of butter and onions. Nobody has cooked in it since breakfast.',
+      'Babcia shuts her eyes.',
       'BABCIA| “Filipek.”',
-      'Dziadek takes her hand, and with the other one he gets down the big pot.',
+      'Dziadek takes her hand. With the other one he gets down the big pot.',
     ],
   },
   /* @@DRAFT-TEXT@@ — chapter text is added above this line, one block per chapter */
@@ -16633,9 +16639,9 @@ function outWalkup(g, x, w, h, lit, door) {                // a brick three-stor
 }
 
 /* ---- THE STREET: home, and it does not know he is here ---- */
-const ST = { home: 720, babcia: 240 };
+const ST = { home: 720, babcia: 426 };   // babcia: the laundromat's door, where Babcia and Dziadek are when Pip goes to find them (they never moved: Julia, 29 Nov 2026)
 room({
-  id: 'ch8_street', ch: 8, w: 960, minX: 30, maxX: 930, entry: { left: 60, right: 900, start: 70, home: 734, babcia: 254 },
+  id: 'ch8_street', ch: 8, w: 960, minX: 30, maxX: 930, entry: { left: 60, right: 900, start: 70, home: 734, babcia: 440 },
   music: 'ashore',   // AUDIO: M-room-ch8_street
   exits: {},
   blocked: { left: () => D8.gatePier, right: () => D8.gateStreetEnd },
@@ -16649,8 +16655,10 @@ room({
     for (let i = 0; i < 16; i++) { const cx = 40 + i * 58; for (let k = 0; k < 7; k++) px(g, cx + k + ((k * 3) % 2), FLOOR_Y + 1 + (k % 3), C.gp0); }
     rect(g, 30, FLOOR_Y - 56, 120, 56, C.gp2); rect(g, 30, FLOOR_Y - 56, 120, 2, C.gpHi); rect(g, 38, FLOOR_Y - 46, 104, 30, C.gp0); rect(g, 26, FLOOR_Y - 68, 128, 12, C.geranium); for (let i = 0; i < 9; i++) rect(g, 34 + i * 13, FLOOR_Y - 64, 8, 5, C.paper);   // a deli: the one with the good pierogi
     for (let i = 0; i < 6; i++) { kitEllipse(g, 48 + i * 16, FLOOR_Y - 24, 6, 3, C.bCream); px(g, 46 + i * 16, FLOOR_Y - 25, C.pipBody); }
-    outWalkup(g, 180, 150, 136, [true, true, false, false, true, false, false, false, false, false, false, false, false, false, false], 62);   // Babcia and Dziadek's building
+    outWalkup(g, 180, 150, 136, [true, true, false, false, true, false, false, false, false, false, false, false, false, false, false], 62);   // a neighbour's building
     rect(g, 350, FLOOR_Y - 50, 100, 50, C.gp2); rect(g, 350, FLOOR_Y - 50, 100, 2, C.gpHi); rect(g, 356, FLOOR_Y - 42, 88, 30, C.gp0); for (let i = 0; i < 4; i++) { kitRing(g, 372 + i * 20, FLOOR_Y - 27, 7, C.gpHi, C.gp4, C.gp1); kitDisc(g, 372 + i * 20, FLOOR_Y - 27, 4, C.printSea); }   // the laundromat on the corner
+    rect(g, 356, FLOOR_Y - 42, 88, 30, ca(C.paper, 0.2)); for (const fx of [386, 402]) { rect(g, fx, FLOOR_Y - 34, 7, 20, ca(C.gp0, 0.5)); rect(g, fx + 1, FLOOR_Y - 39, 5, 5, ca(C.gp0, 0.5)); }   // its window, white with steam, and two people in it
+    rect(g, 430, FLOOR_Y - 44, 16, 44, C.gp1); rect(g, 432, FLOOR_Y - 42, 12, 40, ca(C.paper, 0.26)); rect(g, 442, FLOOR_Y - 24, 2, 6, C.brassBell);   // its glass door
     rect(g, 346, FLOOR_Y - 62, 108, 12, C.printSky); for (let i = 0; i < 7; i++) rect(g, 354 + i * 14, FLOOR_Y - 58, 9, 5, C.paper);
     outWalkup(g, 480, 140, 130, [false, false, true, false, false, false, false, false, false, false, false, false, false, false, false]);
     for (const gx of [486, 606]) { rect(g, gx, FLOOR_Y - 140, 10, 10, C.gp3); px(g, gx + 2, FLOOR_Y - 137, C.gp0); px(g, gx + 7, FLOOR_Y - 137, C.gp0); rect(g, gx + 2, FLOOR_Y - 132, 6, 2, C.gp0); rect(g, gx - 2, FLOOR_Y - 142, 3, 4, C.gp3); rect(g, gx + 9, FLOOR_Y - 142, 3, 4, C.gp3); }   // the building with the gargoyles
@@ -16672,7 +16680,7 @@ room({
   glow(camX, t) { softGlow(841 - camX, FLOOR_Y - 102, 40, C.dcWax, 0.18); softGlow(90 - camX, FLOOR_Y - 30, 50, C.dcWarm, 0.12); },
   props: [
     { id: 'st-deli', x: 90, y: 116, text: D8.stDeli },
-    { id: 'st-laundry', x: 400, y: 120, text: D8.stLaundry },
+    { id: 'st-laundry', x: 374, y: 120, text: D8.stLaundry },
     { id: 'st-gargoyle', x: 550, y: 46, text: D8.stGargoyle },
     { id: 'st-hydrant', x: 337, y: 166, text: D8.stHydrant },
     { id: 'st-tree', x: 464, y: 100, text: D8.stTree },
@@ -16778,7 +16786,7 @@ function drawPierogiPlate(sx, y) { kitEllipse(ctx, sx, y, 12, 3, C.ringWhite); f
 room({
   id: 'ch8_kitchen', ch: 8, w: 480, minX: 24, maxX: 456, entry: { left: 50, right: 430 },
   noPatu: true,
-  music: () => (G.flags.pierogi ? 'chefs' : G.done['fight-shadow'] ? 'none' : 'dark'),   // AUDIO: M-room-ch8_kitchen
+  music: () => (G.flags.epilogue ? 'ending' : G.flags.pierogi ? 'chefs' : G.done['fight-shadow'] ? 'none' : 'dark'),   // AUDIO: M-room-ch8_kitchen
   pipAlpha: () => (G.flags.crossed ? 0 : 1 - (ROOMS.ch8_kitchen.gone || 0)),
   exits: { left: { to: 'ch8_hall', entry: 'right', gate: () => (G.flags.oneMore ? null : D8.gateKitchen8) } },
   paint(L) {
@@ -16804,6 +16812,12 @@ room({
     rect(g, 314, FLOOR_Y - 46, 5, 9, C.geranium); rect(g, 315, FLOOR_Y - 48, 1, 3, C.kRail);                                                       // an oven glove
     for (let x = 196; x < 300; x += 5) rect(g, x, FLOOR_Y + 5 + ((x * 7) % 6), 4, 2, ca(C.gp0, 0.3));                                              // the lino, worn through between the table and the stove
     rect(g, 78, FLOOR_Y - 10, 12, 10, C.shelfWood); rect(g, 77, FLOOR_Y - 11, 14, 2, C.shelfHi);                                                  // a step, for reaching the sink
+    // Julia's ruling of 29 Nov 2026: Babcia and Dziadek still live here. The room says so; the narration never does
+    outGeraniums(g, 98, 98, 56);                                                                                                                   // her geraniums, on the sill, watered
+    rect(g, 46, FLOOR_Y - 108, 20, 12, C.shelfDark); rect(g, 47, FLOOR_Y - 107, 18, 10, C.shelfWood); kitDisc(g, 52, FLOOR_Y - 102, 3, C.sack); rect(g, 57, FLOOR_Y - 105, 6, 1, C.brassBell); rect(g, 57, FLOOR_Y - 102, 6, 1, C.brassBell); rect(g, 64, FLOOR_Y - 120, 1, 12, C.kRail);   // the radio, on top of the refrigerator
+    kitFrame(g, 292, 52, 26, 30, (gg, x, y, w, h) => { rect(gg, x, y, w, h, C.paper); rect(gg, x + 8, y + 12, 10, 14, C.printSky); rect(gg, x + 9, y + 5, 8, 8, C.jSkin); px(gg, x + 11, y + 8, C.dark); px(gg, x + 14, y + 8, C.dark); rect(gg, x + 11, y + 10, 4, 1, C.dark); px(gg, x + 12, y + 10, C.paper); });   // Pip at eight, missing his front teeth
+    rect(g, 11, FLOOR_Y - 72, 14, 24, ca(C.gp0, 0.22)); rect(g, 16, FLOOR_Y - 76, 4, 2, C.brassBell); px(g, 17, FLOOR_Y - 74, C.brassBell);       // a hook by the door, and the wallpaper worn under it in the shape of a bag
+    kitSandals(g, 28, FLOOR_Y);                                                                                                                    // his slippers, by the door
     nearShape(L.near, 120, 'chair');
     kitPendantLamp(g, 200, 18);
     kitFloorFade(g, 0, 480);
@@ -16811,7 +16825,8 @@ room({
   },
   onEnter() {
     const a = (id, on, x) => { const o = actor(id); o.hidden = !on; if (x !== undefined) o.x = x; };
-    a('henrik', !!G.done.ch8_henrik, 250); a('parents', !!G.flags.veil, 410); a('erik', !!G.flags.veil, 346); a('pocong', false);
+    a('henrik', !!G.done.ch8_henrik && !G.flags.epilogue, 250); a('parents', !!G.flags.veil, 410); a('erik', !!G.flags.veil, 346); a('pocong', false);
+    a('babcia', false, 8); a('dziadek', false, -8);                                                  // they come in at the very end (ch8_epilogue)
     ROOMS.ch8_kitchen.gone = 0;
   },
   light: { dark: () => (G.flags.veil ? 0.08 : G.flags.whole ? 0.3 : 0.46), aura: 72, lights: (camX, t) => [[200 - camX, 66, 110, 0.7, 0.3]].concat(G.flags.veil ? [[KT.pantryX - camX, FLOOR_Y - 50, 200, 0.95, 0.3]] : []) },
@@ -16822,7 +16837,10 @@ room({
     rect(ctx, sx - 50, FLOOR_Y - 30, 100, 4, C.shelfHi); rect(ctx, sx - 50, FLOOR_Y - 30, 100, 1, C.kCopperHi); rect(ctx, sx - 46, FLOOR_Y - 26, 3, 26, C.shelfWood); rect(ctx, sx + 43, FLOOR_Y - 26, 3, 26, C.shelfWood);   // the table
     for (const ox of [-64, -30, 30, 64]) { rect(ctx, sx + ox - 6, FLOOR_Y - 18, 12, 3, C.shelfHi); rect(ctx, sx + ox - 5, FLOOR_Y - 15, 2, 15, C.shelfWood); rect(ctx, sx + ox + 3, FLOOR_Y - 15, 2, 15, C.shelfWood); rect(ctx, sx + ox + (ox < 0 ? -6 : 4), FLOOR_Y - 38, 2, 20, C.shelfWood); }   // four chairs
     if (G.flags.whole && !G.flags['free-pocong']) { drawJar(ctx, sx - 20, FLOOR_Y - 30, JARS.pocong, 1, t); }                                           // the pickle jar, set down on the table
-    if (G.flags.pierogi) drawPierogiPlate(sx + 14, FLOOR_Y - 32);
+    if (G.flags.pierogi && !G.flags.epilogue) drawPierogiPlate(sx + 14, FLOOR_Y - 32);
+    PROP_ART.kettle({ y: FLOOR_Y - 41, busy: 0, k: 0 }, Math.round(274 - camX), t);                                                                   // the kettle, on the range
+    if (G.flags.bagHome) { const bx = Math.round(11 - camX); rect(ctx, bx, FLOOR_Y - 72, 14, 24, C.sack); rect(ctx, bx, FLOOR_Y - 72, 14, 2, C.sackHi); rect(ctx, bx + 5, FLOOR_Y - 76, 4, 4, C.twine); rect(ctx, bx + 13, FLOOR_Y - 72, 1, 24, C.shelfDark); }   // the laundry bag, back on its hook
+    if (G.flags.bigPot) { const qx = Math.round(296 - camX); rect(ctx, qx, FLOOR_Y - 50, 18, 14, C.tin); rect(ctx, qx, FLOOR_Y - 50, 18, 1, C.tinHi); rect(ctx, qx - 2, FLOOR_Y - 46, 2, 3, C.tin); rect(ctx, qx + 18, FLOOR_Y - 46, 2, 3, C.tin); }   // the big pot, got down
     const open = G.flags.veil ? 1 : 0, cx = Math.round(KT.pantryX - camX);                                                                              // the pantry curtain
     for (let i = 0; i < (open ? 3 : 12); i++) { rect(ctx, cx - 30 + i * 5, FLOOR_Y - 100, 5, 100, i % 2 ? C.lino : C.gp4); rect(ctx, cx - 30 + i * 5, FLOOR_Y - 100, 1, 100, C.gp2); }
   },
@@ -16835,6 +16853,8 @@ room({
     { id: 'parents', draw: drawPipsParents, x: 410, hidden: true, glow: true },
     { id: 'erik', name: 'ERIK', draw: drawErik, x: 346, hidden: true, glow: true, face: -1 },
     { id: 'pocong', name: 'POCONG', draw: drawPocong, x: 150, hidden: true, glow: true },
+    { id: 'babcia', name: 'BABCIA', draw: drawBabciaStanding, x: 8, hidden: true },
+    { id: 'dziadek', name: 'DZIADEK', draw: drawDziadekStanding, x: -8, hidden: true },
   ],
   props: [
     { id: 'kt-calendar', x: 383, y: 62, text: D8.ktCalendar },
@@ -16847,10 +16867,15 @@ room({
     { id: 'kt-fridge', x: 58, y: 80, text: D8.ktFridge },
     { id: 'kt-window', x: 126, y: 42, text: D8.ktWindow },
     { id: 'kt-photo', x: 345, y: 50, text: D8.ktPhoto },
+    { id: 'kt-pip8', x: 305, y: 46, text: D8.bbPhoto },
+    { id: 'kt-jars', x: 205, y: 72, text: D8.bbJars },
+    { id: 'kt-radio', x: 56, y: FLOOR_Y - 112, text: D8.bbRadio },
+    { id: 'kt-hook', x: 26, y: FLOOR_Y - 70, text: D8.ktHook },
   ],
   possess: [toy('drawer', 'kt-drawer', 100, FLOOR_Y - 22, { reach: 18, when: () => !G.done['fight-shadow'] }), toy('cloth', 'kt-towel', 72, FLOOR_Y - 66, { w: 8, h: 14, body: C.bCream, reach: 20, when: () => !G.done['fight-shadow'] })],   // this room's quiet time is before its fight: after it, nothing glows here but what the story needs
   treats: [{ id: 'sernik', x: 226, y: FLOOR_Y - 40, name: 'Sernik', note: D8.treatSernik, kind: 'bar', a: C.potato, b: C.kCopperHi }],
   triggers: [
+    { scene: 'ch8_epilogue', x0: 0, x1: 480, when: () => !!G.flags.epilogue },
     { scene: 'ch8_kitchen_in', x0: 0, x1: 480 },
     { fight: 'shadow', x0: 110, x1: 480, when: () => !!G.done.ch8_kitchen_in },
     { scene: 'ch8_henrik', x0: 0, x1: 480, when: () => !!G.flags['free-pocong'] },
@@ -17269,61 +17294,68 @@ scene('ch8_one_more', function* () {
   G.flags.oneMore = true;
 });
 
-/* ---- BABCIA AND DZIADEK'S KITCHEN, two blocks away ---- */
+/* ---- THE LAUNDROMAT, two blocks along. Babcia and Dziadek never moved (Julia, 29 Nov 2026): this is only where they are when Pip goes to find them ---- */
 const B8_TALK = [                                          // what Babcia feels, a run to each press
   [D8.c_b8_talk[0], D8.c_b8_talk[1], 'She closes her eyes.'],
   [D8.babciaTable, D8.c_b8_talk[2], 'Her eyes open. She turns to Dziadek.', D8.babciaCalls],
   [D8.c_b8_talk[3], D8.c_b8_talk[4], D8.c_b8_talk[5], D8.c_b8_talk[6]],
   [D8.dziadekKnows, D8.c_b8_talk[7], D8.c_b8_talk[8], D8.c_b8_talk[9]],
 ];
+const LM = { tableX: 300, dryerX: 239, dryerY: FLOOR_Y - 51 };   // the folding table, and the one dryer that is going round
+function lmMachine(g, x, y, w, h, door) {                  // a washer or a dryer: a white box with one round window. (x, y) is its foot
+  rect(g, x, y - h, w, h, C.ringWhite); rect(g, x, y - h, w, 1, C.paper); rect(g, x, y - h, 1, h, C.gp2); rect(g, x + w - 1, y - h, 1, h, C.gp2);
+  rect(g, x + 2, y - h + 2, w - 4, 3, C.gp3); px(g, x + w - 5, y - h + 3, C.geranium);
+  kitRing(g, x + (w >> 1), y - (h >> 1) + 2, door, C.gpHi, C.gp4, C.gp1); kitDisc(g, x + (w >> 1), y - (h >> 1) + 2, door - 3, C.printSea);
+}
 room({
   id: 'ch8_babcia', ch: 8, w: 480, minX: 24, maxX: 456, entry: { left: 50, right: 430 },
-  music: () => (G.flags.epilogue ? 'ending' : 'none'),   // AUDIO: M-room-ch8_babcia
+  music: 'none',   // AUDIO: M-room-ch8_babcia
   noPatu: true,
-  pipAlpha: () => (G.flags.crossed ? 0 : 1),
   exits: {},                                               // he leaves when he has given what he came to give
   blocked: { left: () => D8.gateBabciaRoom },
   paint(L) {
-    const r = mulberry(1221), g = L.wall;
+    const g = L.wall;
     ch8Far(L.far, L.far.canvas.width);
-    kitInterior(g, 0, 480, PAL.greenpoint, { seed: 97, cover: 'paper', floor: 'boards', wear: 0.05 });
-    kitWindow(g, 70, 46, 60, 50, PAL.greenpoint); outGeraniums(g, 72, 98, 56);
-    kitCounter(g, 150, 250, FLOOR_Y); kitStove(g, 262, FLOOR_Y);
-    kitShelf(g, 160, 84, 80); kitJarRow(g, 164, 84, 9, r);
-    kitFrame(g, 340, 54, 26, 30, (gg, x, y, w, h) => { rect(gg, x, y, w, h, C.paper); rect(gg, x + 8, y + 12, 10, 14, C.printSky); rect(gg, x + 9, y + 5, 8, 8, C.jSkin); px(gg, x + 11, y + 8, C.dark); px(gg, x + 14, y + 8, C.dark); rect(gg, x + 11, y + 10, 4, 1, C.dark); px(gg, x + 12, y + 10, C.paper); });   // Pip at eight, missing his front teeth
-    rect(g, 404, FLOOR_Y - 60, 40, 34, C.gp0); rect(g, 406, FLOOR_Y - 58, 36, 28, C.gp3); rect(g, 414, FLOOR_Y - 26, 20, 26, C.shelfWood);             // the television, on and unwatched (its light is drawn live)
-    // Sprint 55: a kitchen where everything has had its place for a very long time
-    kitCurtains(g, 70, 46, 60, 50, C.paper, C.ringWhite);
-    rect(g, 160, FLOOR_Y - 46, 20, 12, C.shelfDark); rect(g, 161, FLOOR_Y - 45, 18, 10, C.shelfWood); kitDisc(g, 166, FLOOR_Y - 40, 3, C.sack); rect(g, 171, FLOOR_Y - 43, 6, 1, C.brassBell); rect(g, 171, FLOOR_Y - 40, 6, 1, C.brassBell); rect(g, 178, FLOOR_Y - 58, 1, 12, C.kRail);   // the radio
-    rect(g, 136, 52, 18, 24, C.paper); rect(g, 136, 52, 18, 5, C.geranium); for (let i = 0; i < 12; i++) px(g, 139 + (i % 4) * 4, 61 + Math.floor(i / 4) * 5, C.paperInk);   // a calendar
-    kitRug(g, 240, 360, C.runner, C.runnerEdge, C.runnerMotif); kitSandals(g, 40, FLOOR_Y); kitSandals(g, 54, FLOOR_Y); kitPot(g, 462, FLOOR_Y, 'fern');
-    rect(g, 404, FLOOR_Y - 61, 40, 1, C.ringWhite); for (let i = 0; i < 9; i++) px(g, 405 + i * 5, FLOOR_Y - 60 + (i % 2), C.paper);                  // a doily on the television
-    rect(g, 196, FLOOR_Y - 37, 26, 3, C.bCream); rect(g, 196, FLOOR_Y - 37, 26, 1, C.paper); rect(g, 204, FLOOR_Y - 42, 10, 5, C.kCopperRim); rect(g, 204, FLOOR_Y - 42, 10, 1, C.kCopperHi);   // a breadboard, and the end of a loaf
-    nearShape(L.near, 400, 'chair');
-    kitPendantLamp(g, 300, 18);
+    kitInterior(g, 0, 480, PAL.greenpoint, { seed: 97, cover: 'paper', floor: 'tiles', wear: 0.25 });
+    for (let x = 0; x < 480; x += 16) for (let y = FLOOR_Y + 2; y < H; y += 16) rect(g, x + ((y >> 4) % 2) * 8, y, 8, 8, ca(C.ringWhite, 0.22));            // floor tiles, mopped grey
+    kitWindow(g, 34, 46, 84, 60, PAL.greenpoint); rect(g, 35, 47, 82, 58, ca(C.paper, 0.3));                                                                // the front window, fogged to the top
+    for (let i = 0; i < 10; i++) rect(g, 40 + i * 7, 58 + (i % 2), 5, 7, ca(C.geranium, 0.6));                                                              // LAUNDROMAT, read from behind
+    rect(g, 124, FLOOR_Y - 96, 22, 96, C.gp1); rect(g, 126, FLOOR_Y - 94, 18, 92, ca(C.paper, 0.22)); rect(g, 141, FLOOR_Y - 50, 2, 8, C.brassBell); rect(g, 130, FLOOR_Y - 104, 8, 6, C.brassBell);   // the glass door, and the bell over it
+    for (let i = 0; i < 6; i++) lmMachine(g, 166 + i * 30, FLOOR_Y, 27, 34, 9);                                                                             // six washers
+    for (let i = 0; i < 5; i++) lmMachine(g, 166 + i * 30, FLOOR_Y - 36, 27, 34, 10);                                                                       // and five dryers on top of them: eleven machines
+    rect(g, 316, FLOOR_Y - 70, 27, 34, C.gp3); rect(g, 318, FLOOR_Y - 68, 23, 12, C.gp0); for (let i = 0; i < 3; i++) rect(g, 319 + i * 7, FLOOR_Y - 52, 5, 8, [C.printSky, C.geranium, C.lino][i]); rect(g, 320, FLOOR_Y - 42, 19, 3, C.gp0);   // a machine that sells soap powder in small boxes
+    rect(g, 352, 54, 34, 30, C.shelfWood); rect(g, 353, 55, 32, 28, C.sack); for (let i = 0; i < 6; i++) { const nx = 355 + (i % 3) * 10, ny = 57 + Math.floor(i / 3) * 13; rect(g, nx, ny, 8, 10, C.paper); rect(g, nx + 1, ny + 3, 5, 1, C.paperInk); rect(g, nx + 1, ny + 6, 4, 1, C.paperInk); px(g, nx + 3, ny, C.geranium); }   // the cork board
+    rect(g, 414, 28, 4, 10, C.kRail); rect(g, 396, 38, 40, 28, C.gp0); rect(g, 398, 40, 36, 24, C.gp3);                                                   // the television, on its bracket (its light is drawn live)
+    rect(g, 150, 20, 150, 3, C.paper); rect(g, 150, 23, 150, 1, C.gp2);                                                                                   // a strip light
+    for (const x of [258, 342]) { rect(g, x - 6, FLOOR_Y - 18, 12, 3, C.printSky); rect(g, x - 5, FLOOR_Y - 15, 2, 15, C.gp4); rect(g, x + 3, FLOOR_Y - 15, 2, 15, C.gp4); rect(g, x + (x < 300 ? -6 : 4), FLOOR_Y - 34, 2, 16, C.printSky); }   // two plastic chairs
+    rect(g, 372, FLOOR_Y - 14, 24, 14, C.sack); rect(g, 372, FLOOR_Y - 14, 24, 2, C.sackHi); for (let i = 0; i < 5; i++) rect(g, 374 + i * 5, FLOOR_Y - 12, 1, 12, C.twine);   // the laundry basket
+    nearShape(L.near, 440, 'crate');
     kitFloorFade(g, 0, 480);
     rect(L.near, 0, 250, 80, 20, C.dcDark); rect(L.near, 0, 250, 80, 1, C.gp2);
   },
-  light: { dark: 0.34, aura: 72, lights: (camX, t) => [[300 - camX, 66, 110, 0.75, 0.3], [424 - camX, FLOOR_Y - 44, 50, 0.4 + 0.2 * Math.sin(t * 7), 0.2]] },
+  light: { dark: 0.3, aura: 72, lights: (camX, t) => [[225 - camX, 30, 150, 0.8, 0.3], [416 - camX, 52, 50, 0.4 + 0.2 * Math.sin(t * 7), 0.2]] },
   live(camX, t) {
-    const sx = Math.round(300 - camX);
-    if (G.flags.gifted) { PROP_ART.kettle({ y: FLOOR_Y - 39, busy: 0, k: 0 }, Math.round(236 - camX), t); PROP_ART.clock({ y: 70, busy: 0, k: 0, n: 0 }, Math.round(384 - camX), t); }   // toys until he has given what he came to give; furniture after
-    rect(ctx, Math.round(406 - camX), FLOOR_Y - 58, 36, 28, ca(C.dcGlass, 0.25 + 0.15 * Math.sin(t * 7) * Math.sin(t * 2.3)));
-    rect(ctx, sx - 50, FLOOR_Y - 30, 100, 4, C.shelfHi); rect(ctx, sx - 50, FLOOR_Y - 30, 100, 1, C.kCopperHi); rect(ctx, sx - 46, FLOOR_Y - 26, 3, 26, C.shelfWood); rect(ctx, sx + 43, FLOOR_Y - 26, 3, 26, C.shelfWood);   // the table, in front of them
-    rect(ctx, Math.round(278 - camX), FLOOR_Y - 84, 14, 8, C.tin); rect(ctx, Math.round(278 - camX), FLOOR_Y - 84, 14, 1, C.tinHi);                       // a pot of water they have not got round to boiling
+    const sx = Math.round(LM.tableX - camX), dx = Math.round(LM.dryerX - camX);
+    if (G.flags.gifted) { PROP_ART.clock({ y: 70, busy: 0, k: 0, n: 0 }, Math.round(452 - camX), t); PROP_ART.bottles({ y: FLOOR_Y - 7, busy: 0, k: 0 }, Math.round(96 - camX), t); }   // toys until he has given what he came to give; furniture after
+    rect(ctx, Math.round(398 - camX), 40, 36, 24, ca(C.dcGlass, 0.25 + 0.15 * Math.sin(t * 7) * Math.sin(t * 2.3)));                                       // the television, selling knives
+    if (!G.flags.lmStopped) for (let i = 0; i < 3; i++) px(ctx, dx + Math.round(Math.cos(t * 5 + i * 2.1) * 4), LM.dryerY + Math.round(Math.sin(t * 5 + i * 2.1) * 4), [C.paper, C.printSky, C.geranium][i]);   // one dryer going round, until it stops
+    rect(ctx, sx - 50, FLOOR_Y - 30, 100, 4, C.ringWhite); rect(ctx, sx - 50, FLOOR_Y - 30, 100, 1, C.paper); rect(ctx, sx - 46, FLOOR_Y - 26, 2, 26, C.gp4); rect(ctx, sx + 44, FLOOR_Y - 26, 2, 26, C.gp4);   // the folding table, in front of them
+    if (G.flags.lmSheet) { rect(ctx, sx - 24, FLOOR_Y - 46, 50, 12, C.paper); rect(ctx, sx - 24, FLOOR_Y - 46, 50, 1, C.ringWhite); rect(ctx, sx - 24, FLOOR_Y - 35, 50, 1, C.gp2); }   // a sheet, held between them
   },
-  glow(camX, t) { softGlow(300 - camX, 46, 36, C.dcWarm, G.flags.gifted ? 0.3 : 0.18); if (G.flags.gifted) softGlow(300 - camX, FLOOR_Y - 50, 70, C.echoHi, 0.14 + 0.04 * Math.sin(t * 1.3)); },
+  glow(camX, t) { softGlow(225 - camX, 24, 60, C.paper, 0.14); if (G.flags.gifted) softGlow(LM.tableX - camX, FLOOR_Y - 50, 70, C.echoHi, 0.14 + 0.04 * Math.sin(t * 1.3)); },
   actors: [{ id: 'babcia', name: 'BABCIA', draw: drawBabciaStanding, x: 276 }, { id: 'dziadek', name: 'DZIADEK', draw: drawDziadekStanding, x: 326 }],
   props: [
-    { id: 'bb-photo', x: 353, y: 48, text: D8.bbPhoto },
-    { id: 'bb-tv', x: 424, y: 112, text: D8.bbTv },
-    { id: 'bb-window', x: 100, y: 42, text: D8.bbWindow },
-    { id: 'bb-jars', x: 200, y: 72, text: D8.bbJars },
-    { id: 'bb-radio', x: 170, y: 138, text: D8.bbRadio },
+    { id: 'bb-tv', x: 416, y: 50, text: D8.bbTv },
+    { id: 'bb-window', x: 76, y: 60, text: D8.bbWindow },
+    { id: 'bb-dryer', x: LM.dryerX, y: LM.dryerY, text: D8.lmDryer },
+    { id: 'bb-board', x: 369, y: 68, text: D8.lmBoard },
+    { id: 'bb-soap', x: 329, y: FLOOR_Y - 54, text: D8.lmSoap },
+    { id: 'bb-chairs', x: 348, y: FLOOR_Y - 20, text: D8.lmChairs },
+    { id: 'bb-basket', x: 384, y: FLOOR_Y - 10, text: D8.lmBasket },
     { id: 'bb-babcia', x: 276, y: 104, when: () => !!G.done.ch8_babcia_in, again: () => !G.flags.gifted, scene: () => (G.flags.gifted ? null : 'ch8_gift'), text: D8.bbAfter },
   ],
-  possess: [toy('kettle', 'bb-kettle', 236, FLOOR_Y - 39, { reach: 20, when: () => !G.flags.gifted }), toy('clock', 'bb-clock', 384, 70, { reach: 28, when: () => !G.flags.gifted })],
-  triggers: [{ scene: 'ch8_epilogue', x0: 0, x1: 480, when: () => !!G.flags.epilogue }, { scene: 'ch8_babcia_in', x0: 0, x1: 480 }, { scene: 'ch8_babcia_look', x0: 150, x1: 480, when: () => !!G.done.ch8_babcia_in }],
+  possess: [toy('clock', 'bb-clock', 452, 70, { reach: 28, when: () => !G.flags.gifted }), toy('bottles', 'bb-bottles', 96, FLOOR_Y - 7, { reach: 18, when: () => !G.flags.gifted })],
+  triggers: [{ scene: 'ch8_babcia_in', x0: 0, x1: 480 }, { scene: 'ch8_babcia_look', x0: 150, x1: 480, when: () => !!G.done.ch8_babcia_in }],
 });
 scene('ch8_babcia_in', function* () {
   yield S.say([D8.s_babcia_in[0], D8.s_babcia_in[1], D8.s_babcia_in[2]]);
@@ -17339,7 +17371,11 @@ scene('ch8_gift', function* () {                           // the deepest memory
     yield S.say(B8_TALK[i]);
     yield S.press('ArrowUp', D5.hintStay);
   }
-  yield S.say([D8.s_gift[1], D8.s_gift[2], D8.s_gift[3], D8.s_gift[4]]);
+  yield S.say([D8.s_gift[1]]);
+  G.flags.lmStopped = true;                                // the dryer stops
+  yield S.say([D8.s_gift[2]]);
+  G.flags.lmSheet = true;                                  // and they fold a sheet between them
+  yield S.say([D8.s_gift[3], D8.s_gift[4]]);
   G.flags.gifted = true;
   goRoom('ch8_street', 'babcia');
 });
@@ -17376,12 +17412,24 @@ scene('ch8_last_bite', function* () {                      // Henrik tries one. 
   yield S.wait(0.6);
   ROOMS.ch8_kitchen.gone = 0;
   G.flags.epilogue = true;
-  goRoom('ch8_babcia', 'right');
+  goRoom('ch8_kitchen', 'right');                          // the same kitchen, later. They come home to it
 });
-scene('ch8_epilogue', function* () {                       // two blocks away, afterwards
-  yield S.wait(1.2);
+scene('ch8_epilogue', function* () {                       // 2B, afterwards. Babcia and Dziadek come home, and carry on (Julia, 29 Nov 2026). Nothing here says so: they do it
+  const b = actor('babcia'), d = actor('dziadek');
+  actor('henrik').hidden = true;
+  yield S.wait(1.4);
+  b.hidden = false; d.hidden = false; b.x = 10; d.x = -14;
+  yield S.move(b, 120, 24);                                // Babcia to the sink
+  yield S.move(d, 30, 24);                                 // Dziadek to the hook by the door
+  G.flags.bagHome = true;
+  yield S.wait(0.7);
+  yield S.move(b, 236, 24);                                // and then to the range, where she stops
+  yield S.wait(0.6);
   yield S.press('ArrowDown', D5.hintStayKitchen);
-  yield S.say([D8.s_epilogue[0], D8.s_epilogue[1], D8.s_epilogue[2], D8.s_epilogue[3]]);
+  yield S.say([D8.s_epilogue[0], D8.s_epilogue[1], D8.s_epilogue[2]]);
+  yield S.move(d, 206, 30);                                // he comes and stands by her
+  G.flags.bigPot = true;
+  yield S.say([D8.s_epilogue[3]]);
   yield S.wait(1.5);
   yield S.fade(1, 2.0);
   endChapter();

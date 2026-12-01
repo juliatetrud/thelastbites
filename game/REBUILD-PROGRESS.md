@@ -503,3 +503,10 @@ A part file may hold `@@GALLERY drawHenrik drawLeida@@` (gallery drawings, with 
 
 ## Open DRAFT items
 All in `design-docs/RULINGS.md`: the 32 open questions are at its top, the detail rows below them.
+
+## 30 Nov 2026: the script rewrite, and Chapter 8's rooms (issue #160)
+
+- 941 of 1,486 lines rewritten with the voice skill. Old and new are side by side in `design-docs/SCRIPT-REWRITE.md`; the machine-readable copy is `design-docs/script-rewrite.json`, which `tools/check.py` reads for its playscript check.
+- Scene text is no longer written inside the scenes. A scene reads `D3.s_edie[2]` and the words are in `DRAFT_TEXT.ch3.s_edie`. To read the script in order, run `python3 tools/script-dump.py --md out.md`.
+- Chapter 8: the room `ch8_babcia` is a laundromat now (its id is unchanged). The game ends in `ch8_kitchen`, where the scene `ch8_epilogue` walks Babcia and Dziadek in. New flags: `lmStopped`, `lmSheet`, `bagHome`, `bigPot`.
+

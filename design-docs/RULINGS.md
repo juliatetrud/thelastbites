@@ -812,6 +812,26 @@ You played, and did not realise you could possess the creatures and seal them in
 | J6 | The jar on the shelf, and Pip looks at it | On the visit after Chapter 5, after the two arrival lines, Pip goes to the shelf by himself. `g5Jar`: "The jam jar is on the shelf. The glass has gone dark, and now and then a dull red turns over inside it." *That’s the Mamlambo. In a jam jar. I’m going to write its name on the lid.* The second jar that stood on Henrik's counter in that visit is gone | The jar was already drawn on the shelf. What was missing was Pip |
 | J7 | How it is checked | The walk fails if the lesson's ring or the first real ring runs out while it is waiting, if the lesson leaves no steam in the jar, or if the first seal is not marked as done | So this cannot quietly stop working |
 
+## K. A surprise character in a new secret passage (issue #163)
+
+Three candidates. Each is already in the story bible's world and none is a new main character. **The first is built. The other two are not started: you pick before they are considered.**
+
+| # | Who | Why they fit | Where | State |
+|---|---|---|---|---|
+| K1 | **The last snail of the great snail breakout.** A candle-shelled snail-echo, as big as a cat, still escaping | The bible names the breakout as "the first canonical incident" in the ship's haunted history, and a "Snail Hallway" of "candle-shelled echo-snails". Neither is in the game. It is slow, friendly and funny, and it adds no story | Behind the wardrobe in Cabin 646, on every ship visit. It is a little further along its passage each time | **Built** (below) |
+| K2 | **The captain's ghost, on the bridge.** | The bible's list of the ship's rooms says: "The Bridge: The captain. There may be a captain ghost storyline." Henrik says in Chapter 8 that "the ship was never meant to come here". Somebody is steering | Up a hatch from the top deck | Not started. It would need a line or two about who steers the ship, and that is yours to decide |
+| K3 | **The Nøkken, close up.** | Henrik tells its story in Chapter 1, it is seen in the water for three seconds as the grandparents leave, and the credits thank it. It is never met | Below the waterline, with its violin | Not started, and **I would not build it without your word**: the bible says Henrik's story is really about Henrietta, so meeting the Nøkken says something about how she died |
+
+**What is built for K1. All DRAFT.**
+
+| # | What | Built as (DRAFT) | Why it needed a ruling |
+|---|---|---|---|
+| K4 | The way in | In Cabin 646, on any ship visit, Pip slips into the wardrobe and opens it (it was already a thing he could slip into). `snailWay`: "The back of the wardrobe is not the back of the wardrobe. Behind the coats there is a passage, and a small light a long way down it." Once found, the way is open on every later visit | The place was mine to pick |
+| K5 | The room | An old stretch of passage, with cobwebs, a silver trail along the skirting board, and a door at the far end with daylight under it. The only light is the candle. `snailHall`: "An old stretch of passage, papered when the ship was new and never since. A silver trail runs along the skirting board, all the way round, twice." · "A door at the far end, with daylight under it. At the speed things move in here, it is about forty years away." | Built from the kits |
+| K6 | The snail | Drawn in `art/galleries/character-gallery.html` (`drawEchoSnail`, the "Echo-snail" cell among the echoes) and carried into the game unchanged: warm and see-through like every echo-creature, with a lit candle on its shell, wax run down the side, and two eye stalks that come up when it speaks. On each visit it stands a little nearer the door | New art. The bible gives only "candle-lit shells" and "20 to 30 pixels" |
+| K7 | Its lines | The first time: “Shh. I am escaping.” · “We all went at once. It was very exciting. That was some time ago, and I am nearly at the door.” Every time after: “Do not tell the kitchen.” | The bible does not say what the snails escaped from. The last line only hints |
+| K8 | What it is not | It is not one of the eight finds of any chapter, the notebook does not list it, and nothing waits on it. The walk that finds everything goes in on all seven visits; the two plain walks never do | So that it stays a surprise |
+
 ## E. Where a doc still disagrees with the spec (found 29 Nov 2026; listed, not changed, except E3 and E11, which Julia's rulings R3 and R4 settled and which are now fixed)
 
 Docs that open with a SUPERSEDED or PARTLY SUPERSEDED banner are not gone through line by line: the banner says the spec wins. The rows below are in docs that are otherwise still current, plus a few things worth knowing. Nothing here was edited. The matching questions are in the list at the top of this file.

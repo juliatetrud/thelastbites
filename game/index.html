@@ -970,6 +970,9 @@ const DRAFT_TEXT = {
       ['The cupboard under the stairs. It holds a mop, a sled, and the building’s whole supply of dark.'],
     ],
     /* RULED */ submarine:  ['Low down on the inside of the door, in crayon: THIS IS A SUBMARINE.', '*It was, too.'],   // Julia, 1 Dec 2026: keep
+    /* DRAFT */ snailWay:   'The back of the wardrobe is not the back of the wardrobe. Behind the coats there is a passage, and a small light a long way down it.',
+    /* DRAFT */ snailHall:  ['An old stretch of passage, papered when the ship was new and never since. A silver trail runs along the skirting board, all the way round, twice.', 'A door at the far end, with daylight under it. At the speed things move in here, it is about forty years away.'],
+    /* DRAFT */ snail:      ['A SNAIL| “Shh. I am escaping.”', 'A SNAIL| “We all went at once. It was very exciting. That was some time ago, and I am nearly at the door.”', 'A SNAIL| “Do not tell the kitchen.”'],
     /* DRAFT */ shipNook: [
       'A cubby behind the lighthouse. It is exactly as big as the painting, and smells of varnish and salt.',
       'Pinned to the wall, a list headed FOUND, in the purser’s hand. Nothing on it has been crossed off.',
@@ -17759,7 +17762,7 @@ function drawWay(p, sx, t) {                               // how a secret way s
   else { const h = p.doorH || 30; rect(ctx, sx - 8, FLOOR_Y - h - 1, 16, h + 1, C.kRail); rect(ctx, sx - 7, FLOOR_Y - h, 14, h, C.dcDark); px(ctx, sx + 4, FLOOR_Y - (h >> 1), C.brassBell); }   // a small door, standing open
 }
 function secretWay(o) {                                    // o: { id, ch, from, x, y, way, to, hole }
-  const flag = 'way-' + o.id, from = ROOMS[o.from];
+  const flag = o.flag || 'way-' + o.id, from = ROOMS[o.from];
   from.entry[o.id] = o.x;                                  // where Pip stands when he comes back out
   from.props.push({ id: o.id, x: o.x, y: o.y || 120, secret: o.way, hole: o.hole, doorH: o.doorH, go: { to: o.to, entry: 'left' },
     when: o.way === 'crack' ? null : () => !!G.flags[flag], hint: () => (o.way === 'crack' ? D9.hintDrift : D9.hintIn) });
@@ -17787,7 +17790,7 @@ function nook(o) {
   const P = PAL[o.pal], lines = o.lines;
   const props = o.looks.map((at, i) => ({ id: o.id + '-look' + i, x: at[0], y: at[1], text: Array.isArray(lines[i]) ? lines[i] : [lines[i]] }));
   if (o.lines.length > o.looks.length) props[props.length - 1].text = lines.slice(o.looks.length - 1);      // a look with a thought after it
-  if (o.resident) props.push({ id: o.id + '-res', x: o.resident.x, y: o.resident.y || 140, find: o.resident.find, text: () => o.resident.says.concat(findTail(o.ch)) });
+  if (o.resident) props.push({ id: o.id + '-res', x: o.resident.x, y: o.resident.y || 140, find: o.resident.find, onEnd: o.resident.onEnd, text: () => (typeof o.resident.says === 'function' ? o.resident.says() : o.resident.says).concat(o.resident.find ? findTail(o.ch) : []) });
   room({
     id: o.id, ch: o.ch, w: 480, minX: 24, maxX: 456, entry: { left: 50, right: 430 }, secret: true, noPatu: true,
     music: ROOMS[o.from].music,   // AUDIO: M-room-nook
@@ -17805,7 +17808,7 @@ function nook(o) {
     light: { dark: 0.56, aura: 72, lights: (camX, t) => [[o.lx - camX, o.ly, 80, 0.55 + 0.1 * flick(t, o.n), 0.25]] },
     glow(camX, t) { softGlow(o.lx - camX, o.ly, 34, C[o.glow], 0.16 + 0.05 * flick(t, o.n)); },
     live(camX, t) { for (let i = 0; i < 12; i++) { const u = (t * 0.03 + i / 12) % 1; px(ctx, Math.round(20 + (i * 97) % 440 - camX), Math.round(30 + u * 140), ca(C.dcSilk, 0.35 * (1 - u))); } },   // dust, coming down
-    actors: o.resident ? [{ id: 'res', name: o.resident.name, draw: o.resident.draw, x: o.resident.x, y: o.resident.ay || FLOOR_Y, glow: true, face: -1 }] : [],
+    actors: o.resident ? [{ id: 'res', name: o.resident.name, draw: o.resident.draw, x: o.resident.x, y: o.resident.ay || FLOOR_Y, glow: true, face: o.resident.face || -1 }] : [],
     props, possess: [], treats: o.treats || [],
   });
 }
@@ -17880,6 +17883,21 @@ for (let n = 1; n <= 7; n++) {                             // all eight found: o
   });
   (gal.triggers = gal.triggers || []).push({ scene: 's' + n + '_bonus', x0: 0, x1: gal.w, when: () => G.flags.off === n && findsAll(n) });
 }
+/* ---- The surprise (1 Dec 2026, DRAFT; RULINGS.md section K): the last snail of the story bible's great snail breakout.
+   Behind the wardrobe in Cabin 646, in every ship visit, and a little further along its passage each time. It is not
+   one of the finds, and nothing waits on it. ---- */
+function snailHall(n) {
+  const id = 's' + n + '_snail', cabin = ROOMS['s' + n + '_cabin'], way = 's' + n + '-snail', at = 120 + n * 38;
+  nook({ id, ch: n, n: 40 + n, from: cabin.id, way, pal: 'ship', lx: at - 3, ly: FLOOR_Y - 27, glow: 'dcWax', lines: D9.snailHall, looks: [[70, 100], [441, 120]],
+    resident: { name: 'A SNAIL', draw: drawEchoSnail, x: at, face: 1, says: () => (G.flags.snailMet ? [D9.snail[2]] : [D9.snail[0], D9.snail[1]]), onEnd: () => { G.flags.snailMet = true; saveGame(); } },
+    dress(g, r) {
+      rect(g, 428, FLOOR_Y - 76, 26, 76, C.shelfDark); rect(g, 430, FLOOR_Y - 74, 22, 72, C.shelfWood); px(g, 449, FLOOR_Y - 38, C.brassBell); rect(g, 428, FLOOR_Y - 1, 26, 1, C.dcWax);   // the door at the far end, with daylight under it
+      rect(g, 24, FLOOR_Y - 2, at - 40, 1, ca(C.dcGlass, 0.4)); rect(g, 24, FLOOR_Y - 5, 70, 1, ca(C.dcGlass, 0.18));                                                                       // its trail, as far as it has got
+    } });
+  secretWay({ id: way, ch: n, from: cabin.id, x: 76, y: 120, way: 'prop', to: id, flag: 'way-snail', hole: [55, FLOOR_Y - 83, 13, 76] });
+  opener(cabin.possess.find(p => p.id === 'ship-wardrobe'), 'way-snail', D9.snailWay);   // once found, the way is there on every visit
+}
+for (let n = 1; n <= 7; n++) snailHall(n);
 function findsPages() {                                    // the notebook: a page for each port so far
   const sil = '<span class="nb-sil"></span>';
   let h = '';
@@ -17898,6 +17916,67 @@ function findsPages() {                                    // the notebook: a pa
   return h;
 }
 
+/* ── art/galleries/character-gallery.html:3381-3440 ── */
+function drawEchoSnail(ctx, cx, floor, t, speaking) {
+  const creep = (t * 0.5) % 1;                                  // one slow ripple along the foot
+  const stretch = Math.sin(creep * Math.PI * 2) * 1.5;           // the head goes first, then the rest catches up
+  const lift = speaking ? 2 : 0;                                 // the eye stalks come up when it has something to say
+  const fl = 0.75 + 0.25 * Math.sin(t * 9.1) * Math.sin(t * 3.7);   // the candle
+  ctx.save();
+  ctx.translate(Math.round(cx), Math.round(floor));
+  // the trail it has left: a silver line along the floor behind it
+  ctx.fillStyle = 'rgba(200,220,255,0.22)';
+  ctx.fillRect(-46, -1, 30, 1);
+  ctx.fillStyle = 'rgba(200,220,255,0.12)';
+  ctx.fillRect(-64, -1, 18, 1);
+  // candle glow, first, so the body sits in it
+  const glow = ctx.createRadialGradient(-3, -27, 0, -3, -27, 26);
+  glow.addColorStop(0, 'rgba(255,214,140,' + (0.30 * fl).toFixed(3) + ')');
+  glow.addColorStop(1, 'rgba(255,214,140,0)');
+  ctx.fillStyle = glow;
+  ctx.fillRect(-30, -54, 54, 54);
+  // the foot
+  ctx.fillStyle = 'rgba(255,200,120,0.42)';
+  ctx.beginPath();
+  ctx.moveTo(-17, 0); ctx.lineTo(14 + stretch, 0); ctx.lineTo(16 + stretch, -3); ctx.lineTo(10 + stretch, -6);
+  ctx.lineTo(-10, -5); ctx.lineTo(-18, -2); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = 'rgba(255,226,170,0.30)';
+  ctx.fillRect(-12, -5, 20 + Math.round(stretch), 1);
+  // the neck and head
+  ctx.fillStyle = 'rgba(255,200,120,0.48)';
+  ctx.fillRect(9 + Math.round(stretch), -11, 5, 8);
+  ctx.fillRect(11 + Math.round(stretch), -13, 5, 5);
+  // two eye stalks, one a little ahead of the other
+  ctx.fillStyle = 'rgba(255,214,150,0.60)';
+  const sw = Math.round(Math.sin(t * 1.3) * 1);
+  ctx.fillRect(12 + Math.round(stretch), -18 - lift, 1, 6 + lift);
+  ctx.fillRect(15 + Math.round(stretch) + sw, -19 - lift, 1, 7 + lift);
+  ctx.fillStyle = 'rgba(40,24,12,0.85)';
+  ctx.fillRect(12 + Math.round(stretch), -19 - lift, 1, 1);
+  ctx.fillRect(15 + Math.round(stretch) + sw, -20 - lift, 1, 1);
+  // the shell: a spiral, darker toward the middle
+  ctx.fillStyle = 'rgba(214,150,80,0.62)';
+  ctx.beginPath(); ctx.arc(-3, -12, 10, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = 'rgba(255,208,130,0.40)';
+  ctx.beginPath(); ctx.arc(-4, -13, 6.5, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = 'rgba(190,120,60,0.66)';
+  ctx.beginPath(); ctx.arc(-3, -12, 3.5, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = 'rgba(255,226,170,0.50)';
+  ctx.fillRect(-9, -19, 4, 1); ctx.fillRect(-11, -16, 1, 3);
+  // wax that has run down the shell
+  ctx.fillStyle = 'rgba(244,236,214,0.85)';
+  ctx.fillRect(-6, -22, 6, 2); ctx.fillRect(-7, -20, 1, 3); ctx.fillRect(0, -20, 1, 2);
+  // the candle, and its flame
+  ctx.fillStyle = 'rgba(244,236,214,0.95)';
+  ctx.fillRect(-5, -28, 4, 7);
+  ctx.fillStyle = 'rgba(60,40,20,0.9)';
+  ctx.fillRect(-3, -30, 1, 2);
+  ctx.fillStyle = 'rgba(255,170,60,' + (0.85 * fl).toFixed(3) + ')';
+  ctx.fillRect(-4, -33, 3, 3);
+  ctx.fillStyle = 'rgba(255,240,190,' + (0.95 * fl).toFixed(3) + ')';
+  ctx.fillRect(-3, -34 - (fl > 0.85 ? 1 : 0), 1, 3);
+  ctx.restore();
+}
 /* @@CHAPTERS@@ — each chapter is added above this line */
 
 /* =====================================================================

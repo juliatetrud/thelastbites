@@ -42,7 +42,7 @@ The chapter's emotional centers are stacked: *the moment Pip says "It's not fair
 
 **Pip's childhood kitchen.** Linoleum floor in a worn yellow-and-white pattern. A small wooden kitchen table with four chairs. A window over the sink looking down at a back garden. A pantry curtain instead of a door. The refrigerator hums. Everything is exactly as he remembers it — exactly as it was the last day he was alive. Frozen, but not derelict. Loved.
 
-**Pip's grandparents' apartment.** Two blocks away. Babcia and Dziadek's place. Their kitchen is similar but warmer — more lived-in, plants on the windowsill, a small TV on the counter playing softly. They are home. They have been mourning for almost a year.
+**Where Babcia and Dziadek are.** *(Changed by Julia's ruling of 29 Nov 2026: they never moved. 2B is still their home, and Pip's.)* When Pip comes home they are out. He finds them two blocks away, in the laundromat on the corner, waiting for a dryer with the television on. The laundromat is the rebuilt game's staging (`design-docs/RULINGS.md`, question 40). They have been mourning for almost a year. At the very end they come home to 2B and carry on.
 
 ---
 
@@ -84,7 +84,7 @@ The chapter's emotional centers are stacked: *the moment Pip says "It's not fair
 
 ## The kitchen — the shadow rises
 
-*The apartment is empty. Of course it is. His grandparents moved out months ago — they couldn't bear to stay. But the kitchen is exactly as it was. They couldn't bear to change it either.*
+*The apartment is empty. His grandparents are out. The kitchen is exactly as it was.*
 
 *Pip floats slowly across the linoleum. He passes the table. He passes the chair he used to sit in. The pantry curtain. The refrigerator. The window over the sink.*
 
@@ -199,7 +199,7 @@ The mechanic: the infected memory plays on a small frame. It stops on a still im
 
 *And then — from somewhere older, somewhere deeper than the journal, somewhere the player has never been — another image rises.*
 
-*A kitchen table with all six chairs filled.*
+*A kitchen table with all five chairs filled.*
 
 *Babcia is at the head. Dziadek beside her. Pip's mother and father across. Small Pip — three years old, maybe four — in a high chair pulled up to the corner. A pot of pierogi in the center. The smell of butter and onion and farmer's cheese.*
 
@@ -301,7 +301,7 @@ The mechanic: the infected memory plays on a small frame. It stops on a still im
 
 *Behind them, Erik steps through the veil too. He smiles at Henrik. Henrik sees him — really sees him, not relayed — and his face cracks open with joy and grief at once.*
 
-> ERIK: "Hi, dad."
+> ERIK: "Hi, Pappa."
 
 *Henrik moves toward him. Erik moves toward Henrik. They meet halfway, both crying, both holding on. They are not quite solid either, but it does not matter.*
 
@@ -329,7 +329,7 @@ The mechanic: the infected memory plays on a small frame. It stops on a still im
 
 *Pip floats through the streets of Greenpoint. Pätu beside him. He is not the kid who walked in earlier. His outline is steady. His glow is warmer. He is not afraid.*
 
-*Two blocks. Three. He arrives at his grandparents' building. He floats up the stoop, through the door, up the stairs. He knows this apartment as well as his own. Better, even.*
+*Two blocks. He finds them where they are on a washing day: the laundromat on the corner.*
 
 *The door to their apartment is closed. He floats through.*
 
@@ -343,7 +343,7 @@ The mechanic: the infected memory plays on a small frame. It stops on a still im
 
 *He cannot stay. The veil is calling. But he has one more thing to do.*
 
-*He gathers a memory — the deepest one he has, the one from the bottom of the well. The kitchen table with all six chairs filled. Babcia at the head. Dziadek beside her. His mother and father across. Small-Pip in the high chair. The fold being taught. His mother's smile. His father's lifted glass. His grandfather's joke that the room laughed at. Babcia kissing the top of his head.*
+*He gathers a memory — the deepest one he has, the one from the bottom of the well. The kitchen table with all five chairs filled. Babcia at the head. Dziadek beside her. His mother and father across. Small-Pip in the high chair. The fold being taught. His mother's smile. His father's lifted glass. His grandfather's joke that the room laughed at. Babcia kissing the top of his head.*
 
 *He holds the memory in his open hands.*
 
@@ -361,7 +361,7 @@ The mechanic: the infected memory plays on a small frame. It stops on a still im
 
 *She closes her eyes.*
 
-*She is at the kitchen table. All six chairs filled. Her son is across from her — alive, lifting his glass. Her grandson is in the high chair, three years old, hands on dough she is teaching him to fold. Her husband is beside her saying the thing that always made everyone laugh. She is teaching her grandson the pierogi her own grandmother taught her.*
+*She is at the kitchen table. All five chairs filled. Her daughter is across from her — alive, lifting his glass. Her grandson is in the high chair, three years old, hands on dough she is teaching him to fold. Her husband is beside her saying the thing that always made everyone laugh. She is teaching her grandson the pierogi her own grandmother taught her.*
 
 *She tastes the pierogi on the air. Not memory — *taste.* As if she had just eaten one. Salty, buttery, the cheese filling warm.*
 
@@ -459,7 +459,7 @@ The mechanic: the infected memory plays on a small frame. It stops on a still im
 
 *A cut. Or not a cut — a fade through the same warmth.*
 
-*Babcia is at her own kitchen table in Greenpoint. Dziadek is beside her. The pot of water has been turned off. They have not made pierogi yet, but they will. Soon.*
+*Babcia and Dziadek have come home to 2B. Babcia is at her own kitchen table. Dziadek is beside her. The pot of water has been turned off. They have not made pierogi yet, but they will. Soon.*
 
 *Babcia's eyes are closed. She is tasting something on the air.*
 

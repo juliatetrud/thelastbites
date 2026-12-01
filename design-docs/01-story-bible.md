@@ -177,12 +177,14 @@ A standard for how ghosts occupy space in the game's pixel-art visuals and in th
 
 **Status:** Alive. Living. They are mourning Pip throughout the entire game.
 
+**Who they are:** Pip's mother's parents (Julia, 29 Nov 2026). They raised him in apartment 2B in Greenpoint after his parents died, and they still live there. They never moved.
+
 **Names:** Babcia and Dziadek only. *(Their first names were retired on 2026-11-28, confirmed 2026-11-29, and must not appear in the game.)*
 
 **Their function in the story:**
 - **Chapter 1:** Seen briefly, grieving, leaving the ship with Pip's body to take him home to Greenpoint.
 - **Throughout the game:** Pip occasionally sees them in flashes — through a radio broadcast, in a dream-cinematic, in a recipe that smells like Babcia's kitchen. He cannot reach them. They are the emotional anchor of the story.
-- **Final chapter:** When Pip moves on, his last act is to send a taste-memory back to his grandmother in Greenpoint. She is sitting at her kitchen table. She tastes something — pierogi, the way her own mother made them — and weeps, and smiles. She knows. She may whisper *"Filipek?"* — her name for him, the diminutive only she ever used.
+- **Final chapter:** When Pip moves on, his last act is to give a taste-memory to his grandmother in Greenpoint. At the very end she and Dziadek come home to 2B, and she is at her kitchen table. She tastes something — pierogi, the way her own mother made them — and weeps, and smiles. She knows. She may whisper *"Filipek?"* — her name for him, the diminutive only she ever used.
 
 **This is the gut-punch.** The whole game is building toward that moment. Don't squander it.
 
@@ -329,7 +331,7 @@ The whole game is structured around classic story shape. Each chapter mirrors th
 
 *Foreshadowing the shadow:* the world has bad ghosts in it, and the bible plants the warning early. The Haldjas tells Pip in Chapter 2 — *not all ghosts are good*. The Karakoncolos in Chapter 4 plants *I don't remember* (the shape of the shadow's voice). The Mamlambo in Chapter 5 introduces the bad-ghost color signature (blood-iron) and shows Pip that warmth is a thing the bad creature cannot hold. Pätu hisses at things that are wrong throughout — she's a steady judge of character, not a single reserved beat. By the time Pip reaches Greenpoint, the player understands that the spirit-world is not uniformly kind, which makes the shadow's existence feel inevitable rather than imposed.
 
-The mechanic: Pip overrides the shadow's painful channels with joyful ones, **in reverse chronological order** — newest first, working backward. Each chapter's "meal moment" answers a "monster moment." The sequence digs down through his life. The final override — the one he reaches last, the one that finishes the shadow — is the pierogi dinner with all six chairs filled: his parents, his grandparents, himself, before any loss had happened. His earliest memory. The one at the bottom of the well.
+The mechanic: Pip overrides the shadow's painful channels with joyful ones, **in reverse chronological order** — newest first, working backward. Each chapter's "meal moment" answers a "monster moment." The sequence digs down through his life. The final override — the one he reaches last, the one that finishes the shadow — is the pierogi dinner with all five chairs filled: his parents, his grandparents, himself, before any loss had happened. His earliest memory. The one at the bottom of the well.
 
 The shadow does not get defeated through combat. It dissolves through being *answered*. Pip is allowed one beat of anger first — *"It's not fair. I was just a boy."* The shadow gives him permission to say it. And then he answers it anyway.
 

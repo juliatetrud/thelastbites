@@ -140,7 +140,7 @@ ______________________________________________________________________
 Notes: ______________________________________________________________
 ______________________________________________________________________
 
-**VIII · Greenpoint.** The street → the red door → the hallway → Pip's kitchen → Babcia and Dziadek's, two blocks along → back home.
+**VIII · Greenpoint.** The street → the red door → the hallway → Pip's kitchen → the laundromat two blocks along, where Babcia and Dziadek are → back home.
 **Fight:** the Shadow, in Pip's kitchen. It lashes low (float over) or high (stay down). When a dark memory drifts at you, press ↑ and choose the warm memory that answers it. Then seven things it says about Pip: choose the true answer each time.
 **Lose on purpose:** when a dark memory drifts at you, do not press ↑; let it hit until Pip fades. Wrong answers should cost nothing.
 **Also:** the pickle jar is opened and the Pocong goes free · Pip takes the last bite · the line is exactly "Mmmm. That was a perfect last bite." · a short epilogue follows · the credits list eight recipes (the links are placeholders until you send the addresses) · back at the title there is **Play**, not Continue.

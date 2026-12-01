@@ -9,7 +9,7 @@
 - **The creatures and how each fight ends** are in the table in `README.md` (spider, Haldjas, Black Shuck, Karakoncolos, Mamlambo, Pocong, Boitatá, the Shadow). Keep that table, the spec and the game in step.
 - **Names:** the Chapter 3 family is based on real people and must not be identifiable: the cook is **Sam**, the other adult is **Kate**, there is no surname and no dedication, and the children's names are in `RULINGS.md`. The names they had before must not be written anywhere, in files, commits or issues; `tools/check.py` fails if one comes back. The grandparents are **Babcia** and **Dziadek** only; their first names (Marta, Jan) are retired and must not appear in the game or the docs. Pip is 11. The Chapter 2 port is Käsmu.
 - **All game text goes through the skill `last-bites-voice`** (`.claude/skills/last-bites-voice/SKILL.md`): load it before writing or editing any line a player reads.
-- **New text in the game** goes in `DRAFT_TEXT`, tagged `DRAFT`, and gets a row in `RULINGS.md`. Chapter 1's dialogue follows `design-docs/ch01-playscript.docx` word for word.
+- **New text in the game** goes in `DRAFT_TEXT`, tagged `DRAFT`, and gets a row in `RULINGS.md`. Chapter 1's dialogue followed `design-docs/ch01-playscript.docx` word for word until 29 Nov 2026, when Julia unlocked it for one full rewrite; the rewritten lines are DRAFT until she reviews them, the playscript itself is unchanged, and `tools/check.py` lets a playscript line differ only where `design-docs/script-rewrite.json` lists it.
 - **Before any commit that touches the game:** `python3 tools/check.py` from the repo root. It must end with `WALK OK`. It needs nothing installed.
 
 ## Do not install packages

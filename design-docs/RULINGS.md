@@ -1,6 +1,6 @@
 # Rulings wanted from Julia
 
-Last updated 29 Nov 2026. Sprint 54 (issues #148, #149), Sprint 55 (issue #150), Sprint 56 (issue #151), Sprint 57 (issue #152), Sprint 58 (issue #153), the Chapter 3 family renamed (issue #155), the ship between ports (issue #156), and snacks and special moves (issue #157).
+Last updated 30 Nov 2026 (Julia's eleven rulings of 29 Nov on the script audit, rows R1 to R11; the script rewrite, section H). Sprint 54 (issues #148, #149), Sprint 55 (issue #150), Sprint 56 (issue #151), Sprint 57 (issue #152), Sprint 58 (issue #153), the Chapter 3 family renamed (issue #155), the ship between ports (issue #156), and snacks and special moves (issue #157).
 
 **What this file is.** Everything in the rebuilt game that the spec and the older docs did not settle. I wrote each one so the build could keep moving. None of them is decided. They are yours.
 
@@ -8,11 +8,22 @@ Last updated 29 Nov 2026. Sprint 54 (issues #148, #149), Sprint 55 (issue #150),
 
 **Where the detail is.** Each question names its rows (A1, C7.2 and so on) in the tables further down, which quote the exact words. Every new line of text sits in one table in the game, `DRAFT_TEXT`, near the top of `game/index.html`, so most answers are a one-line edit.
 
-## Still open: 37 questions, most important first
+## Still open: 35 questions, most important first
+
+**Two lists are still to come.** Julia's "lines I love" and "lines that sound wrong" were not ready on 29 Nov 2026, and she said to go ahead without them. **When they arrive, the voice skill must be updated first** (`.claude/skills/last-bites-voice/examples.md` has a heading waiting for each, and section 3 of `SKILL.md` is rebuilt from the second), and the rewritten lines are then read against them.
+
+### Newest of all: where the rulings of 29 Nov left me a choice
+
+**40. Where Babcia and Dziadek are when Pip finds them** (your ruling R8; rows H9 and H10)
+- **Now:** they still live in 2B, and the kitchen shows it: her geraniums, the radio, the dill, his slippers. They are out when Pip comes home. When he goes to find them they are two blocks away **in the laundromat on the corner**, at the folding table, waiting for a dryer, with the television on. He gives the memory there. Then they fold the washing. The game's last picture is the two of them coming up to 2B with the laundry bag, and Babcia putting a pot of water on.
+- **Why the laundromat:** the old script already had "the laundromat on the corner" on Pip's street, a television nobody watches, and the two of them "sitting like this for a while". It is a place people go and come home from, which is what your ruling asks to be shown. Pip knows where to look because the kitchen calendar has washing day on it.
+- **What I had to drop:** the second apartment, and its line about the pot of water they had not boiled. The pot is in 2B now, at the very end.
+- **Suggested:** look at the last two minutes of Chapter 8 with `?dev` and say whether the laundromat is right.
+- **If you choose differently:** name the place. The room is one block of drawing and about a dozen lines.
 
 ### Newest: snacks and moves, the ship between ports, Chapter 3's names, Sprint 57
 
-**39. Snacks and special moves: the numbers, the keys, the moves, and one thing I could not do** (Sprint 60, issue #157; rows G1 to G9). **This closes question 33.**
+**39. Snacks and special moves: the numbers, the keys and the moves** (Sprint 60, issue #157; rows G1 to G10). **This closes question 33.** *The snack problem below is ruled (R10): one snack in each of Chapters 5, 6 and 7 moved to the lower deck, so two of three now come before the fight. The numbers, keys and moves are still open.*
 - **Now, snacks:** each snack eaten in a chapter adds hits in that chapter's fight: one hit in Chapters 1 to 4 and 8, two in Chapters 5 to 7. Base hits are as you approved them. Another port's snacks do not count. With no snacks every fight is exactly as it was.
 - **The problem:** in Chapters 5, 6 and 7 only **one** of the three snacks can be eaten before the fight. The other two are ashore, past it. So a full set cannot help there today. I did not move any snack: their notebook notes say where they were found ("from Tirta's table", "dropped on the forest path").
 
@@ -22,9 +33,9 @@ Last updated 29 Nov 2026. Sprint 54 (issues #148, #149), Sprint 55 (issue #150),
   | 2 | 7 | 9 (2 of 3) | 10 |
   | 3 | 6 | 8 (2 of 3) | 9 |
   | 4 | 6 | 8 (2 of 3) | 9 |
-  | 5 | 5 | 7 (1 of 3) | 11 |
-  | 6 | 5 | 7 (1 of 3) | 11 |
-  | 7 | 4 | 6 (1 of 3) | 10 |
+  | 5 | 5 | 9 (2 of 3) *was 7 (1 of 3) before ruling R10* | 11 |
+  | 6 | 5 | 9 (2 of 3) *was 7* | 11 |
+  | 7 | 4 | 8 (2 of 3) *was 6* | 10 |
   | 8 | 7 | 9 (2 of 3) | 10 |
 - **Now, the moves.** Each snack eaten in a chapter is also one cold light of power in that chapter's fight, full again at every attempt. Each move costs one.
 
@@ -48,7 +59,7 @@ Last updated 29 Nov 2026. Sprint 54 (issues #148, #149), Sprint 55 (issue #150),
 - **Suggested:** walk the visits after Chapters 1, 2 and 3 with `?dev` (the list has a room called `s1_cabin`, `s2_cabin` and so on), and say what to change in Henrik's three scenes.
 - **If you choose differently:** every line is one entry in `DRAFT_TEXT.ship`. Moving the kitchen or the stairs is two lines.
 
-**37. Chapter 3: the children's new names, and details I was unsure about** (your request of 29 Nov 2026, issue #155; C3.1, C3.20)
+**37. ~~Chapter 3: the children's new names, and details I was unsure about~~. Ruled 29 Nov 2026 (R7): the five names are approved, and every detail listed below stays.** What follows is the question as it stood. (Issue #155; C3.1, C3.20)
 - **Now:** the cook is Sam and the other adult is Kate, as you said. There is no surname and no dedication. The five children needed names. I chose ordinary ones that share no initial and no sound with the names they had:
   - the eldest son (the book, the fishing trip, the fish on the wall): **Hugh**
   - the son who half-hears his father at the stove: **Owen**
@@ -113,7 +124,7 @@ Last updated 29 Nov 2026. Sprint 54 (issues #148, #149), Sprint 55 (issue #150),
 - **Suggested:** send me nine addresses in a message (the recipe site's home page and the eight recipe pages) and I put them in both places and run the check. Or edit them yourself: `game/index.html` line 3396 (the home page) and lines 3400 to 3407 (one per dish, in chapter order), and the same nine in the table in `recipes.md`, lines 25 to 33.
 - **If you choose differently:** if the recipe pages are not ready, give me only the home page and every link lands there until they are. If nothing changes, the links stay dead.
 
-**2. Five chairs or six at the pierogi table** (C8.4, E3)
+**2. ~~Five chairs or six at the pierogi table~~. Ruled 29 Nov 2026 (R3): five.** What follows is the question as it stood. (C8.4, E3)
 - **Now:** the game says "All five chairs filled" in three places (`tableChairs`, `giftGather`, `babciaTable`: `game/index.html` lines 1168, 1174, 1175) and names five people: Babcia, Dziadek, Pip's mother, Pip's father, and small Pip in the high chair. The old game said six and named the same five. The older docs all say six; one of them says the sixth is "one empty for Erik".
 - **Suggested:** five, because it matches the five people named. That is the spec's own rule for this slip.
 - **If you choose differently:** for six, I put "six" back in those three lines and you tell me what the sixth chair is, since six "filled" by five people is the slip the spec asked me to fix. If five stays, say so and I bring the eleven doc lines in E3 into line.
@@ -160,7 +171,7 @@ Last updated 29 Nov 2026. Sprint 54 (issues #148, #149), Sprint 55 (issue #150),
 - **Suggested:** keep. "Mama and Tata" and "three" are my choices (the story bible says 3 to 4).
 - **If you choose differently:** tell me what Pip calls them and how old he was. Two short passages change.
 
-**11. Whose parents are Babcia and Dziadek?** (E11)
+**11. ~~Whose parents are Babcia and Dziadek?~~ Ruled 29 Nov 2026 (R4): Pip's mother's.** What follows is the question as it stood. (E11)
 - **Now:** in Babcia's memory of the table the game keeps the old game's line "Her son alive, across from her", so they are Pip's father's parents. The older character sheet at the repo root says Babcia is "Pip's mother's mother" and Dziadek "Pip's mother's father".
 - **Suggested:** go with the game's line, which is the older of the two, and let me correct the two sheet lines.
 - **If you choose differently:** if they are his mother's parents, one word changes in the game ("son" to "daughter").
@@ -242,7 +253,7 @@ Last updated 29 Nov 2026. Sprint 54 (issues #148, #149), Sprint 55 (issue #150),
 - **Suggested:** read them as you play and mark the ones that sound wrong.
 - **If you choose differently:** each is one entry in `DRAFT_TEXT`, under the key its row gives.
 
-**27. Chapter 1: your playscript, and the opening** (C1.8–C1.11, C1.14, C1.21–C1.25, C2.16)
+**27. Chapter 1: your playscript, and the opening** (C1.8–C1.11, C1.14, C1.21–C1.25, C2.16) *Since your ruling R2 the Chapter 1 lines themselves are rewritten and DRAFT (section H); the points below about the opening still stand.*
 - **Now:** one word of yours is changed (Tallinn to Käsmu). A typo is kept as written ("You cart is blocking the stairs"). One line is not built ("Henrik stands quietly on the deck…"). The deck is not a dead end. The old departure cinematic is replaced by four seconds of the ship at sea. The Chapter 1 cinematic pictures still show the old kitchen.
 - **Suggested:** fix the typo ("Your"); leave the rest until you have seen it.
 - **If you choose differently:** each is small on its own; the cinematic pictures would be a repainting pass.
@@ -274,7 +285,7 @@ Last updated 29 Nov 2026. Sprint 54 (issues #148, #149), Sprint 55 (issue #150),
 - **Suggested:** leave them for now.
 - **If you choose differently:** say "retire them" and they move to the archive.
 
-## Ruled: 6
+## Ruled: 17
 
 | Row | Ruling (Julia) | Date | Done |
 |---|---|---|---|
@@ -284,6 +295,17 @@ Last updated 29 Nov 2026. Sprint 54 (issues #148, #149), Sprint 55 (issue #150),
 | D16 | **The music map.** Twelve slots (thirteen since Sprint 57 added `title`), with stand-ins for the six that have no track yet. It replaces the spec's "silence on wordless walks" | 2026-11-29 | Sprint 56, issue #151. One table in the game, `const MUSIC`. The map as wired is at the top of `design-docs/AUDIO-CUES.md`. What it did not cover is question 35 |
 | D20 | **Fights made fair.** A loss restarts the phase, not the fight. One difficulty table by chapter: hits, shortest tell, attack speed. 1.2 s safe after a hit. A hint line the first time each phase is met; after ten seconds without progress the thing that wins the phase pulses. After two losses in a fight, one offer of Gentle mode | 2026-11-29 | Sprint 57, issue #152. The table is `const DIFF` in `game/index.html`. What the rules left open is question 36 |
 | D25 | **`title.mp3` plays on the title**, in its own slot. The polka starts when Pip wakes in the hallway | 2026-11-29 | Sprint 57, issue #152. Thirteen slots now. The Music section of `AUDIO-CUES.md` is rebuilt |
+| R1 | **Rewrite everything now**, every chapter, with the voice skill as it stands. No waiting for notes on the Chapter 2 sample | 2026-11-29 | The rewrite is section H; every changed line is DRAFT and is side by side with the old one in `design-docs/SCRIPT-REWRITE.md` |
+| R2 | **Your own Chapter 1 lines get the full rewrite too.** They stay DRAFT for your review. The archive keeps the originals | 2026-11-29 | The originals are in `design-docs/script-archive-2026-11-29.md` and in `design-docs/ch01-playscript-extracted.md`, which is not changed. `tools/check.py` check 9 now lets a playscript line differ only where the rewrite lists it |
+| R3 | **Five chairs at the pierogi table:** Pip, his parents, Babcia and Dziadek. No empty chair for Erik | 2026-11-29 | Closes question 2. The game already said five. Fixed in 9 docs and the two galleries (the gallery picture now draws five). The old table picture in the game, which nothing shows, lost its sixth chair too |
+| R4 | **Babcia is Pip's mother's mother.** Pip's mother is her daughter | 2026-11-29 | Closes question 11. "Her son" is "her daughter" in the game (`babciaTable`) and in the Chapter 8 outline |
+| R5 | **Erik calls Henrik "Pappa"**, everywhere, including at the veil in Chapter 8 | 2026-11-29 | Both of his lines in the game, the Chapter 8 outline and the Chapter 8 build audit |
+| R6 | **The *Lethe* sank off this coast, near Saldanha Bay** | 2026-11-29 | Iris's line in the game, the Chapter 5 outline, the root character sheet. The Decisions Log entry of 2026-05-09 is struck through and points here |
+| R7 | **The Chapter 3 children are Hugh, Owen, Nell, Finn and Will.** Nothing else in Chapter 3 changes: Sam stays Scottish, and the friends, Tuesdays and Bevois Valley stay | 2026-11-29 | Closes question 37. `kid1`, `kid2`, `kid3` are tagged `RULED` in `DRAFT_TEXT` |
+| R8 | **Babcia and Dziadek never moved.** "the grandparents still live there. they should come home at the end of the scene, still living their lives." Shown in the art and the action, not said in narration | 2026-11-29 | 2B is their home and it looks lived in. They are out when Pip comes home. He finds them two blocks away and gives the memory there. The game's last picture is the two of them coming home to 2B. **Where they are when he finds them was mine to choose: question 40** |
+| R9 | **Living creatures can pass through Pip.** The mouse keeps running through his foot | 2026-11-29 | Noted in the voice skill |
+| R10 | **Snacks in Chapters 5 to 7: two or three reachable before each fight**, with their notebook notes saying where they now are | 2026-11-29 | One snack in each of those chapters moved from the port to the lower deck, so two of three come before the fight. Hits with them eaten: 9, 9 and 8. Rows G1 and G10 |
+| R11 | **The old Chapter 3 names in git history and in GitHub's edit history are left alone.** History is not rewritten | 2026-11-29 | Nothing done, as ruled |
 
 ## A. Whole game
 
@@ -695,8 +717,9 @@ All of it is in `DRAFT_TEXT.ship` in `game/index.html`. Lists there are numbered
 | G7 | The cold push (R, Chapter 6 on) | `movePush`: "New: the cold push. (R.) A shove of cold air that knocks aside what is thrown at him. One cold light." Wind-up 0.15 s, then a shove 110 px ahead. Each fight says what it knocks aside (`shove()`): the Pocong's ring, the Boitatá's flame on the planks, the Shadow's lash; a dark memory is pushed back 110 px | A ghostly push that deflects something thrown |
 | G8 | What no move does | None earns a mark, skips a phase or wins a fight. The longest Pip cannot be hit is 0.4 s. Chapter 1 has none: its keys do nothing there | Julia's rule 6, and Chapter 1 left exactly as it is |
 | G9 | Touch | Three buttons above the round one, shown only in a fight that has the move, dim when there is no power: ≫ ✦ ◌ | "Each on its own key with a matching touch button" |
+| G10 | Snacks moved for ruling R10 (30 Nov 2026) | One per chapter, from the port to the lower deck, before the fight. **Melktert** (Ch5): was on a garden wall in Saldanha Bay, now on the tall crate in the hold. `treatMelk`: "Melktert — a milk tart with cinnamon on top, on the tall crate in the hold. It wobbles when the ship does." **Kue lapis** (Ch6): was on the bench outside the warung, now on a rice sack below decks. `treatLapis`: "Kue lapis — steamed cake in green and pink stripes, on a rice sack below decks. Pip ate it one stripe at a time." **Paçoca** (Ch7): was on the forest path, now by the boots on the lower deck. `treatPacoca`: "Paçoca — a peanut sweet in a twist of paper, by the boots on the lower deck. It is mostly crumbs, and they are good crumbs." | You ruled two or three before each fight. I moved one each, so one snack is still a reason to look round the port. The third can move too: say so |
 
-## E. Where a doc still disagrees with the spec (found 29 Nov 2026; listed, not changed)
+## E. Where a doc still disagrees with the spec (found 29 Nov 2026; listed, not changed, except E3 and E11, which Julia's rulings R3 and R4 settled and which are now fixed)
 
 Docs that open with a SUPERSEDED or PARTLY SUPERSEDED banner are not gone through line by line: the banner says the spec wins. The rows below are in docs that are otherwise still current, plus a few things worth knowing. Nothing here was edited. The matching questions are in the list at the top of this file.
 

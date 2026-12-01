@@ -154,7 +154,7 @@ She is only ever **Babcia**, the Polish for grandmother. Her first name was reti
 
 **Register A (gameplay sprite, per `art-asset-list.md`):** Small elderly figure. Kerchief. Dark coat (quilted-square pattern visible). Stooped slightly. Soft round shape. Door-fraction 0.55–0.65 per Scale Anchor.
 
-**Register B (cinematic):** Appears in Ch1's grandparents'-cabin cinematic (weeping on the bed); the Ch1 dock cinematic (walking away with the small wooden box, stops, looks up toward the ship); and the Ch8 grandparents' apartment scene (at her kitchen table, eyes closed, tasting the gifted memory, mouthing *Filipek?*).
+**Register B (cinematic):** Appears in Ch1's grandparents'-cabin cinematic (weeping on the bed); the Ch1 dock cinematic (walking away with the small wooden box, stops, looks up toward the ship); and the Ch8 ending (at her kitchen table in 2B, the apartment she never left, eyes closed, tasting the gifted memory, mouthing *Filipek?*).
 
 The Ch8 cinematic is older Babcia — a year more tired. Same kerchief, same soft features, same quilted clothing. **Continuity:** her face must read as the same woman across Ch1 and Ch8, just more grief-worn.
 
@@ -494,7 +494,7 @@ These characters appear in Ch3 only. Brief NPCs in the kitchen and at dinner. Ea
 
 ## Iris (Ch5 — Lethe wreck / Saldanha Bay)
 
-**Canonical description.** Edwardian child ghost. ~10–11 years old. Long hair, period-appropriate dress (high collar, sash, dark-colored — possibly mourning-blue or burgundy). Boots. Died on a sunken English ocean liner called *The Lethe* off the Horn of Africa. Was eating dinner with her family when the ship went down. **Did not finish her meal** — *because if I finish, I'll forget them.* Formal, slightly archaic speech. Holds herself like a Victorian child in a portrait — straight-backed, hands loose at her sides.
+**Canonical description.** Edwardian child ghost. ~10–11 years old. Long hair, period-appropriate dress (high collar, sash, dark-colored — possibly mourning-blue or burgundy). Boots. Died on a sunken English ocean liner called *The Lethe* off the coast near Saldanha Bay. Was eating dinner with her family when the ship went down. **Did not finish her meal** — *because if I finish, I'll forget them.* Formal, slightly archaic speech. Holds herself like a Victorian child in a portrait — straight-backed, hands loose at her sides.
 
 She is also Pip's foreshadow — her arc is what Pip's will rhyme with at the climax.
 

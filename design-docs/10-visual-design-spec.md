@@ -570,7 +570,7 @@ The taste-memory through the muhammara: walnut orchard, two boys, grandmother ga
 
 **Babcia and Dziadek's apartment kitchen (the parallel image).** Similar to Pip's but warmer — more lived in. Plants on windowsill, small TV on counter. Babcia and Dziadek at their kitchen table at the chapter's end. *(`visual-research-tracker.md` Ch8)*
 
-**The bottom-of-the-well kitchen (memory, Register B).** The kitchen as it was with all six chairs filled — Babcia, Dziadek, Pip's mother, Pip's father, small-Pip in high chair. Warmer, fuller, more crowded than the present-day empty kitchen. Babcia teaching small-Pip the pierogi fold. *(`ch08-greenpoint-outline.md`)*
+**The bottom-of-the-well kitchen (memory, Register B).** The kitchen as it was with all five chairs filled — Babcia, Dziadek, Pip's mother, Pip's father, small-Pip in high chair. Warmer, fuller, more crowded than the present-day empty kitchen. Babcia teaching small-Pip the pierogi fold. *(`ch08-greenpoint-outline.md`)*
 
 **Palette.** Urban Brooklyn at dusk: overcast grey ambient with warm-amber pools from windows. Polish bakery signage visible. The childhood kitchen is at once familiar and haunted — the warmth is of the past, not the present, until the veil opens.
 
@@ -608,7 +608,7 @@ The taste-memory through the muhammara: walnut orchard, two boys, grandmother ga
 
 ### Cinematics
 
-**The bottom-of-the-well memory.** The chapter's deepest cinematic. Register B. Six chairs filled at the kitchen table. Babcia teaching small-Pip the fold. All the family alive. Warmer, fuller than the present-day empty kitchen. No mechanic — the player watches.
+**The bottom-of-the-well memory.** The chapter's deepest cinematic. Register B. Five chairs filled at the kitchen table. Babcia teaching small-Pip the fold. All the family alive. Warmer, fuller than the present-day empty kitchen. No mechanic — the player watches.
 
 **The veil opening.** The pantry curtain pulls aside to reveal more kitchen — warmer, older. Pip's parents step through. Then Erik to Henrik. Two families in one kitchen.
 

@@ -295,7 +295,7 @@ Found on the way and listed in RULINGS, not changed:
 - The jar shelf in Cabin 646 cannot be reached after Chapter 1, so the player only sees the jars on Henrik's counter and in the
   notebook (question 3, E12). The stage 10 note below said only that the jars "sit on the shelf".
 - On phones the hint words under the picture are hidden; only the wanted arrow is drawn (A16).
-- The game says Babcia's "son" sat across the table; an old character sheet says she is Pip's mother's mother (question 11, E11).
+- ~~The game says Babcia's "son" sat across the table.~~ Ruled 29 Nov 2026: Babcia is Pip's mother's mother, and the line now says "her daughter".
 - Two different files are called `08-character-reference-sheets.md` (question 30, E7).
 
 ## After stage 10: Julia's rulings of 29 Nov 2026 (issue #149)

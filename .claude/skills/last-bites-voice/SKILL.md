@@ -115,13 +115,15 @@ Also never: "you" for Pip (he is "Pip" or "he"); past tense; a semicolon; the wo
 
 ## 5. Standing rules
 
-- **Julia's Chapter 1 lines are hers.** They are not changed without her word. (She unlocked them once, for the rewrite of 29 Nov 2026. That is not standing permission.)
+- **Julia's Chapter 1 lines are hers.** They are not changed without her word. (She unlocked them once, for the rewrite of 29 Nov 2026, and asked for the full rewrite, not only the slips. The rewritten lines are DRAFT until she reviews them. That is not standing permission. Her originals are in `design-docs/ch01-playscript-extracted.md`, and they are still the standard this file quotes.)
 - **If the art shows it, the words do not say it.**
 - **No more than four lines before the player acts.** The game refuses a fifth.
 - **No new story facts.** A line may notice something. It may not establish something.
 - **Frightening, never cruel.** No gore, no jump scares. Fear comes from waiting.
 - **Roman is narration: third person, present tense, active.** *Italic is Pip thinking, in the first person.* Speech is in quotes with the speaker named.
-- **Ghosts do not sit, hold, wear or carry** the way people do (bible, "Ghost Physics"). Pip is across from someone, not sitting across from them.
+- **Ghosts do not sit, hold, wear or carry** the way people do (bible, "Ghost Physics"). Pip is across from someone, not sitting across from them. **Living creatures can pass through Pip** (Julia, 29 Nov 2026): a mouse may run through his foot.
+- **Facts Julia has ruled** (29 Nov 2026): five chairs at the pierogi table. Babcia is Pip's mother's mother. Erik says "Pappa". The *Lethe* sank off the coast near Saldanha Bay. Babcia and Dziadek never moved: 2B is their home, and narration never says so, the pictures do.
+- **Speech is in curly double quotes.** Never straight ones, never single ones.
 - **Every new or changed line** lives in `DRAFT_TEXT` in `game/index.html`, tagged `DRAFT`, with a row in `design-docs/RULINGS.md`.
 - **The Chapter 3 family** is Sam, Kate and their children. No surname, ever.
 - **The last line of the game is locked:** "Mmmm. That was a perfect last bite."

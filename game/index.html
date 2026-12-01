@@ -1079,9 +1079,9 @@ const DRAFT_TEXT = {
     /* DRAFT */ bvNews:         ['The newsstand is shut. The headlines are about the weather, the football, and a very large dog.'],
     /* DRAFT */ bvPostbox:      ['A pillar box. Pip posts his hand through the slot, just to see. Nothing happens. He is a little disappointed.'],
     /* DRAFT */ k3Photo:        ['A photograph: seven people on top of a mountain, all squinting, none of them dressed for it.'],
-    /* DRAFT */ kid1:           'Hugh',                    // Sam and Kate's children, as the game names them (Julia, 29 Nov 2026: new names, to be approved). The eldest: the book, the fishing trip, the fish on the wall
-    /* DRAFT */ kid2:           'Owen',                    // the one who half-hears his father
-    /* DRAFT */ kid3:           'Nell',                    // the one who narrates her own meal
+    /* RULED */ kid1:           'Hugh',                    // Sam and Kate's children, as the game names them (Julia, 29 Nov 2026: approved). The eldest: the book, the fishing trip, the fish on the wall
+    /* RULED */ kid2:           'Owen',                    // the one who half-hears his father
+    /* RULED */ kid3:           'Nell',                    // the one who narrates her own meal
     /* DRAFT */ k3Fish:         ['A painting of a fish. The little brass plate under it says: “THE ONE HUGH SAYS HE CAUGHT.”'],   // kid1 again, in capitals
     /* DRAFT */ k3Chair:        ['The chair at the head of the table. Nobody living sits in it, and nobody ever moves it.'],
     /* DRAFT */ k3Window:       ['Rain on the glass. The kitchen is so bright the street cannot be seen at all.'],
@@ -1183,7 +1183,7 @@ const DRAFT_TEXT = {
     /* DRAFT */ g5Stove:        ['The stockpot has been joined by a second, smaller pot. They appear to be getting along.'],
     /* DRAFT */ g5Chalk:        ['The chalkboard: “Today — potjiekos, by kind permission of a man who does not know we exist.”'],
     /* DRAFT */ treatKoek:      'Koeksister — a plaited doughnut soaked in syrup, on a crate in the hold.',
-    /* DRAFT */ treatMelk:      'Melktert — a small milk tart dusted with cinnamon, cooling on a garden wall.',
+    /* DRAFT */ treatMelk:      'Melktert — a milk tart with cinnamon on top, on the tall crate in the hold. It wobbles when the ship does.',
     /* DRAFT */ treatRusk:      'Beskuit — a hard, sweet rusk meant for dunking, from Johannes’s work table.',
   },
   ch6: {
@@ -1234,7 +1234,7 @@ const DRAFT_TEXT = {
     /* DRAFT */ g6Drawer:       ['The drawer he put the photograph in. It is shut. It stays shut.'],
     /* DRAFT */ g6Chalk:        ['The chalkboard: “Today — fish. Tomorrow — fish, with banana leaves.”'],
     /* DRAFT */ treatKlepon:    'Klepon — a green rice-flour ball rolled in coconut, with palm sugar waiting inside.',
-    /* DRAFT */ treatLapis:     'Kue lapis — a slice of steamed cake in green and pink layers, on the bench outside the warung.',
+    /* DRAFT */ treatLapis:     'Kue lapis — steamed cake in green and pink stripes, on a rice sack below decks. Pip ate it one stripe at a time.',
     /* DRAFT */ treatPisang:    'Pisang goreng — a fried banana fritter, still warm, from Tirta’s table.',
   },
   ch7: {
@@ -1298,7 +1298,7 @@ const DRAFT_TEXT = {
     /* DRAFT */ g7Photo:        ['The photograph, face up on the counter. A boy with a wooden spoon almost too big for him.'],
     /* DRAFT */ g7Chalk:        ['The chalkboard is blank. Henrik has not written anything on it today.'],
     /* DRAFT */ treatBrig:      'Brigadeiro — a chocolate truffle in sprinkles, on a crate in the lower deck.',
-    /* DRAFT */ treatPacoca:    'Paçoca — a crumbly peanut sweet in a twist of paper, dropped on the forest path.',
+    /* DRAFT */ treatPacoca:    'Paçoca — a peanut sweet in a twist of paper, by the boots on the lower deck. It is mostly crumbs, and they are good crumbs.',
     /* DRAFT */ treatBeij:      'Beijinho — a little coconut kiss with a clove on top, from Joana and Beatriz’s table.',
   },
   ch8: {
@@ -13304,7 +13304,7 @@ room({
     { id: 'h5-coil', x: 540, y: 166, text: D5.h5Coil },
   ],
   possess: [toy('valve', 'h5-valve', 400, 58, { reach: 26 }), toy('keg', 'h5-keg', 590, FLOOR_Y - 9, { reach: 20 })],
-  treats: [{ id: 'koeksister', x: 446, y: FLOOR_Y - 31, name: 'Koeksister', note: D5.treatKoek, kind: 'bun', a: C.kCopperHi, b: C.paper }],
+  treats: [{ id: 'koeksister', x: 446, y: FLOOR_Y - 31, name: 'Koeksister', note: D5.treatKoek, kind: 'bun', a: C.kCopperHi, b: C.paper }, { id: 'melktert', x: 658, y: FLOOR_Y - 37, name: 'Melktert', note: D5.treatMelk, kind: 'tin', a: C.potato, b: C.kCopper }],
   triggers: [{ scene: 'ch5_opening', x0: 0, x1: 720 }],
 });
 scene('ch5_opening', function* () {
@@ -13707,7 +13707,7 @@ room({
     { id: 'sb-bike', x: 764, y: 160, text: D5.sbBike },
   ],
   possess: [toy('sign', 'sb-shop', 304, FLOOR_Y - 72, { reach: 30 }), toy('cloth', 'sb-towel', 546, FLOOR_Y - 51, { w: 14, h: 18, body: C.paper, reach: 24 })],
-  treats: [{ id: 'melktert', x: 510, y: FLOOR_Y - 64, name: 'Melktert', note: D5.treatMelk, kind: 'tin', a: C.potato, b: C.kCopper }],
+  treats: [],   // the melktert is on the lower deck now (Julia, 29 Nov 2026: two snacks before each fight)
 });
 
 /* ---- JOHANNES'S YARD: a fire, a black pot on three legs, a man who talks to both ---- */
@@ -14201,7 +14201,7 @@ room({
     { id: 'l6-mop', x: 542, y: 150, text: D6.l6Mop },
   ],
   possess: [toy('bell', 'l6-bell', 232, 74, { reach: 26 }), toy('hoop', 'l6-hoop', 272, 128, { reach: 24 })],
-  treats: [{ id: 'klepon', x: 602, y: FLOOR_Y - 27, name: 'Klepon', note: D6.treatKlepon, kind: 'twist', a: C.banana, b: C.pipBody }],
+  treats: [{ id: 'klepon', x: 602, y: FLOOR_Y - 27, name: 'Klepon', note: D6.treatKlepon, kind: 'twist', a: C.banana, b: C.pipBody }, { id: 'kuelapis', x: 176, y: FLOOR_Y - 24, name: 'Kue lapis', note: D6.treatLapis, kind: 'bar', a: C.banana, b: C.geraniumHi }],
   triggers: [{ scene: 'ch6_opening', x0: 0, x1: 720 }],
 });
 scene('ch6_opening', function* () {
@@ -14463,7 +14463,7 @@ room({
     { id: 'kn-door', x: 853, y: 110, go: { to: 'ch6_warung', entry: 'left' }, gate: () => (G.done.ch6_farewell ? D6.gateWarungAfter : null) },
   ],
   possess: [toy('cloth', 'kn-sarong', 245, FLOOR_Y - 40, { w: 20, h: 22, body: C.printSky, reach: 24 }), toy('lantern', 'kn-lamp', 731, FLOOR_Y - 28, { reach: 22 })],
-  treats: [{ id: 'kuelapis', x: 920, y: FLOOR_Y - 35, name: 'Kue lapis', note: D6.treatLapis, kind: 'bar', a: C.banana, b: C.geraniumHi }],
+  treats: [],   // the kue lapis is on the lower deck now
   triggers: [
     { scene: 'ch6_flash', x0: 0, x1: 780, when: () => !!G.done.ch6_farewell },
     { run() { toShip(); }, x0: 0, x1: 70, when: () => !!G.done.ch6_flash },
@@ -14860,7 +14860,7 @@ room({
     { id: 'l7-boots', x: 636, y: 168, text: D7.l7Boots },
   ],
   possess: [toy('valve', 'l7-valve', 110, 56, { reach: 26 }), toy('crate', 'l7-box', 582, FLOOR_Y - 10, { w: 26, h: 20, reach: 22 })],
-  treats: [{ id: 'brigadeiro', x: 214, y: FLOOR_Y - 31, name: 'Brigadeiro', note: D7.treatBrig, kind: 'twist', a: C.kotletDeep, b: C.paper }],
+  treats: [{ id: 'brigadeiro', x: 214, y: FLOOR_Y - 31, name: 'Brigadeiro', note: D7.treatBrig, kind: 'twist', a: C.kotletDeep, b: C.paper }, { id: 'pacoca', x: 604, y: FLOOR_Y - 8, name: 'Paçoca', note: D7.treatPacoca, kind: 'bar', a: C.potato, b: C.paper }],
   triggers: [{ scene: 'ch7_opening', x0: 0, x1: 720 }],
 });
 scene('ch7_opening', function* () {
@@ -15120,7 +15120,7 @@ room({
     { id: 'fp-orchid', x: 484, y: 70, text: D7.fpOrchid },
   ],
   possess: [toy('rope', 'fp-nest', 128, 84, { hookY: 40, body: C.twine, reach: 30 }), toy('lantern', 'fp-lamp', 770, FLOOR_Y - 40, { reach: 24 })],
-  treats: [{ id: 'pacoca', x: 716, y: FLOOR_Y - 8, name: 'Paçoca', note: D7.treatPacoca, kind: 'bar', a: C.potato, b: C.paper }],
+  treats: [],   // the paçoca is on the lower deck now
   triggers: [{ scene: 'ch7_capuchin', x0: 330, x1: 960 }],
 });
 scene('ch7_capuchin', function* () {
@@ -16135,14 +16135,14 @@ function drawPierogiTableCinematic(now) {
   ctx.fillStyle = '#c0a870';
   ctx.fillRect(tbl - 10, tblY - 16, 20, 4);
 
-  // 6 chairs (faint ghost-people shapes around table)
+  // 5 chairs (faint ghost-people shapes around table). Five by Julia's ruling of 29 Nov 2026
   const chairs = [
     { x: tbl - 90, y: tblY - 20 },
     { x: tbl + 90, y: tblY - 20 },
     { x: tbl - 60, y: tblY - 40 },
     { x: tbl + 60, y: tblY - 40 },
     { x: tbl - 30, y: tblY + 36 },
-    { x: tbl + 30, y: tblY + 36 },
+    // (a sixth chair was here)
   ];
   const chairA = 0.15 + Math.sin(t * 0.6) * 0.06;
   chairs.forEach((ch3, i) => {
@@ -16174,7 +16174,7 @@ function drawPierogiTableCinematic(now) {
   ctx.font = 'italic 11px "Special Elite", monospace';
   ctx.textAlign = 'center';
   if (t < 5) {
-    ctx.fillText('The kitchen table with all six chairs filled.', W / 2, H - 26);
+    ctx.fillText('The kitchen table with all five chairs filled.', W / 2, H - 26);
   } else if (t < 10) {
     ctx.fillText("Babcia's hands, taking the small hands. Showing the fold.", W / 2, H - 26);
   } else {

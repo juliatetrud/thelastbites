@@ -1657,7 +1657,7 @@ function drawCh8BabciaAptCell(ctx, t) {
   _r(ctx, 150, 54, 34, 30, '#1a1a1e'); const tv=(0.45+Math.sin(t*5)*0.16).toFixed(2); _r(ctx, 154, 58, 26, 20, 'rgba(150,180,220,'+tv+')');
   _r(ctx, 94, 20, 16, 20, '#8a6420'); _r(ctx, 97, 23, 10, 14, '#c8b090'); _r(ctx, 99, 25, 6, 8, '#a8c0e0');
   _r(ctx, 70, 80, 60, 4, '#8a3020'); _r(ctx, 74, 84, 3, 16, '#5a3418'); _r(ctx, 123, 84, 3, 16, '#5a3418'); _r(ctx, 84, 76, 32, 4, '#c8b088');
-  _lbl(ctx, "Babcia's Apartment");
+  _lbl(ctx, "Babcia's Kitchen (2B)");
 }
 /* CH8-BG-01 — Brooklyn / Greenpoint night: brick skyline, water-tower silhouettes, scattered
    warm windows, a faint moon. */
@@ -2124,9 +2124,9 @@ function drawPongPaddlesCell(ctx, t) {
   _lbl(ctx,'Pong Paddles + Memory');
 }
 
-function drawSixChairsCell(ctx, t) {
+function drawFiveChairsCell(ctx, t) {
   _cellBg(ctx, {sky1:'#241a10', sky2:'#3c2a18', sky3:'#2a1e12', floor:'#20160c'});
-  // Babcia's kitchen table with ALL SIX chairs filled — the bottom of the well
+  // Babcia's kitchen table with ALL FIVE chairs filled — the bottom of the well (five: Julia's ruling of 29 Nov 2026)
   const cx=100, ty=64;
   // warm room glow
   const g=ctx.createRadialGradient(cx,ty,0,cx,ty,86);
@@ -2148,13 +2148,13 @@ function drawSixChairsCell(ctx, t) {
     ctx.strokeStyle='rgba(160,120,60,0.6)'; ctx.lineWidth=0.8;
     ctx.beginPath(); ctx.arc(cx+ox,ty-4+oy,4.4,Math.PI,0); ctx.stroke();
   });
-  // near chairs (3)
-  [-38,0,38].forEach(ox=>{
+  // near chairs (2)
+  [-19,19].forEach(ox=>{
     _r(ctx,cx+ox-10,ty+14,20,8,'#3c2814');
     _r(ctx,cx+ox-10,ty+14,20,2,'#5a3c1e');
   });
-  // six warm presences — occupied, not drawn as people
-  const seats=[[-38,-34],[0,-34],[38,-34],[-38,20],[0,20],[38,20]];
+  // five warm presences — occupied, not drawn as people
+  const seats=[[-38,-34],[0,-34],[38,-34],[-19,20],[19,20]];
   seats.forEach(([ox,oy],i)=>{
     const a=0.30+0.16*Math.sin(t*1.2+i*1.05);
     const sg=ctx.createRadialGradient(cx+ox,ty+oy,0,cx+ox,ty+oy,15);
@@ -2162,7 +2162,7 @@ function drawSixChairsCell(ctx, t) {
     sg.addColorStop(1,'rgba(255,214,150,0)');
     ctx.fillStyle=sg; ctx.beginPath(); ctx.arc(cx+ox,ty+oy,15,0,Math.PI*2); ctx.fill();
   });
-  _lbl(ctx,'Kitchen Table, Six Chairs');
+  _lbl(ctx,'Kitchen Table, Five Chairs');
 }
 
 const DRAW_FNS = {
@@ -2182,7 +2182,7 @@ const DRAW_FNS = {
   'CH6-PROP-01': drawBananaLeavesCell,
   'CH7-PROP-01': drawMoquecaPotCell,
   'CH8-PROP-01': drawPongPaddlesCell,
-  'CH8-PROP-02': drawSixChairsCell,
+  'CH8-PROP-02': drawFiveChairsCell,
   'CH1-ROOM-01': drawHallwayCell,
   'CH1-ROOM-02': drawGrandparentsCell,
   'CH1-ROOM-03': drawCabin646Cell,
@@ -2811,7 +2811,7 @@ const ASSETS = [
   {
     id: 'CH8-ROOM-02', name: 'Pip\'s apartment kitchen ("the bottom of the well")', type: 'ROOM',
     chapter: 8, section: 'ch8-room', designed: true,
-    desc: 'Childhood kitchen; long table with all six chairs; site of Phase 3 (Completing the Infection) and the final pierogi-table memory; emotional climax space.',
+    desc: 'Childhood kitchen; long table with all five chairs; site of Phase 3 (Completing the Infection) and the final pierogi-table memory; emotional climax space.',
     alsoAppears: null,
     source: 'ch08-greenpoint-outline.md',
   },
@@ -2841,9 +2841,9 @@ const ASSETS = [
     source: 'ch08-greenpoint-outline.md',
   },
   {
-    id: 'CH8-PROP-02', name: 'Kitchen table with all six chairs', type: 'PROP',
+    id: 'CH8-PROP-02', name: 'Kitchen table with all five chairs', type: 'PROP',
     chapter: 8, section: 'ch8-prop', designed: true,
-    desc: 'The bottom-of-the-well memory; long table, pierogi plate at center; six chairs for Pip, parents, grandparents, and one empty for Erik; narrative climax prop.',
+    desc: 'The bottom-of-the-well memory; long table, pierogi plate at center; five chairs, all filled: Pip in the high chair, his parents, Babcia and Dziadek; narrative climax prop.',
     alsoAppears: null,
     source: 'ch08-greenpoint-outline.md',
   },

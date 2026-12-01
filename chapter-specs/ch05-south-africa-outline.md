@@ -119,7 +119,7 @@ Iris stays with Pätu. Pip is across from her. They talk — the chapter's first
 
 *(Open: the full dialogue, to be drafted when the chapter is built. The texture below is the shape.)*
 
-She tells him her name is Iris. She died on a ship called *The Lethe* — an English ocean liner, a long time ago. The ship sank somewhere off the Horn of Africa. She was eating dinner with her family when it happened. She didn't finish her meal.
+She tells him her name is Iris. She died on a ship called *The Lethe* — an English ocean liner, a long time ago. The ship sank off this coast, near Saldanha Bay. She was eating dinner with her family when it happened. She didn't finish her meal.
 
 She has been at the wreck ever since. *The Mnemosyne* is stalled directly above it, and the proximity let her reach up. She squeezed through the floorboards. She doesn't usually get to go *above* the water. It's been a while.
 
@@ -430,7 +430,7 @@ Recipe unlocked: Johannes Delport's parents' potjiekos.
 ## Memory pair for the climax
 
 - **Monster moment:** the Mamlambo at the porthole — *the brain-sucker who could not hold a warm memory*. Will return at the climax in the shadow's voice or shape. The lesson: *warmth is something the bad thing cannot take from you, even when it tries to take everything.* Pip will use this against the shadow.
-- **Meal moment:** the child by the fire watching his parents tend the potjie. *Parents tending to the food that becomes the child's recipe.* This is one of Pip's two deepest carried images — it rehearses the bottom-of-the-well memory at the climax (the pierogi dinner with all six chairs filled). The chef's potjie memory teaches Pip the *shape* of that final memory before he reaches it. *Parents at a fire. A child watching. A pot doing the rest.*
+- **Meal moment:** the child by the fire watching his parents tend the potjie. *Parents tending to the food that becomes the child's recipe.* This is one of Pip's two deepest carried images — it rehearses the bottom-of-the-well memory at the climax (the pierogi dinner with all five chairs filled). The chef's potjie memory teaches Pip the *shape* of that final memory before he reaches it. *Parents at a fire. A child watching. A pot doing the rest.*
 
 ---
 

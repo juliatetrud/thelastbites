@@ -63,7 +63,7 @@ Babcia/Dziadek gift scene fully written. Final line: "Mmmm. That was a perfect l
 | Shadow grows quiet | narration in resolvePhase3Round | built / in dialogue |
 | "There is no chef-memory for being murdered." | shadow pre-bottom-of-well | built / in dialogue |
 | Pierogi-table cinematic (bottom of the well) | `showCinematic('pierogi-table')` | built / reachable |
-| All 6 chairs filled / Babcia teaching the fold | pierogi-table CINEMATIC_SCRIPTS + draw | built / reachable |
+| All 5 chairs filled (five by Julia's ruling of 29 Nov 2026; the old build said six) / Babcia teaching the fold | pierogi-table CINEMATIC_SCRIPTS + draw | built / reachable |
 | "Say it." / "It's not fair." | `triggerItsNotFair()` → single-choice | built / reachable |
 | "I was just a boy." | embedded in not-fair dialogue | built / in dialogue |
 | Shadow reintegrates into Pip | narration after saying it | built / in dialogue |
@@ -77,7 +77,7 @@ Babcia/Dziadek gift scene fully written. Final line: "Mmmm. That was a perfect l
 | Veil opens / pantry curtain | `triggerVeilOpens()` → narration + `showCinematic('parents-through-veil')` | built / reachable |
 | Parents through veil | `parents-through-veil` cinematic | built / reachable |
 | Pip sees parents — dam breaks | `triggerReunionScene()` narration | built / in dialogue |
-| Erik steps through — "Hi, dad." | triggerReunionScene dialogue | built / in dialogue |
+| Erik steps through — "Hi, Pappa." (the old build said "Hi, dad."; Pappa by Julia's ruling of 29 Nov 2026) | triggerReunionScene dialogue | built / in dialogue |
 | Henrik and Erik reunite | triggerReunionScene narration | built / in dialogue |
 | "I have to do one more thing." | pip-one-more-thing dialogue | built / in dialogue |
 | Mother: "Go. We'll wait." | embedded | built / in dialogue |
@@ -113,7 +113,7 @@ Babcia/Dziadek gift scene fully written. Final line: "Mmmm. That was a perfect l
 
 | Name | Draw function | Notes | Status |
 |------|---------------|-------|--------|
-| pierogi-table | `drawPierogiTableCinematic(now)` | isMemory=true; all 6 chairs, small-Pip in high chair, fold taught | built / needs-visual-confirmation |
+| pierogi-table | `drawPierogiTableCinematic(now)` | isMemory=true; all 5 chairs, small-Pip in high chair, fold taught | built / needs-visual-confirmation |
 | parents-through-veil | `drawParentsThroughVeilCinematic(now)` | isMemory=false; pantry curtain parting; light beyond; parents emerging | built / needs-visual-confirmation |
 
 ---

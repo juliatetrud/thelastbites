@@ -592,7 +592,7 @@
 - **CH8-ROOM-01 — Greenpoint streets (Ch8 traversal).** Brooklyn at night; narrow residential streets, brownstones, corner bodegas; urban vermin; Ch8 opening.
   source: ch08-greenpoint-outline.md.
 
-- **CH8-ROOM-02 — Pip's apartment kitchen ("the bottom of the well").** Childhood kitchen; long table with all six chairs; site of Phase 3 (Completing the Infection) and the final pierogi-table memory; emotional climax space.
+- **CH8-ROOM-02 — Pip's apartment kitchen ("the bottom of the well").** Childhood kitchen; long table with all five chairs; site of Phase 3 (Completing the Infection) and the final pierogi-table memory; emotional climax space.
   source: ch08-greenpoint-outline.md; 01-story-bible.md (Pip's parents / bottom-of-well).
 
 - **CH8-ROOM-03 — Babcia and Dziadek's Greenpoint apartment.** The grandparents' home; familiar domestic space; final gift of memory-gifting to both grandparents; pierogi kitchen.
@@ -612,8 +612,8 @@
 - **CH8-PROP-01 — Pong paddles + ball (Phase 1).** Shadow's first phase mechanic; minimal flat paddles, bouncing pixel; the game-within-the-game visual register.
   source: ch08-greenpoint-outline.md (Phase 1: Pong).
 
-- **CH8-PROP-02 — Kitchen table with all six chairs.** The bottom-of-the-well memory; long table, pierogi plate at center; six chairs for Pip, parents, grandparents, and one empty for Erik; narrative climax prop.
-  source: ch08-greenpoint-outline.md; 01-story-bible.md (Pip's parents — all six chairs).
+- **CH8-PROP-02 — Kitchen table with all five chairs.** The bottom-of-the-well memory; long table, pierogi plate at center; five chairs, all filled: Pip in the high chair, his parents, Babcia and Dziadek; narrative climax prop.
+  source: ch08-greenpoint-outline.md; 01-story-bible.md (Pip's parents — all five chairs).
 
 ---
 

@@ -216,7 +216,7 @@ She does not know Pip is still there. That's the gut-punch the whole game builds
 **Silhouette tell:** Slender adult, warm knit, blonde.
 **Movement register:** To be locked at final-chapter commission time.
 
-She and Pip's father died when Pip was 3–4. The pierogi dinner — all six chairs, his parents, his grandparents, himself, before any loss — is Pip's earliest memory. The bottom of the well.
+She and Pip's father died when Pip was 3–4. The pierogi dinner — all five chairs, his parents, his grandparents, himself, before any loss — is Pip's earliest memory. The bottom of the well.
 
 ---
 

@@ -184,7 +184,10 @@ A standard for how ghosts occupy space in the game's pixel-art visuals and in th
 **Their function in the story:**
 - **Chapter 1:** Seen briefly, grieving, leaving the ship with Pip's body to take him home to Greenpoint.
 - **Throughout the game:** Pip occasionally sees them in flashes — through a radio broadcast, in a dream-cinematic, in a recipe that smells like Babcia's kitchen. He cannot reach them. They are the emotional anchor of the story.
-- **Final chapter:** When Pip moves on, his last act is to give a taste-memory to his grandmother in Greenpoint. At the very end she and Dziadek come home to 2B, and she is at her kitchen table. She tastes something — pierogi, the way her own mother made them — and weeps, and smiles. She knows. She may whisper *"Filipek?"* — her name for him, the diminutive only she ever used.
+- **Final chapter:** Before Pip moves on, his last act is to give a taste-memory to his grandmother. He finds her and Dziadek at Sunshine Laundromat, two blocks from home. She cannot see him. She tastes something — pierogi, the way her own mother made them — and knows. *"Filipek?"* is her name for him, the diminutive only she ever used.
+- **The last picture of the game (Julia, 1 Dec 2026):** after Pip has stepped through, and after Henrik has eaten his pierogi alone and gone, Babcia and Dziadek come home to 2B from Sunshine Laundromat **and see Pip, waving.** Babcia grabs Dziadek's arm, happy to see him, and says *"Filipek."* No narration says what anyone feels.
+
+**The one exception, and it is deliberate.** Everywhere else in the game the grandparents can only *feel* Pip: on the ship in Chapter 1 they hear the hum of the engines, and in the laundromat Babcia tastes and does not see. The last picture is the only time they **see** him. It is not a mistake and not a new rule about ghosts. Do not explain it in narration, do not add a second such moment, and do not "correct" it to match the rest.
 
 **This is the gut-punch.** The whole game is building toward that moment. Don't squander it.
 
@@ -345,7 +348,7 @@ Pip pauses at the door. He has just had a bite of the pierogi he made with Henri
 
 He steps through. End.
 
-**Parallel image:** As Pip crosses, in Greenpoint, Babcia is at her kitchen table. She tastes something on the air — pierogi, the way her own mother made them — and weeps, and smiles. She may whisper *"Filipek?"* The game ends on the split image.
+**Last picture (replaces the "parallel image"; Julia, 1 Dec 2026):** after Henrik's epilogue, Babcia and Dziadek come home to 2B from Sunshine Laundromat and see Pip waving. Babcia grabs Dziadek's arm and says *"Filipek."* The game ends there. See "The Grandparents" for why this one sighting is a deliberate exception.
 
 ---
 

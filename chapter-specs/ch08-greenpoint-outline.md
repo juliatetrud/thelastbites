@@ -42,7 +42,7 @@ The chapter's emotional centers are stacked: *the moment Pip says "It's not fair
 
 **Pip's childhood kitchen.** Linoleum floor in a worn yellow-and-white pattern. A small wooden kitchen table with four chairs. A window over the sink looking down at a back garden. A pantry curtain instead of a door. The refrigerator hums. Everything is exactly as he remembers it — exactly as it was the last day he was alive. Frozen, but not derelict. Loved.
 
-**Where Babcia and Dziadek are.** *(Changed by Julia's ruling of 29 Nov 2026: they never moved. 2B is still their home, and Pip's.)* When Pip comes home they are out. He finds them two blocks away, in the laundromat on the corner, waiting for a dryer with the television on. The laundromat is the rebuilt game's staging (`design-docs/RULINGS.md`, question 40). They have been mourning for almost a year. At the very end they come home to 2B and carry on.
+**Where Babcia and Dziadek are.** *(Changed by Julia's ruling of 29 Nov 2026: they never moved. 2B is still their home, and Pip's.)* When Pip comes home they are out. He finds them two blocks away, in Sunshine Laundromat on the corner, waiting for a dryer with the television on (ruled 1 Dec 2026: `design-docs/RULINGS.md`, R12). The last picture of the game is the two of them coming home and seeing him wave (R13). They have been mourning for almost a year. At the very end they come home to 2B and carry on.
 
 ---
 

@@ -660,6 +660,11 @@ A running list of locked decisions so they don't re-litigate.
 | 2026-11-29 | **Living creatures can pass through Pip** (Julia). |
 | 2026-11-29 | **Snacks in Chapters 5 to 7** (Julia): two or three are reachable before each fight. |
 | 2026-11-29 | **Git history is not rewritten** (Julia). The old Chapter 3 names stay in old commits and in GitHub's edit history. |
+| 2026-12-01 | **The laundromat stays and is called Sunshine Laundromat** (Julia). The name is on its sign and wherever it is mentioned. |
+| 2026-12-01 | **The last picture of the game** (Julia): Babcia and Dziadek come home from Sunshine Laundromat and see Pip waving. Babcia grabs Dziadek's arm, happy to see him, and says "Filipek." It comes after Henrik's epilogue, and no narration states the feeling. **This is a deliberate exception: the only time the grandparents see Pip rather than feel him.** The final line, "Mmmm. That was a perfect last bite.", is unchanged and stays where it is. |
+| 2026-12-01 | **Chapter 1's rewrite is enough at 55 lines** (Julia). No further rewrite. |
+| 2026-12-01 | **Snacks in Chapters 5 to 7 stay as they are** (Julia): one on a ledge, one in the hidden room, both before the fight. |
+| 2026-12-01 | **Three lines Julia loves, kept** (Julia): "THIS IS A SUBMARINE", the Haldjas's eleven cabbages, and Pip's "Over." on the radio. They are RULED, not DRAFT. |
 
 ---
 

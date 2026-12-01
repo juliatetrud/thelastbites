@@ -2103,7 +2103,7 @@ Every line a player reads that the rewrite changed: 941 of 1486. The old text is
 
 | Old | New |
 |---|---|
-| *Babcia and Dziadek live there now. Not yet. Home first.* | *The laundromat. The window is all steam. Home first.* |
+| *Babcia and Dziadek live there now. Not yet. Home first.* | *Sunshine Laundromat. The window is all steam. Home first.* |
 
 ### Text `gateBabciaAfter`
 
@@ -2249,7 +2249,7 @@ Every line a player reads that the rewrite changed: 941 of 1486. The old text is
 
 | Old | New |
 |---|---|
-| The laundromat on the corner. One dryer is still going round, with nobody waiting for it. | The laundromat on the corner. The window is fogged, and one dryer is going round with somebody’s whole week in it. |
+| The laundromat on the corner. One dryer is still going round, with nobody waiting for it. | Sunshine Laundromat, on the corner. The window is fogged, and one dryer is going round with somebody’s whole week in it. |
 
 ### Text `hlNeighbour`
 
@@ -2279,7 +2279,7 @@ Every line a player reads that the rewrite changed: 941 of 1486. The old text is
 
 | Old | New |
 |---|---|
-| Geraniums on the sill. The same ones. She brought them with her. | The front window has LAUNDROMAT painted on it. From in here it says TAMORDNUAL. |
+| Geraniums on the sill. The same ones. She brought them with her. | The front window has SUNSHINE LAUNDROMAT painted on it. From in here it says TAMORDNUAL ENIHSNUS. |
 
 ### Text `treatPaczek`
 
@@ -2312,7 +2312,7 @@ Every line a player reads that the rewrite changed: 941 of 1486. The old text is
 | Old | New |
 |---|---|
 | The infection flickers — faster now. A Pocong-fragment half-blocks Pip’s view of the street, then recedes. He keeps walking. He is too close to home to pause. | The white cloth comes down over the street again, and the window, and the calling. Then it lifts. Pip keeps walking. He is nearly home. |
-| He knows every crack in this sidewalk. He knows which deli has the good pierogi. He knows the laundromat on the corner, and the building with the gargoyles two blocks over. | He knows every crack in this sidewalk, and which ones not to step on. He knows the deli, the laundromat, the gargoyles. |
+| He knows every crack in this sidewalk. He knows which deli has the good pierogi. He knows the laundromat on the corner, and the building with the gargoyles two blocks over. | He knows every crack in this sidewalk, and which ones not to step on. He knows the deli, Sunshine Laundromat, the gargoyles. |
 | He knows all of this. And home does not know he is here. | Nothing on the street knows him back. |
 
 ### Scene ch8_stoop`
@@ -2328,7 +2328,7 @@ Every line a player reads that the rewrite changed: 941 of 1486. The old text is
 | Old | New |
 |---|---|
 | Pip floats through the streets. He is not the kid who walked in earlier. His outline is steady. His glow is warmer. He is not afraid. | Pip goes back down the stairs and out. The street has not changed, and he has. He does not check the cracks in the sidewalk. |
-| Two blocks. Three. Babcia and Dziadek’s building. He floats up, through the door. He knows this apartment as well as his own. Better, even. | The laundry bag was not on its hook. Two blocks along, the laundromat window is white with steam, and there are two people inside. |
+| Two blocks. Three. Babcia and Dziadek’s building. He floats up, through the door. He knows this apartment as well as his own. Better, even. | The laundry bag was not on its hook. Two blocks along, the window of Sunshine Laundromat is white with steam, and there are two people inside. |
 
 ### Scene ch8_hallway`
 
@@ -2571,9 +2571,9 @@ Every line a player reads that the rewrite changed: 941 of 1486. The old text is
 | Old | New |
 |---|---|
 | Two blocks away, Babcia is at her own kitchen table. Dziadek beside her. The pot of water has been turned off. They have not made pierogi yet, but they will. Soon. | The kitchen smells of butter and onions. Nobody has cooked in it since breakfast. |
-| Babcia’s eyes are closed. She is tasting something on the air. | Babcia shuts her eyes. |
+| Babcia’s eyes are closed. She is tasting something on the air. | (Cut on 1 Dec 2026. Julia’s ruling: in the last picture Babcia sees Pip, waving, and grabs Dziadek’s arm. Nothing is narrated.) |
 | **BABCIA:** "Filipek." | **BABCIA:** “Filipek.” |
-| Dziadek’s hand tightens on hers. | Dziadek takes her hand. With the other one he gets down the big pot. |
+| Dziadek’s hand tightens on hers. | (Cut on 1 Dec 2026, with the line above.) |
 
 ## The ship between ports
 

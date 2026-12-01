@@ -13,7 +13,7 @@ The standard is her own writing: the Chapter 1 playscript, `design-docs/ch01-pla
 
 - **Julia has written lines for three voices only:** the narrator, Pip and Henrik (and one line for a janitor). Those are the lines to match.
 - **She has written none for the cooks, the Shadow or the creatures.** There is nothing of hers to quote for them. Until she writes or approves lines for one of them, write that character from the story bible's note on them (`design-docs/01-story-bible.md`), in the narrator's and Henrik's rhythm, and tell her the line had no model.
-- **Two lists are missing.** Julia meant to paste "lines I love" and "lines that sound wrong". She has not yet. When she does, they go in `examples.md` under those two headings, and section 3 below is rebuilt from the second list. Until then section 3 is built from what her playscript never does.
+- **Two lists are missing.** Julia meant to paste "lines I love" and "lines that sound wrong". She has not yet. (On 1 Dec 2026 she named three lines from the rewrite that she loves: they are in `examples.md` under "Lines Julia loves". Read them before writing a look-at line.) When she does, they go in `examples.md` under those two headings, and section 3 below is rebuilt from the second list. Until then section 3 is built from what her playscript never does.
 
 ## 1. The voice, shown
 
@@ -122,6 +122,8 @@ Also never: "you" for Pip (he is "Pip" or "he"); past tense; a semicolon; the wo
 - **Frightening, never cruel.** No gore, no jump scares. Fear comes from waiting.
 - **Roman is narration: third person, present tense, active.** *Italic is Pip thinking, in the first person.* Speech is in quotes with the speaker named.
 - **Ghosts do not sit, hold, wear or carry** the way people do (bible, "Ghost Physics"). Pip is across from someone, not sitting across from them. **Living creatures can pass through Pip** (Julia, 29 Nov 2026): a mouse may run through his foot.
+- **The last picture is an exception** (Julia, 1 Dec 2026): at the very end Babcia and Dziadek *see* Pip. Everywhere else they only feel him. Do not write a second sighting, and do not explain this one.
+- **The laundromat is Sunshine Laundromat.**
 - **Facts Julia has ruled** (29 Nov 2026): five chairs at the pierogi table. Babcia is Pip's mother's mother. Erik says "Pappa". The *Lethe* sank off the coast near Saldanha Bay. Babcia and Dziadek never moved: 2B is their home, and narration never says so, the pictures do.
 - **Speech is in curly double quotes.** Never straight ones, never single ones.
 - **Every new or changed line** lives in `DRAFT_TEXT` in `game/index.html`, tagged `DRAFT`, with a row in `design-docs/RULINGS.md`.

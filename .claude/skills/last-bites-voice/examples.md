@@ -4,7 +4,13 @@ Every line here is copied exactly from Julia's Chapter 1 playscript (`design-doc
 
 ## Lines Julia loves
 
-*Not supplied yet.* Julia meant to paste these on 29 Nov 2026 and the list arrived empty. Add them here, one per line, when she sends them.
+Her own list has not arrived yet (she meant to paste it on 29 Nov 2026). Add it here, one line each, when she sends it. Meanwhile she has named three lines from the rewrite that she loves (1 Dec 2026). They are not her writing, but they are the best evidence there is of what she wants more of:
+
+- HALDJAS: “This house is mine to keep. The woman, the cat, the bowl on the stone, eleven cabbages. Show me what you are, ghost.”
+- PIP, on the radio: “Calling J. Henriksen. Your cart is blocking the stairs. Over.”
+- In the cupboard under the stairs: Low down on the inside of the door, in crayon: THIS IS A SUBMARINE. *It was, too.*
+
+What the three share: one small, exact, slightly wrong-sized detail, placed last (a count of cabbages, a child's radio manners, five capital letters in crayon), and nobody explains it.
 
 ## Lines that sound wrong to her
 

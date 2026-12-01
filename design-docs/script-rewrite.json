@@ -1306,7 +1306,7 @@
 "where": "DRAFT_TEXT.ch8.gateBabciaEarly",
 "line": 1340,
 "old": "*Babcia and Dziadek live there now. Not yet. Home first.",
-"new": "*The laundromat. The window is all steam. Home first."
+"new": "*Sunshine Laundromat. The window is all steam. Home first."
 },
 {
 "ch": 8,
@@ -1488,7 +1488,7 @@
 "where": "DRAFT_TEXT.ch8.stLaundry",
 "line": 1368,
 "old": "The laundromat on the corner. One dryer is still going round, with nobody waiting for it.",
-"new": "The laundromat on the corner. The window is fogged, and one dryer is going round with somebody’s whole week in it."
+"new": "Sunshine Laundromat, on the corner. The window is fogged, and one dryer is going round with somebody’s whole week in it."
 },
 {
 "ch": 8,
@@ -1523,7 +1523,7 @@
 "where": "DRAFT_TEXT.ch8.bbWindow",
 "line": 1379,
 "old": "Geraniums on the sill. The same ones. She brought them with her.",
-"new": "The front window has LAUNDROMAT painted on it. From in here it says TAMORDNUAL."
+"new": "The front window has SUNSHINE LAUNDROMAT painted on it. From in here it says TAMORDNUAL ENIHSNUS."
 },
 {
 "ch": 8,
@@ -5492,7 +5492,7 @@
 "where": "scene ch8_street2",
 "line": 15728,
 "old": "He knows every crack in this sidewalk. He knows which deli has the good pierogi. He knows the laundromat on the corner, and the building with the gargoyles two blocks over.",
-"new": "He knows every crack in this sidewalk, and which ones not to step on. He knows the deli, the laundromat, the gargoyles."
+"new": "He knows every crack in this sidewalk, and which ones not to step on. He knows the deli, Sunshine Laundromat, the gargoyles."
 },
 {
 "ch": 8,
@@ -5534,7 +5534,7 @@
 "where": "scene ch8_walk_babcia",
 "line": 15735,
 "old": "Two blocks. Three. Babcia and Dziadek’s building. He floats up, through the door. He knows this apartment as well as his own. Better, even.",
-"new": "The laundry bag was not on its hook. Two blocks along, the laundromat window is white with steam, and there are two people inside."
+"new": "The laundry bag was not on its hook. Two blocks along, the window of Sunshine Laundromat is white with steam, and there are two people inside."
 },
 {
 "ch": 8,
@@ -6570,7 +6570,7 @@
 "where": "scene ch8_epilogue",
 "line": 16417,
 "old": "Babcia’s eyes are closed. She is tasting something on the air.",
-"new": "Babcia shuts her eyes."
+"new": "(Cut on 1 Dec 2026. Julia’s ruling: in the last picture Babcia sees Pip, waving, and grabs Dziadek’s arm. Nothing is narrated.)"
 },
 {
 "ch": 8,
@@ -6584,6 +6584,6 @@
 "where": "scene ch8_epilogue",
 "line": 16417,
 "old": "Dziadek’s hand tightens on hers.",
-"new": "Dziadek takes her hand. With the other one he gets down the big pot."
+"new": "(Cut on 1 Dec 2026, with the line above.)"
 }
 ]

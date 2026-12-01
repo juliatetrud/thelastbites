@@ -394,7 +394,7 @@ function crossEdge(room, side) {                           // walk off one side 
   return false;
 }
 function progressSig() {
-  return Object.keys(G.done).length + '/' + JSON.stringify(G.flags) + '/' + G.meals.length + '/' + G.treats.length + '/' + G.jars.length + '/' + G.chapter + '/' + Object.keys(G.seen).length;
+  return Object.keys(G.done).length + '/' + JSON.stringify(G.flags) + '/' + G.meals.length + '/' + G.treats.length + '/' + G.jars.length + '/' + G.chapter + '/' + Object.keys(G.seen).length + '/' + G.finds.length;
 }
 function tryProps(room, toysOnly) {                         // each thing that can be slipped into, once: in, its trick, out. false if the room was left
   for (const p of PROPS.slice()) {
@@ -423,14 +423,32 @@ function chores() {                                        // look at everything
     if (ROOM !== room || UI.mode !== 'play') return;
     for (let k = 0; k < 4 && Math.abs(pip.x - tr.x) > 16; k++) { walkTo(tr.x); settle(); if (ROOM !== room || UI.mode !== 'play') return; }
     if (!isFree() || Math.abs(pip.x - tr.x) > 16) continue;
+    if (tr.high && floatCap() < tr.high - 12) continue;      // kept up high, and he cannot float that far yet: he will be back
+    if (tr.high) {                                           // a treat up high cannot be had from the floor
+      onKey('ArrowDown');
+      if (G.treats.indexOf(tr.id) >= 0) throw new Error('The treat ' + tr.id + ' in ' + room.id + ' is kept up high, and was taken from the floor');
+      tick(30); settle(); pip.float.altitude = clamp(tr.high, 0, floatCap());
+    }
     onKey('ArrowDown');
     if (G.treats.indexOf(tr.id) < 0) throw new Error('Taking ' + tr.id + ' in ' + room.id + ' did nothing');
     WALK.taken++;
     tick(50); settle();
   }
+  if (WALK.secrets) for (const f of findsHere().slice()) {   // the second walk: every scrap and every lost thing
+    if (ROOM !== room || UI.mode !== 'play') return;
+    for (let k = 0; k < 4 && Math.abs(pip.x - f.x) > 12; k++) { walkTo(f.x); settle(); if (ROOM !== room || UI.mode !== 'play') return; }
+    if (!isFree() || Math.abs(pip.x - f.x) > 12) continue;
+    if (f.high && floatCap() < f.high - 12) continue;
+    if (f.high) pip.float.altitude = clamp(f.high, 0, floatCap());
+    onKey('ArrowDown');
+    if (G.finds.indexOf(f.id) < 0) throw new Error('Taking the find ' + f.id + ' in ' + room.id + ' did nothing (' + where() + ')');
+    WALK.found++;
+    tick(10); settle();
+  }
   for (const p of (room.props || []).slice()) {
     if (ROOM !== room || UI.mode !== 'play' || afterOwed()) return;   // in the beat after a fight nothing answers; the main loop waits it out
     if (p.when && !p.when()) continue;
+    if (p.secret && (!WALK.secrets || G.seen[p.id])) continue;        // a secret way: only the second walk takes it, and once
     const more = p.again && p.again();
     if (G.seen[p.id] && !more && !p.go) continue;
     if ((p.go || p.down || more) && WALK.epoch[room.id + p.id] === WALK.sig) continue;     // doors, plates and long stories: once per step of progress
@@ -564,10 +582,10 @@ function musicCheck() {
     if (MUS.t > 1.4 && (on ? Math.abs(el.volume - SET.music * (slot.vol || 1)) > 0.001 : MUS.v[i] !== 0 || !el.paused)) throw new Error('1.4 seconds after a change to ' + MUS.want + ', player ' + i + ' has not settled');
   }
 }
-function fullRun(gentle) {
-  WALK.gentle = gentle;
+function fullRun(gentle, secrets) {
+  WALK.gentle = gentle; WALK.secrets = !!secrets; WALK.found = 0;
   WALK.rounds = true; WALK.treatsReal = null; WALK.moveHints = 0;
-  REC.on = !gentle;                                        // Normal has every phase of every fight
+  REC.on = false;                                          // the test mode's beats are taken from the walk that goes everywhere, hidden rooms too: switched on as that walk presses Play
   WALK.rooms = {}; WALK.epoch = {}; WALK.edges = {}; WALK.doors = {}; WALK.toyed = {}; WALK.slots = {}; WALK.ship = {}; WALK.handoffs = {}; WALK.sig = ''; WALK.sinceProgress = 0;   // each run starts knowing nothing
   STORE = {};
   SET.gentle = gentle;
@@ -580,13 +598,15 @@ function fullRun(gentle) {
   onKey('ArrowDown'); onKey('ArrowUp');
   aboutShow(true); onKey('Space');
   if (TITLE.about) throw new Error('The About panel did not close');
+  G = freshGame();                                         // nothing of the walk before this one is left for the recorder to find
+  REC.on = !!secrets;
   TITLE.items[0][1]();                                     // Play
   if (!gentle && CHAPTERS[1]) sideChecks();
   playThrough();
   const built = CHAPTERS.length - 1, want = built >= 8 ? 'credits' : 'end';
   if (UI.mode !== want) throw new Error('The game ended in mode ' + UI.mode + ', not ' + want);
   for (let n = 1; n <= built; n++) if (G.meals.indexOf(n) < 0) throw new Error('Chapter ' + n + ' finished without its meal in the notebook');
-  for (const id in SCENES) if (!G.done[id]) throw new Error('Scene ' + id + ' was never played to its end');
+  for (const id in SCENES) if (!G.done[id] && (secrets || !/^s\d_bonus$/.test(id))) throw new Error('Scene ' + id + ' was never played to its end' + (secrets ? ' (not found: ' + Object.keys(FINDS).filter(k => !findGot(k)).join(', ') + '; ways not taken: ' + WAYS.filter(w => !G.seen[w.id]).map(w => w.id).join(', ') + ')' : ''));
   for (const id in FIGHTS) if (!G.done['fight-' + id]) throw new Error('Fight ' + id + ' was never won');
   for (const id in FIGHTS) {                               // Sprint 57: every phase that was played showed its one hint line, once, however many times it was lost
     const st = FOUGHT[id], played = FIGHTS[id].phases - (gentle ? 1 : 0);
@@ -617,19 +637,31 @@ function fullRun(gentle) {
   for (const id in MUSIC) if (!WALK.slots[id]) throw new Error('The music slot ' + id + ' was never asked for in a whole playthrough');
   if (!gentle) {
     for (const id in ROOMS) for (const side of ['left', 'right']) {
+      if (ROOMS[id].secret && !secrets) { if (WALK.rooms[id]) throw new Error('The plain walk went into the hidden room ' + id + ': the main path must never need one'); continue; }
       if (ROOMS[id].exits && ROOMS[id].exits[side] && WALK.edges[id + ':' + side] !== 'crossed') throw new Error('Room edge never crossed: ' + id + ' ' + side);
     }
+    if (secrets) {                                         // the second walk: every way opened, every hidden room stood in, every find found, every bonus played
+      for (const w of WAYS) if (!G.seen[w.id] || !WALK.rooms[w.to]) throw new Error('The secret way ' + w.id + ' (' + w.way + ', from ' + w.from + ') was never taken');
+      for (const id in FINDS) if (!findGot(id)) throw new Error('The find ' + id + ' was never found');
+      for (let n = 1; n <= 8; n++) {
+        const fs = findsOf(n), inside = fs.filter(f => f.room ? ROOMS[f.room].secret : f.treat ? Object.keys(ROOMS).some(r => ROOMS[r].secret && (ROOMS[r].treats || []).indexOf(TREATS[f.treat]) >= 0) : true).length;
+        if (fs.length !== 8) throw new Error('Chapter ' + n + ' has ' + fs.length + ' finds; the rule is eight');
+        if (inside < 4) throw new Error('Chapter ' + n + ' has only ' + inside + ' of its finds in hidden rooms; the rule is at least half');
+        if (n <= 7 && !G.done['s' + n + '_bonus']) throw new Error('All of Chapter ' + n + ' was found, and Henrik’s moment on the next visit did not play');
+      }
+    } else for (let n = 1; n <= 7; n++) if (G.done['s' + n + '_bonus']) throw new Error('A bonus moment played on the plain walk');
     for (const id in ROOMS) {
+      if (ROOMS[id].secret && !secrets) continue;
       if ((ROOMS[id].props || []).length < 3) throw new Error('Room ' + id + ' has fewer than three things to look at');
-      if (ROOMS[id].ch <= WALK_DENSE) {                    // Sprint 55, chapter by chapter: five things to look at, two toys to slip into
+      if (ROOMS[id].ch <= WALK_DENSE && !ROOMS[id].secret) {                    // Sprint 55, chapter by chapter: five things to look at, two toys to slip into
         const looks = ROOMS[id].props.filter(p => !p.go).length, toys = (ROOMS[id].possess || []).filter(p => p.toy).length;
         if (looks < 5) throw new Error('Room ' + id + ' has ' + looks + ' things to look at; Sprint 55 asks for five');
         if (toys < 2) throw new Error('Room ' + id + ' has ' + toys + ' toys to slip into; Sprint 55 asks for two');
         for (const t of ROOMS[id].possess.filter(p => p.toy)) if (!WALK.toyed[t.id]) throw new Error('The toy ' + t.id + ' in ' + id + ' was never slipped into and tricked');
       }
-      for (const p of ROOMS[id].props) if (!G.seen[p.id]) WALK.notes.push('Never looked at: ' + p.id + ' in ' + id);
+      if (secrets) for (const p of ROOMS[id].props) if (!G.seen[p.id]) WALK.notes.push('Never looked at: ' + p.id + ' in ' + id);
     }
-    for (const id in TREATS) if (G.treats.indexOf(id) < 0) WALK.notes.push('Never taken: ' + id);
+    if (secrets) for (const id in TREATS) if (G.treats.indexOf(id) < 0) throw new Error('The walk that finds everything never took the treat ' + id);
     for (let n = 1; n <= built; n++) {
       const count = Object.keys(TREATS).filter(id => TREATS[id].ch === n).length;
       if (count < 3 || count > 6) throw new Error('Chapter ' + n + ' has ' + count + ' treats; the rule is 3 to 6');
@@ -719,17 +751,22 @@ function devCheck() {
 }
 
 if (CHAPTERS.length === 1) throw new Error('No chapter is built');
-fullRun(false);
-REC.on = false;
-WALK.shipFresh = [1, 2, 3, 4, 5, 6, 7].map(n => [].concat(ROOMS['s' + n + '_cabin'].props, ROOMS['s' + n + '_hall'].props, ROOMS[n <= 3 ? 's' + n + '_galley' : 'ch' + n + '_galley'].props).filter(p => !p.go && new RegExp('^[sg]' + n + '-').test(p.id) && !/-(henrik|stairs)$/.test(p.id)).length);
-const first = { frames: WALK.frames, rooms: Object.keys(ROOMS).length };
-if (RECORD) {
+if (RECORD) {                                              // tools/dev-beats.py: only the walk that goes everywhere, for its beats
+  fullRun(false, true);
   for (const b of REC.beats) delete b.raw;
   print('DEV-BEATS:' + JSON.stringify(REC.beats));
   quit(0);
 }
+fullRun(false);
+REC.on = false;
+WALK.shipFresh = [1, 2, 3, 4, 5, 6, 7].map(n => [].concat(ROOMS['s' + n + '_cabin'].props, ROOMS['s' + n + '_hall'].props, ROOMS[n <= 3 ? 's' + n + '_galley' : 'ch' + n + '_galley'].props).filter(p => !p.go && new RegExp('^[sg]' + n + '-').test(p.id) && !/-(henrik|stairs)$/.test(p.id)).length);
+const first = { frames: WALK.frames, rooms: Object.keys(ROOMS).length };
 fullRun(true);
 if (WALK.moved.slip !== 14 || WALK.moved.charge !== 8 || WALK.moved.push !== 6) throw new Error('The special moves were tried ' + JSON.stringify(WALK.moved) + ' times; expected the slip in 7 fights, the held trick in 4 and the cold push in 3, in each mode');
+const plainFrames = WALK.frames;
+fullRun(false, true);                                    // the second walk (30 Nov 2026): every secret way, every hidden room, every find
+REC.on = false;
+const found = WALK.found;
 const dev = devCheck();
 print('WALK OK');
 print('DEV OK · ' + DEV_BEATS.length + ' beats jumped to · ' + dev.scenes + ' scenes skipped to their end · ' + dev.fights + ' fights won from the test mode');
@@ -740,4 +777,5 @@ print('  7 ship visits crossed in each mode · new things to look at in each: ' 
 print('  every fight won twice in each mode: with no snacks and no moves, then with all snacks · moves tried: ' + WALK.moved.slip + ' slips, ' + WALK.moved.charge + ' held tricks, ' + WALK.moved.push + ' cold pushes');
 print('  ' + WALK.hints + ' fight hints shown, once in each round · ' + WALK.pulsed + ' goals pulsed · ' + WALK.offers + ' Gentle offers answered');
 print('  normal run: ' + (first.frames * DT / 60).toFixed(1) + ' game-minutes at the bot’s pace · gentle run: ' + ((WALK.frames - first.frames) * DT / 60).toFixed(1) + ' · ' + DRAW_CALLS + ' draw calls checked');
+print('  the walk that finds everything: ' + WAYS.length + ' secret ways taken · ' + Object.keys(ROOMS).filter(r => ROOMS[r].secret).length + ' hidden rooms · ' + Object.keys(FINDS).length + ' finds found (' + found + ' picked up, the rest met or eaten) · 7 moments with Henrik · the two plain walks went into no hidden room');
 for (const n of WALK.notes) print('  note: ' + n);

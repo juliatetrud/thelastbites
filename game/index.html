@@ -722,6 +722,7 @@
   #notebook-screen p, #credits p { margin-bottom: 0.4em; }
   #notebook-screen .nb-note { color: var(--text-prompt); font-style: italic; }
   #notebook-screen .nb-empty { color: var(--text-faint); font-style: italic; }
+  #notebook-screen .nb-sil { display: inline-block; width: 3.4em; height: 0.8em; border-radius: 0.4em; background: currentColor; opacity: 0.22; vertical-align: middle; }
   #notebook-screen a, #credits a { color: #ffd37a; }
   #notebook-screen .nb-close, #credits .nb-close {
     font-family: 'Special Elite', 'Courier New', monospace; font-size: clamp(9px, 1.1vw, 12px);
@@ -935,6 +936,84 @@ const DRAFT_TEXT = {
     /* DRAFT */ swing: 'swing',   /* DRAFT */ clang: 'clang',   /* DRAFT */ boil: 'boil',     /* DRAFT */ ring: 'ring',
     /* DRAFT */ light: 'light',   /* DRAFT */ thump: 'thump',   /* DRAFT */ wobble: 'wobble', /* DRAFT */ clink: 'clink',
   },
+  secrets: {                                              // hidden ways, hidden rooms and things to find (30 Nov 2026). None of it is ever needed
+    /* DRAFT */ hintDrift:  '↑ drift through the crack',
+    /* DRAFT */ hintIn:     '↑ go in',
+    /* DRAFT */ hintShow:   '↑ show Henrik what Pip found',
+    /* DRAFT */ scrapLead:  'A torn piece of a recipe card:',
+    /* DRAFT */ scrapAll:   'That is all three pieces. The card is whole again, in the notebook.',
+    /* DRAFT */ allFound:   'That is everything this port was hiding. Henrik will want to see it.',
+    /* DRAFT */ nbFound:    '{port} · found {n} of 8',
+    /* DRAFT */ nbCard:     'The recipe card · {n} of 3 pieces',
+    /* DRAFT */ nbLost:     'a lost thing',
+    /* DRAFT */ nbResident: 'somebody not yet met',
+    /* DRAFT */ nbTreat:    'a hidden treat',
+    /* DRAFT */ way: [null,
+      'A draft comes out of the wall here, and the lamplight leans into it.',
+      'The bell rings somewhere inside the boulder. A door that was not in the boulder is in the boulder.',
+      'One fish swims into the wall between two portholes, and does not come out the other side.',
+      'A draft comes out between two houses, where there is no room for an alley. It smells of cats.',
+      'The valve turns. Behind the crates, a hatch that was painted shut is not.',
+      'One tarsier is not watching Pip. It is watching a rivet in the wall, with great attention.',
+      'A draft comes up through the seam in the floor. It is warm, and it smells of leaves.',
+      'The radiator knocks twice. Under the stairs, a small door knocks back.',
+    ],
+    /* DRAFT */ shipWay:    'The lighthouse swings out from the wall on one hinge. Behind it there is a way in, the size of a painting.',
+    /* DRAFT */ nook: [null,
+      ['A store of sheets, folded for a ship twice this size. Every one has a name tape sewn in, and no two names match.', 'Somebody’s height is marked in pencil on the door frame, year after year. The last mark is higher than Pip.'],
+      ['The inside of a boulder is drier than the outside, and has been wallpapered.', 'A pair of very small boots by the door, and a coat on a peg, both the right size for a hedgehog.'],
+      ['The cold store. The frost on the shelves has grown fins.', 'The ship’s old fryer, retired. Somebody has hung a wreath on it.'],
+      ['A yard the size of a carpet, between four houses that all have their backs to it.', 'Saucers, one for every cat in the alley, each with a name scratched in it. One just says YOU.'],
+      ['LOST PROPERTY, says the stencil. The shelves are labeled by decade.', 'An umbrella, open, in a room with no rain. It has been open so long that it is holding the dust up.'],
+      ['The purser’s stationery cupboard. The damp has turned every envelope into a sealed envelope.', 'A rubber stamp that says RECEIVED WITH THANKS. The ink pad has not been wet since the ship was new.'],
+      ['A cabin the forest got to first. The bunk has moss for a mattress, and a root for a pillow.', 'A suitcase with an orchid growing out of the lock. It flowers one night a year. This is the night.'],
+      ['The cupboard under the stairs. It holds a mop, a sled, and the building’s whole supply of dark.', 'Low down on the inside of the door, in crayon: THIS IS A SUBMARINE.', '*It was, too.'],
+    ],
+    /* DRAFT */ shipNook: [
+      'A cubby behind the lighthouse. It is exactly as big as the painting, and smells of varnish and salt.',
+      'Pinned to the wall, a list headed FOUND, in the purser’s hand. Nothing on it has been crossed off.',
+      'The back of the lighthouse. Somebody has written a price on it, and then a better price.',
+    ],
+    /* DRAFT */ scraps: [null,
+      ['…salt and sugar, rubbed in by hand, and dill. Then you wait.', '…lefse: roll it thin. Thinner. A hot, dry pan.', '…and the pickles too.'],
+      ['…the egg and the breadcrumbs into the meat first. Wet hands.', '…butter in the pan until you can smell it, and not one moment longer.', '…four at a time. Sour cream. Potatoes with dill.'],
+      ['…the paste goes in first. The paste is the boss.', '…onions, ginger, garlic, chilis, bell pepper. Do not punish them.', '…coconut milk LAST. Pour it slow. Rice for one more.'],
+      ['…peppers, roasted until you are worried about them.', '…walnuts, ground coarse. Pomegranate molasses: it should hum.', '…cumin, paprika, breadcrumbs, then lemon and oil. Let it rest.'],
+      ['…brown the oxtail. Onions, garlic, carrots, potatoes, sprouts.', '…thyme, bay, peppercorns, paprika, cumin, coriander seed.', '…stock, red wine, and brandy for the soul. Lid on. Wait.'],
+      ['…sticky rice, cooked in coconut milk with salt and pandan.', '…chicken, shallot, garlic, lemongrass, candlenut, galangal, tamarind.', '…the leaf over the flame, two seconds. Long sides first. Tie.'],
+      ['…the broth is slow. Coconut milk, lime, garlic.', '…the fish is quick. Five to seven minutes, and no more.', '…dendê, and be brave. Cilantro, the leaves only.'],
+      ['…flour, an egg, salt. Not too thin.', '…farmer’s cheese, and an onion gone soft in butter.', '…fold, and pinch in waves. Never a fork.'],
+    ],
+    /* DRAFT */ lost: [null,
+      [['A ticket stub', 'A ticket stub for the Mnemosyne, punched once. The return half was never torn off.'], ['One white glove', 'One white glove, a lady’s, with a pearl button. It has been waving goodbye to the other one for sixty years.']],
+      [['A luggage tag', 'A luggage tag that says WANTED ON VOYAGE. It has been lying in the grass at Käsmu, not wanted, for some time.'], ['A dance card', 'A dance card from the ship’s ballroom. Every dance has the same name beside it, in a different pencil each time.']],
+      [['A cabin key', 'A brass key to cabin 13. The Mnemosyne has never had a cabin 13. She has always had the key.'], ['A dinner menu', 'A menu from a crossing long ago. Somebody has put a tick beside every pudding, and a small cross beside the fish.']],
+      [['A postcard', 'A postcard of the Mnemosyne, never sent. It says: Wish you were here. Then, crossed out: Wish I were there.'], ['A pair of spectacles', 'Round spectacles, folded. One lens is cracked. Through the other, everything looks a little nearer than it is.']],
+      [['A deck quoit', 'A rope ring from a game of deck quoits. Somebody threw it too hard, long ago, and was never told where it landed.'], ['A teaspoon', 'A teaspoon marked MNEMOSYNE, FIRST CLASS. It went ashore in somebody’s pocket and has felt bad about it ever since.']],
+      [['A letter', 'A letter, never posted. It begins, Dear Mother, the food is very good, and goes on about the food for three pages.'], ['A sun hat', 'A straw sun hat with a ribbon. It blew off somebody’s head in a hot port, and decided to stay.']],
+      [['A lifeboat whistle', 'A whistle on a string, from a lifeboat drill. Pip blows it. A little dust comes out, and then, late, one note.'], ['A pressed flower', 'A flower pressed in the passenger list, between the Ms and the Ns. It has left its shape on both pages.']],
+      [['A paper streamer', 'A paper streamer, the kind thrown from a ship as she leaves. Somebody on the pier held the other end for as long as they could.'], ['A bar of soap', 'A small bar of soap stamped MNEMOSYNE. Somebody brought it home from a voyage and could never bring themselves to use it.']],
+    ],
+    /* DRAFT */ resident: [null,
+      ['THE SMALLEST SPIDER', 'THE SMALLEST SPIDER| “Mother says I am too small to play. So I am practicing.”', 'THE SMALLEST SPIDER| “Look. It is a line. It is my first one. You may not walk on it.”'],
+      ['A HEDGEHOG', 'A HEDGEHOG| “Is it spring?”', 'A HEDGEHOG| “Then I did not ask.”'],
+      ['A HADDOCK', 'A HADDOCK| “I was a Tuesday.”', 'A HADDOCK| “Were the chips good, at least?”'],
+      ['THE SMALLEST CAT', 'THE SMALLEST CAT| “I am the smallest cat in Istanbul. Somebody has to be.”', 'THE SMALLEST CAT| “If you meet a mouse, say I am asleep.”'],
+      ['A RAT IN A CAP', 'A RAT IN A CAP| “We were told to leave the ship. Nobody said which ship.”', 'A RAT IN A CAP| “Is the other one still sinking? No. Do not tell me.”'],
+      ['A GECKO', 'A GECKO| “Tokek.”', 'A GECKO| “Tokek. It is all I have ever said. It has always been enough.”'],
+      ['A SLOTH', 'A SLOTH| “I am on my way… to see… what the noise was.”', 'A SLOTH| “Do not… wait up.”'],
+      ['A MOUSE', 'A MOUSE| “I have lived in 2A, in 2B and in the mailbox. 2B has the best crumbs.”', 'A MOUSE| “Tell her the cheesecake is appreciated.”'],
+    ],
+    /* DRAFT */ bonus: [null,
+      ['HENRIK| “You found all of it. Lefse, gravlaks. The pickles too.”', 'He pins the card above the range, a little crooked. The dill leans toward it.'],
+      ['HENRIK| “Kotletid. So she let you see the butter.”', 'He reads the card twice. Pätu sits on it until he has finished, and then for a while after.'],
+      ['HENRIK| “A red curry, written down by a Scotsman. Under method it says: shout.”', 'Pätu sniffs the card, and sneezes. It is the chili.'],
+      ['HENRIK| “Pomegranate molasses, underlined twice. Henrietta would have underlined it three times.”', 'Pätu bats a walnut off the counter, to watch it fall.'],
+      ['HENRIK| “Brandy, for the soul. And here: do not wash the pot. This is a man I would like.”', 'Pätu looks at the jam jar on the counter, and moves to the other end of it.'],
+      ['HENRIK| “Fold it like a present. That is the whole method. She is right.”', 'Pätu tries to get inside the banana leaves, and very nearly does.'],
+      ['HENRIK| “If the pot is not orange, you were shy. I am going to write that above the range.”', 'Pätu puts one paw on his wrist, and leaves it there.'],
+    ],
+  },
   ch1: {
     /* DRAFT */ fightHint1:     'Every run of hers leaves a line of silk. Float over her as she comes. When two lines hang by a lamp it hums: float up, slip into it and swing.',
     /* DRAFT */ fightHint2:     'Now she drops from the pipes. Leave the ring of dust before she lands. Every drop leaves a line, and a lamp still hums at two.',
@@ -1016,7 +1095,7 @@ const DRAFT_TEXT = {
       'PIP| “Calling J. Henriksen. Your cart is blocking the stairs. Over.”',
     ],
     /* DRAFT */ r_cabin: [
-      'Smørbukk — a butter caramel, on the nightstand in cabin 646. It was on Pip’s side.',
+      'Smørbukk — a butter caramel, on the ledge over the nightstand in cabin 646. It was on Pip’s side.',
     ],
     /* DRAFT */ s_bed: [
       '*That is a very me-shaped lump.',
@@ -1060,7 +1139,7 @@ const DRAFT_TEXT = {
       'Henrik sits on the stool. Even the stockpot has gone quiet.',
     ],
     /* DRAFT */ r_deck: [
-      'Kvikk Lunsj — a chocolate wafer in four fingers, left on deck by somebody watching the sky.',
+      'Kvikk Lunsj — a chocolate wafer in four fingers, in the linen store, between two sheets. Somebody was saving it.',
     ],
     /* DRAFT */ s_offer: [
       'HENRIK| “This was meant for you. Or someone like you.”',
@@ -1106,8 +1185,8 @@ const DRAFT_TEXT = {
     /* DRAFT */ ctChair:        ['The chair at the head of the table has not been sat in for years. It was dusted this morning.'],
     /* DRAFT */ ctWindow:       ['Geraniums on the sill, and past them the bay going dark.', '*Babcia has the same ones. She says they keep the flies out. I think she just likes them.'],
     /* DRAFT */ ctPhoto:        ['A wedding photograph. She is laughing. He is trying very hard to look like a captain.'],
-    /* DRAFT */ treatKohuke:    'Kohuke — cheese inside chocolate, from a crate below decks. Pip checked twice.',
-    /* DRAFT */ treatPiparkook: 'Piparkook — a gingerbread star with pepper in it, on purpose. It was on the bottom of a boat, which was on top.',
+    /* DRAFT */ treatKohuke:    'Kohuke — cheese inside chocolate, on a ledge below decks, higher than a mouse can jump. Pip checked twice.',
+    /* DRAFT */ treatPiparkook: 'Piparkook — a gingerbread star with pepper in it, on purpose. It was inside a boulder, which is not where Pip would have kept it.',
     /* DRAFT */ treatKringel:   'Kringel — a slice of braided cardamom bread from Leida’s shelf. It was already cut, and the right size for a boy.',
     /* DRAFT */ s_opening: [
       'Below decks. The damp is turning the brass green, one fitting at a time.',
@@ -1217,8 +1296,8 @@ const DRAFT_TEXT = {
     /* DRAFT */ k3Fish:         ['A painting of a fish. The little brass plate under it says: “THE ONE HUGH SAYS HE CAUGHT.”'],   // kid1 again, in capitals
     /* DRAFT */ k3Chair:        ['The chair at the head of the table. Nobody living sits in it, and nobody ever moves it.'],
     /* DRAFT */ k3Window:       ['Rain on the glass. The kitchen is so bright the street cannot be seen at all.'],
-    /* DRAFT */ treatJelly:     'Jelly babies — a paper cone of them, from the luggage trolley. The green ones went last.',
-    /* DRAFT */ treatRock:      'A stick of rock — pink, with SOUTHAMPTON written all the way through it, in case the middle gets lost.',
+    /* DRAFT */ treatJelly:     'Jelly babies — a paper cone of them, from the cold store, among the fish. The green ones went last.',
+    /* DRAFT */ treatRock:      'A stick of rock — pink, with SOUTHAMPTON written all the way through it. It was up on a ledge on the dock, out of reach of the dog.',
     /* DRAFT */ treatFlapjack:  'Flapjack — oats and syrup in waxed paper, on a doorstep in Bevois Valley, beside the milk.',
     /* DRAFT */ s_opening: [
       'The lower deck smells of vinegar. Something the color of lamplight is swimming along the passage, at about the height of a table.',
@@ -1352,8 +1431,8 @@ const DRAFT_TEXT = {
     /* DRAFT */ g4Stove:        ['The stockpot has its lid on tonight. A little steam gets out at one side, and smells of bay leaf.'],
     /* DRAFT */ g4Chalk:        ['The chalkboard has changed: “Today — whatever Istanbul allows.”'],
     /* DRAFT */ g4Dill:         ['The dill has grown toward the lamp. It is nearly there.'],
-    /* DRAFT */ treatSimit:     'Simit — a ring of sesame bread from the top of the cart. It was the cats’, and the cats were asleep.',
-    /* DRAFT */ treatLokum:     'Lokum — one cube of rose Turkish delight, from a stoop in the cat alley. It tastes the way soap smells. Pip liked it anyway.',
+    /* DRAFT */ treatSimit:     'Simit — a ring of sesame bread, hooked up over the cart where no cat could get it. Pip is not a cat.',
+    /* DRAFT */ treatLokum:     'Lokum — one cube of rose Turkish delight, from the cats’ own yard. It tastes the way soap smells. Pip liked it anyway.',
     /* DRAFT */ treatBaklava:   'Baklava — one sticky diamond with a pistachio on top, from Muhittin’s table.',
     /* DRAFT */ s_opening: [
       'Istanbul. The streets get narrower as they climb from the harbor, until two cats could not pass.',
@@ -1511,8 +1590,8 @@ const DRAFT_TEXT = {
     /* DRAFT */ g5Jar:          ['Henrik’s jam jar, with something in it now. The glass has gone dark, and now and then a dull red moves inside.', '*It goes on the shelf in my cabin. I’m going to write MAMLAMBO on the lid.'],
     /* DRAFT */ g5Stove:        ['Johannes’s pot sits beside the stockpot with its lid on, still warm from another country.'],
     /* DRAFT */ g5Chalk:        ['The chalkboard: “Today — potjiekos, by kind permission of a man who does not know we exist.”'],
-    /* DRAFT */ treatKoek:      'Koeksister — a plaited doughnut soaked in syrup, on a crate in the hold. The crate is now also soaked in syrup.',
-    /* DRAFT */ treatMelk:      'Melktert — a milk tart with cinnamon on top, on the tall crate in the hold. It wobbles when the ship does.',
+    /* DRAFT */ treatKoek:      'Koeksister — a plaited doughnut soaked in syrup, up on a ledge in the hold. The ledge is now also soaked in syrup.',
+    /* DRAFT */ treatMelk:      'Melktert — a milk tart with cinnamon on top, in the lost-property locker. Nobody had claimed it. Pip claimed it.',
     /* DRAFT */ treatRusk:      'Beskuit — a rusk as hard as a roof tile, meant for dunking, from Johannes’s work table. Pip had nothing to dunk it in.',
     /* DRAFT */ s_opening: [
       'The engines have stopped. Pip did not know the hull hummed until it didn’t.',
@@ -1718,8 +1797,8 @@ const DRAFT_TEXT = {
     /* DRAFT */ g6Jar:          ['The pickle jar. Inside, a small steady glow, like a lamp left on in a hallway.', '*This one is resting. He goes on the shelf, away from the dark one.'],
     /* DRAFT */ g6Drawer:       ['The drawer he put the photograph in. It is shut. It stays shut.'],
     /* DRAFT */ g6Chalk:        ['The chalkboard: “Today — fish. Tomorrow — fish, with banana leaves.”'],
-    /* DRAFT */ treatKlepon:    'Klepon — a green rice ball rolled in coconut. The palm sugar inside is liquid, and Pip found that out the hard way.',
-    /* DRAFT */ treatLapis:     'Kue lapis — steamed cake in green and pink stripes, on a rice sack below decks. Pip ate it one stripe at a time.',
+    /* DRAFT */ treatKlepon:    'Klepon — a green rice ball rolled in coconut, up on a ledge. The palm sugar inside is liquid, and Pip found that out the hard way.',
+    /* DRAFT */ treatLapis:     'Kue lapis — steamed cake in green and pink stripes, in the stationery cupboard, filed under K. Pip ate it one stripe at a time.',
     /* DRAFT */ treatPisang:    'Pisang goreng — a fried banana, still warm, from Tirta’s table. She was talking and did not see it go.',
     /* DRAFT */ s_opening: [
       'The lower deck is sweating. Water runs down the brass and drips off the pipes, and the lights have gone the color of weak tea.',
@@ -1920,8 +1999,8 @@ const DRAFT_TEXT = {
     /* DRAFT */ g7Jar:          ['The oil bottle, corked. It is cold to the touch. Pip keeps touching it to check.', '*Dark. This one stays shut.'],
     /* DRAFT */ g7Photo:        ['The photograph, face up on the counter. A boy with a wooden spoon almost too big for him.'],
     /* DRAFT */ g7Chalk:        ['The chalkboard is blank. It has been wiped, and wiped again.'],
-    /* DRAFT */ treatBrig:      'Brigadeiro — a chocolate truffle rolled in sprinkles, on a crate in the lower deck. Pip is still finding sprinkles.',
-    /* DRAFT */ treatPacoca:    'Paçoca — a peanut sweet in a twist of paper, by the boots on the lower deck. It is mostly crumbs, and they are good crumbs.',
+    /* DRAFT */ treatBrig:      'Brigadeiro — a chocolate truffle rolled in sprinkles, on a high ledge in the lower deck. Pip is still finding sprinkles.',
+    /* DRAFT */ treatPacoca:    'Paçoca — a peanut sweet in a twist of paper, in a cabin the forest got to first. It is mostly crumbs, and they are good crumbs.',
     /* DRAFT */ treatBeij:      'Beijinho — a little coconut kiss with a clove on top, from Joana and Beatriz’s table. Pip gave the clove to Pätu, who did not want it.',
     /* DRAFT */ s_opening: [
       'This is the seventh port. Pip knows how it goes: a dark deck, a way out, something waiting.',
@@ -2138,8 +2217,8 @@ const DRAFT_TEXT = {
     /* DRAFT */ bbPhoto:        ['A photograph of Pip at eight, missing his front teeth and extremely pleased about it.'],
     /* DRAFT */ bbTv:           ['The television on its bracket is on. A man is selling knives to a room full of washing machines.'],
     /* DRAFT */ bbWindow:       ['The front window has LAUNDROMAT painted on it. From in here it says TAMORDNUAL.'],
-    /* DRAFT */ treatPaczek:    'Pączek — a doughnut with rose jam in it, from the deli’s windowsill. Pip has eaten four hundred of these. This was the best one.',
-    /* DRAFT */ treatKrowka:    'Krówka — milk fudge in waxed paper, from the top of the mailbox. The name means little cow. It is not shaped like one.',
+    /* DRAFT */ treatPaczek:    'Pączek — a doughnut with rose jam in it, up on the deli’s awning, among the pigeons. Pip has eaten four hundred of these. This was the best one.',
+    /* DRAFT */ treatKrowka:    'Krówka — milk fudge in waxed paper, from the cupboard under the stairs. The name means little cow. It is not shaped like one.',
     /* DRAFT */ treatSernik:    'Sernik — a slice of Babcia’s cheesecake, on the kitchen counter, where there is always one.',
     /* DRAFT */ s_opening: [
       'Greenpoint, Brooklyn. The Mnemosyne has tied up at a pier Pip has never seen, although he has seen every pier in Greenpoint.',
@@ -3561,6 +3640,7 @@ function freshGame() {
     flags: {},         // story flags
     seen: {},          // things inspected
     treats: [],        // treat ids taken
+    finds: [],         // scraps, lost things and residents found (30 Nov 2026)
     meals: [],         // chapters whose meal has been eaten: the notebook's "N of 8"
     jars: [],          // sealed creatures, in order
     fightAt: null,     // the fight to resume at, if the game was left during one
@@ -3581,6 +3661,7 @@ function readSave() {                                  // never trusts the shape
     if (!d || d.v !== 3 || !d.g || !ROOMS[d.g.room] || !CHAPTERS[d.g.chapter]) return null;
     d.g = Object.assign(freshGame(), d.g);
     if (!d.g.fstat || typeof d.g.fstat !== 'object') d.g.fstat = {};
+    if (!Array.isArray(d.g.finds)) d.g.finds = [];
     if (!d.start || !ROOMS[d.start.room]) d.start = clone(d.g);
     else d.start = Object.assign(freshGame(), d.start);
     return d;
@@ -3862,6 +3943,7 @@ function useProp(p) {
     return;
   }
   G.seen[p.id] = true;
+  if (p.find && G.finds.indexOf(p.find) < 0) { G.finds.push(p.find); saveGame(); }   // somebody met, in a hidden room
   const sc = typeof p.scene === 'function' ? p.scene() : p.scene;       // a prop may play a scene at one point in the story and be a plain line at others
   if (sc) playScene(sc);
   else say('look-' + p.id, typeof p.text === 'function' ? p.text() : p.text, p.onEnd || null);
@@ -3885,8 +3967,10 @@ function treatsHere() { return (ROOM.treats || []).filter(tr => G.treats.indexOf
 function collectTry() {
   const b = nearestProp(lookables(true), 22);             // a plate to eat from answers to Down, like a treat
   if (b) { useProp(b); return true; }
+  const fd = nearestProp(findsHere(), 18);                // a scrap or a lost thing: taken like a treat, and it gives no strength
+  if (fd && reachUp(fd)) { takeFind(fd); return true; }
   const tr = nearestProp(treatsHere(), 18);
-  if (!tr) { pip.squatTimer = SQUAT_DURATION; return false; }   // nothing here: Pip squats anyway, as he always has
+  if (!tr || !reachUp(tr)) { pip.squatTimer = SQUAT_DURATION; return false; }   // nothing here, or it is too high up: Pip squats anyway, as he always has
   G.treats.push(tr.id);
   gainStrength(10);
   playCollectSfx(); _playCelebratoryHorn();   // AUDIO: S-collect, S-horn
@@ -4689,14 +4773,22 @@ function drawMarks(camX, t) {                             // what can be looked 
     if (p.when && !p.when()) continue;
     const sx = Math.round(p.x - camX);
     if (sx < -10 || sx > W + 10) continue;
+    if (p.secret) { drawWay(p, sx, t); if (p.secret === 'crack') continue; }   // a crack has its draft and its flicker, and no twinkle
     const a = (G.seen[p.id] && !(p.again && p.again()) ? 0.25 : 0.7) * (0.5 + 0.5 * Math.sin(t * 2.6 + p.x * 0.3));
     px(ctx, sx, p.y, ca(C.uiLook, a)); px(ctx, sx - 2, p.y + 2, ca(C.uiLook, a * 0.6)); px(ctx, sx + 2, p.y - 2, ca(C.uiLook, a * 0.6));
   }
   for (const tr of treatsHere()) {
     const sx = Math.round(tr.x - camX), y = tr.y || FLOOR_Y - 8;
     if (sx < -20 || sx > W + 20) continue;
+    if (tr.ledge) drawLedge(sx, y);
     softGlow(sx, y, 12, C.dcWarm, 0.25 + 0.1 * Math.sin(t * 3 + tr.x));
     drawTreat(ctx, sx, y, tr, 1);
+  }
+  for (const f of findsHere()) {                           // scraps and lost things glow pale, not warm
+    const sx = Math.round(f.x - camX);
+    if (sx < -20 || sx > W + 20) continue;
+    softGlow(sx, f.y, 10, C.uiLook, 0.2 + 0.1 * Math.sin(t * 3 + f.x));
+    drawFind(sx, f.y, f);
   }
 }
 function drawCues(camX) {                                 // a small arrow over whatever Pip can use right now
@@ -4705,7 +4797,9 @@ function drawCues(camX) {                                 // a small arrow over 
   const p = nearestProp(lookables(true), 22) || nearestProp(lookables(false), 22);
   if (p) { glyph(Math.round(p.x - camX), p.y - 10, p.down ? 'down' : 'up', p.down ? C.dcWarm : C.uiLook); return; }
   const tr = nearestProp(treatsHere(), 18);
-  if (tr) glyph(Math.round(tr.x - camX), (tr.y || FLOOR_Y - 8) - 14, 'down', C.dcWarm);
+  if (tr) { glyph(Math.round(tr.x - camX), (tr.y || FLOOR_Y - 8) - 14, 'down', C.dcWarm); return; }
+  const fd = nearestProp(findsHere(), 18);
+  if (fd) glyph(Math.round(fd.x - camX), fd.y - 14, 'down', C.uiLook);
 }
 function drawHud(t) {
   if (TREATFX.t >= 0 && TREATFX.treat) {                  // the wrapper flash: large in the middle, then away to the notebook corner
@@ -5107,6 +5201,7 @@ function noteOpen() {
   h += '<h2>' + DRAFT_TEXT.nbTreats + ' · ' + G.treats.length + '</h2>';
   if (!G.treats.length) h += '<p class="nb-empty">' + DRAFT_TEXT.nbNone + '</p>';
   for (const id of G.treats) { const tr = TREATS[id]; if (tr) h += '<p>' + tr.name + '<br><span class="nb-note">' + tr.note + '</span></p>'; }
+  h += findsPages();                                       // a page for each port: what was found there, and the shape of what was not
   if (G.flags.radio) h += '<h2>' + DRAFT_TEXT.nbPocket + '</h2><p>' + D1.radioName + '<br><span class="nb-note">' + D1.radioNote + '</span></p>';
   if (G.jars.length) {
     h += '<h2>' + DRAFT_TEXT.nbJars + '</h2>';
@@ -5208,7 +5303,7 @@ function hintTick() {
       if (propInReach() && !lookFirst()) h = DRAFT_TEXT.hintPossess;
       else if (nearestProp(lookables(true), 22)) h = DRAFT_TEXT.hintTake;
       else if (nearestProp(lookables(false), 22)) { const lk = nearestProp(lookables(false), 22); h = lk.hint ? lk.hint() : DRAFT_TEXT.hintLook; }   // a way off the ship says where it goes
-      else if (nearestProp(treatsHere(), 18)) h = DRAFT_TEXT.hintTake;
+      else if (nearestProp(treatsHere(), 18) || nearestProp(findsHere(), 18)) h = DRAFT_TEXT.hintTake;
       else h = G.flags.float ? DRAFT_TEXT.hintMove : DRAFT_TEXT.hintMove.split(' · ')[0];
     }
   } else if (UI.mode === 'card' && (dialogue.active || CARD.said)) h = DRAFT_TEXT.hintTalk;
@@ -17587,6 +17682,186 @@ function shipVisit(n) {
   });
 }
 for (let n = 1; n <= 7; n++) shipVisit(n);
+/* ================================================================================================================
+   SECRETS (30 Nov 2026): hidden ways, hidden rooms, and things to find. None of it is ever needed to finish.
+   - A way in is a thing to look at (a door prop) in an ordinary room, marked secret. Three kinds: 'crack' (a draft
+     and a flicker: Pip drifts through), 'prop' (a thing he slips into, whose trick opens it), 'clue' (a line that
+     says where it is). Each leads to a nook: a small room built from the kits.
+   - Every chapter has eight finds: three scraps of its recipe card, two lost things, one resident, two hidden treats.
+     Scraps and lost things are taken with Down, like a treat, and give no strength. G.finds holds what is found.
+   - All eight found: one short moment with Henrik on the ship visit after that chapter.
+   ================================================================================================================ */
+const D9 = DRAFT_TEXT.secrets;
+const FINDS = {}, WAYS = [];                               // every find, by id; every secret way
+function findDef(f) { FINDS[f.id] = f; if (f.room) (ROOMS[f.room].finds = ROOMS[f.room].finds || []).push(f); return f; }
+function findsHere() { return F.on ? [] : (ROOM.finds || []).filter(f => G.finds.indexOf(f.id) < 0); }
+function reachUp(o) { return !o.high || pip.float.altitude >= o.high - 12; }      // a thing kept up high wants a float
+function findGot(id) { const f = FINDS[id]; return f.treat ? G.treats.indexOf(f.treat) >= 0 : G.finds.indexOf(id) >= 0; }
+function findsOf(ch) { return Object.keys(FINDS).map(k => FINDS[k]).filter(f => f.ch === ch); }
+function findsAll(ch) { const fs = findsOf(ch); return fs.length > 0 && fs.every(f => findGot(f.id)); }
+function findTail(ch) { return ch < 8 && findsAll(ch) ? [D9.allFound] : []; }
+function takeFind(f) {
+  G.finds.push(f.id);
+  playCollectSfx();   // AUDIO: S-collect
+  const lines = f.kind === 'scrap' ? [D9.scrapLead + ' “' + f.text + '”'] : [f.text];
+  if (f.kind === 'scrap' && findsOf(f.ch).filter(x => x.kind === 'scrap').every(x => findGot(x.id))) lines.push(D9.scrapAll);
+  say('find-' + f.id, lines.concat(findTail(f.ch)));
+  saveGame();
+}
+function drawLedge(sx, y) { rect(ctx, sx - 8, y + 6, 16, 2, C.shelfHi); rect(ctx, sx - 6, y + 8, 2, 4, C.shelfWood); rect(ctx, sx + 4, y + 8, 2, 4, C.shelfWood); }
+function drawFind(sx, y, f) {
+  if (f.ledge) drawLedge(sx, y);
+  if (f.kind === 'scrap') { rect(ctx, sx - 4, y - 3, 8, 7, C.paper); px(ctx, sx + 3, y - 3, C.dcDark); px(ctx, sx - 4, y + 3, C.dcDark); px(ctx, sx + 1, y + 3, C.dcDark); rect(ctx, sx - 2, y - 1, 5, 1, C.paperInk); rect(ctx, sx - 2, y + 1, 3, 1, C.paperInk); }   // a torn piece of card
+  else { rect(ctx, sx - 4, y - 2, 8, 5, f.a || C.brassBell); rect(ctx, sx - 4, y - 2, 8, 1, f.b || C.paper); px(ctx, sx + 2, y, f.b || C.paper); px(ctx, sx - 5, y, f.a || C.brassBell); }   // a small lost thing
+}
+function drawWay(p, sx, t) {                               // how a secret way shows
+  if (p.secret === 'crack') {
+    const a = 0.22 + 0.2 * Math.sin(t * 9 + p.x) * Math.sin(t * 2.3);
+    rect(ctx, sx, FLOOR_Y - 72, 1, 72, ca(C.uiLook, Math.max(0.05, a)));                        // the flicker
+    for (let i = 0; i < 5; i++) px(ctx, sx - 13 + Math.round((t * 14 + i * 5) % 13), FLOOR_Y - 62 + i * 12, ca(C.dcSilk, 0.5));   // the draft: dust, going in
+  } else if (p.hole) { rect(ctx, p.hole[0] + sx - p.x, p.hole[1], p.hole[2], p.hole[3], C.dcDark); }
+  else { const h = p.doorH || 30; rect(ctx, sx - 8, FLOOR_Y - h - 1, 16, h + 1, C.kRail); rect(ctx, sx - 7, FLOOR_Y - h, 14, h, C.dcDark); px(ctx, sx + 4, FLOOR_Y - (h >> 1), C.brassBell); }   // a small door, standing open
+}
+function secretWay(o) {                                    // o: { id, ch, from, x, y, way, to, hole }
+  const flag = 'way-' + o.id, from = ROOMS[o.from];
+  from.entry[o.id] = o.x;                                  // where Pip stands when he comes back out
+  from.props.push({ id: o.id, x: o.x, y: o.y || 120, secret: o.way, hole: o.hole, doorH: o.doorH, go: { to: o.to, entry: 'left' },
+    when: o.way === 'crack' ? null : () => !!G.flags[flag], hint: () => (o.way === 'crack' ? D9.hintDrift : D9.hintIn) });
+  WAYS.push(o);
+  return flag;
+}
+function opener(t, flag, line) {                           // a toy whose trick also opens a secret way, once
+  const base = t.onTrick;
+  t.onTrick = (p) => { base(p); if (!G.flags[flag]) { G.flags[flag] = true; later(1.0, () => { if (!dialogue.active && !RUN.it && !F.on) say('open-' + flag, [line]); saveGame(); }); } };
+  return t;
+}
+/* the residents that had no drawing: each a few pixels, pale, and in no hurry */
+function drawTiny(kind) {
+  return (g, cx, floor, t) => {
+    const x = Math.round(cx), y = Math.round(floor), b = Math.round(Math.sin(t * 2) * 1), W1 = ca(C.echoHi, 0.9), W2 = ca(C.echoHi, 0.55);
+    if (kind === 'spider') { rect(g, x - 2, y - 30 + b, 4, 3, W1); for (let i = 0; i < 4; i++) { px(g, x - 3 - (i % 2), y - 31 + i + b, W2); px(g, x + 2 + (i % 2), y - 31 + i + b, W2); } rect(g, x, y - 60, 1, 30 + b, ca(C.dcSilk, 0.5)); }   // on her first line
+    else if (kind === 'hedgehog') { rect(g, x - 6, y - 6, 12, 6, W1); rect(g, x + 6, y - 3, 3, 3, W1); px(g, x + 9, y - 2, C.dcDark); for (let i = 0; i < 5; i++) px(g, x - 5 + i * 2, y - 7 - (i % 2) + (b > 0 ? 0 : 0), W2); }   // asleep, and breathing
+    else if (kind === 'gecko') { rect(g, x - 5, y - 40, 9, 2, W1); rect(g, x + 4, y - 41, 3, 3, W1); rect(g, x - 9, y - 40 + b, 4, 1, W2); px(g, x - 3, y - 42, W2); px(g, x + 1, y - 38, W2); px(g, x - 3, y - 38, W2); px(g, x + 1, y - 42, W2); }   // on the wall, as geckos are
+    else if (kind === 'sloth') { rect(g, x - 8, y - 62, 16, 1, C.leafDark); rect(g, x - 5, y - 61, 2, 4, W2); rect(g, x + 3, y - 61, 2, 4, W2); rect(g, x - 5, y - 57 + b, 10, 7, W1); rect(g, x + 5, y - 55 + b, 4, 4, W1); px(g, x + 7, y - 54 + b, C.dcDark); }   // hanging from a root
+    else { rect(g, x - 4, y - 4, 7, 4, W1); rect(g, x + 3, y - 3, 2, 2, W1); px(g, x + 2, y - 5, W2); px(g, x + 4, y - 2, C.dcDark); rect(g, x - 8, y - 2, 4, 1, W2); }   // a mouse
+  };
+}
+/* A nook: a small hidden room. o: { id, ch, n, from, way, pal, floor, lx, ly, glow, dress(g, r), resident: { name, draw, x, y }, looks: [[x, y], [x, y]], treats } */
+function nook(o) {
+  const P = PAL[o.pal], lines = o.lines;
+  const props = o.looks.map((at, i) => ({ id: o.id + '-look' + i, x: at[0], y: at[1], text: Array.isArray(lines[i]) ? lines[i] : [lines[i]] }));
+  if (o.lines.length > o.looks.length) props[props.length - 1].text = lines.slice(o.looks.length - 1);      // a look with a thought after it
+  if (o.resident) props.push({ id: o.id + '-res', x: o.resident.x, y: o.resident.y || 140, find: o.resident.find, text: () => o.resident.says.concat(findTail(o.ch)) });
+  room({
+    id: o.id, ch: o.ch, w: 480, minX: 24, maxX: 456, entry: { left: 50, right: 430 }, secret: true, noPatu: true,
+    music: ROOMS[o.from].music,   // AUDIO: M-room-nook
+    exits: { left: { to: o.from, entry: o.way } },
+    paint(L) {
+      const g = L.wall, r = mulberry(900 + o.n);
+      rect(L.far, 0, 0, L.far.canvas.width, H, P.w0);
+      kitInterior(g, 0, 480, P, { seed: 300 + o.n, cover: 'paper', floor: o.floor || 'boards', wear: 0.9 });
+      o.dress(g, r);
+      kitWeb(g, 0, 20, 34, 1, 0.5); kitWeb(g, 480, 20, 40, -1, 0.45); kitWeb(g, 250, 20, 18, 1, 0.3);              // cobwebs, in every corner there is
+      for (let i = 0; i < 60; i++) px(g, Math.floor(r() * 480), FLOOR_Y - 1 - Math.floor(r() * 3), ca(C.dcSilk, 0.25));   // dust, along the floor
+      kitFloorFade(g, 0, 480);
+      rect(L.near, 0, 252, 60, 18, C.dcDark); rect(L.near, 420, 246, 60, 24, C.dcDark);
+    },
+    light: { dark: 0.56, aura: 72, lights: (camX, t) => [[o.lx - camX, o.ly, 80, 0.55 + 0.1 * flick(t, o.n), 0.25]] },
+    glow(camX, t) { softGlow(o.lx - camX, o.ly, 34, C[o.glow], 0.16 + 0.05 * flick(t, o.n)); },
+    live(camX, t) { for (let i = 0; i < 12; i++) { const u = (t * 0.03 + i / 12) % 1; px(ctx, Math.round(20 + (i * 97) % 440 - camX), Math.round(30 + u * 140), ca(C.dcSilk, 0.35 * (1 - u))); } },   // dust, coming down
+    actors: o.resident ? [{ id: 'res', name: o.resident.name, draw: o.resident.draw, x: o.resident.x, y: o.resident.ay || FLOOR_Y, glow: true, face: -1 }] : [],
+    props, possess: [], treats: o.treats || [],
+  });
+}
+function moveTreat(id, to, x, y, high, ledge) {            // an existing treat, put somewhere harder
+  const tr = TREATS[id];
+  for (const rid in ROOMS) { const i = (ROOMS[rid].treats || []).indexOf(tr); if (i >= 0) ROOMS[rid].treats.splice(i, 1); }
+  tr.x = x; tr.y = y; if (high) tr.high = high; if (ledge) tr.ledge = true;
+  (ROOMS[to].treats = ROOMS[to].treats || []).push(tr);
+}
+function chapterSecrets(n, o) {                            // one chapter's way, nook and eight finds, from one table row
+  const id = 'x' + n + '_nook', way = 'x' + n + '-way', res = D9.resident[n], sc = D9.scraps[n], lost = D9.lost[n];
+  nook({ id, ch: n, n, from: o.from, way, pal: o.pal, floor: o.floor, lx: o.lx || 250, ly: o.ly || 70, glow: o.glow || 'echoHi', dress: o.dress, lines: D9.nook[n],
+    looks: [[90, 100], [420, 120]], resident: { name: res[0], says: [res[1], res[2]], draw: o.resDraw, x: 300, ay: o.resY, find: 'c' + n + '-res' } });
+  if (o.way === 'clue') ROOMS[o.from].props.push({ id: way + '-clue', x: o.clue[0], y: o.clue[1], text: [D9.way[n]], onEnd: () => { G.flags['way-' + way] = true; saveGame(); } });   // the clue stands before the door it opens
+  const flag = secretWay({ id: way, ch: n, from: o.from, x: o.x, y: o.y, way: o.way, to: id, doorH: o.doorH });
+  if (o.way === 'prop') {                                    // an existing toy, or a new one, opens it
+    let t = ROOMS[o.from].possess.find(p => p.id === o.toy);
+    if (!t) { t = toy(o.toyKind, o.toy, o.toyAt[0], o.toyAt[1], { reach: 22 }); ROOMS[o.from].possess.push(t); }
+    opener(t, flag, D9.way[n]);
+  } else if (o.way === 'crack') ROOMS[o.from].props.push({ id: way + '-draft', x: o.x - 26, y: o.y || 120, text: [D9.way[n]] });           // a crack is always there; this only says so
+  findDef({ id: 'c' + n + '-s1', ch: n, kind: 'scrap', room: id, x: 140, y: FLOOR_Y - 8, text: sc[0] });
+  findDef({ id: 'c' + n + '-s2', ch: n, kind: 'scrap', room: id, x: 366, y: FLOOR_Y - 40, high: 22, ledge: true, text: sc[1] });
+  findDef({ id: 'c' + n + '-s3', ch: n, kind: 'scrap', room: o.s3[0], x: o.s3[1], y: FLOOR_Y - 64, high: 44, ledge: !o.s3[2], text: sc[2] });
+  findDef({ id: 'c' + n + '-l1', ch: n, kind: 'lost', room: o.l1[0], x: o.l1[1], y: FLOOR_Y - 6, name: lost[0][0], text: lost[0][1], note: lost[0][1], a: C.brassBell, b: C.paper });
+  findDef({ id: 'c' + n + '-l2', ch: n, kind: 'lost', room: n < 8 ? 's' + n + '_nook' : id, x: n < 8 ? 250 : 186, y: FLOOR_Y - 6, name: lost[1][0], text: lost[1][1], note: lost[1][1], a: C.ringWhite, b: C.geranium });
+  findDef({ id: 'c' + n + '-res', ch: n, kind: 'resident', name: res[0].charAt(0) + res[0].slice(1).toLowerCase(), note: res[1].split('| ')[1] });
+  moveTreat(o.t1, id, 236, FLOOR_Y - 12);                    // one treat goes into the nook
+  moveTreat(o.t2[0], o.t2[1], o.t2[2], FLOOR_Y - o.t2[3], o.t2[3] - 20, !o.t2[4]);   // and one goes up high, where it was
+  findDef({ id: 'c' + n + '-t1', ch: n, kind: 'treat', treat: o.t1 });
+  findDef({ id: 'c' + n + '-t2', ch: n, kind: 'treat', treat: o.t2[0] });
+}
+function shipNook(n) {                                     // the cubby behind the lighthouse painting, in every visit
+  const id = 's' + n + '_nook', hall = ROOMS['s' + n + '_hall'], way = 's' + n + '-way';
+  nook({ id, ch: n, n: 20 + n, from: hall.id, way, pal: 'ship', lx: 240, ly: 60, glow: 'dcWarm', lines: D9.shipNook, looks: [[130, 100], [330, 70], [60, 120]],
+    dress(g, r) { kitPaper(g, 318, 56, 22, 30, (gg, x, y) => { for (let i = 0; i < 7; i++) rect(gg, x + 3, y + 4 + i * 3, 12 + (i * 5) % 6, 1, C.paperInk); }); rect(g, 180, 70, 3, 2, C.brassBell); kitCrate(g, 380, FLOOR_Y, 30, 22); kitCrate(g, 96, FLOOR_Y, 26, 18); } });
+  const flag = secretWay({ id: way, ch: n, from: hall.id, x: 978, y: 64, way: 'prop', to: id, hole: [972, 52, 30, 24] });
+  hall.props.find(p => p.id === 'ship-picture').x = 1010;   // the painting is looked at from its right-hand side: the way in is behind its left
+  hall.possess.push(opener(toy('picture', 's' + n + '-light', 994, 64, { reach: 34 }), flag, D9.shipWay));
+}
+TOY.picture = { verb: TV.swing, sec: 2.0, w: 30, h: 24, sound: sfxCreak };
+PROP_ART.picture = function (p, sx, t) {                   // the lighthouse, on its one hinge: it swings, and once it has shown the way it hangs open
+  const open = !!G.flags['way-s' + G.chapter + '-way'], ang = (open ? 1.05 : 0) + (p.busy > 0 ? Math.sin(p.k * Math.PI * 4) * (1 - p.k) * 0.5 : 0);
+  ctx.save(); ctx.translate(sx + 8, Math.round(p.y) - 12); ctx.rotate(ang);
+  rect(ctx, -32, -2, 34, 28, C.shelfWood); rect(ctx, -32, -2, 34, 1, C.shelfHi); rect(ctx, -30, 0, 30, 24, C.printSky); rect(ctx, -30, 15, 30, 9, C.printSea); rect(ctx, -12, 6, 4, 10, C.paper); rect(ctx, -13, 4, 6, 2, C.ringRed); px(ctx, -11, 3, C.dcWax);
+  ctx.restore();
+};
+const X_PLAN = [null,
+  { from: 'ch1_corridor', x: 372, way: 'crack', pal: 'ship', glow: 'dcWax', resDraw: drawTiny('spider'), s3: ['ch1_deck', 640], l1: ['ch1_corridor', 62], t1: 'kvikklunsj', t2: ['smorbukk', 'ch1_cabin', 332, 50],
+    dress(g, r) { for (let k = 0; k < 3; k++) { kitShelf(g, 150 + k * 90, 70 + (k % 2) * 26, 70); for (let i = 0; i < 4; i++) rect(g, 154 + k * 90 + i * 16, 70 + (k % 2) * 26 - 4 - (i % 3) * 3, 13, 4 + (i % 3) * 3, i % 2 ? C.ringWhite : C.paper); } for (let i = 0; i < 9; i++) rect(g, 452, FLOOR_Y - 20 - i * 9, 4, 1, C.paperInk); } },
+  { from: 'ch2_kasmu', x: 196, y: 150, doorH: 20, way: 'prop', toy: 'ks-doorbell', toyKind: 'bell', toyAt: [238, FLOOR_Y - 34], pal: 'shore', glow: 'dcWarm', resDraw: drawTiny('hedgehog'), s3: ['ch2_lower', 480], l1: ['ch2_kasmu', 590], t1: 'piparkook', t2: ['kohuke', 'ch2_lower', 430, 66],
+    dress(g, r) { kitRug(g, 150, 330, C.runner, C.runnerEdge, C.runnerMotif); rect(g, 410, FLOOR_Y - 60, 2, 3, C.brassBell); rect(g, 406, FLOOR_Y - 57, 10, 16, C.sack); rect(g, 406, FLOOR_Y - 57, 10, 2, C.sackHi); rect(g, 424, FLOOR_Y - 4, 4, 4, C.shelfDark); rect(g, 430, FLOOR_Y - 4, 4, 4, C.shelfDark); kitPot(g, 60, FLOOR_Y, 'fern'); } },
+  { from: 'ch3_lower', x: 462, way: 'clue', clue: [436, 104], pal: 'galley', floor: 'tiles', glow: 'dcGlass', resDraw: drawEchoFishHaddock, resY: FLOOR_Y - 40, s3: ['ch3_dock', 740], l1: ['ch3_dock', 62], t1: 'jellybabies', t2: ['rock', 'ch3_dock', 560, 62],
+    dress(g, r) { for (let k = 0; k < 3; k++) { kitShelf(g, 130 + k * 80, 84, 64); for (let i = 0; i < 6; i++) rect(g, 132 + k * 80 + i * 10, 80 - (i % 3), 6, 4 + (i % 3), ca(C.ringWhite, 0.7)); } rect(g, 396, FLOOR_Y - 34, 40, 34, C.tin); rect(g, 396, FLOOR_Y - 34, 40, 2, C.tinHi); rect(g, 402, FLOOR_Y - 28, 28, 10, C.neutralDeep); kitRing(g, 416, FLOOR_Y - 50, 8, C.leaf, C.leafDark, C.leafDark); px(g, 416, FLOOR_Y - 43, C.geranium); } },
+  { from: 'ch4_alley', x: 980, way: 'crack', pal: 'iznik', glow: 'dcWarm', resDraw: drawEchoCat, s3: ['ch4_alley', 500], l1: ['ch4_alley', 62], t1: 'lokum', t2: ['simit', 'ch4_alley', 680, 66],
+    dress(g, r) { for (let i = 0; i < 14; i++) { const sx = 380 + (i % 7) * 11, sy = FLOOR_Y - 1 - Math.floor(i / 7) * 4; rect(g, sx - 4, sy - 1, 8, 2, C.ringWhite); rect(g, sx - 2, sy - 1, 4, 1, C.bCream); } kitPot(g, 70, FLOOR_Y, 'flower'); kitPot(g, 200, FLOOR_Y, 'herb'); } },
+  { from: 'ch5_lower', x: 350, y: 130, way: 'prop', toy: 'h5-valve', pal: 'ship', glow: 'dcWax', resDraw: drawEchoRat, s3: ['ch5_lower', 520], l1: ['ch5_saldanha', 52], t1: 'melktert', t2: ['koeksister', 'ch5_lower', 446, 66],
+    dress(g, r) { for (let k = 0; k < 3; k++) { kitShelf(g, 140 + k * 84, 64 + k * 14, 70); kitJarRow(g, 144 + k * 84, 64 + k * 14, 5, r); } rect(g, 418, FLOOR_Y - 40, 2, 40, C.shelfDark); rect(g, 400, FLOOR_Y - 48, 38, 3, C.geranium); rect(g, 404, FLOOR_Y - 52, 30, 4, C.geranium); rect(g, 410, FLOOR_Y - 55, 18, 3, C.geranium); } },
+  { from: 'ch6_lower', x: 452, way: 'clue', clue: [420, 78], pal: 'ship', glow: 'banana', resDraw: drawTiny('gecko'), s3: ['ch6_kolonodale', 450], l1: ['ch6_lower', 664], t1: 'kuelapis', t2: ['klepon', 'ch6_lower', 602, 64],
+    dress(g, r) { for (let k = 0; k < 3; k++) { kitShelf(g, 130 + k * 86, 76, 72); for (let i = 0; i < 5; i++) { rect(g, 134 + k * 86 + i * 13, 68, 10, 8, C.paper); rect(g, 134 + k * 86 + i * 13, 68, 10, 1, C.ringWhite); px(g, 139 + k * 86 + i * 13, 71, C.paperInk); } } rect(g, 414, FLOOR_Y - 14, 12, 14, C.shelfWood); rect(g, 412, FLOOR_Y - 18, 16, 4, C.shelfHi); rect(g, 418, FLOOR_Y - 24, 4, 6, C.shelfDark); } },
+  { from: 'ch7_lower', x: 165, way: 'crack', pal: 'amazon', glow: 'leaf', resDraw: drawTiny('sloth'), s3: ['ch7_forest', 200, true], l1: ['ch7_lower', 672], t1: 'pacoca', t2: ['brigadeiro', 'ch7_lower', 214, 66],
+    dress(g, r) { rect(g, 110, FLOOR_Y - 22, 90, 6, C.shelfWood); rect(g, 110, FLOOR_Y - 26, 90, 4, C.leaf); rect(g, 112, FLOOR_Y - 16, 3, 16, C.shelfDark); rect(g, 195, FLOOR_Y - 16, 3, 16, C.shelfDark); for (let i = 0; i < 40; i++) px(g, 20 + i * 11, 24 + Math.floor(r() * 30), C.leafDark); for (let i = 0; i < 30; i++) rect(g, 60 + i * 13, FLOOR_Y - 2 - (i % 3), 6, 1, C.leafDark); rect(g, 400, FLOOR_Y - 18, 34, 18, C.crate); rect(g, 400, FLOOR_Y - 18, 34, 2, C.crateHi); rect(g, 416, FLOOR_Y - 28, 1, 10, C.leaf); px(g, 415, FLOOR_Y - 30, C.geranium); px(g, 417, FLOOR_Y - 30, C.geranium); px(g, 416, FLOOR_Y - 31, C.paper); } },
+  { from: 'ch8_hall', x: 150, y: 150, way: 'prop', toy: 'hl-valve', pal: 'greenpoint', glow: 'dcWarm', resDraw: drawTiny('mouse'), s3: ['ch8_street', 300], l1: ['ch8_street', 905], t1: 'krowka', t2: ['paczek', 'ch8_street', 130, 62],
+    dress(g, r) { rect(g, 420, FLOOR_Y - 70, 2, 70, C.shelfWood); for (let i = 0; i < 5; i++) rect(g, 414 + i * 3, FLOOR_Y - 8 + (i % 2), 2, 8, C.paper); rect(g, 150, FLOOR_Y - 8, 60, 3, C.geranium); rect(g, 154, FLOOR_Y - 5, 2, 5, C.shelfDark); rect(g, 204, FLOOR_Y - 5, 2, 5, C.shelfDark); rect(g, 148, FLOOR_Y - 12, 4, 6, C.geranium); for (let i = 0; i < 12; i++) px(g, 66 + i * 3 + (i % 2), FLOOR_Y - 40 + (i % 3), C.geranium); kitDustbin(g, 330, FLOOR_Y); } },
+];
+for (let n = 1; n <= 7; n++) shipNook(n);                  // the ship's own cubbies first: a chapter's second lost thing lives in one
+for (let n = 1; n <= 8; n++) chapterSecrets(n, X_PLAN[n]);
+for (let n = 1; n <= 7; n++) {                             // all eight found: one moment with Henrik, on the visit after
+  const gal = ROOMS[n <= 3 ? 's' + n + '_galley' : 'ch' + n + '_galley'];
+  scene('s' + n + '_bonus', function* () {
+    yield S.press('ArrowUp', D9.hintShow);
+    yield S.say(D9.bonus[n]);
+  });
+  (gal.triggers = gal.triggers || []).push({ scene: 's' + n + '_bonus', x0: 0, x1: gal.w, when: () => G.flags.off === n && findsAll(n) });
+}
+function findsPages() {                                    // the notebook: a page for each port so far
+  const sil = '<span class="nb-sil"></span>';
+  let h = '';
+  for (let n = 1; n < CHAPTERS.length && n <= G.chapter; n++) {
+    const fs = findsOf(n), c = CHAPTERS[n];
+    if (!fs.length || !c) continue;
+    const scr = fs.filter(f => f.kind === 'scrap'), sg = scr.filter(f => findGot(f.id)).length;
+    h += '<h2>' + D9.nbFound.replace('{port}', c.place).replace('{n}', fs.filter(f => findGot(f.id)).length) + '</h2>';
+    h += '<p>' + D9.nbCard.replace('{n}', sg) + (sg === 3 ? ' · <a href="' + recipeUrlFor(c.recipe) + '" target="_blank" rel="noopener">' + DRAFT_TEXT.recipeLink + '</a>' : '') + '<br>';
+    h += (sg === 3 ? '<span class="nb-note">' + c.dish + ': ' + scr.map(f => f.text).join(' ') + '</span>' : scr.map(f => (findGot(f.id) ? '<span class="nb-note">“' + f.text + '”</span>' : sil)).join(' ')) + '</p>';
+    for (const f of fs.filter(q => q.kind !== 'scrap')) {
+      const tr = f.treat ? TREATS[f.treat] : null;
+      h += '<p>' + (findGot(f.id) ? (tr ? tr.name : f.name) + '<br><span class="nb-note">' + (tr ? tr.note : f.note) + '</span>' : sil + ' <span class="nb-empty">' + (f.kind === 'lost' ? D9.nbLost : f.kind === 'resident' ? D9.nbResident : D9.nbTreat) + '</span>') + '</p>';
+    }
+  }
+  return h;
+}
+
 /* @@CHAPTERS@@ — each chapter is added above this line */
 
 /* =====================================================================

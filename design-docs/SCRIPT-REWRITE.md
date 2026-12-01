@@ -200,7 +200,7 @@ Every line a player reads that the rewrite changed: 941 of 1486. The old text is
 
 | Old | New |
 |---|---|
-| Smørbukk — on the nightstand in cabin 646. | Smørbukk — a butter caramel, on the nightstand in cabin 646. It was on Pip’s side. |
+| Smørbukk — on the nightstand in cabin 646. | Smørbukk — a butter caramel, on the ledge over the nightstand in cabin 646. It was on Pip’s side. |
 
 ### Scene ch1_bed`
 
@@ -277,7 +277,7 @@ Every line a player reads that the rewrite changed: 941 of 1486. The old text is
 
 | Old | New |
 |---|---|
-| Kvikk Lunsj — left by a stargazer. | Kvikk Lunsj — a chocolate wafer in four fingers, left on deck by somebody watching the sky. |
+| Kvikk Lunsj — left by a stargazer. | Kvikk Lunsj — a chocolate wafer in four fingers, in the linen store, between two sheets. Somebody was saving it. |
 
 ### Scene ch1_offer`
 
@@ -430,13 +430,13 @@ Every line a player reads that the rewrite changed: 941 of 1486. The old text is
 
 | Old | New |
 |---|---|
-| Kohuke — a little curd bar in chocolate, left on a crate below decks. | Kohuke — cheese inside chocolate, from a crate below decks. Pip checked twice. |
+| Kohuke — a little curd bar in chocolate, left on a crate below decks. | Kohuke — cheese inside chocolate, on a ledge below decks, higher than a mouse can jump. Pip checked twice. |
 
 ### Text `treatPiparkook`
 
 | Old | New |
 |---|---|
-| Piparkook — a gingerbread star, on the upturned boat in Käsmu. | Piparkook — a gingerbread star with pepper in it, on purpose. It was on the bottom of a boat, which was on top. |
+| Piparkook — a gingerbread star, on the upturned boat in Käsmu. | Piparkook — a gingerbread star with pepper in it, on purpose. It was inside a boulder, which is not where Pip would have kept it. |
 
 ### Text `treatKringel`
 
@@ -626,13 +626,13 @@ Every line a player reads that the rewrite changed: 941 of 1486. The old text is
 
 | Old | New |
 |---|---|
-| Jelly babies — a paper cone of them, left on the luggage trolley. | Jelly babies — a paper cone of them, from the luggage trolley. The green ones went last. |
+| Jelly babies — a paper cone of them, left on the luggage trolley. | Jelly babies — a paper cone of them, from the cold store, among the fish. The green ones went last. |
 
 ### Text `treatRock`
 
 | Old | New |
 |---|---|
-| A stick of rock — pink, with SOUTHAMPTON written all the way through it. | A stick of rock — pink, with SOUTHAMPTON written all the way through it, in case the middle gets lost. |
+| A stick of rock — pink, with SOUTHAMPTON written all the way through it. | A stick of rock — pink, with SOUTHAMPTON written all the way through it. It was up on a ledge on the dock, out of reach of the dog. |
 
 ### Text `treatFlapjack`
 
@@ -889,13 +889,13 @@ Every line a player reads that the rewrite changed: 941 of 1486. The old text is
 
 | Old | New |
 |---|---|
-| Simit — a ring of sesame bread, left on the cart for the cats. | Simit — a ring of sesame bread from the top of the cart. It was the cats’, and the cats were asleep. |
+| Simit — a ring of sesame bread, left on the cart for the cats. | Simit — a ring of sesame bread, hooked up over the cart where no cat could get it. Pip is not a cat. |
 
 ### Text `treatLokum`
 
 | Old | New |
 |---|---|
-| Lokum — one cube of rose Turkish delight, dusted white, on a stoop in the cat alley. | Lokum — one cube of rose Turkish delight, from a stoop in the cat alley. It tastes the way soap smells. Pip liked it anyway. |
+| Lokum — one cube of rose Turkish delight, dusted white, on a stoop in the cat alley. | Lokum — one cube of rose Turkish delight, from the cats’ own yard. It tastes the way soap smells. Pip liked it anyway. |
 
 ### Scene ch4_opening`
 
@@ -1185,13 +1185,13 @@ Every line a player reads that the rewrite changed: 941 of 1486. The old text is
 
 | Old | New |
 |---|---|
-| Koeksister — a plaited doughnut soaked in syrup, on a crate in the hold. | Koeksister — a plaited doughnut soaked in syrup, on a crate in the hold. The crate is now also soaked in syrup. |
+| Koeksister — a plaited doughnut soaked in syrup, on a crate in the hold. | Koeksister — a plaited doughnut soaked in syrup, up on a ledge in the hold. The ledge is now also soaked in syrup. |
 
 ### Text `treatMelk`
 
 | Old | New |
 |---|---|
-| Melktert — a small milk tart dusted with cinnamon, cooling on a garden wall. | Melktert — a milk tart with cinnamon on top, on the tall crate in the hold. It wobbles when the ship does. |
+| Melktert — a small milk tart dusted with cinnamon, cooling on a garden wall. | Melktert — a milk tart with cinnamon on top, in the lost-property locker. Nobody had claimed it. Pip claimed it. |
 
 ### Text `treatRusk`
 
@@ -1499,13 +1499,13 @@ Every line a player reads that the rewrite changed: 941 of 1486. The old text is
 
 | Old | New |
 |---|---|
-| Klepon — a green rice-flour ball rolled in coconut, with palm sugar waiting inside. | Klepon — a green rice ball rolled in coconut. The palm sugar inside is liquid, and Pip found that out the hard way. |
+| Klepon — a green rice-flour ball rolled in coconut, with palm sugar waiting inside. | Klepon — a green rice ball rolled in coconut, up on a ledge. The palm sugar inside is liquid, and Pip found that out the hard way. |
 
 ### Text `treatLapis`
 
 | Old | New |
 |---|---|
-| Kue lapis — a slice of steamed cake in green and pink layers, on the bench outside the warung. | Kue lapis — steamed cake in green and pink stripes, on a rice sack below decks. Pip ate it one stripe at a time. |
+| Kue lapis — a slice of steamed cake in green and pink layers, on the bench outside the warung. | Kue lapis — steamed cake in green and pink stripes, in the stationery cupboard, filed under K. Pip ate it one stripe at a time. |
 
 ### Text `treatPisang`
 
@@ -1849,13 +1849,13 @@ Every line a player reads that the rewrite changed: 941 of 1486. The old text is
 
 | Old | New |
 |---|---|
-| Brigadeiro — a chocolate truffle in sprinkles, on a crate in the lower deck. | Brigadeiro — a chocolate truffle rolled in sprinkles, on a crate in the lower deck. Pip is still finding sprinkles. |
+| Brigadeiro — a chocolate truffle in sprinkles, on a crate in the lower deck. | Brigadeiro — a chocolate truffle rolled in sprinkles, on a high ledge in the lower deck. Pip is still finding sprinkles. |
 
 ### Text `treatPacoca`
 
 | Old | New |
 |---|---|
-| Paçoca — a crumbly peanut sweet in a twist of paper, dropped on the forest path. | Paçoca — a peanut sweet in a twist of paper, by the boots on the lower deck. It is mostly crumbs, and they are good crumbs. |
+| Paçoca — a crumbly peanut sweet in a twist of paper, dropped on the forest path. | Paçoca — a peanut sweet in a twist of paper, in a cabin the forest got to first. It is mostly crumbs, and they are good crumbs. |
 
 ### Text `treatBeij`
 
@@ -2285,13 +2285,13 @@ Every line a player reads that the rewrite changed: 941 of 1486. The old text is
 
 | Old | New |
 |---|---|
-| Pączek — a rose-jam doughnut, left on the deli’s windowsill. | Pączek — a doughnut with rose jam in it, from the deli’s windowsill. Pip has eaten four hundred of these. This was the best one. |
+| Pączek — a rose-jam doughnut, left on the deli’s windowsill. | Pączek — a doughnut with rose jam in it, up on the deli’s awning, among the pigeons. Pip has eaten four hundred of these. This was the best one. |
 
 ### Text `treatKrowka`
 
 | Old | New |
 |---|---|
-| Krówka — a milk fudge in a twist of waxed paper, on top of the mailbox. | Krówka — milk fudge in waxed paper, from the top of the mailbox. The name means little cow. It is not shaped like one. |
+| Krówka — a milk fudge in a twist of waxed paper, on top of the mailbox. | Krówka — milk fudge in waxed paper, from the cupboard under the stairs. The name means little cow. It is not shaped like one. |
 
 ### Text `treatSernik`
 

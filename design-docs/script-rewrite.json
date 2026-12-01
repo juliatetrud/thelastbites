@@ -473,14 +473,14 @@
 "where": "DRAFT_TEXT.ch2.treatKohuke",
 "line": 1036,
 "old": "Kohuke — a little curd bar in chocolate, left on a crate below decks.",
-"new": "Kohuke — cheese inside chocolate, from a crate below decks. Pip checked twice."
+"new": "Kohuke — cheese inside chocolate, on a ledge below decks, higher than a mouse can jump. Pip checked twice."
 },
 {
 "ch": 2,
 "where": "DRAFT_TEXT.ch2.treatPiparkook",
 "line": 1037,
 "old": "Piparkook — a gingerbread star, on the upturned boat in Käsmu.",
-"new": "Piparkook — a gingerbread star with pepper in it, on purpose. It was on the bottom of a boat, which was on top."
+"new": "Piparkook — a gingerbread star with pepper in it, on purpose. It was inside a boulder, which is not where Pip would have kept it."
 },
 {
 "ch": 2,
@@ -592,14 +592,14 @@
 "where": "DRAFT_TEXT.ch3.treatJelly",
 "line": 1088,
 "old": "Jelly babies — a paper cone of them, left on the luggage trolley.",
-"new": "Jelly babies — a paper cone of them, from the luggage trolley. The green ones went last."
+"new": "Jelly babies — a paper cone of them, from the cold store, among the fish. The green ones went last."
 },
 {
 "ch": 3,
 "where": "DRAFT_TEXT.ch3.treatRock",
 "line": 1089,
 "old": "A stick of rock — pink, with SOUTHAMPTON written all the way through it.",
-"new": "A stick of rock — pink, with SOUTHAMPTON written all the way through it, in case the middle gets lost."
+"new": "A stick of rock — pink, with SOUTHAMPTON written all the way through it. It was up on a ledge on the dock, out of reach of the dog."
 },
 {
 "ch": 3,
@@ -746,14 +746,14 @@
 "where": "DRAFT_TEXT.ch4.treatSimit",
 "line": 1133,
 "old": "Simit — a ring of sesame bread, left on the cart for the cats.",
-"new": "Simit — a ring of sesame bread from the top of the cart. It was the cats’, and the cats were asleep."
+"new": "Simit — a ring of sesame bread, hooked up over the cart where no cat could get it. Pip is not a cat."
 },
 {
 "ch": 4,
 "where": "DRAFT_TEXT.ch4.treatLokum",
 "line": 1134,
 "old": "Lokum — one cube of rose Turkish delight, dusted white, on a stoop in the cat alley.",
-"new": "Lokum — one cube of rose Turkish delight, from a stoop in the cat alley. It tastes the way soap smells. Pip liked it anyway."
+"new": "Lokum — one cube of rose Turkish delight, from the cats’ own yard. It tastes the way soap smells. Pip liked it anyway."
 },
 {
 "ch": 5,
@@ -921,14 +921,14 @@
 "where": "DRAFT_TEXT.ch5.treatKoek",
 "line": 1185,
 "old": "Koeksister — a plaited doughnut soaked in syrup, on a crate in the hold.",
-"new": "Koeksister — a plaited doughnut soaked in syrup, on a crate in the hold. The crate is now also soaked in syrup."
+"new": "Koeksister — a plaited doughnut soaked in syrup, up on a ledge in the hold. The ledge is now also soaked in syrup."
 },
 {
 "ch": 5,
 "where": "DRAFT_TEXT.ch5.treatMelk",
 "line": 1186,
 "old": "Melktert — a small milk tart dusted with cinnamon, cooling on a garden wall.",
-"new": "Melktert — a milk tart with cinnamon on top, on the tall crate in the hold. It wobbles when the ship does."
+"new": "Melktert — a milk tart with cinnamon on top, in the lost-property locker. Nobody had claimed it. Pip claimed it."
 },
 {
 "ch": 5,
@@ -1040,14 +1040,14 @@
 "where": "DRAFT_TEXT.ch6.treatKlepon",
 "line": 1236,
 "old": "Klepon — a green rice-flour ball rolled in coconut, with palm sugar waiting inside.",
-"new": "Klepon — a green rice ball rolled in coconut. The palm sugar inside is liquid, and Pip found that out the hard way."
+"new": "Klepon — a green rice ball rolled in coconut, up on a ledge. The palm sugar inside is liquid, and Pip found that out the hard way."
 },
 {
 "ch": 6,
 "where": "DRAFT_TEXT.ch6.treatLapis",
 "line": 1237,
 "old": "Kue lapis — a slice of steamed cake in green and pink layers, on the bench outside the warung.",
-"new": "Kue lapis — steamed cake in green and pink stripes, on a rice sack below decks. Pip ate it one stripe at a time."
+"new": "Kue lapis — steamed cake in green and pink stripes, in the stationery cupboard, filed under K. Pip ate it one stripe at a time."
 },
 {
 "ch": 6,
@@ -1229,14 +1229,14 @@
 "where": "DRAFT_TEXT.ch7.treatBrig",
 "line": 1300,
 "old": "Brigadeiro — a chocolate truffle in sprinkles, on a crate in the lower deck.",
-"new": "Brigadeiro — a chocolate truffle rolled in sprinkles, on a crate in the lower deck. Pip is still finding sprinkles."
+"new": "Brigadeiro — a chocolate truffle rolled in sprinkles, on a high ledge in the lower deck. Pip is still finding sprinkles."
 },
 {
 "ch": 7,
 "where": "DRAFT_TEXT.ch7.treatPacoca",
 "line": 1301,
 "old": "Paçoca — a crumbly peanut sweet in a twist of paper, dropped on the forest path.",
-"new": "Paçoca — a peanut sweet in a twist of paper, by the boots on the lower deck. It is mostly crumbs, and they are good crumbs."
+"new": "Paçoca — a peanut sweet in a twist of paper, in a cabin the forest got to first. It is mostly crumbs, and they are good crumbs."
 },
 {
 "ch": 7,
@@ -1530,14 +1530,14 @@
 "where": "DRAFT_TEXT.ch8.treatPaczek",
 "line": 1380,
 "old": "Pączek — a rose-jam doughnut, left on the deli’s windowsill.",
-"new": "Pączek — a doughnut with rose jam in it, from the deli’s windowsill. Pip has eaten four hundred of these. This was the best one."
+"new": "Pączek — a doughnut with rose jam in it, up on the deli’s awning, among the pigeons. Pip has eaten four hundred of these. This was the best one."
 },
 {
 "ch": 8,
 "where": "DRAFT_TEXT.ch8.treatKrowka",
 "line": 1381,
 "old": "Krówka — a milk fudge in a twist of waxed paper, on top of the mailbox.",
-"new": "Krówka — milk fudge in waxed paper, from the top of the mailbox. The name means little cow. It is not shaped like one."
+"new": "Krówka — milk fudge in waxed paper, from the cupboard under the stairs. The name means little cow. It is not shaped like one."
 },
 {
 "ch": 8,
@@ -1614,7 +1614,7 @@
 "where": "room ch1_cabin",
 "line": 7935,
 "old": "Smørbukk — on the nightstand in cabin 646.",
-"new": "Smørbukk — a butter caramel, on the nightstand in cabin 646. It was on Pip’s side."
+"new": "Smørbukk — a butter caramel, on the ledge over the nightstand in cabin 646. It was on Pip’s side."
 },
 {
 "ch": 1,
@@ -1768,7 +1768,7 @@
 "where": "room ch1_deck",
 "line": 11020,
 "old": "Kvikk Lunsj — left by a stargazer.",
-"new": "Kvikk Lunsj — a chocolate wafer in four fingers, left on deck by somebody watching the sky."
+"new": "Kvikk Lunsj — a chocolate wafer in four fingers, in the linen store, between two sheets. Somebody was saving it."
 },
 {
 "ch": 1,

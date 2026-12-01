@@ -10,7 +10,7 @@ Nothing is installed and nothing outside the repo is needed.
 |---|---|
 | `check.py` | **The one command: `python3 tools/check.py`.** Static checks on `game/index.html` (syntax, duplicate functions, external URLs, raw colours, debug switches, retired names, unused text, Chapter 1 against the playscript (a line may differ only where `design-docs/script-rewrite.json` lists it as rewritten on 29 Nov 2026), the cue sheet, the music engine test), then the headless walk. Must end `WALK OK` |
 | `walk.js` | The headless walk's harness: stub canvas, DOM, audio and storage, then loads the game. Run by `check.py` |
-| `walk-driver.js` | The bot that plays the game, title to credits, in Normal and Gentle mode. What it tests is listed at its top. On its Normal run it records the test mode's beats; at the end it jumps to every beat in `game/dev-beats.js` and tries each of the test mode's keys |
+| `walk-driver.js` | The bot that plays the game, title to credits, in Normal and Gentle mode, and then a third time taking every secret way and finding every find (`design-docs/SECRETS.md`); the first two walks fail if they go into a hidden room. What it tests is listed at its top. On its Normal run it records the test mode's beats; at the end it jumps to every beat in `game/dev-beats.js` and tries each of the test mode's keys |
 | `script-dump.py` | Every line a player can read, pulled out of the game with its line number and its scene, room or `DRAFT_TEXT` key: `python3 tools/script-dump.py --md out.md`. It wrote `design-docs/script-archive-2026-11-29.md` and fed `design-docs/SCRIPT-AUDIT.md` |
 | `dev-beats.py` | Writes `game/dev-beats.js`, the beats of the test mode (`game/index.html?dev`), from the walk bot's own route: `python3 tools/dev-beats.py`. Run it after changing rooms, scenes or fights; `check.py` says when the file is out of date |
 | `audio-cues.py` | Keeps `design-docs/AUDIO-CUES.md` and the `// AUDIO:` comments in the game in step, and rebuilds the sheet's Music section from the game's `const MUSIC` table. Run it after adding or moving any sound or changing the table; `check.py` fails if it has not been run |
@@ -26,6 +26,7 @@ Nothing is installed and nothing outside the repo is needed.
 | `shots/review-ch1.js` … | Sprint 55's before-and-after specs: `view()` for each room, `storyboard()` for each scene. The same file photographs the game before and after a pass: give `shot.js` a third argument naming an older copy of the game (`git show <commit>:game/index.html > old.html`) |
 | `contact.py` | Makes a review folder from two folders of pictures: `before-*.png`, `after-*.png` and one `contact-sheet.png`. `python3 tools/contact.py <before> <after> tools/shots/review-chN "CHAPTER N"` |
 | `shots/review-ch1/` … | The review folders themselves. Open `contact-sheet.png` |
+| `shots/review-secrets.js`, `shots/review-secrets/` | The fifteen hidden rooms (30 Nov 2026): one in each chapter, three of the seven ship cubbies, and four of the ways in. New rooms, so the sheet's BEFORE rows are empty |
 | `shots/review-ship.js`, `shots/review-ship/` | The seven ship visits between ports (Sprint 59): Cabin 646, the passage at the door and at the stairs, and Henrik's kitchen, for each. These rooms were not in the game before, so the sheet's BEFORE rows are empty |
 
 ## Carrying code in

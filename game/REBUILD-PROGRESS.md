@@ -510,3 +510,10 @@ All in `design-docs/RULINGS.md`: the 32 open questions are at its top, the detai
 - Scene text is no longer written inside the scenes. A scene reads `D3.s_edie[2]` and the words are in `DRAFT_TEXT.ch3.s_edie`. To read the script in order, run `python3 tools/script-dump.py --md out.md`.
 - Chapter 8: the room `ch8_babcia` is a laundromat now (its id is unchanged). The game ends in `ch8_kitchen`, where the scene `ch8_epilogue` walks Babcia and Dziadek in. New flags: `lmStopped`, `lmSheet`, `bagHome`, `bigPot`.
 
+## 30 Nov 2026: secret passages and hidden finds (issue #161)
+
+- One block of code, headed SECRETS, just above the `@@CHAPTERS@@` marker. One table, `const X_PLAN`, has a row for each chapter: the room the way is in, its kind, where the eight finds sit. `chapterSecrets(n, row)` builds the hidden room, the way and the finds from it. `shipNook(n)` builds the cubby behind the lighthouse in each visit.
+- The save has one new list, `G.finds`. An opened way is a flag, `way-<id>`.
+- A treat or a find may say `high: n`: it cannot be taken unless Pip has floated that far up.
+- The walk runs three times now. `python3 tools/dev-beats.py` records the third walk, the one that goes everywhere, so every hidden room has a beat in the test mode.
+

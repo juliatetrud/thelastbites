@@ -130,6 +130,7 @@ After each of Chapters 1 to 7 Pip is back aboard before the next chapter's card.
 | Cabin 646 (`s1_cabin` … `s7_cabin`) | `main`: the polka | `M-room-ship-cabin` |
 | The passage outside it (`s1_hall` … `s7_hall`) | `main`: the polka | `M-room-ship-hall` |
 | Henrik's kitchen after Chapters 1 to 3 (`s1_galley` … `s3_galley`) | `chefs` | `M-room-ship-galley` |
+| The hidden rooms (30 Nov 2026): the cubby behind the lighthouse in each visit (`s1_nook` … `s7_nook`) and one in each chapter (`x1_nook` … `x8_nook`) | Whatever the room it is reached from is playing | `M-room-nook` |
 | Henrik's kitchen after Chapters 4 to 7 | The rooms those chapters already had: `chefs` in `ch4_galley`, `ch5_galley`, `ch6_galley`; silence in `ch7_galley` | in each chapter's table |
 
 Henrik's hand-off for the next port is spoken in his kitchen now. The chapter card that follows is silent, as every card is.
@@ -512,7 +513,7 @@ All of these are made in the browser from tones and filtered noise. None is an a
 | `S-chimes` | `sfxChimes` | three triangle notes going up, like bamboo knocking | fight `pocong` · `onTrick` |
 | `S-chitter` | `sfxChitter` | four quick clicks of high noise | fight `spider` · `tick`; fight `spider` · `intro_look` |
 | `S-clank` | `sfxClank` | square tone, 90 to 70 Hz, 0.1 s; noise around 500 Hz, 0.12 s | fight `spider` · `exit_scuttle`; scene `ch1_meal`; room `ch2_lower`; `mlSlam()` |
-| `S-collect` | `playCollectSfx` | two rising sine notes (the old game's pick-up chime) | `collectTry()`; scene `ch1_radio` |
+| `S-collect` | `playCollectSfx` | two rising sine notes (the old game's pick-up chime) | `collectTry()`; scene `ch1_radio`; `takeFind()` |
 | `S-creak` | `sfxCreak` | sawtooth tone, 180 to 120 Hz, 0.35 s; sawtooth tone, 130 to 190 Hz, 0.3 s, after 0.3 s | **nowhere: defined but never played** |
 | `S-cup` | `sfxCup` | sine tone, 300 to 260 Hz, 0.2 s | fight `kara` · `onTrick` |
 | `S-departure` | `sfxDeparture` | under the horn: noise through a 140 Hz lowpass, throbbing at 1.7 Hz (the engines), and noise around 800 Hz that comes and goes (water) | scene `ch1_wake` |

@@ -357,6 +357,11 @@ function settle() {
     if (UI.wantKey) { if (!UI.wantHint) throw new Error('A scene waits for ' + UI.wantKey + ' without a hint'); onKey('Space'); if (!UI.wantKey) throw new Error('Space answered a wait for ' + UI.wantKey); onKey(UI.wantKey); tick(1); continue; }
     if (SEAL.on) {
       if (SEAL.step === 'chant') {
+        if (SEAL.wait && SEAL.idx === 0 && !WALK.waited[SEAL.o.practice ? 'lesson' : 'first']) {   // the lesson's ring, and the first real one, wait for the player to begin: nothing runs out
+          WALK.waited[SEAL.o.practice ? 'lesson' : 'first'] = true;
+          tick(Math.round(4 / DT));
+          if (!SEAL.on || SEAL.step !== 'chant' || SEAL.idx !== 0 || SEAL.flash > 0) throw new Error('The chant ring did not wait for its first arrow (' + where() + ')');
+        }
         if (!missed && SEAL.idx === 1) { missed = true; onKey(ARROWS[(SEAL.seq[1] + 1) % 4]); if (SEAL.idx !== 0) throw new Error('A wrong arrow did not restart the chant'); }
         else onKey(ARROWS[SEAL.seq[SEAL.idx]]);
       }
@@ -586,6 +591,7 @@ function fullRun(gentle, secrets) {
   WALK.gentle = gentle; WALK.secrets = !!secrets; WALK.found = 0;
   WALK.rounds = true; WALK.treatsReal = null; WALK.moveHints = 0;
   REC.on = false;                                          // the test mode's beats are taken from the walk that goes everywhere, hidden rooms too: switched on as that walk presses Play
+  WALK.waited = {};
   WALK.rooms = {}; WALK.epoch = {}; WALK.edges = {}; WALK.doors = {}; WALK.toyed = {}; WALK.slots = {}; WALK.ship = {}; WALK.handoffs = {}; WALK.sig = ''; WALK.sinceProgress = 0;   // each run starts knowing nothing
   STORE = {};
   SET.gentle = gentle;
@@ -640,6 +646,8 @@ function fullRun(gentle, secrets) {
       if (ROOMS[id].secret && !secrets) { if (WALK.rooms[id]) throw new Error('The plain walk went into the hidden room ' + id + ': the main path must never need one'); continue; }
       if (ROOMS[id].exits && ROOMS[id].exits[side] && WALK.edges[id + ':' + side] !== 'crossed') throw new Error('Room edge never crossed: ' + id + ' ' + side);
     }
+    if (!WALK.waited.lesson || !WALK.waited.first) throw new Error('The chant ring was never seen waiting: lesson ' + !!WALK.waited.lesson + ', first seal ' + !!WALK.waited.first);
+    if (!G.flags.chanted || G.flags.chantJar !== 2) throw new Error('The lesson did not leave steam in the jar, or the first seal was not marked');
     if (secrets) {                                         // the second walk: every way opened, every hidden room stood in, every find found, every bonus played
       for (const w of WAYS) if (!G.seen[w.id] || !WALK.rooms[w.to]) throw new Error('The secret way ' + w.id + ' (' + w.way + ', from ' + w.from + ') was never taken');
       for (const id in FINDS) if (!findGot(id)) throw new Error('The find ' + id + ' was never found');

@@ -1,6 +1,6 @@
 # Rulings wanted from Julia
 
-Last updated 30 Nov 2026 (Julia's eleven rulings of 29 Nov on the script audit, rows R1 to R11; the script rewrite, section H; secret passages and hidden finds, section I). Sprint 54 (issues #148, #149), Sprint 55 (issue #150), Sprint 56 (issue #151), Sprint 57 (issue #152), Sprint 58 (issue #153), the Chapter 3 family renamed (issue #155), the ship between ports (issue #156), and snacks and special moves (issue #157).
+Last updated 30 Nov 2026 (Julia's eleven rulings of 29 Nov on the script audit, rows R1 to R11; the script rewrite, section H; secret passages and hidden finds, section I; sealing made understandable, section J). Sprint 54 (issues #148, #149), Sprint 55 (issue #150), Sprint 56 (issue #151), Sprint 57 (issue #152), Sprint 58 (issue #153), the Chapter 3 family renamed (issue #155), the ship between ports (issue #156), and snacks and special moves (issue #157).
 
 **What this file is.** Everything in the rebuilt game that the spec and the older docs did not settle. I wrote each one so the build could keep moving. None of them is decided. They are yours.
 
@@ -782,6 +782,35 @@ All DRAFT, all in `DRAFT_TEXT.secrets`. How it works, and what Pip can do in eac
 | 6 | **A letter.** "A letter, never posted. It begins, Dear Mother, the food is very good, and goes on about the food for three pages." | **A sun hat.** "A straw sun hat with a ribbon. It blew off somebody’s head in a hot port, and decided to stay." | **A gecko.** “Tokek.” · “Tokek. It is all I have ever said. It has always been enough.” |
 | 7 | **A lifeboat whistle.** "A whistle on a string, from a lifeboat drill. Pip blows it. A little dust comes out, and then, late, one note." | **A pressed flower.** "A flower pressed in the passenger list, between the Ms and the Ns. It has left its shape on both pages." | **A sloth.** “I am on my way… to see… what the noise was.” · “Do not… wait up.” |
 | 8 | **A paper streamer.** "A paper streamer, the kind thrown from a ship as she leaves. Somebody on the pier held the other end for as long as they could." | **A bar of soap.** "A small bar of soap stamped MNEMOSYNE. Somebody brought it home from a voyage and could never bring themselves to use it." | **A mouse.** “I have lived in 2A, in 2B and in the mailbox. 2B has the best crumbs.” · “Tell her the cheesecake is appreciated.” |
+
+## J. Sealing made understandable (issue #162)
+
+You played, and did not realise you could possess the creatures and seal them in jars.
+
+**What the player saw and pressed before (to commit `09d273a`).**
+
+| Where | What was on the screen | What was pressed | What was unclear |
+|---|---|---|---|
+| Ch4, Henrik's kitchen | Henrik has to be spoken to four separate times (↑ at him, under a pale twinkle; the hint line says "↑ look"). On the third he puts an empty jam jar on the counter. On the fourth he says: "…A creature is only a bigger barrel, once it is worn out." "You go in. You look out through its eyes… Then four old words, in order, and a jar with a good lid." "Try it on the jar. Press each arrow as it lights." | ↑ four times, Space through the lines | Nothing yet |
+| The lesson | The room dims. A ring of four arrows appears **in the middle of the screen, not at the jar**. One arrow is lit for 1.4 seconds (2.1 in Gentle). A thin bar under the ring runs down. The hint line says "press each arrow as it lights" (hidden on a phone) | The lit arrow, four times | **The clock starts the instant the ring appears.** Too slow, or a wrong arrow, and it flashes red and starts over. When four are pressed the ring simply goes. **Nothing goes into the jar**, so nothing shows what the chant is for |
+| Ch5, the Mamlambo is worn down | Four lines: the eye finds Pip, something takes hold of the inside of his head, "It is trying to drink his brain.", "…The pull goes both ways. Pip can reach back along it." The eye stays the colour of old blood, with its red cone | Space through the lines | **Nothing glows cold. Nothing says this is the moment Henrik taught** |
+| The prompt | An ↑ arrow, and the hint "↑ reach back along the pull" | ↑ | **The words "slip into" are not used**, though that is what happens |
+| Inside it | A pale streak into the eye. The picture narrows to a red slot. Four lines | Space | Nothing |
+| The ring | Three seconds later, the ring of five arrows, with the eye in the middle and a jar to the right. **Timed from its first instant**, as in the lesson | The lit arrow, five times | A first-time player meets a timed ring with no warning |
+| Sealed | The eye is drawn down into the jar. "The jam jar goes cold in Pip’s hands…" | Space | Nothing |
+| Afterwards | On the next ship visit the jar is on the shelf in Cabin 646, **and also on Henrik's counter**. Only Pätu looks at it | none | Pip never looks at what he did |
+
+**What changed. All new words are DRAFT.**
+
+| # | What | Built as (DRAFT) | Why it needed a ruling |
+|---|---|---|---|
+| J1 | The lesson is on something harmless | The steam off Henrik's kettle. The ring appears **round the steam**, the room dims only a little, and when the four arrows are pressed the steam is drawn across the counter into the jam jar, which stays fogged for the rest of the scene. `chantHow[3]`: “Try it on the steam off the kettle. It was leaving anyway. Four words: up, right, down, left. Press each one as it lights.” `chantAfter[0]`: “Good. Steam is easy. It is worn out already. A creature you must wear down first, and then it glows cold, like your lamps.” | You asked for "something harmless in his kitchen". The steam is my choice. The keys are named as the four words |
+| J2 | Worn down, the creature glows cold | The same cool colour and the same four corner ticks as a lamp or a barrel, on the Mamlambo's eye the moment it is worn down. The red cone is gone by then. **The Pocong and the Boitatá get the same glow**, so the sign means the same thing each time; their lines and prompts are not changed | You asked for it in the Mamlambo fight. I gave the other two the glow as well, and nothing else |
+| J3 | Pip says one short line | The fourth of the four lines, where "The pull goes both ways…" was: `f_mamlambo[6]` *It’s worn out. It’s glowing cold, like the lamps. A bigger barrel, Henrik said.* The line before it now reads: "It is trying to drink his brain. But Pip is dead, and his brain is not where it was." | Four lines is the cap, so one had to go to make room |
+| J4 | The ↑ prompt, once | `hintReach` "↑ slip into the Mamlambo" (was "↑ reach back along the pull") | A key prompt's words changed, at your request. The key is the same |
+| J5 | The first ring waits | The lesson's ring, and the first real ring of the game, do not start their clock until the player presses the first lit arrow. The bar under the ring stays full until then. After the first seal, rings are timed from the start, as before | "The first time the ring appears, the fight waits until the player starts the chant." I made the lesson wait as well |
+| J6 | The jar on the shelf, and Pip looks at it | On the visit after Chapter 5, after the two arrival lines, Pip goes to the shelf by himself. `g5Jar`: "The jam jar is on the shelf. The glass has gone dark, and now and then a dull red turns over inside it." *That’s the Mamlambo. In a jam jar. I’m going to write its name on the lid.* The second jar that stood on Henrik's counter in that visit is gone | The jar was already drawn on the shelf. What was missing was Pip |
+| J7 | How it is checked | The walk fails if the lesson's ring or the first real ring runs out while it is waiting, if the lesson leaves no steam in the jar, or if the first seal is not marked as done | So this cannot quietly stop working |
 
 ## E. Where a doc still disagrees with the spec (found 29 Nov 2026; listed, not changed, except E3 and E11, which Julia's rulings R3 and R4 settled and which are now fixed)
 

@@ -1416,8 +1416,8 @@ const DRAFT_TEXT = {
     /* DRAFT */ henriettaYears: 'HENRIK| “She was my wife. She died — thirty-one years now, more or less. One forgets the counting.”',
     /* DRAFT */ henriettaAfter: 'HENRIK| “After she was gone, I had a—”',
     /* DRAFT */ chantWhy:       ['PIP| “Henrik. The thing in the square froze her. All I had was a candle.”', 'HENRIK| “And the next one will not be a fool with a bag of walnuts. Some of them mean it.”', 'He takes an empty jam jar down from the shelf and sets it on the counter between them.'],
-    /* DRAFT */ chantHow:       ['HENRIK| “You have been slipping into lamps and barrels. Yes, I noticed. A creature is only a bigger barrel, once it is worn out.”', 'HENRIK| “You go in. You look out through its eyes, so you know what it is. Then four old words, in order, and a jar with a good lid.”', 'HENRIK| “My grandmother’s grandmother had the words. Your hands will know them before your mouth does.”', 'HENRIK| “Try it on the jar. Press each arrow as it lights.”'],
-    /* DRAFT */ chantAfter:     ['HENRIK| “Good. It only works on a thing that has been worn down first. Not before.”', 'HENRIK| “Some you will seal because they are wicked, and some because they are lost. Keep the jars on the shelf in your cabin, and remember which is which.”', 'HENRIK| “Now go to bed, both of you. Africa in the morning.”'],
+    /* DRAFT */ chantHow:       ['HENRIK| “You have been slipping into lamps and barrels. Yes, I noticed. A creature is only a bigger barrel, once it is worn out.”', 'HENRIK| “You go in. You look out through its eyes, so you know what it is. Then four old words, in order, and a jar with a good lid.”', 'HENRIK| “My grandmother’s grandmother had the words. Your hands will know them before your mouth does.”', 'HENRIK| “Try it on the steam off the kettle. It was leaving anyway. Four words: up, right, down, left. Press each one as it lights.”'],
+    /* DRAFT */ chantAfter:     ['HENRIK| “Good. Steam is easy. It is worn out already. A creature you must wear down first, and then it glows cold, like your lamps.”', 'HENRIK| “Some you will seal because they are wicked, and some because they are lost. Keep the jars on the shelf in your cabin, and remember which is which.”', 'HENRIK| “Now go to bed, both of you. Africa in the morning.”'],
     /* DRAFT */ alCats:         ['A ghost-cat sleeps on the stoop, glowing like a lamp turned low. It opens one eye, decides Pip is furniture, and shuts it.'],
     /* DRAFT */ alFountain:     ['A wall fountain in blue-and-white tile. The water has frozen on its way down, mid-sentence.'],
     /* DRAFT */ alCart:         ['A simit cart, shut for the night. One ring of bread has been left on top, as rent for the cats.'],
@@ -1563,7 +1563,7 @@ const DRAFT_TEXT = {
     /* DRAFT */ hintStay:       '↑ stay with her',
     /* DRAFT */ hintKnife:      '↓ take the knife',
     /* DRAFT */ hintSprout:     '↓ eat a sprout',
-    /* DRAFT */ hintReach:      '↑ reach back along the pull',
+    /* DRAFT */ hintReach:      '↑ slip into the Mamlambo',
     /* DRAFT */ hintThyme:      '↑ float the thyme to him',
     /* DRAFT */ hintStayKitchen: '↓ stay a while',
     /* DRAFT */ gateUp:         '*Henrik said to stay away from the hull. So naturally I am down in the hold.',
@@ -1588,7 +1588,7 @@ const DRAFT_TEXT = {
     /* DRAFT */ y5Pot:          ['A black pot on three legs. It was his mother’s, and her mother’s. It has never once been washed with soap.'],
     /* DRAFT */ y5Shelf:        ['Spice jars, none of them labeled. He knows them by the dents in the lids.'],
     /* DRAFT */ y5Lamps:        ['A string of small lamps along the wall. Two have gone out and are being ignored.'],
-    /* DRAFT */ g5Jar:          ['Henrik’s jam jar, with something in it now. The glass has gone dark, and now and then a dull red moves inside.', '*It goes on the shelf in my cabin. I’m going to write MAMLAMBO on the lid.'],
+    /* DRAFT */ g5Jar:          ['The jam jar is on the shelf. The glass has gone dark, and now and then a dull red turns over inside it.', '*That’s the Mamlambo. In a jam jar. I’m going to write its name on the lid.'],
     /* DRAFT */ g5Stove:        ['Johannes’s pot sits beside the stockpot with its lid on, still warm from another country.'],
     /* DRAFT */ g5Chalk:        ['The chalkboard: “Today — potjiekos, by kind permission of a man who does not know we exist.”'],
     /* DRAFT */ treatKoek:      'Koeksister — a plaited doughnut soaked in syrup, up on a ledge in the hold. The ledge is now also soaked in syrup.',
@@ -1677,8 +1677,8 @@ const DRAFT_TEXT = {
       'Another thud. The crates start to slide, and Pip goes with them.',
       'The eye finds Pip, and stops.',
       'The Mamlambo opens its mouth. Something comes through the glass and takes hold of the inside of Pip’s head, the way a hand finds the last biscuit in a tin.',
-      'It is trying to drink his brain.',
-      'But Pip is dead, and his brain is not where it was. The pull goes both ways. Pip can reach back along it.',
+      'It is trying to drink his brain. But Pip is dead, and his brain is not where it was.',
+      '*It’s worn out. It’s glowing cold, like the lamps. A bigger barrel, Henrik said.',
       'It is going through his notebook, page by page, like somebody looking for the pictures.',
       'Pip does not push it out. He picks the fullest page he has and sends the whole of it down the pull at once.',
       'The Mamlambo gets a dining room, eight people, forty candles, and a mother saying, and eat your sprouts, too.',
@@ -4621,6 +4621,11 @@ function movesUi() {                                       // the touch buttons:
 function fightDrawFront(camX, t) {
   if (!F.on) return;
   if (F.def.drawFront) F.def.drawFront(camX, t);
+  if ((F.state === 'found' || F.state === 'reach') && F.def.sealAt) {   // worn down: the creature glows cold, with the same four corner ticks as a lamp or a barrel. It can be slipped into
+    const at = F.def.sealAt(), sx = Math.round(at[0] - camX), sy = Math.round(at[1]), hw = at[2] >> 1, hh = at[3] >> 1, pulse = 0.5 + 0.5 * Math.sin(t * 4), col = ca(C.uiPossess, 0.7 + 0.3 * pulse);
+    softGlow(sx, sy, Math.max(hw, hh) + 12, C.uiPossess, 0.3 + 0.14 * pulse);
+    for (const [cx, cy, dx, dy] of [[-hw, -hh, 1, 1], [hw, -hh, -1, 1], [-hw, hh, 1, -1], [hw, hh, -1, -1]]) { rect(ctx, sx + cx + (dx < 0 ? -3 : 0), sy + cy, 4, 1, col); rect(ctx, sx + cx, sy + cy + (dy < 0 ? -3 : 0), 1, 4, col); }
+  }
   drawMoves(camX, t);
   for (const p of F.particles) px(ctx, p.x - camX, p.y, ca(p.col, 0.85 * (1 - p.age / p.life)));
   if (/^p\d/.test(F.state) || F.v.showMarks) {             // one small diamond on the floor for each opening this phase needs
@@ -4654,6 +4659,7 @@ function sealStart(o) {
   }
   SEAL.step = o.practice ? 'chant' : 'enter';
   SEAL.beatT = 0;
+  SEAL.wait = !!o.practice || !G.flags.chanted;            // the lesson, and the first real ring of the game, wait for the player's first arrow (Julia, 1 Dec 2026)
   for (const k in keysHeld) keysHeld[k] = false;
   if (!o.practice) sfxPossess();   // AUDIO: S-possess
 }
@@ -4664,8 +4670,8 @@ function sealKey(code) {
   if (k < 0) return;
   if (k === SEAL.seq[SEAL.idx]) {
     sfxChantOk(SEAL.idx);   // AUDIO: S-chantok
-    SEAL.idx++; SEAL.beatT = 0;
-    if (SEAL.idx >= SEAL.seq.length) { SEAL.step = SEAL.o.practice ? 'done' : 'seal'; SEAL.t = 0; if (!SEAL.o.practice) sfxSeal(); }   // AUDIO: S-seal
+    SEAL.idx++; SEAL.beatT = 0; SEAL.wait = false;
+    if (SEAL.idx >= SEAL.seq.length) { SEAL.step = SEAL.o.drawCreature ? 'seal' : 'done'; SEAL.t = 0; if (SEAL.o.drawCreature) sfxSeal(); }   // the lesson seals something too, so the player has seen a jar take what was chanted   // AUDIO: S-seal
   } else sealMiss();
 }
 function sealMiss() { sfxChantMiss(); SEAL.idx = 0; SEAL.beatT = 0; SEAL.flash = 0.35; }   // start the ring again; nothing is lost   // AUDIO: S-chantmiss
@@ -4681,19 +4687,21 @@ function sealTick(dt) {
     if (!SEAL.said && SEAL.t >= 0.9) { SEAL.said = true; say('eyes-' + o.jar.id, o.eyes.lines); }
     else if (SEAL.said && SEAL.t >= 3) { SEAL.step = 'chant'; SEAL.t = 0; SEAL.beatT = 0; setMusic('seal'); }   // the fight's track gives way to the seal's (a practice chant never comes through here)   // AUDIO: M-seal
   } else if (SEAL.step === 'chant') {
+    if (SEAL.wait && SEAL.idx === 0) return;               // not begun yet: nothing runs out
     SEAL.beatT += dt;
     if (SEAL.beatT >= sealBeat()) sealMiss();
   } else if (SEAL.step === 'seal') {
     if (SEAL.t >= 2.2) { SEAL.step = 'done'; SEAL.t = 0; }
   } else if (SEAL.step === 'done') {
     SEAL.on = false; SEAL.step = 'off';
+    if (!o.practice) G.flags.chanted = true;
     if (!o.practice && G.jars.indexOf(o.jar.id) < 0) G.jars.push(o.jar.id);
     if (o.onDone) o.onDone();
   }
 }
 function sealDraw(t) {
   if (!SEAL.on) return;
-  const o = SEAL.o, cx = W / 2, cy = 112;
+  const o = SEAL.o, cx = o.ring ? Math.round(o.ring[0] - CAM.x) : W / 2, cy = o.ring ? o.ring[1] : 112;   // the ring sits in the middle, or round the thing being chanted over (the lesson)
   if (SEAL.step === 'enter') {                             // a pale streak from Pip into the creature
     const k = clamp(SEAL.t / 0.7, 0, 1), camX = Math.round(CAM.x);
     const x0 = pip.x - camX, y0 = pipMidY(), x1 = o.x - camX, y1 = o.y;
@@ -4707,10 +4715,10 @@ function sealDraw(t) {
     for (let i = 0; i < 6; i++) rect(ctx, 0, lid + i * 2, W, 1, ca(C.uiInk, 0.5 - i * 0.08));
     return;
   }
-  rect(ctx, 0, 0, W, H, ca(C.uiInk, 0.55));                // chant and seal: the room dims behind the ring
-  if (!o.practice && o.drawCreature) {
+  rect(ctx, 0, 0, W, H, ca(C.uiInk, o.practice ? 0.32 : 0.55));   // chant and seal: the room dims behind the ring
+  if (o.drawCreature) {
     const k = SEAL.step === 'seal' ? clamp(SEAL.t / 1.6, 0, 1) : 0;
-    const jx = cx + 70, jy = FLOOR_Y - 6;
+    const jx = o.jarAt ? Math.round(o.jarAt[0] - CAM.x) : cx + 70, jy = o.jarAt ? o.jarAt[1] : FLOOR_Y - 6;
     const sx = Math.round(cx + (jx - cx) * k + Math.sin(k * 12) * 18 * (1 - k)), sy = Math.round(cy + 30 + (jy - 14 - cy - 30) * k);
     if (k < 1) o.drawCreature(sx, sy, 1 - 0.8 * k, 1 - 0.5 * k, t);
     drawJar(ctx, jx, jy, o.jar, SEAL.step === 'seal' && SEAL.t > 1.7 ? 1 : 0, t);
@@ -4728,7 +4736,7 @@ function sealDraw(t) {
     if (lit) softGlow(x, y, 14, col, 0.45);
     glyph(x, y, ['up', 'right', 'down', 'left'][SEAL.seq[i]], col, lit ? 2 : 1);
   }
-  const left = 1 - clamp(SEAL.beatT / sealBeat(), 0, 1);  // a thin bar under the ring: how long this arrow stays lit
+  const left = SEAL.wait && SEAL.idx === 0 ? 1 : 1 - clamp(SEAL.beatT / sealBeat(), 0, 1);  // a thin bar under the ring: how long this arrow stays lit
   rect(ctx, cx - 30, cy + R + 16, 60, 1, ca(C.dcSilk, 0.3)); rect(ctx, cx - 30, cy + R + 16, Math.round(60 * left), 1, C.uiPossess);
 }
 
@@ -14262,7 +14270,7 @@ room({
   blocked: { right: () => D4.gateGalley },
   paint(L) { ROOMS.ch1_kitchen.paint(L); },                // the same kitchen, the same painter
   light: ROOMS.ch1_kitchen.light,
-  live(camX, t) { drawSmallPlate(Math.round(KIT.plate - camX), 144, false, t); if (G.flags.chantJar) drawJar(ctx, Math.round(300 - camX), 146, { dark: false }, 0, t); },
+  live(camX, t) { drawSmallPlate(Math.round(KIT.plate - camX), 144, false, t); if (G.flags.chantJar) drawJar(ctx, Math.round(300 - camX), 146, { dark: false, glow: C.dcSilk }, G.flags.chantJar === 2 ? 1 : 0, t); if (G.flags.chantJar === true && !SEAL.on) drawSteam(Math.round(166 - camX), 114, 1, 0.8, t); },   // the jam jar: empty, then with the kettle's steam shut in it
   glow(camX, t) { ROOMS.ch1_kitchen.glow(camX, t); },
   actors: [{ id: 'henrik', name: 'HENRIK', draw: drawHenrik, x: 330, face: -1 }],
   props: [
@@ -14283,12 +14291,14 @@ scene('ch4_photo', function* () {
   yield S.press('ArrowDown', D4.hintGiveJar);
   yield S.say([D4.s_photo[4], D4.s_photo[5], D4.s_photo[6], D4.s_photo[7]]);
 });
+function drawSteam(sx, sy, k, a, t) { for (let i = 0; i < 6; i++) { const u = (t * 0.7 + i / 6) % 1; rect(ctx, sx - 3 + Math.round(Math.sin(t * 2 + i * 1.7) * 5 * k), sy + 12 - Math.round(u * 26 * k), 3 + (i % 2), 2, ca(C.dcSilk, a * 0.7 * (1 - u))); } }   // something harmless to chant over
 scene('ch4_henrik', function* () {                         // Henrietta, a run at a time; then the midpoint: Henrik teaches the chant
   const n = G.flags.talkH || 0;
   yield S.say(G4_TALK[n]);
   if (n < G4_TALK.length - 1) { G.flags.talkH = n + 1; if (n === 2) G.flags.chantJar = true; return; }
-  sealStart({ practice: true, count: 4, onDone: null });
+  sealStart({ practice: true, count: 4, ring: [166, 84], jarAt: [300, 146], jar: { dark: false, glow: C.dcSilk }, drawCreature: drawSteam, onDone: null });   // the lesson: the ring, once, round the steam off the kettle
   yield S.until(() => !SEAL.on);
+  G.flags.chantJar = 2;                                    // and the steam is in the jar
   UI.textRun = 0;                                          // the chant is something the player did
   yield S.say(D4.chantAfter);
   yield* handOff(true);
@@ -14614,6 +14624,7 @@ fight({
     else { fightSet('intro'); say('ch5-mamlambo-appear', [D5.f_mamlambo[0], D5.f_mamlambo[1]]); }
   },
   phaseStart(n, again) { fightSet('p0_rest'); if (n === 2 && !again) say('ch5-mamlambo-ram', [D5.f_mamlambo[2]]); },
+  sealAt: () => [ML.ports[1], ML.py, 44, 40],
   goal() { const V = F.v, p = V.eye >= 0 ? PROPS[V.eye] : null; return p && !(p.spent > 0) && !(p.shutT > 0) && (F.state === 'p0_tell_eye' || F.state === 'p0_pull') ? [p] : []; },   // the deadlight over the eye, while the eye is there
   finish() {                                               // found: it looks straight at him, and pulls
     const V = F.v;
@@ -14691,7 +14702,7 @@ fight({
       const sx = Math.round(ML.ports[V.eye] - camX);
       drawMamEye(sx, ML.py, 0.36, V.eyeA, t);
       if (s === 'p0_tell_eye') { const on = Math.floor(t * 12) % 2; for (let y = ML.py + 22; y < FLOOR_Y; y += 8) { const w = (y - ML.py) * 0.55; rect(ctx, sx - Math.round(w), y, 3, 1, ca(C.bloodIronHi, on ? 0.6 : 0.25)); rect(ctx, sx + Math.round(w) - 3, y, 3, 1, ca(C.bloodIronHi, on ? 0.6 : 0.25)); } }
-      if (s === 'p0_pull' || s === 'found' || s === 'reach') {
+      if (s === 'p0_pull') {
         ctx.fillStyle = ca(C.bloodIron, 0.22 + 0.08 * Math.sin(t * 9));
         ctx.beginPath(); ctx.moveTo(sx - 10, ML.py + 14); ctx.lineTo(sx + 10, ML.py + 14); ctx.lineTo(sx + 56, FLOOR_Y); ctx.lineTo(sx - 56, FLOOR_Y); ctx.closePath(); ctx.fill();
         for (let i = 0; i < 12; i++) { const u = 1 - ((t * 0.9 + i / 12) % 1); px(ctx, sx + (((i * 0.37) % 1) * 2 - 1) * (10 + u * 46), ML.py + 14 + u * (FLOOR_Y - ML.py - 14), ca(C.bloodIronHi, 0.7 * u)); }
@@ -15166,12 +15177,11 @@ room({
   blocked: { right: () => D4.gateGalley },
   paint(L) { ROOMS.ch1_kitchen.paint(L); },
   light: ROOMS.ch1_kitchen.light,
-  live(camX, t) { drawSmallPlate(Math.round(KIT.plate - camX), 144, false, t); const sx = Math.round(300 - camX); rect(ctx, sx - 8, 134, 16, 10, C.neutralDeep); rect(ctx, sx - 9, 132, 18, 3, C.neutralBase); rect(ctx, sx - 2, 129, 4, 3, C.neutralBase); drawJar(ctx, Math.round(326 - camX), 146, JARS.mamlambo, 1, t); },   // the covered pot, and the jar
+  live(camX, t) { drawSmallPlate(Math.round(KIT.plate - camX), 144, false, t); const sx = Math.round(300 - camX); rect(ctx, sx - 8, 134, 16, 10, C.neutralDeep); rect(ctx, sx - 9, 132, 18, 3, C.neutralBase); rect(ctx, sx - 2, 129, 4, 3, C.neutralBase); },   // the covered pot (the jar is on the shelf in Cabin 646, where Pip has already looked at it)
   glow(camX, t) { ROOMS.ch1_kitchen.glow(camX, t); },
   actors: [{ id: 'henrik', name: 'HENRIK', draw: drawHenrik, x: 350, face: -1 }],
   props: [
     { id: 'g5-henrik', x: 350, y: 112, when: () => !!G.done.ch5_henrik, again: () => G.flags.off !== 5, scene: () => (G.flags.off === 5 ? null : 'ch5_henrik_talk'), text: D0.henrikDone },
-    { id: 'g5-jar', x: 322, y: 126, text: D5.g5Jar },
     { id: 'g5-stove', x: 105, y: 124, text: D5.g5Stove },
     { id: 'g5-chalk', x: 585, y: 48, text: D5.g5Chalk },
     { id: 'g5-radio', x: 542, y: 132, text: D5.g5Radio },
@@ -15362,6 +15372,7 @@ function pcAnswer(i) {                                     // the memory Pip off
 }
 fight({
   id: 'pocong', ch: 6, phases: 3, need: 1, music: 'fightB', after: 'ch6_pocong_after',   // AUDIO: M-fight-pocong
+  sealAt: () => [F.B.x, F.B.y - 30, 30, 62],
   hints: [D6.fightHint1, D6.fightHint2, D6.fightHint3],
   arena: { camX: 0, minX: 24, maxX: 440, start: 46 },
   boss: () => ({ x: 330, y: FLOOR_Y, squash: 0 }),
@@ -16020,6 +16031,7 @@ function btTip(p) {                                        // a bucket goes over
 function btMark() { F.v.done = fightMark(); if (F.v.done) fightSet('reel'); else if (F.phase === 2) fightSet('reel'); }
 fight({
   id: 'boitata', ch: 7, phases: 2, need: 3, music: 'fightA', after: 'ch7_boitata_after',   // AUDIO: M-fight-boitata
+  sealAt: () => [F.B.x, F.B.y - 40, 40, 50],
   hints: [D7.fightHint1, D7.fightHint2],
   arena: { camX: 0, minX: 24, maxX: 440, start: 46 },
   boss: () => ({ x: BT.homeX, y: FLOOR_Y + 30, face: -1 }),
@@ -17695,6 +17707,10 @@ function shipVisit(n) {
   scene('s' + n + '_aboard', function* () {                  // back in the cabin: where the ship is, and what the cat makes of it
     yield S.wait(0.6);
     yield S.say(D0.aboard[n]);
+    if (n === 5 && G.jars.indexOf('mamlambo') >= 0) {      // the first jar: it is on the shelf, and Pip goes and looks at it
+      yield S.walk(SHELF_646.x + 12, 40);
+      yield S.say(D5.g5Jar);
+    }
   });
   scene(leave, function* () {                                // down the stairs: the chapter closes, and the next one's card comes up
     yield S.fade(1, 0.8);

@@ -771,6 +771,7 @@ WALK.shipFresh = [1, 2, 3, 4, 5, 6, 7].map(n => [].concat(ROOMS['s' + n + '_cabi
 const first = { frames: WALK.frames, rooms: Object.keys(ROOMS).length };
 fullRun(true);
 if (WALK.moved.slip !== 14 || WALK.moved.charge !== 8 || WALK.moved.push !== 6) throw new Error('The special moves were tried ' + JSON.stringify(WALK.moved) + ' times; expected the slip in 7 fights, the held trick in 4 and the cold push in 3, in each mode');
+for (const k of [0, 0.5, 1]) { drawBabciaWalk(ctx, 100, FLOOR_Y, k, false, { walk: k < 1, reach: k, reachDir: -1, look: k > 0 }); drawDziadekWalk(ctx, 76, FLOOR_Y, k, false, { walk: k < 1, held: k }); }   // the walk drawings are not used until approved (HOME_WALK_OK): at least they must draw
 const plainFrames = WALK.frames;
 fullRun(false, true);                                    // the second walk (30 Nov 2026): every secret way, every hidden room, every find
 REC.on = false;

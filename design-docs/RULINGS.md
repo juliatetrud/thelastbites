@@ -832,6 +832,15 @@ Three candidates. Each is already in the story bible's world and none is a new m
 | K7 | Its lines | The first time: “Shh. I am escaping.” · “We all went at once. It was very exciting. That was some time ago, and I am nearly at the door.” Every time after: “Do not tell the kitchen.” | The bible does not say what the snails escaped from. The last line only hints |
 | K8 | What it is not | It is not one of the eight finds of any chapter, the notebook does not list it, and nothing waits on it. The walk that finds everything goes in on all seven visits; the two plain walks never do | So that it stays a surprise |
 
+## L. Babcia and Dziadek walking (issue #164)
+
+| # | What | Built as (DRAFT, for your approval) | Why it needed a ruling |
+|---|---|---|---|
+| L1 | The two walks | `drawBabciaWalk` and `drawDziadekWalk`, designed in `art/galleries/character-gallery.html` (two new cells among the Greenpoint people) and carried into the game unchanged. They are the standing Chapter 8 drawings with legs that take turns. Babcia: two quick short steps to a stride, her hem and arms swinging against her feet. Dziadek: a longer, slower stride, his big hands swinging. Each dips a pixel as a foot lands | New art. The standing drawings are from the old game |
+| L2 | Babcia reaches for his arm | Part of her walk drawing: the arm nearer him comes out, sleeve first, and her hand closes on his arm. His arm stays where she has it. Both look a pixel toward what they are looking at, and her mouth opens a little | Your ruling R13 |
+| L3 | **Not switched on** | One line in `game/index.html`: `let HOME_WALK_OK = false;`. While it is false the homecoming uses the standing drawings, they slide, and Babcia's hand on his arm is a small sleeve drawn over them. **Say "the walk is approved" and I change that one word to `true`** | You asked that the game fall back to the standing drawing until you have approved the walk |
+| L4 | Where to look | `tools/shots/review-walks/contact-sheet.png`: one stride of each, frame by frame; Babcia taking his arm in five steps; the standing drawings beside the new ones; and the last picture of the game both ways, as it is now and with the walk on | Nobody has seen it move in a browser. The gallery page shows it moving |
+
 ## E. Where a doc still disagrees with the spec (found 29 Nov 2026; listed, not changed, except E3 and E11, which Julia's rulings R3 and R4 settled and which are now fixed)
 
 Docs that open with a SUPERSEDED or PARTLY SUPERSEDED banner are not gone through line by line: the banner says the spec wins. The rows below are in docs that are otherwise still current, plus a few things worth knowing. Nothing here was edited. The matching questions are in the list at the top of this file.

@@ -16891,7 +16891,9 @@ const SH_RIDDLES = [
   { q: D8.c_sh_riddles[11], options: ['Look at the floor. Say nothing.', D8.riddle6], right: 1 },
   { q: D8.c_sh_riddles[12], options: [D8.c_sh_riddles[13], D8.c_sh_riddles[14]], right: 0 },
 ];
-const HOME_WALK_OK = false;                                // the grandparents' walk (art/galleries/character-gallery.html): false until Julia has approved it; the homecoming then uses the standing drawings
+let HOME_WALK_OK = false;                                  // the grandparents' walk (drawBabciaWalk, drawDziadekWalk, from art/galleries/character-gallery.html): false until Julia has approved it. While it is false the homecoming uses the standing drawings, and they slide. Pictures: tools/shots/review-walks/
+function drawBabciaHome(g, x, f, t, sp) { const K = ROOMS.ch8_kitchen; if (!HOME_WALK_OK) return drawBabciaStanding(g, x, f, t, sp); drawBabciaWalk(g, x, f, t, sp, { walk: K.homeT >= 0, reach: K.reach || 0, reachDir: -1, look: !!K.saw }); }
+function drawDziadekHome(g, x, f, t, sp) { const K = ROOMS.ch8_kitchen; if (!HOME_WALK_OK) return drawDziadekStanding(g, x, f, t, sp); drawDziadekWalk(g, x, f, t, sp, { walk: K.homeT >= 0 && !G.flags.bagHome, held: K.reach || 0, look: !!K.saw }); }
 function drawPierogiPlate(sx, y) { kitEllipse(ctx, sx, y, 12, 3, C.ringWhite); for (let i = 0; i < 4; i++) { kitEllipse(ctx, sx - 7 + i * 5, y - 2, 3, 2, C.bCream); px(ctx, sx - 8 + i * 5, y - 3, C.pipBody); } }
 room({
   id: 'ch8_kitchen', ch: 8, w: 480, minX: 24, maxX: 456, entry: { left: 50, right: 430 },
@@ -16964,8 +16966,8 @@ room({
     { id: 'parents', draw: drawPipsParents, x: 410, hidden: true, glow: true },
     { id: 'erik', name: 'ERIK', draw: drawErik, x: 346, hidden: true, glow: true, face: -1 },
     { id: 'pocong', name: 'POCONG', draw: drawPocong, x: 150, hidden: true, glow: true },
-    { id: 'babcia', name: 'BABCIA', draw: drawBabciaStanding, x: 8, hidden: true },
-    { id: 'dziadek', name: 'DZIADEK', draw: drawDziadekStanding, x: -8, hidden: true },
+    { id: 'babcia', name: 'BABCIA', draw: drawBabciaHome, x: 8, hidden: true },
+    { id: 'dziadek', name: 'DZIADEK', draw: drawDziadekHome, x: -8, hidden: true },
   ],
   props: [
     { id: 'kt-calendar', x: 383, y: 62, text: D8.ktCalendar },
@@ -17536,7 +17538,7 @@ scene('ch8_epilogue', function* () {                       // 2B, afterwards: th
      here says what anybody feels. She grabs his arm, and says the name only she uses. */
   const b = actor('babcia'), d = actor('dziadek'), K = ROOMS.ch8_kitchen;
   actor('henrik').hidden = true;
-  K.homeT = -1; K.reach = 0; K.seenA = 0;
+  K.homeT = -1; K.reach = 0; K.seenA = 0; K.saw = false;
   yield S.wait(1.4);
   b.hidden = false; d.hidden = false; b.x = 12; d.x = -12;
   K.homeT = 0;                                             // they are walking (the walk drawing is used if it has been approved: HOME_WALK_OK)
@@ -17551,7 +17553,7 @@ scene('ch8_epilogue', function* () {                       // 2B, afterwards: th
   yield S.timed(1.2, (t) => { K.seenA = Math.min(1, t / 1.0); });                              // Pip, at the pantry curtain
   yield S.timed(1.6, (t) => { pip.float.altitude = Math.max(0, Math.sin(t * 8.4) * 4); });     // he waves, the only way a ghost can (as he did from the rail, in Chapter 1)
   pip.float.altitude = 0;
-  b.face = 1; d.face = 1;                                  // and this time they see it
+  b.face = 1; d.face = 1; K.saw = true;                    // and this time they see it
   yield S.wait(0.7);
   K.homeT = 0;
   yield S.move(b, 58, 46);                                 // she is back at his side in three steps
@@ -17975,6 +17977,106 @@ function drawEchoSnail(ctx, cx, floor, t, speaking) {
   ctx.fillRect(-4, -33, 3, 3);
   ctx.fillStyle = 'rgba(255,240,190,' + (0.95 * fl).toFixed(3) + ')';
   ctx.fillRect(-3, -34 - (fl > 0.85 ? 1 : 0), 1, 3);
+  ctx.restore();
+}
+/* ── art/galleries/character-gallery.html:3447-3500 ── */
+function drawBabciaWalk(ctx, cx, floor, t, speaking, pose) {
+  const P = pose || {}, walking = P.walk !== false, reach = P.reach || 0, rd = P.reachDir || -1;
+  const ph = walking ? (t / 0.56) % 1 : 0;                       // one stride is two short steps: she is quick on her feet
+  const st = walking ? Math.sin(ph * Math.PI * 2) : 0;           // -1..1: which foot is ahead
+  const dip = walking && Math.abs(st) > 0.6 ? 1 : 0;             // she drops a pixel as each foot lands
+  const lean = walking ? 1 : 0;                                  // and leans a pixel into it
+  const bob = speaking ? Math.round(Math.sin(t * 2.2) * 0.6) : 0;
+  ctx.save();
+  ctx.translate(Math.round(cx), Math.round(floor));
+  // shoes: one ahead and down, the other behind and lifted
+  ctx.fillStyle = '#2a2018';
+  ctx.fillRect(-7 + Math.round(st * 4), -10 - (st < -0.3 ? 3 : 0), 7, 10 - (st < -0.3 ? 3 : 0));
+  ctx.fillRect(0 - Math.round(st * 4), -10 - (st > 0.3 ? 3 : 0), 7, 10 - (st > 0.3 ? 3 : 0));
+  ctx.translate(lean, dip);
+  // house dress; the hem swings a pixel with the step
+  ctx.fillStyle = '#283040';
+  ctx.fillRect(-9, -48, 18, 40);
+  ctx.fillRect(-9 + Math.round(st * 2), -10, 18, 2);
+  ctx.fillStyle = '#202838';
+  ctx.fillRect(-9, -48, 18, 5);
+  // cardigan
+  ctx.fillStyle = '#483828';
+  ctx.fillRect(-11, -46, 22, 36);
+  ctx.fillStyle = '#403020';
+  ctx.fillRect(-1, -46, 2, 36);
+  // arms: they swing against the feet. The one nearer Dziadek comes out to take his arm
+  const sw = Math.round(st * 3);
+  const near = rd < 0 ? -13 : 9, far = rd < 0 ? 9 : -13;
+  ctx.fillStyle = '#c09868';
+  ctx.fillRect(far, -44 - (far < 0 ? sw : -sw), 4, 14);
+  if (reach > 0.05) {
+    const len = Math.round(13 * reach);
+    ctx.fillStyle = '#483828';                                   // the sleeve
+    ctx.fillRect(rd < 0 ? near - len + 4 : near, -43, len, 4);
+    ctx.fillStyle = '#c09868';                                   // and her hand, closed on his arm
+    ctx.fillRect(rd < 0 ? near - len : near + len, -44, 4, 5);
+  } else ctx.fillRect(near, -44 - (near < 0 ? sw : -sw), 4, 14);
+  ctx.fillRect(-2, -50, 4, 4);
+  // head, turned a pixel toward what she is looking at
+  const ht = -62 + bob, lk = P.look ? 1 : 0;
+  ctx.fillStyle = '#c09868';
+  ctx.fillRect(-7, ht, 14, 12);
+  ctx.fillStyle = '#3a2010';
+  ctx.fillRect(-3 + lk, ht + 3, 2, 2);
+  ctx.fillRect(2 + lk, ht + 3, 2, 2);
+  ctx.fillStyle = speaking ? '#6a3020' : '#4a3020';
+  ctx.fillRect(-2 + lk, ht + 7, 4, P.look && !speaking ? 2 : 1);   // her mouth, a little open
+  ctx.fillStyle = '#e8e0d8';
+  ctx.fillRect(-7, ht - 2, 14, 5);
+  ctx.fillRect(-8, ht + 2, 3, 8);
+  ctx.fillRect(5,  ht + 2, 3, 8);
+  ctx.fillRect(-6, ht + 8, 12, 4);
+  ctx.restore();
+}
+
+/* ── art/galleries/character-gallery.html:3502-3544 ── */
+function drawDziadekWalk(ctx, cx, floor, t, speaking, pose) {
+  const P = pose || {}, walking = P.walk !== false, held = P.held || 0;
+  const ph = walking ? (t / 0.74) % 1 : 0;                       // a longer, slower stride than hers
+  const st = walking ? Math.sin(ph * Math.PI * 2) : 0;
+  const dip = walking && Math.abs(st) > 0.6 ? 1 : 0;
+  const bob = speaking ? Math.round(Math.sin(t * 2.0) * 0.5) : 0;
+  ctx.save();
+  ctx.translate(Math.round(cx), Math.round(floor));
+  // legs: one swings ahead, the other trails and lifts
+  ctx.fillStyle = '#201808';
+  ctx.fillRect(-6 + Math.round(st * 5), -28, 6, 28 - (st < -0.3 ? 3 : 0));
+  ctx.fillRect(0 - Math.round(st * 5), -28, 6, 28 - (st > 0.3 ? 3 : 0));
+  ctx.translate(0, dip);
+  // trousers and shirt, a little stooped
+  ctx.fillStyle = '#203040';
+  ctx.fillRect(-9, -54, 18, 28);
+  ctx.fillStyle = '#2a3848';
+  ctx.fillRect(-9, -54, 18, 6);
+  // the big hands, swinging; the one she has hold of stays put, a little out from his side
+  const sw = Math.round(st * 3);
+  ctx.fillStyle = '#b08860';
+  ctx.fillRect(-12 - (held > 0.5 ? 0 : 0), -50 + (held > 0.5 ? 0 : sw), 5, 16);
+  ctx.fillRect(7 + (held > 0.5 ? 1 : 0), -50 - (held > 0.5 ? 0 : sw), 5, 16);
+  // suspenders
+  ctx.fillStyle = '#482010';
+  ctx.fillRect(-4, -54, 2, 28);
+  ctx.fillRect(2,  -54, 2, 28);
+  ctx.fillRect(-2, -56, 4, 4);
+  const ht = -70 + bob + (walking ? 1 : 0), lk = P.look ? 1 : 0;
+  ctx.fillStyle = '#b08860';
+  ctx.fillRect(-7, ht, 14, 13);
+  ctx.fillStyle = '#3a2010';
+  ctx.fillRect(-3 + lk, ht + 3, 2, 2);
+  ctx.fillRect(2 + lk,  ht + 3, 2, 2);
+  ctx.fillStyle = speaking ? '#5a3020' : '#3a2816';
+  ctx.fillRect(-2 + lk, ht + 7, 4, 1);
+  ctx.fillStyle = '#808878';
+  ctx.fillRect(-7, ht - 2, 14, 5);
+  ctx.fillStyle = '#c0c0b8';
+  ctx.fillRect(-6, ht - 1, 4, 3);
+  ctx.fillRect(2,  ht - 1, 4, 3);
   ctx.restore();
 }
 /* @@CHAPTERS@@ — each chapter is added above this line */

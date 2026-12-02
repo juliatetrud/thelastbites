@@ -62,7 +62,7 @@ Norwegian, sixties, a cook. English is his second language: his sentences are sh
 
 ### Everyone else
 
-No lines of Julia's exist. From the story bible:
+One line of Julia's exists, for the snail behind the wardrobe: “Shh. don’t tell the chef.” (locked; see `examples.md`). For everyone else there are none. From the story bible:
 
 - **Pätu** never speaks. She is alive and does what cats do. The narrator reports it flatly, and does not translate her.
 - **The cooks** each feed a stranger without making a speech of it. Each has a first language, and uses it when the moment is heavy. Give each one thing they keep doing with their hands.

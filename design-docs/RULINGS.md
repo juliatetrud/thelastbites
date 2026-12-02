@@ -298,7 +298,7 @@ Last updated 30 Nov 2026 (Julia's eleven rulings of 29 Nov on the script audit, 
 - **Suggested:** leave them for now.
 - **If you choose differently:** say "retire them" and they move to the archive.
 
-## Ruled: 22
+## Ruled: 23
 
 | Row | Ruling (Julia) | Date | Done |
 |---|---|---|---|
@@ -324,6 +324,7 @@ Last updated 30 Nov 2026 (Julia's eleven rulings of 29 Nov on the script audit, 
 | R14 | **Chapter 1: 55 changed lines is enough.** No further rewrite | 2026-12-01 | Nothing more done. The 55 stay DRAFT until you have read them |
 | R15 | **Snacks in Chapters 5 to 7 stay as they are now**: one on a ledge, one in the hidden room, both before the fight | 2026-12-01 | Nothing changed |
 | R16 | **Keep "THIS IS A SUBMARINE", the eleven cabbages, and "Over." Julia loves them** | 2026-12-01 | Tagged `RULED` in `DRAFT_TEXT` (`secrets.submarine`, `ch2.haldjasIntro`, `ch1.s_radio_page`). They are the first three entries under "Lines Julia loves" in the voice skill |
+| R17 | **The snail's last line is exactly: "Shh. don't tell the chef." Then the snail winks, on its own eyes.** Julia's line, word for word. It replaces "Do not tell the kitchen." everywhere | 2026-12-01 | `secrets.snailLast`, tagged `RULED`, with the small d as written (only the quotation marks and the apostrophe are the curly kind, like every other spoken line). After the line the snail pulls in its leading eye stalk and shuts that eye for about half a second (`drawEchoSnail` in the character gallery, `pose.wink`). **The ruling asks for "the wink eye state from Part A". Only this one paragraph of that request reached me, so the wink is the snail's own for now, and is ready to be driven by Part A's wink state when Part A arrives** |
 
 ## A. Whole game
 
@@ -829,7 +830,7 @@ Three candidates. Each is already in the story bible's world and none is a new m
 | K4 | The way in | In Cabin 646, on any ship visit, Pip slips into the wardrobe and opens it (it was already a thing he could slip into). `snailWay`: "The back of the wardrobe is not the back of the wardrobe. Behind the coats there is a passage, and a small light a long way down it." Once found, the way is open on every later visit | The place was mine to pick |
 | K5 | The room | An old stretch of passage, with cobwebs, a silver trail along the skirting board, and a door at the far end with daylight under it. The only light is the candle. `snailHall`: "An old stretch of passage, papered when the ship was new and never since. A silver trail runs along the skirting board, all the way round, twice." · "A door at the far end, with daylight under it. At the speed things move in here, it is about forty years away." | Built from the kits |
 | K6 | The snail | Drawn in `art/galleries/character-gallery.html` (`drawEchoSnail`, the "Echo-snail" cell among the echoes) and carried into the game unchanged: warm and see-through like every echo-creature, with a lit candle on its shell, wax run down the side, and two eye stalks that come up when it speaks. On each visit it stands a little nearer the door | New art. The bible gives only "candle-lit shells" and "20 to 30 pixels" |
-| K7 | Its lines | The first time: “Shh. I am escaping.” · “We all went at once. It was very exciting. That was some time ago, and I am nearly at the door.” Every time after: “Do not tell the kitchen.” | The bible does not say what the snails escaped from. The last line only hints |
+| K7 | Its lines | The first time: “Shh. I am escaping.” · “We all went at once. It was very exciting. That was some time ago, and I am nearly at the door.” (both DRAFT). Every time after: **“Shh. don’t tell the chef.”**, and then it winks (Julia's line, RULED, row R17) | The first two lines are still mine and still yours to rule on |
 | K8 | What it is not | It is not one of the eight finds of any chapter, the notebook does not list it, and nothing waits on it. The walk that finds everything goes in on all seven visits; the two plain walks never do | So that it stays a surprise |
 
 ## L. Babcia and Dziadek walking (issue #164)

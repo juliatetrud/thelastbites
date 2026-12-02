@@ -81,7 +81,7 @@ When all eight of a chapter's finds are found, the ship visit after it has one m
 
 ## 5a. The surprise (1 Dec 2026, issue #163)
 
-Behind the wardrobe in Cabin 646, on every ship visit: a passage, and in it the last snail of the story bible's great snail breakout, with a candle on its shell. It is a little nearer the door at the far end each time. It is not one of the finds. The other two candidates, and why this one was built first, are in `RULINGS.md`, section K.
+Behind the wardrobe in Cabin 646, on every ship visit: a passage, and in it the last snail of the story bible's great snail breakout, with a candle on its shell. It is a little nearer the door at the far end each time. After the first meeting it says one thing, Julia's own line, “Shh. don’t tell the chef.”, and winks. It is not one of the finds. The other two candidates, and why this one was built first, are in `RULINGS.md`, section K.
 
 ## 6. What could not be done
 

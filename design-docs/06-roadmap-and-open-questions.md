@@ -665,6 +665,7 @@ A running list of locked decisions so they don't re-litigate.
 | 2026-12-01 | **Chapter 1's rewrite is enough at 55 lines** (Julia). No further rewrite. |
 | 2026-12-01 | **Snacks in Chapters 5 to 7 stay as they are** (Julia): one on a ledge, one in the hidden room, both before the fight. |
 | 2026-12-01 | **Three lines Julia loves, kept** (Julia): "THIS IS A SUBMARINE", the Haldjas's eleven cabbages, and Pip's "Over." on the radio. They are RULED, not DRAFT. |
+| 2026-12-01 | **The snail's last line** (Julia, her own words): "Shh. don't tell the chef." Then the snail winks. It replaces "Do not tell the kitchen." everywhere and is RULED, not DRAFT. |
 
 ---
 

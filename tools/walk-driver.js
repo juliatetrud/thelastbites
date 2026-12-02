@@ -653,6 +653,7 @@ function fullRun(gentle, secrets) {
     if (secrets) {                                         // the second walk: every way opened, every hidden room stood in, every find found, every bonus played
       for (const w of WAYS) if (!G.seen[w.id] || !WALK.rooms[w.to]) throw new Error('The secret way ' + w.id + ' (' + w.way + ', from ' + w.from + ') was never taken');
       for (const id in FINDS) if (!findGot(id)) throw new Error('The find ' + id + ' was never found');
+      if (!(SNAIL.t0 >= 0)) throw new Error('The snail never said its last line and winked');
       for (let n = 1; n <= 8; n++) {
         const fs = findsOf(n), inside = fs.filter(f => f.room ? ROOMS[f.room].secret : f.treat ? Object.keys(ROOMS).some(r => ROOMS[r].secret && (ROOMS[r].treats || []).indexOf(TREATS[f.treat]) >= 0) : true).length;
         if (fs.length !== 8) throw new Error('Chapter ' + n + ' has ' + fs.length + ' finds; the rule is eight');

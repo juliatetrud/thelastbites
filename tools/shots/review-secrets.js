@@ -12,3 +12,6 @@ place('ch5_lower', 'start', { flags: FX, x: 480 }); tick(8); snap('finds-5-up-hi
 place('s1_cabin', 'door', { flags: Object.assign({ 'way-snail': true }, FX), x: 110 }); tick(8); snap('snail-0-the-way-behind-the-wardrobe');
 place('s1_snail', 'left', { flags: FX, x: 110 }); tick(8); snap('snail-1-after-bergen');
 place('s7_snail', 'left', { flags: FX, x: 330 }); tick(8); snap('snail-7-after-alter-do-chao');
+/* Its wink, after its last line (Julia, 1 Dec 2026). The camera is pushed in four times: eyes open, then mid-wink. */
+place('s4_snail', 'left', { flags: FX, x: 230 }); tick(8); VIEW.z = 4; VIEW.x = 272; VIEW.y = FLOOR_Y - 22; render(NOW); snap('snail-wink-1-eyes-open');
+SNAIL.t0 = UI.clock - 0.55; render(NOW); snap('snail-wink-2-mid-wink'); SNAIL.t0 = -9; VIEW.z = 1;

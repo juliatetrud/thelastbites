@@ -10,6 +10,12 @@ Her own list has not arrived yet (she meant to paste it on 29 Nov 2026). Add it 
 - PIP, on the radio: “Calling J. Henriksen. Your cart is blocking the stairs. Over.”
 - In the cupboard under the stairs: Low down on the inside of the door, in crayon: THIS IS A SUBMARINE. *It was, too.*
 
+And one line that **is** her own writing, given on 1 Dec 2026 for the snail behind the wardrobe. It is locked, word for word, small d included, and the snail winks after it:
+
+- A SNAIL: “Shh. don’t tell the chef.”
+
+It is the only line of hers for a creature. Note what it does: five words, a secret shared with the player, and no explanation of what the chef would do.
+
 What the three share: one small, exact, slightly wrong-sized detail, placed last (a count of cabbages, a child's radio manners, five capital letters in crayon), and nobody explains it.
 
 ## Lines that sound wrong to her

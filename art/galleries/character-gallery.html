@@ -3378,7 +3378,7 @@ function drawEchoFishPlaice(ctx, cx, floor, t, speaking) {
 /* ── The echo-snail (1 Dec 2026, DRAFT). The story bible's "great snail breakout": candle-shelled snail-echoes, larger
    than life, slow and friendly. One of them is still escaping. Warm-amber and see-through, like every echo-creature;
    the only solid light is the candle on the shell. Faces right. About 30 px long. ── */
-function drawEchoSnail(ctx, cx, floor, t, speaking) {
+function drawEchoSnail(ctx, cx, floor, t, speaking, pose) {
   const creep = (t * 0.5) % 1;                                  // one slow ripple along the foot
   const stretch = Math.sin(creep * Math.PI * 2) * 1.5;           // the head goes first, then the rest catches up
   const lift = speaking ? 2 : 0;                                 // the eye stalks come up when it has something to say
@@ -3407,14 +3407,14 @@ function drawEchoSnail(ctx, cx, floor, t, speaking) {
   ctx.fillStyle = 'rgba(255,200,120,0.48)';
   ctx.fillRect(9 + Math.round(stretch), -11, 5, 8);
   ctx.fillRect(11 + Math.round(stretch), -13, 5, 5);
-  // two eye stalks, one a little ahead of the other
+  // two eye stalks, one a little ahead of the other. A wink (pose.wink, 0 to 1) pulls the leading one in and shuts its eye to a line
   ctx.fillStyle = 'rgba(255,214,150,0.60)';
-  const sw = Math.round(Math.sin(t * 1.3) * 1);
+  const sw = Math.round(Math.sin(t * 1.3) * 1), wk = Math.round(((pose && pose.wink) || 0) * 4);
   ctx.fillRect(12 + Math.round(stretch), -18 - lift, 1, 6 + lift);
-  ctx.fillRect(15 + Math.round(stretch) + sw, -19 - lift, 1, 7 + lift);
+  ctx.fillRect(15 + Math.round(stretch) + sw, -19 - lift + wk, 1, 7 + lift - wk);
   ctx.fillStyle = 'rgba(40,24,12,0.85)';
   ctx.fillRect(12 + Math.round(stretch), -19 - lift, 1, 1);
-  ctx.fillRect(15 + Math.round(stretch) + sw, -20 - lift, 1, 1);
+  ctx.fillRect(15 + Math.round(stretch) + sw - (wk > 1 ? 1 : 0), -20 - lift + wk, wk > 1 ? 3 : 1, 1);
   // the shell: a spiral, darker toward the middle
   ctx.fillStyle = 'rgba(214,150,80,0.62)';
   ctx.beginPath(); ctx.arc(-3, -12, 10, 0, Math.PI * 2); ctx.fill();
@@ -4180,7 +4180,7 @@ const CHARACTERS = [
     colorSig: 'warm-amber translucent / a lit candle on the shell', fracLabel: '0.20',
     drawFn: (ctx, t, speaking) => {
       drawCellBackground(ctx);
-      drawEchoSnail(ctx, CHAR_CX, FLOOR_Y, t, speaking);
+      drawEchoSnail(ctx, CHAR_CX, FLOOR_Y, t, speaking, { wink: (t % 5) < 1.1 ? Math.min(1, Math.sin((t % 5) / 1.1 * Math.PI) * 1.6) : 0 });   // it winks every five seconds here, so the wink can be judged
     },
     canSpeak: true,
   },

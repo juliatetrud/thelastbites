@@ -739,7 +739,7 @@ All of it is in `DRAFT_TEXT.ship` in `game/index.html`. Lists there are numbered
 
 ## H. The script rewrite, and the rulings of 29 Nov in the game (issue #160)
 
-Every changed line is DRAFT. **`design-docs/SCRIPT-REWRITE.md` has all 941, old beside new, by chapter and scene.** The rows below are only what a list of lines does not show.
+Every changed line is DRAFT. **`design-docs/SCRIPT-REWRITE.md` has them all, old beside new, by chapter and scene: the rewrite's 941, and four more lines changed on 1 Dec by the sealing lesson (section J), 945 in all.** The rows below are only what a list of lines does not show.
 
 | # | What | Built as (DRAFT) | Why it needed a ruling |
 |---|---|---|---|

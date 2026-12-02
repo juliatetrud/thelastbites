@@ -1,6 +1,6 @@
 # The script rewrite of 29 Nov 2026: old and new, side by side
 
-Every line a player reads that the rewrite changed: 941 of 1486. The old text is the script as it stood before any of it was touched, which is kept whole in `script-archive-2026-11-29.md`. Every new line is in `DRAFT_TEXT` in `game/index.html`, tagged DRAFT, and is Julia's to keep, change or throw out.
+Every line a player reads that the rewrite changed: 945 of 1486. The old text is the script as it stood before any of it was touched, which is kept whole in `script-archive-2026-11-29.md`. Every new line is in `DRAFT_TEXT` in `game/index.html`, tagged DRAFT, and is Julia's to keep, change or throw out. The count includes the lines changed afterwards by Julia's rulings of 1 Dec 2026 and by the sealing lesson (issue #162), so it is a few more than the 941 the rewrite itself changed.
 
 **How to read it.** By chapter, then by scene, room or text key, in the order the game holds them. *Italics* are Pip thinking. **NAME:** is somebody speaking. A line that starts or ends in the middle of a sentence is a piece: the game puts a name beside it.
 
@@ -12,13 +12,13 @@ Every line a player reads that the rewrite changed: 941 of 1486. The old text is
 | Chapter 1: Bergen | 187 | 55 |
 | Chapter 2: Käsmu | 90 | 66 |
 | Chapter 3: Southampton | 132 | 83 |
-| Chapter 4: Istanbul | 140 | 102 |
-| Chapter 5: Saldanha Bay | 184 | 148 |
+| Chapter 4: Istanbul | 140 | 104 |
+| Chapter 5: Saldanha Bay | 184 | 150 |
 | Chapter 6: Kolonodale | 166 | 125 |
 | Chapter 7: Alter do Chão | 183 | 135 |
 | Chapter 8: Greenpoint | 275 | 204 |
 | The ship between ports | 61 | 21 |
-| **All** | **1486** | **941** |
+| **All** | **1486** | **945** |
 
 ## Menus, hints and everything outside the chapters
 
@@ -768,7 +768,7 @@ Every line a player reads that the rewrite changed: 941 of 1486. The old text is
 
 ## Chapter 4: Istanbul
 
-102 lines changed.
+104 lines changed.
 
 
 ### Text `fightHint1`
@@ -836,6 +836,18 @@ Every line a player reads that the rewrite changed: 941 of 1486. The old text is
 | Old | New |
 |---|---|
 | **HENRIK:** "After she was gone, I had a—" | **HENRIK:** “After she was gone, I had a—” |
+
+### Text `chantHow`
+
+| Old | New |
+|---|---|
+| **HENRIK:** “Try it on the jar. Press each arrow as it lights.” | **HENRIK:** “Try it on the steam off the kettle. It was leaving anyway. Four words: up, right, down, left. Press each one as it lights.” |
+
+### Text `chantAfter`
+
+| Old | New |
+|---|---|
+| **HENRIK:** “Good. It only works on a thing that has been worn down first. Not before.” | **HENRIK:** “Good. Steam is easy. It is worn out already. A creature you must wear down first, and then it glows cold, like your lamps.” |
 
 ### Text `sqFountain`
 
@@ -1045,7 +1057,7 @@ Every line a player reads that the rewrite changed: 941 of 1486. The old text is
 
 ## Chapter 5: Saldanha Bay
 
-148 lines changed.
+150 lines changed.
 
 
 ### Text `h5Coil`
@@ -1107,6 +1119,12 @@ Every line a player reads that the rewrite changed: 941 of 1486. The old text is
 | Old | New |
 |---|---|
 | Sealed off Saldanha Bay, in Henrik’s jam jar. It wanted what was in Pip’s head and could not hold what it found. The jar is dark and stays dark. | Sealed at Saldanha Bay, in Henrik’s jam jar. It wanted what was in Pip’s head, and got a girl’s dinner, sprouts and all. The jar is dark and stays dark. |
+
+### Text `hintReach`
+
+| Old | New |
+|---|---|
+| ↑ reach back along the pull | ↑ slip into the Mamlambo |
 
 ### Text `parents`
 
@@ -1173,7 +1191,8 @@ Every line a player reads that the rewrite changed: 941 of 1486. The old text is
 
 | Old | New |
 |---|---|
-| *It goes on the shelf in my cabin. Henrik said to remember which is which.* | *It goes on the shelf in my cabin. I’m going to write MAMLAMBO on the lid.* |
+| Henrik’s jam jar, with something in it now. The glass has gone dark, and now and then a dull red moves inside. | The jam jar is on the shelf. The glass has gone dark, and now and then a dull red turns over inside it. |
+| *It goes on the shelf in my cabin. Henrik said to remember which is which.* | *That’s the Mamlambo. In a jam jar. I’m going to write its name on the lid.* |
 
 ### Text `g5Stove`
 
@@ -1306,8 +1325,8 @@ Every line a player reads that the rewrite changed: 941 of 1486. The old text is
 | Another thud. Crates topple. Pip braces against a crate. | Another thud. The crates start to slide, and Pip goes with them. |
 | Eye to the glass. Looking at Pip. Found. | The eye finds Pip, and stops. |
 | The Mamlambo opens its mouth. Something invisible reaches through the porthole — a pull at the inside of Pip’s head. A tug at memory. | The Mamlambo opens its mouth. Something comes through the glass and takes hold of the inside of Pip’s head, the way a hand finds the last biscuit in a tin. |
-| He’s trying to suck Pip’s brain. | It is trying to drink his brain. |
-| But Pip is dead. There’s nothing to take by force. The Mamlambo has access — but Pip can reach back. | But Pip is dead, and his brain is not where it was. The pull goes both ways. Pip can reach back along it. |
+| He’s trying to suck Pip’s brain. | It is trying to drink his brain. But Pip is dead, and his brain is not where it was. |
+| But Pip is dead. There’s nothing to take by force. The Mamlambo has access — but Pip can reach back. | *It’s worn out. It’s glowing cold, like the lamps. A bigger barrel, Henrik said.* |
 | The creature is reading every memory in Pip’s journal. Pip feels it. | It is going through his notebook, page by page, like somebody looking for the pictures. |
 | He doesn’t push it out. He reaches back — the way he just did with Iris — and sends the warmest memory he has directly into the pull. | Pip does not push it out. He picks the fullest page he has and sends the whole of it down the pull at once. |
 | The memory hits the Mamlambo. The long table. The candles. Iris’s father’s hands. Her mother: eat your sprouts, too. | The Mamlambo gets a dining room, eight people, forty candles, and a mother saying, and eat your sprouts, too. |

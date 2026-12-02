@@ -687,6 +687,20 @@
 },
 {
 "ch": 4,
+"where": "DRAFT_TEXT.ch4.chantHow",
+"line": 1117,
+"old": "HENRIK| “Try it on the jar. Press each arrow as it lights.”",
+"new": "HENRIK| “Try it on the steam off the kettle. It was leaving anyway. Four words: up, right, down, left. Press each one as it lights.”"
+},
+{
+"ch": 4,
+"where": "DRAFT_TEXT.ch4.chantAfter",
+"line": 1118,
+"old": "HENRIK| “Good. It only works on a thing that has been worn down first. Not before.”",
+"new": "HENRIK| “Good. Steam is easy. It is worn out already. A creature you must wear down first, and then it glows cold, like your lamps.”"
+},
+{
+"ch": 4,
 "where": "DRAFT_TEXT.ch4.sqFountain",
 "line": 1123,
 "old": "The fountain has stopped. Every drop that was falling is still there, waiting.",
@@ -827,6 +841,13 @@
 },
 {
 "ch": 5,
+"where": "DRAFT_TEXT.ch5.hintReach",
+"line": 1157,
+"old": "↑ reach back along the pull",
+"new": "↑ slip into the Mamlambo"
+},
+{
+"ch": 5,
 "where": "DRAFT_TEXT.ch5.parents",
 "line": 1164,
 "old": "PIP| “She heard her mother’s voice and knew it at once. I can’t hear mine. Mama’s, or Tata’s. I was too small when they died.”",
@@ -906,8 +927,15 @@
 "ch": 5,
 "where": "DRAFT_TEXT.ch5.g5Jar",
 "line": 1182,
+"old": "Henrik’s jam jar, with something in it now. The glass has gone dark, and now and then a dull red moves inside.",
+"new": "The jam jar is on the shelf. The glass has gone dark, and now and then a dull red turns over inside it."
+},
+{
+"ch": 5,
+"where": "DRAFT_TEXT.ch5.g5Jar",
+"line": 1182,
 "old": "*It goes on the shelf in my cabin. Henrik said to remember which is which.",
-"new": "*It goes on the shelf in my cabin. I’m going to write MAMLAMBO on the lid."
+"new": "*That’s the Mamlambo. In a jam jar. I’m going to write its name on the lid."
 },
 {
 "ch": 5,
@@ -3574,14 +3602,14 @@
 "where": "fight mamlambo",
 "line": 13555,
 "old": "He’s trying to suck Pip’s brain.",
-"new": "It is trying to drink his brain."
+"new": "It is trying to drink his brain. But Pip is dead, and his brain is not where it was."
 },
 {
 "ch": 5,
 "where": "fight mamlambo",
 "line": 13555,
 "old": "But Pip is dead. There’s nothing to take by force. The Mamlambo has access — but Pip can reach back.",
-"new": "But Pip is dead, and his brain is not where it was. The pull goes both ways. Pip can reach back along it."
+"new": "*It’s worn out. It’s glowing cold, like the lamps. A bigger barrel, Henrik said."
 },
 {
 "ch": 5,

@@ -412,9 +412,11 @@ function tryProps(room, toysOnly) {                         // each thing that c
       pip.float.altitude = clamp(FLOOR_Y - p.y - 18, 0, floatCap());
       onKey('ArrowUp');
       if (POSS.prop !== p) throw new Error('In ' + room.id + ', prop ' + p.id + ' could not be possessed from the floor below it (' + where() + ')');
+      { const e = possEyeSpot(p), es = e[2], ex0 = e[0] + Math.round(-5 * es) - 1, ex1 = e[0] + Math.round(3 * es) + Math.max(1, Math.round(3 * es)) + 1, ey0 = e[1] + Math.round(-2 * es), ey1 = ey0 + Math.max(2, Math.round(5 * es));   // Pip's eyes, on the thing he is in, must sit inside it (a pixel either side is the way he looks)
+        if (ex0 < -p.w / 2 - 2 || ex1 > p.w / 2 + 2 || ey0 < -p.h / 2 - 1 || ey1 > p.h / 2 + 1) throw new Error('Pip\'s eyes do not fit inside the ' + (p.kind || p.id) + ' (' + p.w + ' by ' + p.h + '): they span ' + ex0 + '..' + ex1 + ', ' + ey0 + '..' + ey1); }
       tick(3); onKey('Space'); tick(20);
       if (p.toy && !(p.n > 0)) throw new Error('The toy ' + p.id + ' in ' + room.id + ' did nothing when tricked');
-      if (POSS.prop) onKey('ArrowDown');
+      if (POSS.prop) { onKey('ArrowDown'); if (!(p.blinkOut > 0) || !(PIPEYE.shutT > 0)) throw new Error('Leaving ' + p.id + ' did not blink'); }
       WALK.possessed++;
       tick(5); settle();
     }

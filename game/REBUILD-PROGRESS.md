@@ -517,3 +517,9 @@ All in `design-docs/RULINGS.md`: the 32 open questions are at its top, the detai
 - A treat or a find may say `high: n`: it cannot be taken unless Pip has floated that far up.
 - The walk runs three times now. `python3 tools/dev-beats.py` records the third walk, the one that goes everywhere, so every hidden room has a beat in the test mode.
 
+## 1 Dec 2026: Pip's eyes, on whatever he is inside (issue #165)
+
+- The eyes and their clock are one pair of functions beside the possession code: `pipEyesDraw()` and `pipBlinking()`. `drawPip` calls them (the one change inside that carried-over block), and so does `possEyes()` for a possessed thing, and `sealDraw()` for a creature in the ring.
+- `const POSS_EYES` is the table: for each kind of thing, where the eyes sit and how big, from the thing's own middle.
+- Pip's eyes have two states today: open, and the blink (0.12 s every 4 s, or when asked). A new state added to `pipEyesDraw` reaches Pip and every possessed thing at once.
+

@@ -132,14 +132,27 @@ function musicOf(id, state) {                              // what a room asks f
   settle();
   lock(ROOM.id === 'ch1_hall' && G.done.ch1_wake && MUS.want === 'main' && MUSIC.main.file === 'stowaway-polka.mp3', T, 'after Pip wakes in the hallway the polka should be playing; the game asks for ' + MUS.want);
   lock(firstMain === 'ch1_wake', T, 'the polka should start at the hallway wake; it first started in ' + firstMain);
-  /* the radio: he walks straight through his grandparents' cabin and never presses Up at the coat */
+  /* the radio (R19, as Julia changed it on 2 Dec 2026, R25): it is the player's to find, by Up at Dziadek's coat, and he
+     cannot leave his grandparents' cabin until it is in his pocket. First he walks straight on and never presses Up. */
   go(920); onKey('ArrowUp'); settle();
   lock(ROOM.id === 'ch1_gp', Rd.ruling, 'the grandparents’ door did not lead in');
-  const room = ROOM;
-  for (let k = 0; k < 12 && ROOM === room; k++) { walkTo(room.maxX + 40); settle(); }
-  lock(ROOM.id === 'ch1_cabin', Rd.ruling, 'walking on through the grandparents’ cabin did not come to Cabin 646');
-  lock(G.flags.radio === true, Rd.ruling, 'Pip walked through his grandparents’ cabin and came out without the radio. It must not be possible to leave it upstairs');
+  const room = ROOM, coat = DRAFT_TEXT.ch1.gateCoat.replace(/^\*/, '');
+  const push = (x) => { for (let k = 0; k < 6 && ROOM === room; k++) { walkTo(x); settle(); } };
+  push(room.maxX + 40);                                    // at the warm wall, the way on to Cabin 646
+  lock(ROOM === room || G.flags.radio === true, Rd.ruling, 'Pip left his grandparents’ cabin by the wall without the radio. It must not be possible to leave it upstairs');
+  lock(!G.flags.radio && !G.done.ch1_radio, Rd.ruling, 'the radio went into his pocket without the player searching the coat. It is the player’s choice (Up at the coat)');
+  lock(said.indexOf(coat) >= 0, Rd.ruling, 'he was stopped at the wall without his line about the coat');
+  const heard = said.length;
+  push(room.minX - 40);                                    // and at the door
+  lock(ROOM === room && !G.flags.radio, Rd.ruling, 'Pip left his grandparents’ cabin by the door without the radio');
+  lock(said.slice(heard).indexOf(coat) >= 0, Rd.ruling, 'he was stopped at the door without his line about the coat');
+  go(196); onKey('ArrowUp'); step(1);                      // now the player chooses: Up at the coat
+  lock(RUN.id === 'ch1_radio', Rd.ruling, 'Up at Dziadek’s coat did not start the radio scene (it started ' + RUN.id + ')');
+  settle();
+  lock(G.flags.radio === true, Rd.ruling, 'after the coat was searched the radio is not in his pocket');
   lock(asked.some(h => /pocket/.test(h)) && said.indexOf(Rd.pocketLine) >= 0, Rd.ruling, 'the radio went into the pocket without its key and its line: “' + Rd.pocketLine + '”');
+  push(room.maxX + 40);
+  lock(ROOM.id === 'ch1_cabin', Rd.ruling, 'with the radio in his pocket he still could not go on to Cabin 646');
   noteOpen();
   const page = document.getElementById('notebook-screen').innerHTML;
   noteClose();
@@ -150,6 +163,12 @@ function musicOf(id, state) {                              // what a room asks f
   if (!G.flags.paged) { go(805); onKey('ArrowUp'); settle(); }           // the first Up reads the clipboard, if he had not looked at the cart yet
   lock(G.flags.paged === true && ROOM.id === 'ch1_corridor', Rd.ruling, 'with the radio in his pocket, Up at the janitor’s cart should make the call there');
   lock(said.indexOf(DRAFT_TEXT.ch1.s_radio_page[0].split('| ')[1]) >= 0, Rd.ruling, 'the call was not said at the cart');
+  /* a save from before 2 Dec 2026, standing at the cart with no radio: it is in his pocket when the save is loaded */
+  const old = freshGame();
+  old.chapter = 1; old.room = 'ch1_corridor'; old.entry = 'left'; old.done.ch1_wake = true; old.flags.bed = true; old.flags.sconce = true; old.flags.float = 1;
+  localStorage.setItem(SAVE_KEY, JSON.stringify({ v: 3, g: old, start: old }));
+  showTitle(); titleContinue(); settle();
+  lock(ROOM.id === 'ch1_corridor' && G.flags.radio === true, Rd.ruling, 'an old save standing at the cart without the radio was loaded, and the radio is still upstairs');
 }
 print('LOCKS OK · ' + LOCK_N + ' checks against tools/locks.json · every lock names its ruling');
 })();

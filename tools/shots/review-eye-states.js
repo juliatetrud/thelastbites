@@ -4,6 +4,7 @@
    suspicious tiptoe, past the first sleeping cat in the Chapter 4 alley.
      jsc tools/shot.js -- <an empty folder> tools/shots/review-eye-states.js
    In each row of the contact sheet: 01 Pip, 02 the lamp, 03 the ring, 04 the pan, 05 the barrel.
+   Since 2 Dec 2026 his eyes on a thing are never smaller than his own, so the things show the full form of each state.
    The whisper is page text, and these pictures draw no text: it is not in them. */
 const FL = { float: 2, bed: true, patu: true, meal: true, sconce: true, janitor: true, pan: true, matches: true, blade: true };
 const STATES = [['1-open', null], ['2-blink', 'blink'], ['3-squint', 'squint'], ['4-wink', 'wink'], ['5-wide', 'wide'], ['6-sleepy', 'sleepy'], ['7-suspicious', 'sus']];
@@ -36,6 +37,14 @@ inside(() => { place('ch2_yard', 'left', { flags: { float: 2, pan: true }, ticks
 inside(() => { place('ch3_gate', 'left', { flags: { patuAway: true, float: 2, patu: true }, ticks: 0 }); pip.x = 80; tick(70); runOn(6); tick(20); }, () => PROPS.find(p => p.id === 'barrel'));
 /* the pictures are taken state by state, so that each state's row reads Pip, lamp, ring, pan, barrel */
 for (const [name] of STATES) shots[name].forEach((fn, i) => fn('eyes-' + name + '-0' + (name === '7-suspicious' && i === 1 ? 6 : i > 1 && name === '7-suspicious' ? i : i + 1)));
+/* Small things, with his eyes at their full size (Julia, 2 Dec 2026: on a thing they are never smaller than his own).
+   01 the book, 02 the globe, 03 the stick, 04 the candle. Eyes open. */
+const small = (file, setup, pick) => { setup(); const p = pick(); POSS.prop = p; pip.x = p.x; CAM.x = camFollow(); eyes(null); steady(); viewTo({ z: 4, x: p.x, y: clamp(p.y, 40, 150) }, 0); snap(file); POSS.prop = null; viewReset(); };
+const gp = () => { place('ch1_gp', 'left', { done: (() => { const d = {}; for (const id in SCENES) d[id] = true; return d; })(), flags: FL }); sceneStop(); };
+small('small-things-full-size-eyes-01', gp, () => PROPS.find(p => p.id === 'gp-book'));
+small('small-things-full-size-eyes-02', gp, () => PROPS.find(p => p.id === 'gp-globe'));
+small('small-things-full-size-eyes-03', () => { place('ch3_gate', 'left', { flags: { patuAway: true, float: 2, patu: true }, ticks: 0 }); pip.x = 80; tick(70); runOn(6); tick(20); }, () => PROPS.find(p => (p.kind || p.id) === 'stick'));
+small('small-things-full-size-eyes-04', () => { place('ch4_square', 'left', { flags: { patuAway4: true, float: 2, patu: true, matches: true, meal: true }, done: { ch4_square_in: true }, ticks: 2 }); pip.x = 100; tick(4); runOn(8); tick(40); }, () => PROPS.find(p => (p.kind || p.id) === 'candle'));
 /* His eyes on the three creatures he is held in, in the chant ring, with the pale rim they were given on 2 Dec 2026
    (on the Mamlambo they had been dark on dark). 01 the Mamlambo, 02 the Pocong, 03 the Boitatá. */
 const ringShot = (label, file) => {

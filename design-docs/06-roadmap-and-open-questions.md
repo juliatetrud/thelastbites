@@ -673,6 +673,9 @@ A running list of locked decisions so they don't re-litigate.
 | 2026-12-02 | **The radio cannot be left upstairs** (Julia, restating Sprint 55). Found on issue #166: the pocket, the call from the cart and the notebook line were unchanged since Sprint 55, but a player who walked past the coat had no radio at the cart. The coat's scene now plays as Pip passes it. |
 | 2026-12-02 | **Locks** (Julia). `python3 tools/check.py` fails if a ruled behaviour changes. The locks are in `tools/locks.json`; each names its ruling; a lock may change only when Julia's request says to change that ruling. |
 | 2026-12-01 | **Five more eye states for Pip** (Julia): squint, wink, wide, sleepy, suspicious, drawn in the shared eye function so everything he possesses shows them too; his open eye and blink unchanged. While suspicious he tiptoes, and whispers her own line, exactly: "don't be suspicious. don't be suspicious" (RULED). At most once per room visit. Built 2 Dec 2026, issue #167; when each state shows is `RULINGS.md` section M. |
+| 2026-12-02 | **The radio is the player's choice again** (Julia; changes the ruling of earlier that day). Searching Dziadek's coat (↑) is how Pip gets it. If he reaches the door of the grandparents' cabin without it he stops and says one short line about the coat, and cannot leave until he has it. An old save standing at the cart without the radio gets it on load. The lock is changed to match. Issue #169. |
+| 2026-12-02 | **More suspicious moments** (Julia): the tiptoe and whisper when Pip sneaks past echo-creatures, and past the capuchin in Chapter 7. Once per room visit; the whisper unchanged. Declined: his grandparents, the janitor and the passenger, Kate's children. Issue #169. |
+| 2026-12-02 | **Bigger eyes on small things** (Julia, optional, done): on possessed objects the eyes are at least as big as Pip's own. Issue #169. |
 
 ---
 

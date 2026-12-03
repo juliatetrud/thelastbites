@@ -94,7 +94,7 @@ Players never see any of this. It is only there when the address ends in `?dev`.
 **I · Bergen, aboard the ship.** Hallway → the cabins → the dark corridor → Henrik's kitchen → the deck.
 **Fight:** the mother spider, on the stair landing below the dark corridor (mend the lights at the fallen lamp first, then "Go down."). Float up, slip into a hanging lamp, swing it when two of her silk lines are near. Three knots a round.
 **Lose on purpose:** stay on the floor when she rears up and taps twice.
-**Also:** the card moves on by itself after four seconds, as every chapter's card does now · the ship's horn sounds twice as she leaves, over engines and water, with smoke from both funnels on the first blast; the second blast ends after the picture has gone · four treats · the notebook says 1 of 8 at the end · the hand radio goes into Pip's pocket as he passes Dziadek's coat, so it cannot be left upstairs (the notebook has a line for it), and is used from the pocket at the cart in the dark corridor · there is no F key any more.
+**Also:** the card moves on by itself after four seconds, as every chapter's card does now · the ship's horn sounds twice as she leaves, over engines and water, with smoke from both funnels on the first blast; the second blast ends after the picture has gone · four treats · the notebook says 1 of 8 at the end · the hand radio goes into Pip's pocket when you search Dziadek's coat (↑); he will not leave his grandparents' cabin without it, and says why (the notebook has a line for it); it is used from the pocket at the cart in the dark corridor · there is no F key any more.
 Notes: ______________________________________________________________
 ______________________________________________________________________
 

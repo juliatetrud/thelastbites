@@ -1057,6 +1057,7 @@ const DRAFT_TEXT = {
     /* DRAFT */ radioNote:      'From the pocket of Dziadek’s coat. It hums when Pip holds it.',
     /* DRAFT */ gpCoat:         ['Dziadek’s wool coat, folded over the armchair. One pocket hangs a little lighter now.'],
     /* DRAFT */ gateStairs:     '*Not yet. Something is wrong up here, and I want to know what.',
+    /* DRAFT */ gateCoat:       '*Dziadek’s coat pocket is square. Pockets aren’t square.',   // at the door of his grandparents' cabin, and at the wall, until he has searched the coat (Julia, 2 Dec 2026)
     /* DRAFT */ gateCabinDoor:  '*Cabin 646. That’s my door. Babcia has the key.',
     /* DRAFT */ gateCabinLeave: '*Not yet. Something in here is waiting for me to look at it.',
     /* DRAFT */ gateJunction:   '*She is not going to just let me past.',
@@ -4273,7 +4274,9 @@ function pipEyesRimmed(g, cx, cy, s, shut, alpha, look) {  // on a creature he i
   pipEyesDraw(g, cx, cy, s, shut, alpha, look);
 }
 /* Where the eyes sit on each kind of thing Pip can slip into: [dx, dy, size], measured from the thing's own middle.
-   Size 1 is Pip's own. A kind that is not listed gets them in its middle, sized to fit. The last three are creatures. */
+   Size 1 is Pip's own. A kind that is not listed gets them in its middle, sized to fit. The last three are creatures.
+   Since 2 Dec 2026 a thing's eyes are never drawn smaller than his own (possEyes does it), so on things the sizes
+   below are only the fit they had before. The creatures keep theirs. */
 const POSS_EYES = {
   clock: [0, -6, 0.6], bear: [0, -5, 0.5], globe: [0, 0, 0.5], book: [-2, 2, 0.4], door: [0, -18, 0.8], drawer: [0, 0, 0.6], wire: [0, 0, 0.5],
   hoop: [0, -7, 0.7], valve: [0, 0, 0.6], lamp: [0, 1, 0.6], kettle: [0, 1, 0.6], pot: [0, 1, 0.6], bell: [0, 1, 0.6], lantern: [0, 1, 0.5],
@@ -4289,14 +4292,15 @@ function possLook() { return keysHeld.ArrowLeft || keysHeld.KeyA ? -1 : keysHeld
 function possEyes(p, sx, sy, t, shut) {                    // Pip's eyes, on the thing he is inside. A thing that swings takes them with it
   const e = possEyeSpot(p);
   if (p.ang) { const hy = p.hookY === undefined ? 21 : p.hookY, len = p.y - hy; sx = Math.round(sx + Math.sin(p.ang) * len); sy = Math.round(hy + Math.cos(p.ang) * len); }
-  ctx.save(); pipEyesDraw(ctx, sx + e[0], sy + e[1], e[2], shut !== undefined ? shut : pipBlinking(t), 1, possLook()); ctx.restore();
+  ctx.save(); pipEyesDraw(ctx, sx + e[0], sy + e[1], Math.max(1, e[2]), shut !== undefined ? shut : pipBlinking(t), 1, possLook()); ctx.restore();   // never smaller than his own, even on a small thing, so that it reads as his face (Julia, 2 Dec 2026). The sizes in POSS_EYES are kept for the day she wants them back
 }
 /* ---- "don't be suspicious" (Julia, 1 Dec 2026, issue #167). Somebody in a room who is marked sneak: true is a living
-   person who cannot see Pip, or a creature that is asleep or has not noticed him. The first time in a visit that Pip
+   person who cannot see Pip, or a creature that is asleep or has not noticed him, or (Julia, 2 Dec 2026) any
+   echo-creature, or the capuchin. The first time in a visit that Pip
    walks past one, for as long as he is near: his eyes are slits that glance from side to side, he goes on tiptoe
    (short steps, his hem lifting, slower than his walk), and he says Julia's line under his breath. Once a visit to a
    room, so that it never nags. It is never in a fight, and it takes no key. ---- */
-const SUS = { on: false, done: false, t: 0, who: null, stepT: 0 };
+const SUS = { on: false, done: false, t: 0, who: null, stepT: 0, far: 84 };
 const SUS_STEP = 0.46, SUS_GO = 0.55;                      // one tiptoe step in seconds, and the share of it in which he moves
 function susLift() { if (!SUS.on) return 0; const k = (SUS.stepT % SUS_STEP) / SUS_STEP; return k < SUS_GO ? Math.round(Math.sin(k / SUS_GO * Math.PI) * 4) : 0; }   // how far his hem is off the floor, this frame
 function susPace() { return SUS.on ? ((SUS.stepT % SUS_STEP) / SUS_STEP < SUS_GO ? 0.8 : 0) : 1; }                                                                   // a step, and a held breath
@@ -4306,15 +4310,16 @@ function susTick(dt) {
   if (SUS.on) {
     SUS.t += dt;
     if (movingLeft() !== movingRight()) SUS.stepT += dt;
-    if (!isFree() || F.on || POSS.prop || SUS.t > 7 || Math.abs(pip.x - SUS.who.x) > 84) { susEnd(); return; }
+    if (!isFree() || F.on || POSS.prop || SUS.t > 7 || Math.abs(pip.x - SUS.who.x) > SUS.far) { susEnd(); return; }
     el.style.left = ((pip.x - CAM.x) / W * 100) + '%'; el.style.top = ((pip.y - pip.float.altitude - 46) / H * 100) + '%';
     if (SUS.t > 4.2) el.classList.remove('on');           // the words go before the tiptoe does
     return;
   }
   if (SUS.done || !isFree() || F.on || POSS.prop || movingLeft() === movingRight()) return;
-  const who = ACTORS.find(a => a.sneak && !a.hidden && Math.abs(pip.x - a.x) < 64);
+  const near = (a) => (typeof a.sneak === 'number' ? a.sneak : 64);   // sneak: true is the usual distance; a number is that character's own
+  const who = ACTORS.find(a => a.sneak && !a.hidden && Math.abs(pip.x - a.x) < near(a));
   if (!who) return;
-  SUS.on = true; SUS.done = true; SUS.t = 0; SUS.stepT = 0; SUS.who = who;
+  SUS.on = true; SUS.done = true; SUS.t = 0; SUS.stepT = 0; SUS.who = who; SUS.far = near(who) + 20;
   el.textContent = DRAFT_TEXT.whisperSus; el.classList.add('on');
 }
 const POSS = { prop: null, cool: 0 };
@@ -5256,6 +5261,7 @@ function titleContinue() {
   const d = readSave();
   if (!d) { titleNew(); return; }
   G = d.g; CH_START = d.start;
+  if (!G.flags.radio && (G.chapter > 1 || G.flags.bed || (G.room !== 'ch1_hall' && G.room !== 'ch1_gp'))) G.flags.radio = true;   // an old save, already past his grandparents' cabin without the radio (it could be walked past until 2 Dec 2026): it is in his pocket (Julia; RULINGS R25)
   titleHide();
   beginPlay();
 }
@@ -9036,7 +9042,9 @@ scene('ch1_gp_door', function* () {                        // the first time, hi
 room({
   id: 'ch1_gp', ch: 1, w: 480, minX: 24, maxX: 456, entry: { left: 50, right: 430 },
   music: 'main',   // AUDIO: M-room-ch1_gp
-  exits: { left: { to: 'ch1_hall', entry: 'gp' }, right: { to: 'ch1_cabin', entry: 'left' } },
+  // The radio is the player's to find: Up at Dziadek's coat (Julia, 2 Dec 2026; RULINGS R25). So that it cannot be left
+  // upstairs, neither the door nor the warm wall lets Pip out of this room until it is in his pocket; he says why.
+  exits: { left: { to: 'ch1_hall', entry: 'gp', gate: () => (G.flags.radio ? null : D1.gateCoat) }, right: { to: 'ch1_cabin', entry: 'left', gate: () => (G.flags.radio ? null : D1.gateCoat) } },
   paint(L) {
     ch1NightFar(L.far, L.far.canvas.width, 126, 62);
     ch1Outside(L.deep, 480);
@@ -9083,8 +9091,7 @@ room({
     { id: 'gp-tea', x: 232, y: 136, text: D1.gpTea },
   ],
   possess: [toy('globe', 'gp-globe', 238, FLOOR_Y - 44, { reach: 20 }), toy('book', 'gp-book', 452, FLOOR_Y - 22, { body: C.ringRed })],
-  triggers: [{ scene: 'ch1_gp_first', x0: 0, x1: 480, when: () => !G.flags.bed }, { scene: 'ch1_gp_call', x0: 96, x1: 480, when: () => !G.flags.bed && !!G.done.ch1_gp_first },
-    { scene: 'ch1_radio', x0: 176, x1: 216, when: () => !G.flags.radio }],   // the radio cannot be left behind: the coat's scene plays as he passes it, and the only way on is past it (RULINGS R19)
+  triggers: [{ scene: 'ch1_gp_first', x0: 0, x1: 480, when: () => !G.flags.bed }, { scene: 'ch1_gp_call', x0: 96, x1: 480, when: () => !G.flags.bed && !!G.done.ch1_gp_first }],
 });
 scene('ch1_gp_first', function* () {                       // the playscript's five lines, in two breaths: he sees them, then he steps in and calls
   yield S.wait(0.6);
@@ -12467,7 +12474,7 @@ room({
   },
   glow(camX, t) { for (const x of [90, 520, 860]) { const f = flick(t, x); softGlow(x - camX, 108, 22, C.dcWarm, 0.34 * f); drawFlame(x - camX, 110, f); } },
   actors: [
-    { id: 'mice', draw: drawEchoMice, x: 300, glow: true },
+    { id: 'mice', draw: drawEchoMice, x: 300, glow: true, sneak: true },   // he tiptoes past every echo-creature (Julia, 2 Dec 2026)
     { id: 'patu', name: 'PATU', x: 836, face: -1, draw: (g, cx, fl, t) => { g.save(); g.translate(cx, fl); drawPatu(g, t); g.restore(); } },
     { id: 'haldjas', name: 'HALDJAS', x: 850, glow: true, draw: (g, cx, fl, t) => drawHaldjas(g, cx, fl + 38, t) },
   ],
@@ -13223,7 +13230,7 @@ room({
   },
   tick() { if (!G.flags.fore3 && pip.x >= 640) { FORE3.t0 = UI.clock; G.flags.fore3 = true; pipEye('wide', 1.3); } },
   actors: [
-    { id: 'fish1', draw: drawEchoFishHaddock, x: 300, glow: true }, { id: 'fish2', draw: drawEchoFishPlaice, x: 520, glow: true }, { id: 'fish3', draw: drawEchoFishHaddock, x: 720, glow: true, face: -1 },
+    { id: 'fish1', draw: drawEchoFishHaddock, x: 300, glow: true, sneak: true }, { id: 'fish2', draw: drawEchoFishPlaice, x: 520, glow: true, sneak: true }, { id: 'fish3', draw: drawEchoFishHaddock, x: 720, glow: true, face: -1, sneak: true },
   ],
   props: [
     { id: 'l3-fish', x: 300, y: 104, text: D3.l3Fish },
@@ -14526,7 +14533,7 @@ room({
   },
   glow(camX, t) { for (const x of [110, 360, 610]) { const f = flick(t, x); softGlow(x - camX, 108, 22, C.dcWarm, 0.34 * f); drawFlame(x - camX, 110, f); } },
   tick() { if (!G.flags.fore5 && pip.x >= 400) { FORE5.t0 = UI.clock; G.flags.fore5 = true; pipEye('wide', 1.3); shake(1, 0.3); sfxLand(); } },   // AUDIO: S-land
-  actors: [{ id: 'rat1', draw: drawEchoRat, x: 180, glow: true }, { id: 'rat2', draw: drawEchoRat, x: 470, glow: true, face: -1 }],
+  actors: [{ id: 'rat1', draw: drawEchoRat, x: 180, glow: true, sneak: true }, { id: 'rat2', draw: drawEchoRat, x: 470, glow: true, face: -1, sneak: true }],
   props: [
     { id: 'h5-rats', x: 180, y: 160, text: D5.h5Rats },
     { id: 'h5-crates', x: 270, y: 124, text: D5.h5Crates },
@@ -15423,7 +15430,7 @@ room({
   },
   glow(camX, t) { for (const x of [60, 250, 450, 650]) { const f = flick(t, x) * (0.6 + 0.4 * Math.sin(t * 0.7 + x)); softGlow(x - camX, 108, 20, C.dcWarm, 0.3 * f); drawFlame(x - camX, 110, f); } },
   tick() { if (!G.flags.fore6 && pip.x >= 500) { FORE6.t0 = UI.clock; G.flags.fore6 = true; pipEye('wide', 1.3); } },
-  actors: [{ id: 'tars1', draw: drawEchoTarsier, x: 200, y: 44, glow: true }, { id: 'tars2', draw: drawEchoTarsier, x: 420, y: 62, glow: true, face: -1 }, { id: 'tars3', draw: drawEchoTarsier, x: 610, y: 44, glow: true }],
+  actors: [{ id: 'tars1', draw: drawEchoTarsier, x: 200, y: 44, glow: true, sneak: true }, { id: 'tars2', draw: drawEchoTarsier, x: 420, y: 62, glow: true, face: -1, sneak: true }, { id: 'tars3', draw: drawEchoTarsier, x: 610, y: 44, glow: true, sneak: true }],
   props: [
     { id: 'l6-tarsier', x: 200, y: 60, text: D6.l6Tarsier },
     { id: 'l6-porthole', x: 340, y: 64, text: D6.l6Porthole },
@@ -16082,7 +16089,7 @@ room({
   },
   glow(camX, t) { for (const x of [70, 270, 490]) { const f = flick(t, x); softGlow(x - camX, 71, 28, C.dcWarm, 0.24 * f); drawFlame(x - camX, 73, f); } },
   tick() { if (!G.flags.fore7 && pip.x >= 540) { FORE7.t0 = UI.clock; G.flags.fore7 = true; pipEye('wide', 1.3); } },
-  actors: [{ id: 'mosq1', draw: drawEchoMosquitoes, x: 240, glow: true }, { id: 'mosq2', draw: drawEchoMosquitoes, x: 520, glow: true }],
+  actors: [{ id: 'mosq1', draw: drawEchoMosquitoes, x: 240, glow: true, sneak: true }, { id: 'mosq2', draw: drawEchoMosquitoes, x: 520, glow: true, sneak: true }],
   props: [
     { id: 'l7-mosq', x: 240, y: 110, text: D7.l7Mosq },
     { id: 'l7-porthole', x: 380, y: 62, text: D7.l7Porthole },
@@ -16343,7 +16350,7 @@ room({
     softGlow(894 - camX, FLOOR_Y - 84, 46, C.dcWarm, 0.2);
     for (let i = 0; i < 12; i++) { const x = (i * 83 + Math.sin(t * 0.5 + i) * 20) % 960, y = 60 + (i * 37) % 90 + Math.sin(t * 0.8 + i * 2) * 8; if (Math.sin(t * 1.4 + i * 1.7) > 0.2) px(ctx, Math.round(x - camX), Math.round(y), C.aur1); }   // fireflies
   },
-  actors: [{ id: 'capuchin', draw: drawCapuchin, x: 420 }],
+  actors: [{ id: 'capuchin', draw: drawCapuchin, x: 420, sneak: 190 }],   // and past the capuchin (Julia, 2 Dec 2026). From further off than anybody else: ninety pixels short of him the monkey drops down in front of them, on purpose, and that is the end of the tiptoe
   props: [
     { id: 'fp-fungi', x: 267, y: 160, text: D7.fpFungi },
     { id: 'fp-liana', x: 380, y: 60, text: D7.fpLiana },

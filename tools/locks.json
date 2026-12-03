@@ -195,7 +195,7 @@
   ]
  },
  "radio": {
-  "ruling": "R19 (the hand radio goes into Pip's pocket and is used from there: Sprint 55, issue #150; it cannot be left behind: 2 Dec 2026, issue #166)",
+  "ruling": "R19 as Julia changed it on 2 Dec 2026 (R25; issues #150, #166, #169): the radio is in Pip's pocket before he can leave the grandparents' cabin, chosen by the player (Up at Dziadek's coat, never by itself); it is used from the pocket at the cart; it has its line in the notebook; an old save past that cabin without it gets it on load",
   "pocketLine": "Pip slips the radio into his pocket. It goes on humming there.",
   "notebook": "Dziadek’s hand radio"
  },

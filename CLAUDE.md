@@ -19,14 +19,14 @@ Before any change that touches something Julia has ruled on, check the rulings f
 - **Music:** every room, scene, fight and memory asks for the slot in the approved table (D16, D25; issues #151, #152). A new room needs a row before the check will pass.
 - **The drone** plays in five places only: the dark corridor, the landing under it, the hold, its storage room, and Pip's kitchen before the Shadow (R18).
 - **`title.mp3` on the title; the polka from the hallway wake** (D25).
-- **The radio** is in Pip's pocket before he can leave his grandparents' cabin, is used from the pocket at the cart, and has its line in the notebook (R19; Sprint 55, issue #150).
+- **The radio** is in Pip's pocket before he can leave his grandparents' cabin, **chosen by the player** (↑ at Dziadek's coat, never by itself); it is used from the pocket at the cart, and has its line in the notebook (R19 as changed by R25; Sprint 55, issue #150).
 - **The final line** is exact, is said once, and is the last thing Pip says.
 - **The epilogue** comes after it, in 2B, and ends on Babcia's "Filipek." (C8.16, R8, R13).
 - **Every line tagged `RULED`** is word for word (R7, R16, R17, R22, R23, C8.7), and the ruled facts hold (R4, R5, R12).
 - **The fights' numbers** (D20), and **the grandparents' walk stays off** until Julia approves it (issue #164).
 - **Names:** the Chapter 3 names guard, and the grandparents' retired first names (C3.1, C8.7).
 
-A check the walk bot passes is not proof that a player gets the same thing: the bot looks at everything in every room. The radio lock plays by keys and walks straight past the coat for that reason.
+A check the walk bot passes is not proof that a player gets the same thing: the bot looks at everything in every room. The radio lock plays by keys and first walks straight past the coat for that reason: he must be stopped at the door and at the wall.
 
 ## The game as it is now (read this first; written 29 Nov 2026)
 

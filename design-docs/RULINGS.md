@@ -14,7 +14,7 @@ Before any change that touches something Julia has ruled on, check the rulings f
 
 **In this file,** the Ruled table is level 2. Everything else here (the open questions, the DRAFT rows in sections A to L) is what I chose so the build could keep moving, and decides nothing.
 
-Last updated 2 Dec 2026 (the order of authority, the Guide, the locks, and rows R18 to R21, issue #166; before that: Julia's eleven rulings of 29 Nov on the script audit, rows R1 to R11; the script rewrite, section H; secret passages and hidden finds, section I; sealing made understandable, section J). Sprint 54 (issues #148, #149), Sprint 55 (issue #150), Sprint 56 (issue #151), Sprint 57 (issue #152), Sprint 58 (issue #153), the Chapter 3 family renamed (issue #155), the ship between ports (issue #156), and snacks and special moves (issue #157).
+Last updated 2 Dec 2026 (Pip's eye states, rows R23 and R24 and section M, issue #167; the order of authority, the Guide, the locks, and rows R18 to R22, issue #166; before that: Julia's eleven rulings of 29 Nov on the script audit, rows R1 to R11; the script rewrite, section H; secret passages and hidden finds, section I; sealing made understandable, section J). Sprint 54 (issues #148, #149), Sprint 55 (issue #150), Sprint 56 (issue #151), Sprint 57 (issue #152), Sprint 58 (issue #153), the Chapter 3 family renamed (issue #155), the ship between ports (issue #156), and snacks and special moves (issue #157).
 
 **What this file is.** Everything in the rebuilt game that the spec and the older docs did not settle. I wrote each one so the build could keep moving. None of them is decided. They are yours.
 
@@ -22,11 +22,18 @@ Last updated 2 Dec 2026 (the order of authority, the Guide, the locks, and rows 
 
 **Where the detail is.** Each question names its rows (A1, C7.2 and so on) in the tables further down, which quote the exact words. Every new line of text sits in one table in the game, `DRAFT_TEXT`, near the top of `game/index.html`, so most answers are a one-line edit.
 
-## Still open: 35 questions, most important first
+## Still open: 36 questions, most important first
 
 **Two lists are still to come.** Julia's "lines I love" and "lines that sound wrong" were not ready on 29 Nov 2026, and she said to go ahead without them. **When they arrive, the voice skill must be updated first** (`.claude/skills/last-bites-voice/examples.md` has a heading waiting for each, and section 3 of `SKILL.md` is rebuilt from the second), and the rewritten lines are then read against them.
 
 ### Newest of all: where the rulings of 29 Nov left me a choice
+
+**42. Pip's eye states: when each shows, and where else he might be suspicious** (issue #167; section M)
+- **Now:** five new states, drawn by the one eye drawing, so Pip and everything he slips into share them. Squint: the first bite of the curry, the muhammara and the moqueca, two sharp snacks, the chant, and a light struck in his face. Wink: every third trick or possession that lands. Wide: a creature seen, a fight beginning, a hit, being thrown out of a thing, a hidden way opening. Sleepy: twenty seconds with no key. Suspicious: beside Kate in Sam's kitchen, beside the first sleeping cat in the Istanbul alley, and beside the sleeping hedgehog in Käsmu's hidden room.
+- **Where I chose:** all of the above (rows M1 to M7), and what the whisper looks like: the game had no whisper style, so I made one from Pip's italic thought (M6).
+- **Not added, waiting for your word (M8):** his own grandparents in Chapter 1 and at Sunshine Laundromat; the janitor; the passenger who walks through him; Kate's children at the table; the echo-mice, fish, rats and mosquitoes below decks; each creature when it is first glimpsed; the capuchin.
+- **Suggested:** `tools/shots/review-eye-states/contact-sheet.png`, then `?dev`, Chapter 4's alley, and walk right.
+- **If you choose differently:** who he tiptoes past is one word on that character (`sneak: true`). Every time and number is in one block beside `pipEyesDraw`.
 
 **41. Secret passages and hidden finds: where I chose** (issue #161; section I; `design-docs/SECRETS.md`)
 - **Now:** fifteen secret ways (one in each chapter, one in each ship visit), fifteen hidden rooms, and eight finds in each chapter. None is needed to finish.
@@ -312,7 +319,7 @@ Last updated 2 Dec 2026 (the order of authority, the Guide, the locks, and rows 
 - **Suggested:** leave them for now.
 - **If you choose differently:** say "retire them" and they move to the archive.
 
-## Ruled: 28
+## Ruled: 30
 
 Every row here that the game can be held to has a lock in `tools/locks.json`, and `python3 tools/check.py` fails if it changes (row R21).
 
@@ -346,6 +353,8 @@ Every row here that the game can be held to has a lock in `tools/locks.json`, an
 | R20 | **The order of authority,** at the top of `CLAUDE.md`, the Guide and this file. **The story bible is the Guide:** `design-docs/01-guide.md`, background only | 2026-12-02 | Issue #166. 92 files referred to the old name and were changed. The archived old game and the name of the Sprint 28 file keep the old word |
 | R21 | **Locks.** `python3 tools/check.py` fails if a ruled behaviour changes. Each lock names the ruling it protects. A lock may change only when Julia's request says to change that ruling | 2026-12-02 | Issue #166. `tools/locks.json` (the one file), `tools/locks-driver.js`, and three more inside the walk. The list is in `CLAUDE.md` |
 | R22 | **Keep the last picture's line: "The kitchen smells of butter and onions. Nobody has cooked in it since breakfast."** | 2026-12-01 | `ch8.s_epilogue`, tagged `RULED` with Babcia's "Filipek." (R13), and locked |
+| R23 | **While he is suspicious Pip whispers to himself, exactly: "don't be suspicious. don't be suspicious".** Julia's line, word for word. Small and quiet | 2026-12-01 | `whisperSus`, tagged `RULED` and locked, in small letters and with no full stop at the end, as written (only the apostrophes are the curly kind). Issue #167, rows M5 and M6 |
+| R24 | **Five more eye states for Pip:** squint, wink, wide, sleepy, suspicious. Drawn in the shared eye function, so everything he possesses shows them too. His open eye and his blink stay exactly as they are. Suspicious comes with a tiptoe, at most once per room visit | 2026-12-01 | Issue #167. `pipEyesDraw` draws all seven. When each one shows is section M, and is mine until you rule on it (question 42) |
 
 ## A. Whole game
 
@@ -862,6 +871,22 @@ Three candidates. Each is already in the Guide's world and none is a new main ch
 | L2 | Babcia reaches for his arm | Part of her walk drawing: the arm nearer him comes out, sleeve first, and her hand closes on his arm. His arm stays where she has it. Both look a pixel toward what they are looking at, and her mouth opens a little | Your ruling R13 |
 | L3 | **Not switched on** | One line in `game/index.html`: `let HOME_WALK_OK = false;`. While it is false the homecoming uses the standing drawings, they slide, and Babcia's hand on his arm is a small sleeve drawn over them. **Say "the walk is approved" and I change that one word to `true`** | You asked that the game fall back to the standing drawing until you have approved the walk |
 | L4 | Where to look | `tools/shots/review-walks/contact-sheet.png`: one stride of each, frame by frame; Babcia taking his arm in five steps; the standing drawings beside the new ones; and the last picture of the game both ways, as it is now and with the walk on | Nobody has seen it move in a browser. The gallery page shows it moving |
+
+## M. Pip's eye states (issue #167)
+
+Your request of 1 Dec 2026 gave the five states and what each is for. The exact moments, times and numbers below are mine. Nothing here adds a line of text except your own whisper (R23). Pictures: `tools/shots/review-eye-states/contact-sheet.png`.
+
+| # | What | Built as | Why it needed a ruling |
+|---|---|---|---|
+| M1 | **Squint** (the eyes become `> <`; on a small thing, a short line) | **Tastes something strong:** the first bite of the red curry, the muhammara and the moqueca, and two snacks, the piparkook and the stick of rock. **Concentrates:** for as long as the chant ring is up. **Bright light:** a trick that strikes a light or a spark, with him inside the thing | "Strong" is my reading: three of the eight meals. The other five are mild food and he does not squint at them |
+| M2 | **Wink** (the leading eye shuts in a small arch) | Every third time a trick is done or he slips into something. It comes a third of a second after, and lasts about a second | "Now and then, not every time." Every third is steady, so the bot can check it. It could be by chance instead |
+| M3 | **Wide** (taller, and a pixel wider) | A creature glimpsed before its fight (six chapters); a fight beginning; being hit; being thrown out of a thing; a hidden way opening | "When something jumps out" has few clean moments in the game as built. These are the ones the code can see |
+| M4 | **Sleepy** (the lower half of each eye, outer corners drooped, and a slow blink every three seconds or so) | Twenty seconds with no key, while the player has the controls and no fight is on. Any key ends it at once. It shows on a thing he is inside, too | Never in a fight, and not while a scene is running |
+| M5 | **Suspicious** (two slits that slide left and right) | The first time in a visit to a room that he walks within about sixty pixels of somebody marked for it, until he is about eighty pixels past or seven seconds have gone. He goes in steps: a little under half a second each, moving for the first half with his hem lifting four pixels, then holding still. That is under half his walking speed. Never in a fight, and it stops the moment a scene or a line of text begins | The distances, the step and the time |
+| M6 | **The whisper** | Your line appears over his head for about four seconds, in the italic of his thoughts, smaller and fainter than any other text, with no box. It takes no key and stops nothing | **The game had no whisper style.** This is the nearest thing to one that I could make from what is there. It is page text, so the review pictures do not show it |
+| M7 | **Who he tiptoes past** | **Kate**, in Sam's kitchen in Chapter 3: she is living and cannot see him. **The cats asleep on the stoops** of the Istanbul alley: the first one he comes to. **The hedgehog asleep** in the hidden room in Käsmu | Three moments. The rule could cover many more: M8 |
+| M8 | **Proposed, not added** | (a) **His grandparents, in Chapter 1 and at Sunshine Laundromat.** They are the plainest case of "a living person who cannot see him", and I left them out: with them he is trying to be seen, not sneaking, and Babcia is crying. (b) **The janitor**, as he looks straight past Pip and takes the cart. It may be the best place for the joke. It is inside your Chapter 1 playscript, so I did not touch it. (c) **The passenger** who walks through him in the hallway. (d) **Kate's children** at the table. (e) **The echo-mice, fish, rats and mosquitoes** on the lower decks, who are busy with themselves. (f) **Each creature when it is first glimpsed**, before its fight. (g) **The capuchin** in the forest | Each is one word on a character. Say which |
+| M9 | **The snail** | Its wink (R17) now runs on the same wink curve as Pip's, `winkAmt`, on its own two eye stalks. It looks as it did | As your ruling asked: "using the wink eye state from Part A on the snail's own eyes" |
 
 ## E. Where a doc still disagrees with the spec (found 29 Nov 2026; listed, not changed, except E3 and E11, which Julia's rulings R3 and R4 settled and which are now fixed)
 

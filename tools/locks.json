@@ -265,6 +265,11 @@
     "The kitchen smells of butter and onions. Nobody has cooked in it since breakfast.",
     "BABCIA| “Filipek.”"
    ]
+  },
+  {
+   "ruling": "R23",
+   "path": "whisperSus",
+   "text": "don’t be suspicious. don’t be suspicious"
   }
  ],
  "facts": [

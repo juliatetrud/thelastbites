@@ -48,6 +48,35 @@ function lockEnd() {                                       // at the end of a wh
   if (WALK.epilogueAfter !== 'yes') throw lockBroken(E.ruling, 'the epilogue did not come after the final line');
   if (!epi || epi[0] !== E.lastLine || epi[1] !== E.room) throw lockBroken(E.ruling, 'the game should end in ' + E.room + ' on ' + E.lastLine + '; it ended ' + (epi ? 'in ' + epi[1] + ' on ' + epi[0] : 'with no epilogue'));
 }
+/* The eye states (2 Dec 2026, issue #167), watched on every frame: "don't be suspicious" plays at most once in a visit
+   to a room, only beside somebody marked for it, never in a fight, and with Julia's words exactly; and over a whole
+   walk every state is seen. */
+const enterRoomWas = enterRoom;
+enterRoom = function (id, entry) { WALK.susHere = 0; return enterRoomWas(id, entry); };   // a visit to a room begins here
+function eyeTick() {
+  if (UI.mode !== 'play' || !ROOM) { WALK.susWas = false; return; }
+  const room = CUT.on ? CUT.keep.room : ROOM;
+  if (SUS.on && !WALK.susWas) {
+    if (++WALK.susHere > 1) throw new Error('“don’t be suspicious” played twice in one visit to ' + room.id);
+    if (!SUS.who || !SUS.who.sneak) throw new Error('He went on tiptoe in ' + room.id + ' beside nobody marked for it');
+    if (document.getElementById('pip-whisper').textContent !== 'don’t be suspicious. don’t be suspicious') throw new Error('The whisper is not Julia’s line, word for word');
+    WALK.sus[room.id] = (WALK.sus[room.id] || 0) + 1;
+  }
+  if (SUS.on && F.on) throw new Error('He is on tiptoe in a fight (' + room.id + ')');
+  if (SUS.on && susPace() > 0.8) throw new Error('On tiptoe he is not slower than his walk');
+  WALK.susWas = SUS.on;
+  const k = pipEyeNow();
+  if (k) WALK.eyes[k] = (WALK.eyes[k] || 0) + 1;
+}
+function sleepyCheck() {                                   // twenty seconds with no key: sleepy. Any key: awake
+  for (const k in keysHeld) keysHeld[k] = false;
+  tick(Math.round(19 / DT));
+  if (pipEyeNow() === 'sleepy') throw new Error('Pip was sleepy after nineteen seconds; the rule is about twenty');
+  tick(Math.round(2 / DT));
+  if (pipEyeNow() !== 'sleepy') throw new Error('Pip was not sleepy after twenty-one seconds with no key pressed');
+  onKey('ShiftLeft'); tick(1);
+  if (pipEyeNow() === 'sleepy') throw new Error('A key did not wake Pip');
+}
 const WALK_DENSE = 8;                                      // Sprint 55: the chapters whose rooms have had the denser pass. Raise it as each chapter is done
 const WALK = { frames: 0, edges: {}, rooms: {}, epoch: {}, doors: {}, looked: 0, taken: 0, wayOut: 0, held: 0, requit: {}, toyed: {}, possessed: 0, retries: 0, seals: 0, saves: 0, notes: [], gentle: false, sinceProgress: 0, sig: '', pulsed: 0, offers: 0, hints: 0, hintNode: null, ship: {}, handoffs: {}, rounds: false, treatsReal: null, moved: { slip: 0, charge: 0, push: 0 }, moveHints: 0 };
 
@@ -121,6 +150,7 @@ function tick(n) {
     WALK.frames++;
     musicCheck();
     lockTick();
+    eyeTick();
     recTick();
     if (inScene && !RUN.it && UI.mode === 'play' && TRANS.on && !TRANS.swapped) {   // a scene has just ended by sending Pip elsewhere
       const d = readSave();
@@ -453,6 +483,7 @@ function tryProps(room, toysOnly) {                         // each thing that c
 }
 function chores() {                                        // look at everything, take every treat, try every prop
   const room = ROOM;
+  if (!WALK.sleepyTried && room.id === 'ch1_hall' && isFree() && !F.on) { WALK.sleepyTried = true; sleepyCheck(); }
   if (!tryProps(room, true)) return;                       // toys first: they change nothing, and a scene may end the chapter before there is another chance
   for (const tr of treatsHere().slice()) {
     if (ROOM !== room || UI.mode !== 'play') return;
@@ -622,6 +653,7 @@ function fullRun(gentle, secrets) {
   WALK.rounds = true; WALK.treatsReal = null; WALK.moveHints = 0;
   REC.on = false;                                          // the test mode's beats are taken from the walk that goes everywhere, hidden rooms too: switched on as that walk presses Play
   WALK.waited = {};
+  WALK.sus = {}; WALK.eyes = {}; WALK.susWas = false; WALK.susHere = 0;
   WALK.pagedIn = null; WALK.epilogueAfter = null; WALK.lastSaid = {}; WALK.endSaid = []; WALK.lockNode = null;   // the locks' own notes
   WALK.rooms = {}; WALK.epoch = {}; WALK.edges = {}; WALK.doors = {}; WALK.toyed = {}; WALK.slots = {}; WALK.ship = {}; WALK.handoffs = {}; WALK.sig = ''; WALK.sinceProgress = 0;   // each run starts knowing nothing
   STORE = {};
@@ -672,6 +704,11 @@ function fullRun(gentle, secrets) {
   }
   if (!G.flags.radio || !G.flags.paged) throw new Error('The hand radio was never pocketed, or never used at the cart');
   if (built >= 8) lockEnd();
+  if (built >= 8) {                                        // the eye states: each seen, and the tiptoe where it belongs
+    for (const k of ['squint', 'wink', 'wide', 'sus']) if (!WALK.eyes[k]) throw new Error('Pip’s eyes were never ' + k + ' in a whole playthrough');
+    for (const id of ['ch3_kitchen', 'ch4_alley'].concat(secrets ? ['x2_nook'] : [])) if (!WALK.sus[id]) throw new Error('He never went on tiptoe in ' + id);
+    if (!WALK.sleepyTried) throw new Error('The sleepy check never ran');
+  }
   for (const id in MUSIC) if (!WALK.slots[id]) throw new Error('The music slot ' + id + ' was never asked for in a whole playthrough');
   if (!gentle) {
     for (const id in ROOMS) for (const side of ['left', 'right']) {

@@ -147,6 +147,17 @@
     white-space: nowrap;
     z-index: 60;
   }
+  /* Pip under his breath (2 Dec 2026): his thought's italic, smaller and fainter, over his head, and no box. It takes
+     no key and stops nothing. */
+  #pip-whisper {
+    position: absolute; transform: translate(-50%, -100%);
+    font-family: 'Cormorant Garamond', serif; font-style: italic;
+    font-size: clamp(9px, 1.15vw, 13px); letter-spacing: 0.04em;
+    color: var(--text-faint); text-shadow: 0 0 6px rgba(0,0,0,0.9);
+    white-space: nowrap; pointer-events: none; z-index: 65;
+    opacity: 0; transition: opacity 0.5s ease;
+  }
+  #pip-whisper.on { opacity: 0.62; }
   /* ── archive/game-v1/index.html:204-302 ── */
   /* ============================================================
      DIALOGUE BOX
@@ -760,6 +771,7 @@
     </div>
 
     <div id="controls-strip"></div>
+    <div id="pip-whisper"></div>
 
     <!-- Chapter card: numeral, place, a line under it, and the notebook count. -->
     <div id="chapter-card">
@@ -926,6 +938,7 @@ const DRAFT_TEXT = {
   /* DRAFT */ moveSlip:     'New, now that he has eaten here: the slip. (E.) Pip darts straight through whatever is coming at him. It costs one of the cold lights under his meter.',
   /* DRAFT */ moveCharge:   'New: the held trick. (Q, from inside a thing.) The thing does its trick, and whatever the trick catches stays caught a while longer. One cold light.',
   /* DRAFT */ movePush:     'New: the cold push. (R.) A shove of cold air that knocks aside what is thrown at him. One cold light.',
+  /* RULED */ whisperSus:   'don’t be suspicious. don’t be suspicious',   // Julia's own line, word for word (1 Dec 2026): Pip, under his breath, tiptoeing past somebody. Small letters, and no full stop at the end
   /* DRAFT */ snackFirst:   'A sweet thing, eaten. A new light comes on beside Pip’s face. Each light is one knock he can take in this port’s fight. Sweets from other ports do not count.',
   /* DRAFT */ gentleOffer:  '*That’s twice. I could do this the gentle way. Nobody is keeping count.',
   /* DRAFT */ gentleYes:    'Yes, gently. (Gentle mode: longer warnings, and the last round of each fight is left out.)',
@@ -3752,6 +3765,7 @@ function enterRoom(id, entry) {
   const def = ROOMS[id];
   if (!def) throw new Error('No such room: ' + id);
   possLeave(true);
+  susEnd(); SUS.done = false;                             // "don't be suspicious" is once a visit to a room
   ROOM = def; G.room = id; G.entry = entry;
   pip.x = typeof def.entry[entry] === 'number' ? def.entry[entry] : def.entry.left;   // 'left', 'right', or any other entry the room names (a door, a stair)
   pip.body.facing = entry === 'right' ? 'left' : 'right';
@@ -3975,6 +3989,7 @@ function collectTry() {
   const tr = nearestProp(treatsHere(), 18);
   if (!tr || !reachUp(tr)) { pip.squatTimer = SQUAT_DURATION; return false; }   // nothing here, or it is too high up: Pip squats anyway, as he always has
   G.treats.push(tr.id);
+  if (tr.strong) pipEye('squint', 1.0);                  // pepper, or peppermint: he screws his eyes up
   gainStrength(10);
   playCollectSfx(); _playCelebratoryHorn();   // AUDIO: S-collect, S-horn
   TREATFX.t = 0; TREATFX.treat = tr;
@@ -4031,7 +4046,7 @@ function floatTick(dt, canRise) {
   else if (f.altitude <= 0) { f.altitude = 0; f.vy = 0; }
 }
 function moveTick(dt) {
-  const l = movingLeft(), r = movingRight(), sp = PIP_SPEED * (F.slowT > 0 ? F.slowK : 1);
+  const l = movingLeft(), r = movingRight(), sp = PIP_SPEED * (F.slowT > 0 ? F.slowK : 1) * susPace();   // on tiptoe he goes in short steps
   if (l && !r) { pip.x -= sp * dt; pip.body.facing = 'left'; }
   if (r && !l) { pip.x += sp * dt; pip.body.facing = 'right'; }
   const moving = (l && !r) || (r && !l);
@@ -4184,16 +4199,64 @@ function sfxSeal()     { fxTone('sine', 900, 120, 0.9, 0.16); fxNoise(0.5, 0.1, 
 /* ---- Pip's eyes (1 Dec 2026): ONE drawing and ONE clock, for Pip himself (drawPip) and for whatever he is inside.
    His eyes are two dark rectangles, 3 by 5, with five pixels between them. Shut, each is a line at its lower edge.
    He blinks for 0.12 s every 4 s, or when something asks him to (the mirror in Chapter 1; leaving a thing he was in).
-   Those are all the states his eyes have today: there is no squint, wink, wide eye or sleepy eye in the game. Add
-   one here and Pip and every possessed thing get it together. ---- */
-const PIPEYE = { shutT: 0 };                               // a blink somebody asked for, counting down
+   Those two are exactly as they were. Since 2 Dec 2026 (Julia, issue #167) there are five more states, all drawn
+   here, so Pip and everything he slips into get them together:
+     squint   > <      he tastes something strong, concentrates (the chant), or faces a bright light
+     wink     one eye  now and then after a trick or a possession lands: every third time, not every time
+     wide     bigger   startled: a creature shows itself, a fight begins, he is hit or thrown out, a hidden way opens
+     sleepy   drooped  twenty seconds with no key pressed; a slow blink; gone the moment a key is touched
+     sus      slits, glancing side to side: "don't be suspicious" (susTick, below)
+   pipEye(state, seconds) asks for one. pipEyeNow() says which one his eyes are in. ---- */
+const PIPEYE = { shutT: 0, k: null, from: 0, until: 0, inputAt: 0, lands: 0 };   // shutT: a blink somebody asked for, counting down. k: the state asked for, from when, until when. inputAt: the last key. lands: tricks and possessions landed
+const EYE_FIRST = { wide: 4, squint: 3, wink: 2 };          // two asked for at once: the higher is kept
+const WINK_SEC = 1.1;
+function winkAmt(from) { const k = (UI.clock - from) / WINK_SEC; return k < 0 || k > 1 ? 0 : Math.min(1, Math.sin(k * Math.PI) * 1.6); }   // the wink, 0 open to 1 shut: ONE curve, for Pip, for whatever he is inside, and for the snail behind the wardrobe
+function pipEye(k, sec, wait) {
+  if (PIPEYE.k && UI.clock < PIPEYE.until && EYE_FIRST[PIPEYE.k] > EYE_FIRST[k]) return;
+  PIPEYE.k = k; PIPEYE.from = UI.clock + (wait || 0); PIPEYE.until = PIPEYE.from + sec;
+}
+function pipLanded() { if (++PIPEYE.lands % 3 === 0) pipEye('wink', WINK_SEC, 0.3); }   // a trick or a possession has landed: now and then, a wink
+function pipEyeNow() {                                     // the state his eyes are in; null is his ordinary open eye
+  if (PIPEYE.show !== undefined) return PIPEYE.show;      // a review picture asks for a state by name (tools/shots/review-eye-states.js); the game never sets this
+  if (SUS.on) return 'sus';
+  if (PIPEYE.k && UI.clock >= PIPEYE.from && UI.clock < PIPEYE.until) return PIPEYE.k === 'wink' && winkAmt(PIPEYE.from) < 0.5 ? null : PIPEYE.k;
+  if (SEAL.on && SEAL.step === 'chant') return 'squint';   // concentrating
+  if (UI.mode === 'play' && UI.clock - PIPEYE.inputAt >= 20 && isFree() && !F.on) return 'sleepy';
+  return null;
+}
 function pipBlinking(t, forced) { return forced !== undefined ? !!forced : PIPEYE.shutT > 0 || (t % 4.0) < 0.12; }
-function pipEyesDraw(g, cx, cy, s, shut, alpha, look) {    // (cx, cy): the middle of the head, or of the thing. s: 1 is Pip's own size. look: -1 or 1 slides the pair a pixel that way
+function pipEyesDraw(g, cx, cy, s, shut, alpha, look, st) {   // (cx, cy): the middle of the head, or of the thing. s: 1 is Pip's own size. look: -1 or 1 slides the pair a pixel that way. st: a state to show (a review picture); left out, it is the state his eyes are in
   const r = (v) => Math.round(v * s), w = Math.max(1, r(3)), h = Math.max(2, r(5)), lx = (look || 0) * Math.max(1, Math.round(s));
+  const k = shut ? null : st === undefined ? pipEyeNow() : st;   // a blink is a blink, whatever else his eyes are doing
   g.globalAlpha = (alpha === undefined ? 1 : alpha) * 0.92;
   g.fillStyle = C.pipEye;
   if (shut) { g.fillRect(cx + r(-5) + lx, cy + r(2), w, 1); g.fillRect(cx + r(3) + lx, cy + r(2), w, 1); }
-  else { g.fillRect(cx + r(-5) + lx, cy + r(-2), w, h); g.fillRect(cx + r(3) + lx, cy + r(-2), w, h); }
+  else if (!k) { g.fillRect(cx + r(-5) + lx, cy + r(-2), w, h); g.fillRect(cx + r(3) + lx, cy + r(-2), w, h); }
+  else {
+    const u = Math.max(1, Math.round(s)), big = s >= 0.75 && w >= 3;      // u: one of his pixels at this size. A small thing gets the plain form of each state
+    let L = cx + r(-5) + lx, R = cx + r(3) + lx;
+    const top = cy + r(-2), low = cy + r(2);
+    if (k === 'squint') {                                  // > <
+      if (!big) { g.fillRect(L, cy, w, 1); g.fillRect(R, cy, w, 1); }
+      else for (let i = -1; i <= 1; i++) { g.fillRect(L + (i ? 0 : u), cy + i * u, w - u, u); g.fillRect(R + (i ? u : 0), cy + i * u, w - u, u); }
+    } else if (k === 'wink') {                             // the leading eye shut, in a small arch; the other as it always is
+      g.fillRect(L, top, w, h);
+      if (!big) g.fillRect(R, low, w, 1);
+      else { g.fillRect(R, low, u, u); g.fillRect(R + w - u, low, u, u); g.fillRect(R + u, low - u, w - 2 * u, u); }
+    } else if (k === 'wide') {                             // taller, and a pixel wider on the outside
+      const up = Math.max(1, r(2)), out = big ? u : 0;
+      g.fillRect(L - out, top - up, w + out, h + up); g.fillRect(R, top - up, w + out, h + up);
+    } else if (k === 'sleepy') {                           // the lower half, the outer corners drooped; and a slow blink
+      const hh = Math.max(1, h - Math.max(1, r(2))), y = top + h - hh;
+      if ((UI.clock % 3.4) > 2.8) { g.fillRect(L, low, w, 1); g.fillRect(R, low, w, 1); }
+      else if (!big) { g.fillRect(L, y, w, hh); g.fillRect(R, y, w, hh); }
+      else { g.fillRect(L, y + u, u, hh - u); g.fillRect(L + u, y, w - u, hh); g.fillRect(R, y, w - u, hh); g.fillRect(R + w - u, y + u, u, hh - u); }
+    } else {                                               // sus: two slits, sliding one way and then the other
+      const gl = (Math.sin(UI.clock * 3.3) > 0 ? 1 : -1) * Math.max(1, r(2));
+      L += gl - lx; R += gl - lx;
+      g.fillRect(L, cy, w, Math.max(1, r(2))); g.fillRect(R, cy, w, Math.max(1, r(2)));
+    }
+  }
 }
 /* Where the eyes sit on each kind of thing Pip can slip into: [dx, dy, size], measured from the thing's own middle.
    Size 1 is Pip's own. A kind that is not listed gets them in its middle, sized to fit. The last three are creatures. */
@@ -4213,6 +4276,32 @@ function possEyes(p, sx, sy, t, shut) {                    // Pip's eyes, on the
   const e = possEyeSpot(p);
   if (p.ang) { const hy = p.hookY === undefined ? 21 : p.hookY, len = p.y - hy; sx = Math.round(sx + Math.sin(p.ang) * len); sy = Math.round(hy + Math.cos(p.ang) * len); }
   ctx.save(); pipEyesDraw(ctx, sx + e[0], sy + e[1], e[2], shut !== undefined ? shut : pipBlinking(t), 1, possLook()); ctx.restore();
+}
+/* ---- "don't be suspicious" (Julia, 1 Dec 2026, issue #167). Somebody in a room who is marked sneak: true is a living
+   person who cannot see Pip, or a creature that is asleep or has not noticed him. The first time in a visit that Pip
+   walks past one, for as long as he is near: his eyes are slits that glance from side to side, he goes on tiptoe
+   (short steps, his hem lifting, slower than his walk), and he says Julia's line under his breath. Once a visit to a
+   room, so that it never nags. It is never in a fight, and it takes no key. ---- */
+const SUS = { on: false, done: false, t: 0, who: null, stepT: 0 };
+const SUS_STEP = 0.46, SUS_GO = 0.55;                      // one tiptoe step in seconds, and the share of it in which he moves
+function susLift() { if (!SUS.on) return 0; const k = (SUS.stepT % SUS_STEP) / SUS_STEP; return k < SUS_GO ? Math.round(Math.sin(k / SUS_GO * Math.PI) * 4) : 0; }   // how far his hem is off the floor, this frame
+function susPace() { return SUS.on ? ((SUS.stepT % SUS_STEP) / SUS_STEP < SUS_GO ? 0.8 : 0) : 1; }                                                                   // a step, and a held breath
+function susEnd() { if (!SUS.on) return; SUS.on = false; document.getElementById('pip-whisper').classList.remove('on'); }
+function susTick(dt) {
+  const el = document.getElementById('pip-whisper');
+  if (SUS.on) {
+    SUS.t += dt;
+    if (movingLeft() !== movingRight()) SUS.stepT += dt;
+    if (!isFree() || F.on || POSS.prop || SUS.t > 7 || Math.abs(pip.x - SUS.who.x) > 84) { susEnd(); return; }
+    el.style.left = ((pip.x - CAM.x) / W * 100) + '%'; el.style.top = ((pip.y - pip.float.altitude - 46) / H * 100) + '%';
+    if (SUS.t > 4.2) el.classList.remove('on');           // the words go before the tiptoe does
+    return;
+  }
+  if (SUS.done || !isFree() || F.on || POSS.prop || movingLeft() === movingRight()) return;
+  const who = ACTORS.find(a => a.sneak && !a.hidden && Math.abs(pip.x - a.x) < 64);
+  if (!who) return;
+  SUS.on = true; SUS.done = true; SUS.t = 0; SUS.stepT = 0; SUS.who = who;
+  el.textContent = DRAFT_TEXT.whisperSus; el.classList.add('on');
 }
 const POSS = { prop: null, cool: 0 };
 function makeProp(def) {
@@ -4237,6 +4326,7 @@ function possTry() {
   if (_sfxWasMoving) { _sfxWasMoving = false; stopMoveSfx(); }   // AUDIO: S-move-stop
   sfxPossess();   // AUDIO: S-possess
   if (p.onEnter) p.onEnter(p);
+  pipLanded();
   return true;
 }
 function possTrick() {
@@ -4244,6 +4334,7 @@ function possTrick() {
   if (!p || p.busy > 0) return;
   sfxTrick();   // AUDIO: S-trick
   p.onTrick(p);
+  if (/light|spark/.test(p.trick)) pipEye('squint', 1.0); else pipLanded();   // a light struck in his face: he squints. Any other trick: now and then, a wink
 }
 function possLeave(silent) {
   const p = POSS.prop;
@@ -4259,6 +4350,7 @@ function possEject() {                                  // the prop he was in ha
   if (!POSS.prop) return;
   possLeave(true);
   POSS.cool = 1;
+  pipEye('wide', 0.7);
   sfxEject(); shake(1, 0.15);   // AUDIO: S-eject
 }
 function possTick(dt) {
@@ -4442,6 +4534,7 @@ function fightStart(id, resume) {
   pip.x = clamp(pip.x, def.arena.minX, def.arena.maxX);
   camHold(def.arena.camX);
   setMusic(def.music || (def.ch % 2 ? 'fightA' : 'fightB'));   // AUDIO: M-fight-start
+  pipEye('wide', 1.6);                                   // the creature is here
   saveGame();                                            // from here a reload comes back to this fight, at the phase he had reached
   fightSet('begin');
   def.begin(resume);
@@ -4463,6 +4556,7 @@ function fightNextPhase() {
 function fightHurt() {
   if (!F.on || F.hurtT > 0 || F.retry || POSS.prop || F.slip > 0) return;   // in a slip he is not there to be hit
   F.hurtT = INVULN;                                      // a little over a second of flicker in which nothing can hit him: hits cannot chain
+  pipEye('wide', 0.6);
   sfxHurt(); shake(1, 0.15);   // AUDIO: S-hurt
   F.hits++;
   pip.stomach.value = pip.stomach.max * Math.max(0, 1 - F.hits / fightLife(F.def.ch));   // the meter empties in exactly this chapter's number of hits, and one or two more for each snack
@@ -5385,6 +5479,7 @@ function dialogueKey(code) {
   if (confirmKey(code)) { if (!dialogue.lineComplete) skipTypewriter(); else advanceDialogue(); }
 }
 function onKey(code) {
+  PIPEYE.inputAt = UI.clock;                             // any key at all: he is not sleepy
   if (UI.mode === 'gate') { gateOpen(); return; }
   if (TITLE.about) { if (confirmKey(code) || code === 'Escape') aboutShow(false); return; }
   if (UI.mode === 'title') {
@@ -5468,6 +5563,8 @@ function update(dt) {
   if (free) { moveTick(dt); edgeTick(); if (isFree()) triggerTick(); }
   floatTick(dt, free && F.slowT <= 0);                     // webbed or slowed: too heavy to rise
   possTick(dt);
+  susTick(dt);
+  for (const k in keysHeld) if (keysHeld[k]) { PIPEYE.inputAt = UI.clock; break; }   // a held key keeps him awake
   if (TREATFX.t >= 0) { TREATFX.t += dt; if (TREATFX.t > 1.4) TREATFX.t = -1; }
   LIFEFX.t += dt;
   fightTick(dt);
@@ -5514,7 +5611,7 @@ function render(stamp) {
     if (ROOM.pipAlpha) a *= ROOM.pipAlpha();
     ctx.save();
     ctx.globalAlpha = a;
-    renderPip(pip.x - camX, pip.y - pip.float.altitude, stamp);     // carried over: Pip, unchanged
+    renderPip(pip.x - camX, pip.y - pip.float.altitude - susLift(), stamp);     // carried over: Pip, unchanged (on tiptoe his hem lifts with each step)
     ctx.restore();
   }
   fightDrawFront(camX, t);
@@ -9535,7 +9632,7 @@ room({
         say('dc-cart-push-fail', [D1.r_corridor[0], '*Dziadek’s radio could call whoever left it.']);
       }
     }
-    if (!G.flags.foreseen && pip.x >= 700) { FORE1.t0 = UI.clock; G.flags.foreseen = true; }   // she is seen once, well before the fight
+    if (!G.flags.foreseen && pip.x >= 700) { FORE1.t0 = UI.clock; G.flags.foreseen = true; pipEye('wide', 1.3); }   // she is seen once, well before the fight
   },
   actors: [{ id: 'janitor', name: 'JANITOR', draw: drawJanitor, x: -30, hidden: true }],
   possess: [{ id: 'wire', kind: 'wire', x: 420, y: 172, w: 18, h: 10, reach: 26, trick: 'spark', when: () => !G.flags.sconce, onTrick() { playScene('ch1_wire_shock'); } },
@@ -12517,7 +12614,7 @@ room({
     { id: 'ks-birch', x: 905, y: 100, text: D2.ksBirch },
   ],
   possess: [toy('lantern', 'ks-lantern', 142, FLOOR_Y - 34, { reach: 22 }), toy('vane', 'ks-vane', 700, 76, { reach: 30 })],
-  treats: [{ id: 'piparkook', x: 372, y: FLOOR_Y - 20, name: 'Piparkook', note: D2.treatPiparkook, kind: 'bun', a: C.kCopperRim, b: C.pipBody }],
+  treats: [{ id: 'piparkook', strong: true, x: 372, y: FLOOR_Y - 20, name: 'Piparkook', note: D2.treatPiparkook, kind: 'bun', a: C.kCopperRim, b: C.pipBody }],
 });
 
 /* ---- LEIDA'S YARD: the Haldjas's ground ---- */
@@ -13110,7 +13207,7 @@ room({
     for (const x of [230, 430, 630]) { const f = flick(t, x); softGlow(x - camX, 71, 30, C.dcWarm, 0.26 * f); drawFlame(x - camX, 73, f); }
     for (const x of [130, 330, 530, 730]) softGlow(x - camX, 76, 18, C.foam, 0.12);
   },
-  tick() { if (!G.flags.fore3 && pip.x >= 640) { FORE3.t0 = UI.clock; G.flags.fore3 = true; } },
+  tick() { if (!G.flags.fore3 && pip.x >= 640) { FORE3.t0 = UI.clock; G.flags.fore3 = true; pipEye('wide', 1.3); } },
   actors: [
     { id: 'fish1', draw: drawEchoFishHaddock, x: 300, glow: true }, { id: 'fish2', draw: drawEchoFishPlaice, x: 520, glow: true }, { id: 'fish3', draw: drawEchoFishHaddock, x: 720, glow: true, face: -1 },
   ],
@@ -13175,7 +13272,7 @@ room({
     { id: 'dk-puddle', x: 662, y: 176, text: D3.dkPuddle },
   ],
   possess: [toy('keg', 'dk-keg', 318, FLOOR_Y - 9, { reach: 20 }), toy('bell', 'dk-bell', 885, FLOOR_Y - 52, { reach: 24 })],
-  treats: [{ id: 'rock', x: 516, y: FLOOR_Y - 25, name: 'A stick of rock', note: D3.treatRock, kind: 'bar', a: C.geranium, b: C.pipBody }],
+  treats: [{ id: 'rock', strong: true, x: 516, y: FLOOR_Y - 25, name: 'A stick of rock', note: D3.treatRock, kind: 'bar', a: C.geranium, b: C.pipBody }],
   triggers: [{ scene: 'ch3_man', x0: 300, x1: 960 }],
 });
 scene('ch3_man', function* () {                            // the man from the sea, with his shopping; Pätu goes after him
@@ -13586,7 +13683,7 @@ room({
   },
   glow(camX, t) { softGlow(420 - camX, 50, 44, C.dcWarm, 0.28); softGlow(540 - camX, 50, 44, C.dcWarm, 0.28); softGlow(111 - camX, 162, 30, C.dcWarm, 0.22 * flick(t, 3)); },
   actors: [
-    { id: 'kate', name: 'KATE', draw: drawKate, x: 124 },
+    { id: 'kate', name: 'KATE', draw: drawKate, x: 124, sneak: true },   // living, and she cannot see him: he tiptoes past her (Julia, 1 Dec 2026)
     { id: 'sam', name: 'SAM', draw: drawSam, x: 196, alpha: 0.78 },
     { id: 'hugh', name: D3.kid1.toUpperCase(), draw: drawHugh, x: 366 }, { id: 'owen', name: D3.kid2.toUpperCase(), draw: drawOwen, x: 430 },
     { id: 'nell', name: D3.kid3.toUpperCase(), draw: drawNell, x: 490 }, { id: 'twins', draw: drawFinnWill, x: 556 },
@@ -13678,7 +13775,7 @@ scene('ch3_meal', function* () {
   vigTo((g, t) => dishView(g, t, foodCurry));
   yield S.wait(0.9);
   yield S.press('ArrowDown', D1.hintBite);
-  playEatSfx();   // AUDIO: S-eat
+  playEatSfx(); pipEye('squint', 1.1);   // a strong taste: he screws his eyes up   // AUDIO: S-eat
   yield S.say([D3.s_meal[3]]);
   yield S.fade(1, 0.4); vigHide(); viewTo({ z: 2, x: 150, y: 124, bars: 16 }, 0); cutTo('mem3_dinner'); yield S.fade(0, 0.6);
   yield S.say([D3.s_meal[4]]);
@@ -13790,8 +13887,8 @@ room({
     for (let i = 0; i < 6; i++) px(ctx, sx + 12 + i * 5 + Math.round(Math.sin(t * 3 + i) * 2), FLOOR_Y - 108 - i, ca(C.frost, a * (0.7 - i * 0.1)));
   },
   glow(camX, t) { softGlow(853 - camX, FLOOR_Y - 88, 36, C.ember, 0.3 * flick(t, 4)); snowOver(camX, t); },
-  tick() { if (!G.flags.fore4 && pip.x >= 820) { FORE4.t0 = UI.clock; G.flags.fore4 = true; } },
-  actors: ALLEY_CATS.map((x, i) => ({ id: 'cat' + i, draw: drawEchoCat, x, y: FLOOR_Y - 6, glow: true, face: i % 2 ? -1 : 1 })),
+  tick() { if (!G.flags.fore4 && pip.x >= 820) { FORE4.t0 = UI.clock; G.flags.fore4 = true; pipEye('wide', 1.3); } },
+  actors: ALLEY_CATS.map((x, i) => ({ id: 'cat' + i, draw: drawEchoCat, x, y: FLOOR_Y - 6, glow: true, face: i % 2 ? -1 : 1, sneak: true })),   // asleep on every stoop: he tiptoes past the first he comes to
   props: [
     { id: 'al-cats', x: 300, y: 150, text: D4.alCats },
     { id: 'al-fountain', x: 418, y: 78, text: D4.alFountain },
@@ -14264,7 +14361,7 @@ scene('ch4_meal', function* () {
   vigTo((g, t) => dishView(g, t, foodMuhammara, true));
   yield S.wait(0.9);
   yield S.press('ArrowDown', D1.hintBite);
-  playEatSfx();   // AUDIO: S-eat
+  playEatSfx(); pipEye('squint', 1.1);   // a strong taste: he screws his eyes up   // AUDIO: S-eat
   yield S.say([D4.s_meal[2]]);
   MEM4.pass = 0;
   yield S.fade(1, 0.4); vigHide(); viewTo({ z: 1, bars: 16 }, 0); cutTo('mem4_orchard'); yield S.fade(0, 0.7);
@@ -14414,7 +14511,7 @@ room({
     for (let dy = -8; dy <= 8; dy++) for (let dx = -8; dx <= 8; dx++) if (dx * dx + dy * dy < 68) { const u = (dx + t * 60 + 400) % 14; px(ctx, sx + dx, 80 + dy, u < 9 ? C.bloodIron : C.uiInk); }
   },
   glow(camX, t) { for (const x of [110, 360, 610]) { const f = flick(t, x); softGlow(x - camX, 108, 22, C.dcWarm, 0.34 * f); drawFlame(x - camX, 110, f); } },
-  tick() { if (!G.flags.fore5 && pip.x >= 400) { FORE5.t0 = UI.clock; G.flags.fore5 = true; shake(1, 0.3); sfxLand(); } },   // AUDIO: S-land
+  tick() { if (!G.flags.fore5 && pip.x >= 400) { FORE5.t0 = UI.clock; G.flags.fore5 = true; pipEye('wide', 1.3); shake(1, 0.3); sfxLand(); } },   // AUDIO: S-land
   actors: [{ id: 'rat1', draw: drawEchoRat, x: 180, glow: true }, { id: 'rat2', draw: drawEchoRat, x: 470, glow: true, face: -1 }],
   props: [
     { id: 'h5-rats', x: 180, y: 160, text: D5.h5Rats },
@@ -15311,7 +15408,7 @@ room({
     rect(ctx, sx, 80 - hop, 2, 6, C.pShroud); px(ctx, sx, 79 - hop, C.pShroud); px(ctx, sx + 1, 81 - hop, C.pocongGlow);
   },
   glow(camX, t) { for (const x of [60, 250, 450, 650]) { const f = flick(t, x) * (0.6 + 0.4 * Math.sin(t * 0.7 + x)); softGlow(x - camX, 108, 20, C.dcWarm, 0.3 * f); drawFlame(x - camX, 110, f); } },
-  tick() { if (!G.flags.fore6 && pip.x >= 500) { FORE6.t0 = UI.clock; G.flags.fore6 = true; } },
+  tick() { if (!G.flags.fore6 && pip.x >= 500) { FORE6.t0 = UI.clock; G.flags.fore6 = true; pipEye('wide', 1.3); } },
   actors: [{ id: 'tars1', draw: drawEchoTarsier, x: 200, y: 44, glow: true }, { id: 'tars2', draw: drawEchoTarsier, x: 420, y: 62, glow: true, face: -1 }, { id: 'tars3', draw: drawEchoTarsier, x: 610, y: 44, glow: true }],
   props: [
     { id: 'l6-tarsier', x: 200, y: 60, text: D6.l6Tarsier },
@@ -15971,7 +16068,7 @@ room({
     rect(ctx, sx, 80, 3, 3, ca(C.dcWarm, a)); px(ctx, sx + 1, 81, ca(C.dcFlameTip, a)); if (t > 1.4) rect(ctx, sx - 6, 81, 6, 1, ca(C.dcWarm, a * 0.5));
   },
   glow(camX, t) { for (const x of [70, 270, 490]) { const f = flick(t, x); softGlow(x - camX, 71, 28, C.dcWarm, 0.24 * f); drawFlame(x - camX, 73, f); } },
-  tick() { if (!G.flags.fore7 && pip.x >= 540) { FORE7.t0 = UI.clock; G.flags.fore7 = true; } },
+  tick() { if (!G.flags.fore7 && pip.x >= 540) { FORE7.t0 = UI.clock; G.flags.fore7 = true; pipEye('wide', 1.3); } },
   actors: [{ id: 'mosq1', draw: drawEchoMosquitoes, x: 240, glow: true }, { id: 'mosq2', draw: drawEchoMosquitoes, x: 520, glow: true }],
   props: [
     { id: 'l7-mosq', x: 240, y: 110, text: D7.l7Mosq },
@@ -16569,7 +16666,7 @@ scene('ch7_meal', function* () {
   vigTo((g, t) => dishView(g, t, foodMoqueca, true));
   yield S.wait(0.9);
   yield S.press('ArrowDown', D1.hintBite);
-  playEatSfx();   // AUDIO: S-eat
+  playEatSfx(); pipEye('squint', 1.1);   // a strong taste: he screws his eyes up   // AUDIO: S-eat
   yield S.fade(1, 0.4); vigHide(); viewTo({ z: 2, x: 96, y: 122, bars: 16 }, 0); cutTo('mem7_chain'); yield S.fade(0, 0.6);
   yield S.say([D7.s_meal[1]]);
   yield S.say([D7.s_meal[2]]);
@@ -17814,7 +17911,7 @@ function secretWay(o) {                                    // o: { id, ch, from,
 }
 function opener(t, flag, line) {                           // a toy whose trick also opens a secret way, once
   const base = t.onTrick;
-  t.onTrick = (p) => { base(p); if (!G.flags[flag]) { G.flags[flag] = true; later(1.0, () => { if (!dialogue.active && !RUN.it && !F.on) say('open-' + flag, [line]); saveGame(); }); } };
+  t.onTrick = (p) => { base(p); if (!G.flags[flag]) { G.flags[flag] = true; pipEye('wide', 1.0, 0.5); later(1.0, () => { if (!dialogue.active && !RUN.it && !F.on) say('open-' + flag, [line]); saveGame(); }); } };
   return t;
 }
 /* the residents that had no drawing: each a few pixels, pale, and in no hurry */
@@ -17851,7 +17948,7 @@ function nook(o) {
     light: { dark: 0.56, aura: 72, lights: (camX, t) => [[o.lx - camX, o.ly, 80, 0.55 + 0.1 * flick(t, o.n), 0.25]] },
     glow(camX, t) { softGlow(o.lx - camX, o.ly, 34, C[o.glow], 0.16 + 0.05 * flick(t, o.n)); },
     live(camX, t) { for (let i = 0; i < 12; i++) { const u = (t * 0.03 + i / 12) % 1; px(ctx, Math.round(20 + (i * 97) % 440 - camX), Math.round(30 + u * 140), ca(C.dcSilk, 0.35 * (1 - u))); } },   // dust, coming down
-    actors: o.resident ? [{ id: 'res', name: o.resident.name, draw: o.resident.draw, x: o.resident.x, y: o.resident.ay || FLOOR_Y, glow: true, face: o.resident.face || -1 }] : [],
+    actors: o.resident ? [{ id: 'res', name: o.resident.name, draw: o.resident.draw, x: o.resident.x, y: o.resident.ay || FLOOR_Y, glow: true, face: o.resident.face || -1, sneak: !!o.resident.sneak }] : [],
     props, possess: [], treats: o.treats || [],
   });
 }
@@ -17864,7 +17961,7 @@ function moveTreat(id, to, x, y, high, ledge) {            // an existing treat,
 function chapterSecrets(n, o) {                            // one chapter's way, nook and eight finds, from one table row
   const id = 'x' + n + '_nook', way = 'x' + n + '-way', res = D9.resident[n], sc = D9.scraps[n], lost = D9.lost[n];
   nook({ id, ch: n, n, from: o.from, way, pal: o.pal, floor: o.floor, lx: o.lx || 250, ly: o.ly || 70, glow: o.glow || 'echoHi', dress: o.dress, lines: n === 8 ? D9.nook[8].concat(D9.submarine) : D9.nook[n],
-    looks: [[90, 100], [420, 120]], resident: { name: res[0], says: [res[1], res[2]], draw: o.resDraw, x: 300, ay: o.resY, find: 'c' + n + '-res' } });
+    looks: [[90, 100], [420, 120]], resident: { name: res[0], says: [res[1], res[2]], draw: o.resDraw, x: 300, ay: o.resY, find: 'c' + n + '-res', sneak: o.resSneak } });
   if (o.way === 'clue') ROOMS[o.from].props.push({ id: way + '-clue', x: o.clue[0], y: o.clue[1], text: [D9.way[n]], onEnd: () => { G.flags['way-' + way] = true; saveGame(); } });   // the clue stands before the door it opens
   const flag = secretWay({ id: way, ch: n, from: o.from, x: o.x, y: o.y, way: o.way, to: id, doorH: o.doorH });
   if (o.way === 'prop') {                                    // an existing toy, or a new one, opens it
@@ -17901,7 +17998,7 @@ PROP_ART.picture = function (p, sx, t) {                   // the lighthouse, on
 const X_PLAN = [null,
   { from: 'ch1_corridor', x: 372, way: 'crack', pal: 'ship', glow: 'dcWax', resDraw: drawTiny('spider'), s3: ['ch1_deck', 640], l1: ['ch1_corridor', 62], t1: 'kvikklunsj', t2: ['smorbukk', 'ch1_cabin', 332, 50],
     dress(g, r) { for (let k = 0; k < 3; k++) { kitShelf(g, 150 + k * 90, 70 + (k % 2) * 26, 70); for (let i = 0; i < 4; i++) rect(g, 154 + k * 90 + i * 16, 70 + (k % 2) * 26 - 4 - (i % 3) * 3, 13, 4 + (i % 3) * 3, i % 2 ? C.ringWhite : C.paper); } for (let i = 0; i < 9; i++) rect(g, 452, FLOOR_Y - 20 - i * 9, 4, 1, C.paperInk); } },
-  { from: 'ch2_kasmu', x: 196, y: 150, doorH: 20, way: 'prop', toy: 'ks-doorbell', toyKind: 'bell', toyAt: [238, FLOOR_Y - 34], pal: 'shore', glow: 'dcWarm', resDraw: drawTiny('hedgehog'), s3: ['ch2_lower', 480], l1: ['ch2_kasmu', 590], t1: 'piparkook', t2: ['kohuke', 'ch2_lower', 430, 66],
+  { from: 'ch2_kasmu', x: 196, y: 150, doorH: 20, way: 'prop', toy: 'ks-doorbell', toyKind: 'bell', toyAt: [238, FLOOR_Y - 34], pal: 'shore', glow: 'dcWarm', resDraw: drawTiny('hedgehog'), resSneak: true, s3: ['ch2_lower', 480], l1: ['ch2_kasmu', 590], t1: 'piparkook', t2: ['kohuke', 'ch2_lower', 430, 66],
     dress(g, r) { kitRug(g, 150, 330, C.runner, C.runnerEdge, C.runnerMotif); rect(g, 410, FLOOR_Y - 60, 2, 3, C.brassBell); rect(g, 406, FLOOR_Y - 57, 10, 16, C.sack); rect(g, 406, FLOOR_Y - 57, 10, 2, C.sackHi); rect(g, 424, FLOOR_Y - 4, 4, 4, C.shelfDark); rect(g, 430, FLOOR_Y - 4, 4, 4, C.shelfDark); kitPot(g, 60, FLOOR_Y, 'fern'); } },
   { from: 'ch3_lower', x: 462, way: 'clue', clue: [436, 104], pal: 'galley', floor: 'tiles', glow: 'dcGlass', resDraw: drawEchoFishHaddock, resY: FLOOR_Y - 40, s3: ['ch3_dock', 740], l1: ['ch3_dock', 62], t1: 'jellybabies', t2: ['rock', 'ch3_dock', 560, 62],
     dress(g, r) { for (let k = 0; k < 3; k++) { kitShelf(g, 130 + k * 80, 84, 64); for (let i = 0; i < 6; i++) rect(g, 132 + k * 80 + i * 10, 80 - (i % 3), 6, 4 + (i % 3), ca(C.ringWhite, 0.7)); } rect(g, 396, FLOOR_Y - 34, 40, 34, C.tin); rect(g, 396, FLOOR_Y - 34, 40, 2, C.tinHi); rect(g, 402, FLOOR_Y - 28, 28, 10, C.neutralDeep); kitRing(g, 416, FLOOR_Y - 50, 8, C.leaf, C.leafDark, C.leafDark); px(g, 416, FLOOR_Y - 43, C.geranium); } },
@@ -17930,7 +18027,7 @@ for (let n = 1; n <= 7; n++) {                             // all eight found: o
    Behind the wardrobe in Cabin 646, in every ship visit, and a little further along its passage each time. It is not
    one of the finds, and nothing waits on it. ---- */
 const SNAIL = { t0: -9 };                                  // when it last winked, on the game's clock. It winks after its last line, and only then
-function snailWink() { const k = (UI.clock - SNAIL.t0) / 1.1; return k < 0 || k > 1 ? 0 : Math.min(1, Math.sin(k * Math.PI) * 1.6); }   // 0 to 1 and back: the eye is shut for about half a second
+function snailWink() { return winkAmt(SNAIL.t0); }           // Pip's own wink (winkAmt, beside pipEyesDraw), on the snail's own eyes: Julia, 1 Dec 2026   // 0 to 1 and back: the eye is shut for about half a second
 function snailHall(n) {
   const id = 's' + n + '_snail', cabin = ROOMS['s' + n + '_cabin'], way = 's' + n + '-snail', at = 120 + n * 38;
   nook({ id, ch: n, n: 40 + n, from: cabin.id, way, pal: 'ship', lx: at - 3, ly: FLOOR_Y - 27, glow: 'dcWax', lines: D9.snailHall, looks: [[70, 100], [441, 120]],

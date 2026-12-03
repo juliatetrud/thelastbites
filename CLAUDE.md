@@ -22,7 +22,7 @@ Before any change that touches something Julia has ruled on, check the rulings f
 - **The radio** is in Pip's pocket before he can leave his grandparents' cabin, is used from the pocket at the cart, and has its line in the notebook (R19; Sprint 55, issue #150).
 - **The final line** is exact, is said once, and is the last thing Pip says.
 - **The epilogue** comes after it, in 2B, and ends on Babcia's "Filipek." (C8.16, R8, R13).
-- **Every line tagged `RULED`** is word for word (R7, R16, R17, R22, C8.7), and the ruled facts hold (R4, R5, R12).
+- **Every line tagged `RULED`** is word for word (R7, R16, R17, R22, R23, C8.7), and the ruled facts hold (R4, R5, R12).
 - **The fights' numbers** (D20), and **the grandparents' walk stays off** until Julia approves it (issue #164).
 - **Names:** the Chapter 3 names guard, and the grandparents' retired first names (C3.1, C8.7).
 

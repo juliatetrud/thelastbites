@@ -672,6 +672,7 @@ A running list of locked decisions so they don't re-litigate.
 | 2026-12-02 | **The drone plays in five places only** (Julia): the dark corridor, the landing under it, the hold and its storage room, and Pip's kitchen before the Shadow. Found on issue #166: no commit had changed the approved music map; two hidden rooms added on 30 Nov had taken the drone from the room they open off. They play `main` now. |
 | 2026-12-02 | **The radio cannot be left upstairs** (Julia, restating Sprint 55). Found on issue #166: the pocket, the call from the cart and the notebook line were unchanged since Sprint 55, but a player who walked past the coat had no radio at the cart. The coat's scene now plays as Pip passes it. |
 | 2026-12-02 | **Locks** (Julia). `python3 tools/check.py` fails if a ruled behaviour changes. The locks are in `tools/locks.json`; each names its ruling; a lock may change only when Julia's request says to change that ruling. |
+| 2026-12-01 | **Five more eye states for Pip** (Julia): squint, wink, wide, sleepy, suspicious, drawn in the shared eye function so everything he possesses shows them too; his open eye and blink unchanged. While suspicious he tiptoes, and whispers her own line, exactly: "don't be suspicious. don't be suspicious" (RULED). At most once per room visit. Built 2 Dec 2026, issue #167; when each state shows is `RULINGS.md` section M. |
 
 ---
 

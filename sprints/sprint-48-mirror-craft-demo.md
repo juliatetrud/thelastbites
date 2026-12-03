@@ -23,7 +23,7 @@ The mirror is the first listed example of a Register-B cinematic moment — pain
 Cinematic close-up direction (from `beats.md` Beat 5):
 > a close-up of Pip's face in the mirror, melting on one side, single warm lamplight from upper-left, half in deep shadow, sunken eye sockets with pinprick highlights.
 
-Tone (from `01-story-bible.md`): **gentle horror, never cruel.** The melt is unsettling-that-earns-sympathy, not body-horror grotesque. Do not make it gory.
+Tone (from `01-guide.md`): **gentle horror, never cruel.** The melt is unsettling-that-earns-sympathy, not body-horror grotesque. Do not make it gory.
 
 ### Pip's two forms (`03-art-and-aesthetic.md`)
 - **Human Pip** (what the mirror shows *before* the melt): dark hair, chef's apron, human face — the memory/living register.

@@ -1,6 +1,6 @@
 # 12 — Character Pixel Anatomy
 
-*Created 2026-06-03. The face & feature system for programmatic pixel-art characters in The Last Bites: how to build a readable, characterful face from a small number of pixels, and how to author it as a token-grid. Companion to `11-pixel-craft-and-elaboration.md` (environment craft) and `07-sprite-and-animation-guide.md` (sprite rigging). Subordinate to `01-story-bible.md`, `08-character-reference-sheets.md`, and `03-art-and-aesthetic.md` — where they conflict, those win and the conflict is flagged here and to Julia.*
+*Created 2026-06-03. The face & feature system for programmatic pixel-art characters in The Last Bites: how to build a readable, characterful face from a small number of pixels, and how to author it as a token-grid. Companion to `11-pixel-craft-and-elaboration.md` (environment craft) and `07-sprite-and-animation-guide.md` (sprite rigging). Subordinate to `01-guide.md`, `08-character-reference-sheets.md`, and `03-art-and-aesthetic.md` — where they conflict, those win and the conflict is flagged here and to Julia.*
 
 ---
 
@@ -11,7 +11,7 @@ Doc 11 makes *environments* more elaborate. It contains no faces. This doc fills
 Scope boundary, stated up front so it can't drift:
 
 - **This system is for Register B faces only** — cinematic close-ups (the mirror, Henrik's reaction, memory beats). Faces fill 24–40px of detail.
-- **It does NOT touch Register A gameplay sprites.** Gameplay Pip stays two eye-dots, two blush pixels, one mouth pixel, bald. The bible calls Pip's gameplay sparseness a thematic spine; this doc does not redesign it. If a fix tempts you to add facial detail to a room-scale sprite, that's the wrong register — stop.
+- **It does NOT touch Register A gameplay sprites.** Gameplay Pip stays two eye-dots, two blush pixels, one mouth pixel, bald. The Guide calls Pip's gameplay sparseness a thematic spine; this doc does not redesign it. If a fix tempts you to add facial detail to a room-scale sprite, that's the wrong register — stop.
 
 ---
 
@@ -107,14 +107,14 @@ What this is NOT: it is **not** the `data-pixels` npm package (old, Electron-cou
 
 ## Pip's two faces (the thematic core)
 
-Canon (`01-story-bible.md`, `08-character-reference-sheets.md`): Pip appears as **human-boy** (memory) and **present-day ghost**. The bible is emphatic that **eye-dots, blush, and mouth are the SAME across both forms** — "the face is the constant" — and that what changes is everything *around* the face: hair, skin, apron, human-ness. The visual gap between the two is "a quiet thematic spine of the whole game. Don't break it."
+Canon (`01-guide.md`, `08-character-reference-sheets.md`): Pip appears as **human-boy** (memory) and **present-day ghost**. The Guide is emphatic that **eye-dots, blush, and mouth are the SAME across both forms** — "the face is the constant" — and that what changes is everything *around* the face: hair, skin, apron, human-ness. The visual gap between the two is "a quiet thematic spine of the whole game. Don't break it."
 
 This makes the mirror melt exact: the melt must **preserve the constant features (eyes, blush, mouth) and dissolve only the surround** (hair → bald, warm skin → cool-white, the human particulars → nothing). What melts away is precisely "the soft particulars of being a person."
 
 ### Human-Pip face (memory / pre-melt) — Register B
 Built in the round-faced-boy reference's register: gentle, warm, childlike.
 - **Skin:** warm base + one shadow step on the away-from-light side; soft contour, no black line.
-- **Hair:** medium brown, kid-cut, three value clusters (base `#4a3020` region, a darker shadow side, a lit highlight band). Small stray fringe per bible.
+- **Hair:** medium brown, kid-cut, three value clusters (base `#4a3020` region, a darker shadow side, a lit highlight band). Small stray fringe per Guide.
 - **Eyes:** the constant. **Green iris** (muted sea-green — now locked, see "The melt" below), dark pupil, off-white sclera, one highlight pixel. Set wide, gentle.
 - **Brows:** soft, flat, low — a calm child.
 - **Nose:** 1 shadow pixel.
@@ -127,7 +127,7 @@ Built in the round-faced-boy reference's register: gentle, warm, childlike.
 
 **Important correction:** ghost-Pip has **no face**. He is a *silhouette* — a round bald ghost shape with three soft waves at the base, a cool halo, two dark eye-dots, two faint blush pixels, and a small mouth. There is no skin, no facial modeling, no human-face structure. "More pixels of the same ghost, not a redesign" (`03-art-and-aesthetic.md`) means *more pixels of the gameplay ghost silhouette* — not a white version of the human face. Drawing a white face where the human face was is the wrong output; it must resolve to the actual ghost form.
 
-- **Form:** cool-white translucent (`#f0f8ff`) round bald head continuing into a body with **three downward waves at the base** (the classic ghost-tail). A soft cool halo/glow contour (`#a8c0ff`), not a skin contour. Edges may blur slightly (the bible's "form blurs when sad/frightened" — apt for the mirror).
+- **Form:** cool-white translucent (`#f0f8ff`) round bald head continuing into a body with **three downward waves at the base** (the classic ghost-tail). A soft cool halo/glow contour (`#a8c0ff`), not a skin contour. Edges may blur slightly (the Guide's "form blurs when sad/frightened" — apt for the mirror).
 - **Eyes:** the SAME constant eyes, now reading as two **dark eye-dots** (`#1a1428`) against cool-white. The human iris color (green) does **not** carry over — it is one of the warm human particulars the melt removes. The dots sit at the **same screen position** as the human eyes did (see "The melt" below).
 - **Blush:** the SAME 2 faint rose pixels — the last warm thing left on the ghost.
 - **Mouth:** the SAME small mouth.

@@ -34,7 +34,7 @@ SLOTS = {
     'seal':     ('The chant and the seal in Chapters 5 to 7. A sting of 5 to 8 seconds', 'Low voices or bowed glass rising to a soft cork'),
     'resolved': ('Just after each creature leaves. About 3 seconds, then the room\'s own music', 'Relief, not triumph'),
     'ashore':   ('Port exploration: every room ashore', 'One loop, with a lead instrument that can be swapped per country'),
-    'dark':     ('The dark corridor, the hold, other unlit rooms', ''),
+    'dark':     ('Five places only (Julia, 2 Dec 2026): the dark corridor, the landing under it, the hold, its storage room, and Pip’s kitchen before the Shadow', ''),
     'intro':    ('The departure cold open: no music, only the horn, the water and the engines', ''),
 }
 OLD_SFX = {'playCollectSfx': 'S-collect', '_playCelebratoryHorn': 'S-horn', 'playEatSfx': 'S-eat', 'playInspectSfx': 'S-inspect',

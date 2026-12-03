@@ -64,7 +64,7 @@ in-browser verification. No chaining.
 - **R01:** the three Ch1 playscript flags (Scene 3 name/role phrasing; "You cart" vs
   "Your cart"; post-bed-reveal interior-thought tone).
 - **R02:** Henrik's exit choreography (#39), recipe-HUD copy (#40), Erik's age lock —
-  bible says ~12, built code says 11 (#41), save v1→v2 drop behavior (#24).
+  Guide says ~12, built code says 11 (#41), save v1→v2 drop behavior (#24).
 
 ## What "done" means
 

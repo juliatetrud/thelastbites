@@ -82,9 +82,9 @@ Stun a ghost with the flashlight to reveal its heart, then vacuum it in as its h
 
 The jars line a shelf in Cabin 646 next to the existing collection room.
 
-**Tone guardrails worth keeping:** no gore, every attack telegraphed, retry from the fight's start, and fear from anticipation. The bible's "gentle horror" line can become "frightening, never cruel."
+**Tone guardrails worth keeping:** no gore, every attack telegraphed, retry from the fight's start, and fear from anticipation. The Guide's "gentle horror" line can become "frightening, never cruel."
 
-## 7. Open questions for the bible and script rewrite
+## 7. Open questions for the Guide and script rewrite
 
 1. **The midpoint.** Does the possess-and-seal power arrive at the end of Chapter 4 (exactly halfway through 8), or in Chapter 5?
 2. **Does Chapter 1 have a fight?** Today it is mostly cabin, mirror and dark corridor, with the shadow and the echo-spider.

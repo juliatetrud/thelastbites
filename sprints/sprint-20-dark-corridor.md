@@ -42,7 +42,7 @@ This sprint also adds Dziadek's radio to the grandparents' cabin and the descend
 
 - The room renders the **standard half-speed wall-panel parallax** consistent with cabin/hallway, but with industrial palette tokens. Exposed pipes overhead are part of the wall art.
 
-- A **single echo-mouse** (the chapter's pest per Sprint 19's one-pest-per-chapter rule) is visible in the lit state, scurrying along the baseboard near world-x ~600. Sparse — one mouse, deliberate. Drained-amber translucent, ~12 px wide. Touching it drains 1 strength point per the canonical echo-creature behavior (per `01-story-bible.md` Echo-creatures subsection).
+- A **single echo-mouse** (the chapter's pest per Sprint 19's one-pest-per-chapter rule) is visible in the lit state, scurrying along the baseboard near world-x ~600. Sparse — one mouse, deliberate. Drained-amber translucent, ~12 px wide. Touching it drains 1 strength point per the canonical echo-creature behavior (per `01-guide.md` Echo-creatures subsection).
 
 ### Broken sconce puzzle (Puzzle 5 in `puzzles.md`)
 
@@ -222,7 +222,7 @@ All twelve dialogue nodes' verbatim text is in `dialogue.md` § Beat 7 and § Be
 
 Full props list with status flags. Tier 2 priority items per `art-checklist.md` § Build-sprint priority list.
 
-### From `01-story-bible.md` — Echo-creatures: one species per chapter
+### From `01-guide.md` — Echo-creatures: one species per chapter
 
 > Each chapter features **one species** as its ambient ghost-vermin, deliberately. The species changes by chapter — never repeated, always specific. [...]
 >

@@ -4,7 +4,7 @@
 
 The player-input beat sheet. One section per beat. Each beat specifies mode, trigger, player inputs allowed, what happens, exit condition, state changes, and which files implement it.
 
-This doc is the canonical reference for *what the player can do at any moment in Chapter 1.* If something here contradicts the bible (`01-story-bible.md`) or chapter outline (`04-chapter-01-cabin-646.md`), the bible/outline are source of truth — surface the conflict and patch the docs.
+This doc is the canonical reference for *what the player can do at any moment in Chapter 1.* If something here contradicts the Guide (`01-guide.md`) or chapter outline (`04-chapter-01-cabin-646.md`), the Guide/outline are source of truth — surface the conflict and patch the docs.
 
 ---
 
@@ -31,7 +31,7 @@ Chapter 1 has **14 beats**. Most beats are room-mode with a few cinematics inter
 | 12 | The dock farewell + Nøkken glimpse | Cinematic 7 + scripted | **Shipped procedural** — Sprint 29 (`567e82a`) |
 | 13 | Henrik's offer (notebook handoff) | Cinematic 8 | **Shipped procedural** — Sprint 29 (`567e82a`) |
 
-**Cinematic count:** 9 cinematics in Ch1 (1, 2, 3, 4, 5, 6a, 6b, 7, 8). Beat 11 is a doubled first-taste cinematic — 6a (gravlaks → Henrik with his grandfather) and 6b (lefse → Henrik teaching young Erik) play as one continuous cinematic with an internal crossfade. *(The "single memory, single Cinematic 6" framing that appeared in earlier versions of this doc was a drift from the canonical doubled structure in `01-story-bible.md` and `04-chapter-01-cabin-646.md` — retired Sprint 26 Stage 0.)*
+**Cinematic count:** 9 cinematics in Ch1 (1, 2, 3, 4, 5, 6a, 6b, 7, 8). Beat 11 is a doubled first-taste cinematic — 6a (gravlaks → Henrik with his grandfather) and 6b (lefse → Henrik teaching young Erik) play as one continuous cinematic with an internal crossfade. *(The "single memory, single Cinematic 6" framing that appeared in earlier versions of this doc was a drift from the canonical doubled structure in `01-guide.md` and `04-chapter-01-cabin-646.md` — retired Sprint 26 Stage 0.)*
 
 ---
 
@@ -377,7 +377,7 @@ The cinematic fades. Pip is at the left edge of the room, facing right. Player h
 
 **Note on the radio's gameplay function in Ch1:** Pip uses this discovery later in Beat 8 to page J. Henriksen via the ship's intercom system. Important: the grandparents' cabin radio is *domestic* (Dziadek's bedside radio). The Beat 8 paging happens via a separate ship's intercom — Pip carries the ability with him, not the radio. (See `puzzles.md` for the puzzle state machine.)
 
-**Open question (deferred to puzzles.md):** Where is the ship's intercom that Pip uses to page Henriksen? Is it in the dark corridor itself, or somewhere along the way? The bible says Pip "backtracks to the radio" — implying he returns to the grandparents' cabin. **My read:** Pip returns to the grandparents' cabin radio (the same one). Once he has the talk-through-speakers ability, that radio is also the intercom paging system. One radio, two functions. Settle in puzzles.md.
+**Open question (deferred to puzzles.md):** Where is the ship's intercom that Pip uses to page Henriksen? Is it in the dark corridor itself, or somewhere along the way? The Guide says Pip "backtracks to the radio" — implying he returns to the grandparents' cabin. **My read:** Pip returns to the grandparents' cabin radio (the same one). Once he has the talk-through-speakers ability, that radio is also the intercom paging system. One radio, two functions. Settle in puzzles.md.
 
 **Exit condition:** Discovery sequence completes. `chapterState.radioDiscovered = true`. Player has room-mode control.
 
@@ -562,7 +562,7 @@ The cinematic fades. Pip is at the left edge of the room, facing right. Player h
 
 **Mode:** Cinematic 6a → Cinematic 6b (one continuous first-taste cinematic with internal crossfade)
 
-**Status:** **Not yet shipped.** The doubled first-taste structure (6a gravlaks → grandfather memory; 6b lefse → Erik memory) is the canonical design, matching `01-story-bible.md` and `04-chapter-01-cabin-646.md`. *(The "single memory, single Cinematic 6" note that appeared in an earlier version of this doc was a drift from canon — retired Sprint 26 Stage 0.)*
+**Status:** **Not yet shipped.** The doubled first-taste structure (6a gravlaks → grandfather memory; 6b lefse → Erik memory) is the canonical design, matching `01-guide.md` and `04-chapter-01-cabin-646.md`. *(The "single memory, single Cinematic 6" note that appeared in an earlier version of this doc was a drift from canon — retired Sprint 26 Stage 0.)*
 
 **Player inputs allowed during cinematic:**
 - **Space** to advance lines.

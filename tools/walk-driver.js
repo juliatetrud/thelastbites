@@ -21,6 +21,33 @@
    is not said in Henrik's kitchen; a chapter card that speaks. */
 
 const DT = 1 / 30;
+/* The locks (2 Dec 2026, issue #166): Julia's ruled behaviours, written down in tools/locks.json. Most are tried by
+   tools/locks-driver.js. Three can only be seen on a whole playthrough, and are tried here, on every frame of every walk:
+   the drone's rooms, the radio in his pocket, and the last lines of the game. A lock changes only when Julia's request
+   says to change that ruling. */
+const LOCKS = JSON.parse(readFile('tools/locks.json'));
+function lockBroken(ruling, what) { return new Error('LOCK BROKEN: ' + what + '\n  It protects: ' + ruling + '\n  A lock changes only when Julia’s request says to change that ruling (tools/locks.json).'); }
+function lockTick() {
+  const room = ROOM ? (CUT.on ? CUT.keep.room : ROOM) : null;
+  if (MUS.want === 'dark' && (!room || LOCKS.music.drone.indexOf(room.id) < 0)) throw lockBroken(LOCKS.music.ruling, 'the drone is asked for in ' + (room ? room.id : 'no room') + '. It plays only in: ' + LOCKS.music.drone.join(', '));
+  if (UI.mode === 'play' && room && G.chapter === 1 && !G.flags.radio && room.id !== 'ch1_hall' && room.id !== 'ch1_gp') throw lockBroken(LOCKS.radio.ruling, 'Pip is in ' + room.id + ' without the radio. It must not be possible to leave it upstairs');
+  if (UI.mode === 'play' && room && G.flags.paged && !WALK.pagedIn) WALK.pagedIn = room.id;   // where he was standing when the call was made
+  if (RUN.id === 'ch8_epilogue' && !WALK.epilogueAfter) WALK.epilogueAfter = G.done.ch8_last_bite ? 'yes' : 'no';
+  if (dialogue.active && dialogue.node && dialogue.node !== WALK.lockNode && RUN.id) {
+    WALK.lockNode = dialogue.node;
+    const l = dialogue.node.lines[dialogue.node.lines.length - 1];
+    WALK.lastSaid[RUN.id] = [(l.speaker ? l.speaker + '| ' : '') + l.text, room ? room.id : '?'];
+    if (RUN.id === 'ch8_last_bite' || RUN.id === 'ch8_epilogue') for (const q of dialogue.node.lines) WALK.endSaid.push((q.speaker ? q.speaker + '| ' : '') + q.text);
+  }
+}
+function lockEnd() {                                       // at the end of a whole playthrough
+  const F = LOCKS.finalLine, E = LOCKS.epilogue, epi = WALK.lastSaid.ch8_epilogue, fin = F.speaker + '| ' + F.text, at = WALK.endSaid.indexOf(fin);
+  if (WALK.pagedIn !== 'ch1_corridor') throw lockBroken(LOCKS.radio.ruling, 'the call to the janitor was made in ' + WALK.pagedIn + ', not from his pocket at the cart');
+  if (at < 0 || WALK.endSaid.lastIndexOf(fin) !== at) throw lockBroken(F.ruling, 'the final line was ' + (at < 0 ? 'not said' : 'said twice') + ' at the last bite: ' + fin);
+  if (WALK.endSaid.slice(at + 1).some(l => l.indexOf(F.speaker + '| ') === 0)) throw lockBroken(F.ruling, F.speaker + ' speaks again after the final line. It is the last thing he says');
+  if (WALK.epilogueAfter !== 'yes') throw lockBroken(E.ruling, 'the epilogue did not come after the final line');
+  if (!epi || epi[0] !== E.lastLine || epi[1] !== E.room) throw lockBroken(E.ruling, 'the game should end in ' + E.room + ' on ' + E.lastLine + '; it ended ' + (epi ? 'in ' + epi[1] + ' on ' + epi[0] : 'with no epilogue'));
+}
 const WALK_DENSE = 8;                                      // Sprint 55: the chapters whose rooms have had the denser pass. Raise it as each chapter is done
 const WALK = { frames: 0, edges: {}, rooms: {}, epoch: {}, doors: {}, looked: 0, taken: 0, wayOut: 0, held: 0, requit: {}, toyed: {}, possessed: 0, retries: 0, seals: 0, saves: 0, notes: [], gentle: false, sinceProgress: 0, sig: '', pulsed: 0, offers: 0, hints: 0, hintNode: null, ship: {}, handoffs: {}, rounds: false, treatsReal: null, moved: { slip: 0, charge: 0, push: 0 }, moveHints: 0 };
 
@@ -93,6 +120,7 @@ function tick(n) {
     render(NOW);
     WALK.frames++;
     musicCheck();
+    lockTick();
     recTick();
     if (inScene && !RUN.it && UI.mode === 'play' && TRANS.on && !TRANS.swapped) {   // a scene has just ended by sending Pip elsewhere
       const d = readSave();
@@ -594,6 +622,7 @@ function fullRun(gentle, secrets) {
   WALK.rounds = true; WALK.treatsReal = null; WALK.moveHints = 0;
   REC.on = false;                                          // the test mode's beats are taken from the walk that goes everywhere, hidden rooms too: switched on as that walk presses Play
   WALK.waited = {};
+  WALK.pagedIn = null; WALK.epilogueAfter = null; WALK.lastSaid = {}; WALK.endSaid = []; WALK.lockNode = null;   // the locks' own notes
   WALK.rooms = {}; WALK.epoch = {}; WALK.edges = {}; WALK.doors = {}; WALK.toyed = {}; WALK.slots = {}; WALK.ship = {}; WALK.handoffs = {}; WALK.sig = ''; WALK.sinceProgress = 0;   // each run starts knowing nothing
   STORE = {};
   SET.gentle = gentle;
@@ -642,6 +671,7 @@ function fullRun(gentle, secrets) {
     if (!gentle && WALK.ship[n] !== (n === 2 ? 2 : 1)) throw new Error('Ship visit ' + n + ': the quit-and-return check did not run');
   }
   if (!G.flags.radio || !G.flags.paged) throw new Error('The hand radio was never pocketed, or never used at the cart');
+  if (built >= 8) lockEnd();
   for (const id in MUSIC) if (!WALK.slots[id]) throw new Error('The music slot ' + id + ' was never asked for in a whole playthrough');
   if (!gentle) {
     for (const id in ROOMS) for (const side of ['left', 'right']) {

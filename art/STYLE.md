@@ -2,7 +2,7 @@
 
 This is the authoritative art spec for the room scenes. Every component and scene must obey
 it. When this file and a component disagree, this file wins. When this file and
-`03-art-and-aesthetic.md` disagree, `03-art-and-aesthetic.md` wins (it is the game bible;
+`03-art-and-aesthetic.md` disagree, `03-art-and-aesthetic.md` wins (it is the game Guide;
 this file is its rendering guide).
 
 > ⚠️ **Scope note (2026-07-26):** sections 2–4 of this file describe the earlier SVG /

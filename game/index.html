@@ -2431,7 +2431,7 @@ const DRAFT_TEXT = {
     /* DRAFT */ lmChairs:       ['Two plastic chairs, bolted to the floor, so that nobody can get comfortable and stay.'],
     /* DRAFT */ lmBasket:       ['The laundry basket, with the bag folded inside it. The bag has a hook of its own, by a door.'],
     /* DRAFT */ ktHook:         ['A hook by the door, with nothing on it. The wallpaper under it is worn in the shape of a bag.'],
-    /* DRAFT */ s_epilogue: [
+    /* RULED */ s_epilogue: [                                  // Julia, 1 Dec 2026: keep the last picture's line (R22); “Filipek.” is hers (R13)
       'The kitchen smells of butter and onions. Nobody has cooked in it since breakfast.',
       'BABCIA| “Filipek.”',
     ],
@@ -2918,7 +2918,7 @@ const C = {
   jTagPlate:    '#a08664',
   jTagShine:    '#c8aa80',
   /* #144 — room set-dressing. Warm props live in the kitchen (the chapter's warm room);
-     the corridor/hallway props stay cool per the bible's cool-world rule. */
+     the corridor/hallway props stay cool per the Guide's cool-world rule. */
   kRail:        '#4a3a20', kCopper:    '#a07840', kCopperHi: '#c89858', kCopperRim: '#7a5a30',
   herb:         '#5a7040', herbDark:   '#42542e', twine:     '#b49a68',
   shelfWood:    '#4a3418', shelfHi:    '#6a4c28', shelfDark: '#38260f',
@@ -8972,7 +8972,8 @@ room({
     { id: 'gp-tea', x: 232, y: 136, text: D1.gpTea },
   ],
   possess: [toy('globe', 'gp-globe', 238, FLOOR_Y - 44, { reach: 20 }), toy('book', 'gp-book', 452, FLOOR_Y - 22, { body: C.ringRed })],
-  triggers: [{ scene: 'ch1_gp_first', x0: 0, x1: 480, when: () => !G.flags.bed }, { scene: 'ch1_gp_call', x0: 96, x1: 480, when: () => !G.flags.bed && !!G.done.ch1_gp_first }],
+  triggers: [{ scene: 'ch1_gp_first', x0: 0, x1: 480, when: () => !G.flags.bed }, { scene: 'ch1_gp_call', x0: 96, x1: 480, when: () => !G.flags.bed && !!G.done.ch1_gp_first },
+    { scene: 'ch1_radio', x0: 176, x1: 216, when: () => !G.flags.radio }],   // the radio cannot be left behind: the coat's scene plays as he passes it, and the only way on is past it (RULINGS R19)
 });
 scene('ch1_gp_first', function* () {                       // the playscript's five lines, in two breaths: he sees them, then he steps in and calls
   yield S.wait(0.6);
@@ -17574,7 +17575,7 @@ scene('ch8_last_bite', function* () {                      // Henrik tries one. 
 });
 scene('ch8_epilogue', function* () {                       // 2B, afterwards: the last picture of the game (Julia, 1 Dec 2026)
   /* Babcia and Dziadek come home from Sunshine Laundromat, and SEE Pip, waving. This is the one deliberate exception in
-     the whole game: everywhere else they can only feel him (design-docs/01-story-bible.md, "The Grandparents"). Nothing
+     the whole game: everywhere else they can only feel him (design-docs/01-guide.md, "The Grandparents"). Nothing
      here says what anybody feels. She grabs his arm, and says the name only she uses. */
   const b = actor('babcia'), d = actor('dziadek'), K = ROOMS.ch8_kitchen;
   actor('henrik').hidden = true;
@@ -17835,7 +17836,7 @@ function nook(o) {
   if (o.resident) props.push({ id: o.id + '-res', x: o.resident.x, y: o.resident.y || 140, find: o.resident.find, onEnd: o.resident.onEnd, text: () => (typeof o.resident.says === 'function' ? o.resident.says() : o.resident.says).concat(o.resident.find ? findTail(o.ch) : []) });
   room({
     id: o.id, ch: o.ch, w: 480, minX: 24, maxX: 456, entry: { left: 50, right: 430 }, secret: true, noPatu: true,
-    music: ROOMS[o.from].music,   // AUDIO: M-room-nook
+    music: ROOMS[o.from].music === 'dark' ? 'main' : ROOMS[o.from].music,   // a hidden room plays what the room it opens off plays, except the drone: that is only where Julia put it (RULINGS D16, R18)   // AUDIO: M-room-nook
     exits: { left: { to: o.from, entry: o.way } },
     paint(L) {
       const g = L.wall, r = mulberry(900 + o.n);
@@ -17925,7 +17926,7 @@ for (let n = 1; n <= 7; n++) {                             // all eight found: o
   });
   (gal.triggers = gal.triggers || []).push({ scene: 's' + n + '_bonus', x0: 0, x1: gal.w, when: () => G.flags.off === n && findsAll(n) });
 }
-/* ---- The surprise (1 Dec 2026, DRAFT; RULINGS.md section K): the last snail of the story bible's great snail breakout.
+/* ---- The surprise (1 Dec 2026, DRAFT; RULINGS.md section K): the last snail of the Guide's great snail breakout.
    Behind the wardrobe in Cabin 646, in every ship visit, and a little further along its passage each time. It is not
    one of the finds, and nothing waits on it. ---- */
 const SNAIL = { t0: -9 };                                  // when it last winked, on the game's clock. It winks after its last line, and only then

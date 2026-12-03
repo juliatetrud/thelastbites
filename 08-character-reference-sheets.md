@@ -1,6 +1,6 @@
 # Character Reference Sheets
 
-A consolidated reference for every named character in *The Last Bites*, drawn from the chapter outlines and the story bible. Used at commission time — for AI prompts, for human pixel artists, and for keeping continuity across cinematics that may be drawn months apart.
+A consolidated reference for every named character in *The Last Bites*, drawn from the chapter outlines and the Guide. Used at commission time — for AI prompts, for human pixel artists, and for keeping continuity across cinematics that may be drawn months apart.
 
 This document does not duplicate the cinematic prompts in `art-asset-list.md`. That doc says *what each cinematic looks like as a frame*. This doc says *what each character looks like, and what stays true about them across every frame they appear in*.
 
@@ -14,7 +14,7 @@ Where this doc and the chapter outlines disagree, **the chapter outlines win** �
 
 Each character has up to seven fields. Most characters use a subset; only the most load-bearing ones use all seven.
 
-- **Canonical description** — locked facts: age, build, hair, distinctive features. From the bible or chapter outlines.
+- **Canonical description** — locked facts: age, build, hair, distinctive features. From the Guide or chapter outlines.
 - **Register notes** — what they look like at Register A (gameplay sprite), B (cinematic), C (puzzle UI). Most characters are A and B only.
 - **Age stages / state variants** — only where the character appears in multiple ages or states (Henrik across three ages, Iris wet vs dry, Pip present vs memory).
 - **Silhouette tells** — what reads at sprite scale when fine detail is lost. The two or three features that *must* be on the sprite for the character to be recognizable.
@@ -30,7 +30,7 @@ Open questions and gaps are flagged inline with **[OPEN]**. The list of remainin
 
 ## Pip (Filip)
 
-**Canonical description.** A 10–12 year old boy, Polish-American, raised in Greenpoint, Brooklyn. Died in his sleep of an undiagnosed heart condition on the first night of a cruise. Curious, gentle, observant. His real name is Filip — *Filipek* to Babcia, *Pip* to himself. *(From `01-story-bible.md`.)*
+**Canonical description.** A 10–12 year old boy, Polish-American, raised in Greenpoint, Brooklyn. Died in his sleep of an undiagnosed heart condition on the first night of a cruise. Curious, gentle, observant. His real name is Filip — *Filipek* to Babcia, *Pip* to himself. *(From `01-guide.md`.)*
 
 Pip appears in **two visual forms** across the game. The present-day ghost form is the form he wears for nearly every beat. The human boy form appears only in memory cinematics — flashbacks to his living self.
 
@@ -54,7 +54,7 @@ Pip appears in **two visual forms** across the game. The present-day ghost form 
 
 When Pip appears in his *own* memories (e.g. the bottom-of-the-well pierogi dinner in Ch8), he is the human boy he was — **Register B only, never Register A:**
 - Brown hair (medium, kid-cut)
-- A chef's apron — the iconic visual carried over from the bible's universal style block
+- A chef's apron — the iconic visual carried over from the Guide's universal style block
 - Visible body, arms, legs
 - Warm-skinned palette; in the bottom-of-the-well memory he is three or four years old; the sixth-birthday photograph shows him older
 - Hazel or warm-brown eyes (default; not locked)
@@ -319,7 +319,7 @@ In Ch8's veil-crossing they are described as *themselves, whole, alive in the wa
 - **Brown hair, taller than the mother, olive skin.**
 - Early thirties at time of death (default).
 - He is the parent who wraps his arms around both of them at the veil-crossing.
-- *He is not Babcia or Dziadek's son* — the bloodline runs through the mother. He comes from a different family the bible has not surfaced. His coloring (olive skin, brown hair) signals this — he is from somewhere else, married into Babcia's family.
+- *He is not Babcia or Dziadek's son* — the bloodline runs through the mother. He comes from a different family the Guide has not surfaced. His coloring (olive skin, brown hair) signals this — he is from somewhere else, married into Babcia's family.
 
 **Register A:** not needed (they have no sprite-scale gameplay presence).
 

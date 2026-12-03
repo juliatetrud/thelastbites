@@ -39,7 +39,7 @@ Sprint 43 (Bergen interior scenery) should ideally be merged first, so the cinem
 Keep it brief — an overture, not a long film. A handful of seconds. Skippable per whatever the game's existing cinematic-skip convention is.
 
 ## Doc drift to fix (surfaced this session)
-The opening canon is **Pip wakes in the hallway**, not in a cabin. If any design doc (e.g. `04-chapter-01-cabin-646.md`, `beats.md`, `01-story-bible.md`, the opening-cinematic references) says or implies Pip *wakes in the cabin* / *in Cabin 646*, correct it to: **Pip wakes in the hallway; the cabin doors (636–646) are off the hallway.** Verify and reconcile this as part of the sprint — it's a latent drift that has caused confusion. If the docs are already correct, note that and move on.
+The opening canon is **Pip wakes in the hallway**, not in a cabin. If any design doc (e.g. `04-chapter-01-cabin-646.md`, `beats.md`, `01-guide.md`, the opening-cinematic references) says or implies Pip *wakes in the cabin* / *in Cabin 646*, correct it to: **Pip wakes in the hallway; the cabin doors (636–646) are off the hallway.** Verify and reconcile this as part of the sprint — it's a latent drift that has caused confusion. If the docs are already correct, note that and move on.
 
 ## Definition of done
 
@@ -64,7 +64,7 @@ The opening canon is **Pip wakes in the hallway**, not in a cabin. If any design
 
 ## Files to create or modify
 - `game/index.html` — the departure cinematic; its placement as Ch1's first beat; the porthole-push transition; the synth horn + rumble; the smoke; the hand-off to the hallway-wake; the save/skip gating. Possibly factor the title-screen ship draw into a shared function.
-- `04-chapter-01-cabin-646.md`, `beats.md`, `01-story-bible.md` — add Cinematic 0 (departure cold-open) to the opening; fix any "wakes in cabin" drift to "wakes in the hallway."
+- `04-chapter-01-cabin-646.md`, `beats.md`, `01-guide.md` — add Cinematic 0 (departure cold-open) to the opening; fix any "wakes in cabin" drift to "wakes in the hallway."
 - `art-checklist.md` — add Cinematic 0 (departure) and flip to shipped.
 - `06-roadmap-and-open-questions.md` — Sprint 44 Sprint History row; Decisions Log entry (Ch1 opens with the Bergen departure cold-open: title-screen ship, ship+port only, smoke+synth horn+rumble, porthole-push to Pip waking in the hallway; resolves the Bergen-departure open thread; confirms wake-in-hallway canon).
 

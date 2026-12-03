@@ -22,7 +22,7 @@ The Capuchin is currently in the Monsters section of the gallery. The Capuchin i
 While re-reading, audit ALL character classifications. Specifically check:
 - Every character in the **Monsters** section: is each one actually a monster (a folkloric being Pip resolves cooperatively or through cleverness), or could one be an echo-creature, a ghost-child, or a regular NPC misclassified?
 - Every character in the **Named Cast** / **NPCs** section: is each one actually appearing in a chapter, or is one a leftover from an early concept?
-- Every character in the **Ghost-Children** section: are these all canonically ghost-children per the bible (Pip, Iris, Erik), or has someone been folded in incorrectly?
+- Every character in the **Ghost-Children** section: are these all canonically ghost-children per the Guide (Pip, Iris, Erik), or has someone been folded in incorrectly?
 
 For each classification fix, flag it in the report-back and update the gallery section accordingly.
 
@@ -38,7 +38,7 @@ Every character cell in the gallery gets an inline chapter tag added to its name
 
 Use the en-dash (`–`, U+2013) for ranges, not a hyphen.
 
-Examples derived from the bible (verify against outlines):
+Examples derived from the Guide (verify against outlines):
 - **Henrik (Ch 1–8)** — head chef on the *Mnemosyne*, appears in every chapter
 - **Babcia (Ch 1)** — appears in Ch1 only (the crying-grandparents moment)
 - **Dziadek (Ch 1)** — same
@@ -54,7 +54,7 @@ These are illustrative — the actual tags must come from the outline re-read, n
 
 Some characters may have ambiguous chapter assignments. Handle each case as follows:
 
-- **Character mentioned in an outline but with unclear scope:** tag conservatively. If the bible says "Babcia is mourning Pip across all chapters in flashbacks" but she only physically appears in Ch1 and Ch8, tag as `(Ch 1, 8)` — not `(Ch 1–8)`. The flashback presence belongs in the character notes, not the chapter tag.
+- **Character mentioned in an outline but with unclear scope:** tag conservatively. If the Guide says "Babcia is mourning Pip across all chapters in flashbacks" but she only physically appears in Ch1 and Ch8, tag as `(Ch 1, 8)` — not `(Ch 1–8)`. The flashback presence belongs in the character notes, not the chapter tag.
 - **Character in the gallery but not in any outline:** flag for review. Don't remove. Add a note in the cell or in the report-back: *"Not found in chapter outlines — possible leftover from early concept, or missing from outline."*
 - **Character in an outline but not in the gallery:** flag for the future expansion sprint. Add to the report-back as "missing from gallery."
 

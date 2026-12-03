@@ -7,7 +7,7 @@ are either true of a sprite or not, checkable without taste.
 
 | Doc | Owns |
 |---|---|
-| `03-art-and-aesthetic.md` | The bible. Tone, registers, what the art *means*. **Wins over everything.** |
+| `03-art-and-aesthetic.md` | The Guide. Tone, registers, what the art *means*. **Wins over everything.** |
 | `10-visual-design-spec.md` | What each chapter and room looks like. |
 | **13 (this doc)** | **How a pixel is allowed to be placed. The craft floor.** |
 | `11-pixel-craft-and-elaboration.md` | How to make a scene look *rich* — clusters, dither, contrast, rim light. |
@@ -99,7 +99,7 @@ value drops.
 - **Shadows shift cool** — toward blue/purple, and slightly desaturate.
 - **Highlights shift warm** — toward yellow, and slightly saturate.
 
-This is also why the bible says the world is cool and never gray: gray is what you get when
+This is also why the Guide says the world is cool and never gray: gray is what you get when
 you shade by darkening. A shadow on warm skin goes toward mauve, not toward brown-black.
 
 ### 6. Few values per material.

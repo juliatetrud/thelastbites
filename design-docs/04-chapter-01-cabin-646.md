@@ -32,7 +32,7 @@ This paragraph is the source-of-truth for the chapter's first-half play order. T
 
 Chapter 1 opens with a wordless establishing cold-open (Cinematic 0, Sprint 44): the *Mnemosyne* at the Bergen pier at night, a low synthesized horn, smoke from the funnels, the ship pulling away — then the camera pushes through a lit porthole into the interior.
 
-Pip wakes in the *hallway* — his neutral plane — not knowing he is dead. *(Sprint 44 doc drift fix: the prior line said "wakes in his cabin," which is wrong. Pip wakes in the hallway; the cabin doors 636–646 are off the hallway. Per `01-story-bible.md` § Neutral planes, newly-dead spirits do not wake in their own beds; they wake in spaces of habit and transit.)* Through the mirror in Cabin 646, the truth lands. He explores the ship's hallway — passing two living people who can't see him, establishing the rule he expects to apply universally. He sees his grieving grandparents, discovers his ghostly abilities, makes his way to the kitchen, and is unexpectedly *seen* by Henrik the chef. Henrik becomes his mentor, gives him his first taste-memory experiences (a doubled cinematic — gravlaks then lefse), and sets up the journey ahead. The chapter closes at the dock as Pip's grandparents disembark with his body.
+Pip wakes in the *hallway* — his neutral plane — not knowing he is dead. *(Sprint 44 doc drift fix: the prior line said "wakes in his cabin," which is wrong. Pip wakes in the hallway; the cabin doors 636–646 are off the hallway. Per `01-guide.md` § Neutral planes, newly-dead spirits do not wake in their own beds; they wake in spaces of habit and transit.)* Through the mirror in Cabin 646, the truth lands. He explores the ship's hallway — passing two living people who can't see him, establishing the rule he expects to apply universally. He sees his grieving grandparents, discovers his ghostly abilities, makes his way to the kitchen, and is unexpectedly *seen* by Henrik the chef. Henrik becomes his mentor, gives him his first taste-memory experiences (a doubled cinematic — gravlaks then lefse), and sets up the journey ahead. The chapter closes at the dock as Pip's grandparents disembark with his body.
 
 ---
 
@@ -43,7 +43,7 @@ Pip wakes in the *hallway* — his neutral plane — not knowing he is dead. *(S
 
 *(Replaces the former cabin-start opening. Pip now materializes in the hallway, not the cabin.)*
 
-**Neutral plane.** The ghost-world is gentle by design. Newly-dead spirits don't wake where their body sleeps — that would be too jarring. They wake in neutral planes: spaces of habit, transit, or shared use. The hallway of *The Mnemosyne* is Pip's neutral plane. He wakes here because something in the ghost-world is being kind to him. (See `01-story-bible.md` § Neutral planes.)
+**Neutral plane.** The ghost-world is gentle by design. Newly-dead spirits don't wake where their body sleeps — that would be too jarring. They wake in neutral planes: spaces of habit, transit, or shared use. The hallway of *The Mnemosyne* is Pip's neutral plane. He wakes here because something in the ghost-world is being kind to him. (See `01-guide.md` § Neutral planes.)
 
 **Opening sequence (Sprint 10.7 implementation):**
 
@@ -224,7 +224,7 @@ Back in the room view (the grandparents' cabin in 2D), Pip can inspect:
 
 **Grandparents' cabin decisions (P1 Session 1, canonical — not yet implemented):**
 
-- **Babcia's inspection line:** Locked as Polish. *Babciu, jestem tutaj.* No English fallback. The Polish version is canonical and final. (See Multilingual dialogue rule in `01-story-bible.md`.)
+- **Babcia's inspection line:** Locked as Polish. *Babciu, jestem tutaj.* No English fallback. The Polish version is canonical and final. (See Multilingual dialogue rule in `01-guide.md`.)
 - **Bed configuration:** One bed. Locked. The visual research tracker's "two beds" suggestion is overridden. This is canonical.
 - **Armchair with Dziadek's coat** (world-x ~280, between Dziadek's window-side and the bed) — inspectable. Suggested narration: *Dziadek's wool coat is folded over the armchair. He must have meant to wear it. He hasn't moved since they were told.*
 - **No wardrobe** — the coat-over-armchair carries the emotional weight; the wardrobe is not added.

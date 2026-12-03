@@ -1,0 +1,346 @@
+{
+ "about": "Julia's ruled behaviours, held by tools/check.py (the locks). If the game stops matching this file, the check fails. A lock may change only when Julia's request says to change that ruling. Each lock names the ruling it protects: a row of the Ruled table in design-docs/RULINGS.md, or the issue where she approved it. See CLAUDE.md, 'Order of authority'.",
+ "music": {
+  "ruling": "D16 (the music map, Sprint 56, issue #151); D25 (title.mp3 on the title, the polka from the hallway wake, Sprint 57, issue #152); R18 (the drone in five places only, 2 Dec 2026, issue #166)",
+  "files": {
+   "title": "title.mp3",
+   "main": "stowaway-polka.mp3",
+   "chefs": "chefs.mp3",
+   "fightA": "monster-1.mp3",
+   "fightB": "monster-2.mp3",
+   "memory": "chefs.mp3",
+   "shadow": "monster-2.mp3",
+   "ending": "stowaway-polka.mp3",
+   "seal": null,
+   "resolved": null,
+   "ashore": "stowaway-polka.mp3",
+   "dark": null,
+   "intro": null
+  },
+  "drone": [
+   "ch1_corridor",
+   "ch1_junction",
+   "ch5_lower",
+   "ch5_storage",
+   "ch8_kitchen"
+  ],
+  "how to read rooms": "A room is one slot, or one slot for each state of the game. A state is a list of things that have happened, written as the save holds them: '' is nothing yet, 'done.ch1_wake' is after that scene, 'flags.story' after that flag is set. 'none' is silence.",
+  "rooms": {
+   "ch1_hall": {
+    "": "intro",
+    "done.ch1_wake": "main"
+   },
+   "ch1_gp": "main",
+   "ch1_cabin": "main",
+   "ch1_corridor": "dark",
+   "ch1_junction": "dark",
+   "ch1_kitchen": {
+    "": "chefs",
+    "flags.story": "main"
+   },
+   "ch1_deck": "main",
+   "ch2_lower": "main",
+   "ch2_kasmu": "ashore",
+   "ch2_yard": "ashore",
+   "ch2_cottage": {
+    "": "ashore",
+    "flags.meal2": "chefs"
+   },
+   "ch3_lower": "main",
+   "ch3_dock": "ashore",
+   "ch3_gate": "ashore",
+   "ch3_bevois": "ashore",
+   "ch3_kitchen": {
+    "": "ashore",
+    "flags.cooked3": "chefs"
+   },
+   "ch4_alley": "ashore",
+   "ch4_square": "ashore",
+   "ch4_kitchen": {
+    "": "ashore",
+    "flags.meal4": "chefs"
+   },
+   "ch4_galley": "chefs",
+   "ch5_lower": "dark",
+   "ch5_storage": "dark",
+   "ch5_saldanha": "ashore",
+   "ch5_courtyard": {
+    "": "ashore",
+    "flags.cooked5": "chefs"
+   },
+   "ch5_galley": "chefs",
+   "ch6_lower": "main",
+   "ch6_grove": "ashore",
+   "ch6_kolonodale": "ashore",
+   "ch6_warung": {
+    "": "ashore",
+    "flags.cooked6": "chefs"
+   },
+   "ch6_galley": "chefs",
+   "ch7_lower": "main",
+   "ch7_dock": "ashore",
+   "ch7_forest": "ashore",
+   "ch7_house": {
+    "": "ashore",
+    "flags.cooked7": "chefs"
+   },
+   "ch7_galley": "none",
+   "ch8_street": "ashore",
+   "ch8_hall": "ashore",
+   "ch8_kitchen": {
+    "": "dark",
+    "done.fight-shadow": "none",
+    "done.fight-shadow,flags.pierogi": "chefs",
+    "done.fight-shadow,flags.pierogi,flags.epilogue": "ending"
+   },
+   "ch8_babcia": "none"
+  },
+  "roomNotes": {
+   "ch8_kitchen": "The epilogue is here since R8 and R13 (they never moved; the last picture is in 2B), so 'ending' carries on here. Before those rulings it was asked for in ch8_babcia.",
+   "ch8_babcia": "Sunshine Laundromat (R12). Silent, as the grandparents' kitchen was until the epilogue."
+  },
+  "roomsSince": {
+   "ruling": "Rooms built after the map was approved: the ship between ports (Sprint 59, issue #156), the hidden rooms (issue #161), the snail's passage (issue #163). Julia has not ruled on their slots, only that none is the drone (R18). Held so they cannot drift; hers to change.",
+   "rooms": {
+    "s1_cabin": "main",
+    "s1_hall": "main",
+    "s1_galley": "chefs",
+    "s2_cabin": "main",
+    "s2_hall": "main",
+    "s2_galley": "chefs",
+    "s3_cabin": "main",
+    "s3_hall": "main",
+    "s3_galley": "chefs",
+    "s4_cabin": "main",
+    "s4_hall": "main",
+    "s5_cabin": "main",
+    "s5_hall": "main",
+    "s6_cabin": "main",
+    "s6_hall": "main",
+    "s7_cabin": "main",
+    "s7_hall": "main",
+    "s1_nook": "main",
+    "s2_nook": "main",
+    "s3_nook": "main",
+    "s4_nook": "main",
+    "s5_nook": "main",
+    "s6_nook": "main",
+    "s7_nook": "main",
+    "s1_snail": "main",
+    "s2_snail": "main",
+    "s3_snail": "main",
+    "s4_snail": "main",
+    "s5_snail": "main",
+    "s6_snail": "main",
+    "s7_snail": "main",
+    "x1_nook": "main",
+    "x2_nook": "ashore",
+    "x3_nook": "main",
+    "x4_nook": "ashore",
+    "x5_nook": "main",
+    "x6_nook": "main",
+    "x7_nook": "main",
+    "x8_nook": "ashore"
+   }
+  },
+  "cues": {
+   "M-title": "DEV_HORN ? 'intro' : 'title'",
+   "M-card": "'none'",
+   "M-end": "'none'",
+   "M-credits": "'main'",
+   "M-ch1_wake": "'main'",
+   "M-ch1_meal": "'chefs'",
+   "M-ch1_henrik": "'none'",
+   "M-ch2_meal": "'chefs'",
+   "M-ch3_cook": "'chefs'",
+   "M-ch4_cook": "'chefs'",
+   "M-ch5_cook": "'chefs'",
+   "M-ch6_cook": "'chefs'",
+   "M-ch7_cook": "'chefs'",
+   "M-ch8_cook": "'chefs'",
+   "M-ch8_last_bite": "'ending'",
+   "M-fight-win": "'resolved'",
+   "M-seal": "'seal'",
+   "M-fight-start": "def.music || (def.ch % 2 ? 'fightA' : 'fightB')",
+   "M-room": "typeof def.music === 'function' ? def.music() : def.music || 'none'",
+   "M-stage": "def.music",
+   "M-stage-back": "MUSIC[k.music] && MUSIC[k.music].loop === false ? roomMusic() : k.music",
+   "M-then": "roomMusic()"
+  },
+  "fights": {
+   "spider": "fightA",
+   "haldjas": "fightB",
+   "shuck": "fightA",
+   "kara": "fightB",
+   "mamlambo": "fightA",
+   "pocong": "fightB",
+   "boitata": "fightA",
+   "shadow": "shadow"
+  },
+  "memoryStages": [
+   "mem1_cottage",
+   "mem1_lefse",
+   "mem2_kitchen",
+   "mem2_school",
+   "mem3_dinner",
+   "mem4_orchard",
+   "mem5_dining",
+   "mem5_veld",
+   "mem6_yard",
+   "mem7_chain",
+   "mem7_birthday",
+   "mem8_table"
+  ]
+ },
+ "radio": {
+  "ruling": "R19 (the hand radio goes into Pip's pocket and is used from there: Sprint 55, issue #150; it cannot be left behind: 2 Dec 2026, issue #166)",
+  "pocketLine": "Pip slips the radio into his pocket. It goes on humming there.",
+  "notebook": "Dziadek’s hand radio"
+ },
+ "finalLine": {
+  "ruling": "The locked final line (sprint-54 spec; CLAUDE.md). Pip says it, and nothing in it changes",
+  "speaker": "PIP",
+  "text": "“Mmmm. That was a perfect last bite.”"
+ },
+ "epilogue": {
+  "ruling": "C8.16 (the epilogue comes after the final line), R8 (they never moved), R13 (the last picture is in 2B, and Babcia says “Filipek.”)",
+  "room": "ch8_kitchen",
+  "lastLine": "BABCIA| “Filipek.”"
+ },
+ "ruledLines": [
+  {
+   "ruling": "R16",
+   "path": "secrets.submarine",
+   "text": [
+    "Low down on the inside of the door, in crayon: THIS IS A SUBMARINE.",
+    "*It was, too."
+   ]
+  },
+  {
+   "ruling": "R17",
+   "path": "secrets.snailLast",
+   "text": "A SNAIL| “Shh. don’t tell the chef.”"
+  },
+  {
+   "ruling": "R16",
+   "path": "ch1.s_radio_page",
+   "text": [
+    "PIP| “Calling J. Henriksen. Your cart is blocking the stairs. Over.”"
+   ]
+  },
+  {
+   "ruling": "R16",
+   "path": "ch2.haldjasIntro",
+   "text": "HALDJAS| “This house is mine to keep. The woman, the cat, the bowl on the stone, eleven cabbages. Show me what you are, ghost.”"
+  },
+  {
+   "ruling": "R7",
+   "path": "ch3.kid1",
+   "text": "Hugh"
+  },
+  {
+   "ruling": "R7",
+   "path": "ch3.kid2",
+   "text": "Owen"
+  },
+  {
+   "ruling": "R7",
+   "path": "ch3.kid3",
+   "text": "Nell"
+  },
+  {
+   "ruling": "C8.7",
+   "path": "ch8.babciaCalls",
+   "text": "BABCIA| “Dziadku.”"
+  },
+  {
+   "ruling": "C8.7",
+   "path": "ch8.dziadekKnows",
+   "text": "DZIADEK| “He’s here, Babciu.”"
+  },
+  {
+   "ruling": "R13, R22",
+   "path": "ch8.s_epilogue",
+   "text": [
+    "The kitchen smells of butter and onions. Nobody has cooked in it since breakfast.",
+    "BABCIA| “Filipek.”"
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "ruling": "R4 (Babcia is Pip's mother's mother)",
+   "path": "ch8.babciaTable",
+   "must": "Her daughter",
+   "mustNot": "[Hh]er son\\b"
+  },
+  {
+   "ruling": "R5 (Erik calls Henrik “Pappa”)",
+   "everyLineOf": "ERIK",
+   "mustNot": "\\bPapa\\b|\\bDad\\b|\\bFar\\b"
+  },
+  {
+   "ruling": "R12 (it is called Sunshine Laundromat)",
+   "source": "Sunshine Laundromat",
+   "atLeast": 4
+  },
+  {
+   "ruling": "R17 (the snail winks after its last line)",
+   "walk": "the walk that finds everything fails if the snail never says the line and winks"
+  }
+ ],
+ "fights": {
+  "ruling": "D20 (fights made fair, Sprint 57, issue #152): hits, shortest tell and speed by chapter; 1.2 s safe after a hit; a loss restarts the phase (the walk times every retry)",
+  "safe": 1.2,
+  "byChapter": {
+   "1": {
+    "hits": 8,
+    "tell": 0.9,
+    "speed": 0.75
+   },
+   "2": {
+    "hits": 7,
+    "tell": 0.85,
+    "speed": 0.8
+   },
+   "3": {
+    "hits": 6,
+    "tell": 0.75,
+    "speed": 0.85
+   },
+   "4": {
+    "hits": 6,
+    "tell": 0.7,
+    "speed": 0.9
+   },
+   "5": {
+    "hits": 5,
+    "tell": 0.65,
+    "speed": 0.9
+   },
+   "6": {
+    "hits": 5,
+    "tell": 0.55,
+    "speed": 0.95
+   },
+   "7": {
+    "hits": 4,
+    "tell": 0.5,
+    "speed": 1
+   },
+   "8": {
+    "hits": 7,
+    "tell": 0.85,
+    "speed": 0.8
+   }
+  }
+ },
+ "homeWalk": {
+  "ruling": "RULINGS section L, issue #164: Babcia and Dziadek's walk stays off until Julia says it is approved",
+  "HOME_WALK_OK": false
+ },
+ "names": {
+  "ruling": "C3.1 and R7 (the Chapter 3 family is not identifiable), C8.7 (Marta and Jan stay retired)",
+  "held by": "tools/check.py checks 7 and 7a, which were there before the locks"
+ }
+}

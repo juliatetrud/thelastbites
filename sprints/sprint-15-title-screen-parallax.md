@@ -48,7 +48,7 @@ Build the game's title screen — a layered, gently-animated scene of the *Mnemo
 - Music: dedicated title track at `game/assets/title.mp3` (or detected variant), autoplays subject to browser policy, music icon visible and mutable, intent-on state shown when autoplay blocked.
 - Title screen-only debut for parallax. Not retrofitted to in-game rooms in this sprint.
 
-### From `01-story-bible.md` (tone reference)
+### From `01-guide.md` (tone reference)
 
 The Mnemosyne is "a hotel that floats" with "gentle dread." Not a haunted house, not a horror set — a melancholy ocean liner. The title screen sets this tone before the game starts. Cold-indigo sky, warm-amber porthole lights, slow rhythm. Not scary. Not cute. Quiet.
 

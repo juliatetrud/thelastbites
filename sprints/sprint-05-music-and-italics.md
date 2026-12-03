@@ -171,7 +171,7 @@ The music toggle is UI chrome, not in-world. Cool palette, no pulse, no flicker.
 
 The chapter's narration is in active immediate voice — present tense, sensory, direct. "Babcia is on the bed" not "Babcia was on the bed." This sprint's italics audit assumes that voice is already in place; if any existing line drifted into past tense or distance, fix it as part of the audit.
 
-### From `01-story-bible.md` — Pip's interior
+### From `01-guide.md` — Pip's interior
 
 > Personality: Curious, gentle, observant. A foodie's foodie. He's not afraid — he's interested.
 

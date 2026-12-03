@@ -9,6 +9,8 @@ tokens and never a raw colour; no debug switch; retired names and known slips do
 DRAFT_TEXT entry is used; every line of the Chapter 1 playscript is in the game word for word, or is listed in the
 rewrite of 29 Nov 2026 (design-docs/script-rewrite.json); the cue sheet is in
 step; the music engine passes tools/music-test.js; the test mode (game/dev.js) is reachable only behind ?dev.
+The locks (tools/locks-driver.js, held to tools/locks.json): Julia's ruled behaviours have not changed. Each lock names
+the ruling it protects, and may change only when Julia's request says to change that ruling.
 Then it runs the headless walk (tools/walk.js), which also jumps to every beat of the test mode.
 No dependencies. Python 3 and the Mac's built-in JavaScript shell."""
 import os, re, subprocess, sys, tempfile
@@ -122,6 +124,15 @@ if r.returncode != 0: bad((r.stderr or r.stdout).strip())
 r = subprocess.run([JSC, 'tools/music-test.js'], capture_output=True, text=True, cwd=ROOT)
 if 'MUSIC OK' not in r.stdout: bad((r.stdout + r.stderr).strip()[:400] or 'tools/music-test.js printed nothing')
 
+# 7d. the locks (2 Dec 2026, issue #166). Julia's ruled behaviours are written down in tools/locks.json: the music every
+#     room, scene and fight asks for; the drone's five places; title.mp3 on the title and the polka from the hallway
+#     wake; the radio in Pip's pocket; the final line; every line tagged RULED; the ruled facts; the fights' numbers.
+#     tools/locks-driver.js holds the game to that file, and the walk below holds three more over a whole playthrough.
+#     A broken lock names its ruling. A lock may change only when Julia's request says to change that ruling.
+r = subprocess.run([JSC, 'tools/walk.js', '--', 'locks'], capture_output=True, text=True, cwd=ROOT)
+locks_line = next((l for l in r.stdout.split('\n') if l.startswith('LOCKS OK')), '')
+if not locks_line: bad((r.stdout + r.stderr).strip()[:900] or 'the locks (tools/locks-driver.js) printed nothing')
+
 # 8. DRAFT_TEXT entries nothing uses
 block = script[script.index('const DRAFT_TEXT = {'):script.index('/* @@DRAFT-TEXT@@')]
 for key in re.findall(r'/\* (?:DRAFT|RULED) \*/ (\w+):', block):
@@ -145,10 +156,11 @@ for m in re.finditer(r'^- \*\*(.+?)\*\* (.*)$', md, re.M):
 
 for p in problems: print('PROBLEM: ' + p)
 print('check.py: %d static problem(s) in %d script lines' % (len(problems), len(lines)))
+if locks_line: print(locks_line)
 
 # 10. the headless walk. After its two runs it jumps to every beat of the test mode (game/dev-beats.js): each must load
 #     without an error, in the right room. Its last lines are WALK OK and DEV OK.
 r = subprocess.run([JSC, 'tools/walk.js'], capture_output=True, text=True, cwd=ROOT)
 print(r.stdout.rstrip())
 if r.stderr.strip(): print(r.stderr.strip()[:2000])
-sys.exit(0 if not problems and 'WALK OK' in r.stdout and 'DEV OK' in r.stdout else 1)
+sys.exit(0 if not problems and locks_line and 'WALK OK' in r.stdout and 'DEV OK' in r.stdout else 1)

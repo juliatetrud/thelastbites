@@ -16,7 +16,7 @@ Chapter 8 is the climax and the resolution. It is the chapter the entire game ha
 
 - **The mechanic Pip has been learning for seven chapters reaches its scale.** Ch5 introduced memory-gifting. Ch6 made it the verb of a puzzle. Ch7 made it the verb of relationship (to Henrik) and rehearsed it at the kitchen-table size. Ch8 makes it the verb at the size of *the whole game* — Pip gives every warmth he has collected back to the part of himself that has been carrying everything alone.
 - **The shadow is Pip himself, manifested.** Not a separate creature. Knotted black wires that won't stay knotted, static-darkness inside the silhouette, channels of memory playing like a TV skipping channels. The shadow rises *out of Pip* as the grief catches him. The horror is that the shadow is Pip; the resolution is Pip answering it with warmth, not fighting it.
-- **The override sequence has three phases.** Restructured from the bible's earlier flat backward march into three movements with distinct mechanical verbs and a deliberate dramatic shape: *Phase 1 Pong → Phase 2 Riddle of the Chefs → Phase 3 Completing the Infection.* The mechanic peaks in Phase 2 and *recedes* in the final cinematic so the feeling can land.
+- **The override sequence has three phases.** Restructured from the Guide's earlier flat backward march into three movements with distinct mechanical verbs and a deliberate dramatic shape: *Phase 1 Pong → Phase 2 Riddle of the Chefs → Phase 3 Completing the Infection.* The mechanic peaks in Phase 2 and *recedes* in the final cinematic so the feeling can land.
 - **The one beat of anger lands at the bottom.** *"It's not fair. I was just a boy."* The shadow gives him permission. He says it. He lets it be true. Then he answers it anyway.
 - **Three reunions, ladder-stepping.** The chapter's falling action holds three crossings of the veil, each smaller and more intimate than the last. (1) Henrik arrives and Pip teaches him the pierogi fold. (2) Pip's parents and Erik come through the veil to escort Pip. (3) Pip pauses at his grandparents' apartment door and gifts them one last memory — *Pip with his parents and his grandparents, all together.* They feel him without seeing him. He crosses. They are held.
 
@@ -114,7 +114,7 @@ The chapter's emotional centers are stacked: *the moment Pip says "It's not fair
 
 ## The override sequence — three phases
 
-The bible's reverse-chronological memory override, restructured into three movements with distinct mechanical verbs. Each phase escalates pressure differently. The third phase *releases* mechanic pressure entirely so the cinematic can land.
+The Guide's reverse-chronological memory override, restructured into three movements with distinct mechanical verbs. Each phase escalates pressure differently. The third phase *releases* mechanic pressure entirely so the cinematic can land.
 
 ### Phase 1 — Pong (the recent chapters: Ch7, Ch6, Ch5)
 
@@ -155,7 +155,7 @@ The lie, in seven lines, each answered by one chef memory:
 
 **Pacing:** Slower than Phase 1. The shadow waits between lines. The riddle is a *conversation* the shadow is having with itself, and Pip is answering. By the sixth line, the shadow's static is roaring. By the seventh, the shadow is *furious* — wires thrashing, voice cracking into multiple registers at once.
 
-**The lesson the bible needs Pip to learn:** the chefs are *Pip's new life.* The seven people who fed him are not substitutes for the family he lost — they are *who he became* in the meantime. *Filip died at eleven; Pip has been alive for seven ports.* That's a life.
+**The lesson the Guide needs Pip to learn:** the chefs are *Pip's new life.* The seven people who fed him are not substitutes for the family he lost — they are *who he became* in the meantime. *Filip died at eleven; Pip has been alive for seven ports.* That's a life.
 
 **End of Phase 2:** Six more wires fall. The shadow is now just a few wires and a face. The face is Pip's. The melting-face channel is still playing — that one will not stop.
 
@@ -477,7 +477,7 @@ The mechanic: the infected memory plays on a small frame. It stops on a still im
 
 ## What this chapter is NOT
 
-- **Not a chapter where the shadow is defeated.** The shadow re-integrates into Pip. He absorbs it. It is part of him. The bible's language is *dissolves through being answered* — the wires fall and Pip absorbs them back. He is whole again.
+- **Not a chapter where the shadow is defeated.** The shadow re-integrates into Pip. He absorbs it. It is part of him. The Guide's language is *dissolves through being answered* — the wires fall and Pip absorbs them back. He is whole again.
 - **Not a chapter where Pip is alone at the end.** His parents come for him. Erik is there. Henrik is there. Pätu is there. Babcia and Dziadek feel him. Pip has never been less alone than at the moment he crosses.
 - **Not a chapter where Henrik solves anything.** Henrik *receives* — Erik, the pierogi fold, the work of feeding the next ghost-child. The wise mentor is held by the boy he has been holding.
 - **Not a chapter that explains the rules.** The veil opens. The mechanics receded in Phase 3 for a reason. The final beats are not about understanding how the world works. They are about *what is finally allowed to happen.*

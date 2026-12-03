@@ -31,7 +31,7 @@ This is what the player sees 95% of the time. Pip walking through cabin 646. Pä
 - **Detail level:** Sparse. A face is two eye-dots and a single mouth pixel. A body is a silhouette with a hint of color. No painterly shading. No fine ornament inside the sprite itself.
 - **Animation:** Eyes blink. Body bobs. Mouth occasionally changes shape. Driven by the three-layer-rig pattern (see "Sprite-rig layering" section below for the canonical implementation).
 - **Where the atmosphere comes from:** The *room* around the sprite. Ornate Victorian detail belongs in the room background, lamp halos, dust motes, vignette. The sprite itself is small and clean.
-- **What this looks like in practice for Pip:** a bald white ghost shape with three classic waves at the bottom, two black eye-dots, two pink blush pixels, a tiny dark mouth, and a soft cool drop-shadow glow on the floor beneath him. Nothing else. No hair. No apron. The simplicity is intentional and thematic — see the story bible's section on Pip's visual form.
+- **What this looks like in practice for Pip:** a bald white ghost shape with three classic waves at the bottom, two black eye-dots, two pink blush pixels, a tiny dark mouth, and a soft cool drop-shadow glow on the floor beneath him. Nothing else. No hair. No apron. The simplicity is intentional and thematic — see the Guide's section on Pip's visual form.
   - **Pip's silhouette is a smooth arc/bezier ghost, NOT hard pixel art (Sprint G-S3, 2026-06-22 — canon reversal).** Pip alone is rendered with a rounded `ctx.arc` dome and smooth `quadraticCurveTo` wavy hem, slightly translucent (`globalAlpha ≈ 0.85`) with a soft glow — the "hard pixel edges / `fillRect` rows" wording above applies to the rest of the Register-A roster (Pätu, NPCs, props), not to Pip. The pixel-art Pip of Sprints 51 / G1-art / G-S2 is retired. There is now exactly ONE Pip silhouette across gallery, gameplay, cold-open, and the mirror-melt cinematic. See `06-roadmap-and-open-questions.md` Decisions Log 2026-06-22.
 
 ### Register B — Cinematic (the painterly register)
@@ -44,7 +44,7 @@ This is what the player sees during the ~9 emotionally-loaded story moments per 
 - **Animation:** Reserved for highest-impact beats (mirror melt, shimmer-dissolve, dropped pan). Most cinematics are still images with code-driven motion (drifting particles, slow zoom, dissolve).
 - **Where the atmosphere lives:** In the image itself. The whole frame is doing emotional work — light, composition, expression, detail.
 - **Present-day Pip in Register B is the same bald ghost as in Register A, just rendered with more pixels.** No hair, no apron, no human body. The cinematic Pip is "more pixels of the same ghost," not a redesign.
-- **Memory Pip is different.** Memory cinematics show the human boy: hair, apron, body, legs. See the story bible.
+- **Memory Pip is different.** Memory cinematics show the human boy: hair, apron, body, legs. See the Guide.
 
 ### Register C — Puzzle/Cinematic-Hybrid (the CSS-div register, prototype-only)
 
@@ -109,7 +109,7 @@ When commissioning art, specify the register:
 - **"Gameplay sprite for Pätu, Register A, ~32 pixels"** — gets you a small clean pixel-art cat
 - **"Cinematic, Register B, present-day, the moment Henrik first sees Pip"** — gets you a painterly 480×270 image of bald ghost-Pip and Henrik
 - **"Cinematic, Register B, memory, the lefse beat (6b)"** — gets you a painterly 480×270 image of *the boy Pip used to be*, with hair and apron, in Babcia's kitchen long ago
-- Without the register tag, an artist looking at the bible's "Owlboy / Hob's Barrow" references will produce Register B work even when Register A was wanted. This was an undocumented hazard in the original brief.
+- Without the register tag, an artist looking at the Guide's "Owlboy / Hob's Barrow" references will produce Register B work even when Register A was wanted. This was an undocumented hazard in the original brief.
 
 *For locked per-character color signatures, silhouette tells, and movement registers, see [`08-character-reference-sheets.md` § Character visual identity](08-character-reference-sheets.md). For the visual gallery (every character drawn at canonical scale with idle and speaking animation), see [`game/character-gallery.html`](../game/character-gallery.html).*
 
@@ -197,7 +197,7 @@ As of Sprint 06, the following will need adjustment to honor this scale:
 - **Canvas resolution stays 480×270.** This is locked.
 - **Pip's *visual style* doesn't change** — same bald ghost, same three waves, same eye-dots and blush. Just possibly slightly more pixels of him.
 - **Cinematic close-ups stay 40-60% frame height.** Different framing, different rule. The scale-anchor table is for *gameplay-register* objects in the same shot.
-- **The story bible's character descriptions don't change.** Pip is still a ghost-child. Adults are still adults. Only their pixel counts shift to match the locked ratios.
+- **The Guide's character descriptions don't change.** Pip is still a ghost-child. Adults are still adults. Only their pixel counts shift to match the locked ratios.
 
 ### A note on chapters 2–8
 
@@ -267,7 +267,7 @@ These are the principles that keep the look consistent. When in doubt, return he
 
 8. **Warm lights flicker.** Subtle, not distracting. Adds life.
 
-9. **The two registers share a soul.** Pip in a pixel room and Pip in a present-day cinematic close-up must read as the same character — same face (eye-dots, blush, mouth), same proportions, same soft cool glow underneath. The cinematic Pip is just *more pixels of the same ghost*, not a redesign. The apron and hair appear only in memory-Pip (Register B, flashback beats) per the story bible.
+9. **The two registers share a soul.** Pip in a pixel room and Pip in a present-day cinematic close-up must read as the same character — same face (eye-dots, blush, mouth), same proportions, same soft cool glow underneath. The cinematic Pip is just *more pixels of the same ghost*, not a redesign. The apron and hair appear only in memory-Pip (Register B, flashback beats) per the Guide.
 
 10. **Dark rooms stay navigable.** Atmospheric darkness never costs the player the ability to see where they are and where they're going. Every room — even the darkest — must be visibly playable; gently dark, never frustrating-dark. *(Locked Decision D, 2026-06-02. Applies game-wide.)*
 
@@ -292,7 +292,7 @@ These are the principles that keep the look consistent. When in doubt, return he
 The palette is structured as **a cool-base world with warm-amber pools**. The whole game lives in moonlit-night register — *the cottage stands in a cold world; warmth is what makes it home.* This is canon and cascades to every scene.
 
 **Why this palette:**
-- It enacts the bible's central image. Pip is a small warm thing moving through a cold otherworld trying to find home. Warmth being *rare and meaningful* literalizes the theme.
+- It enacts the Guide's central image. Pip is a small warm thing moving through a cold otherworld trying to find home. Warmth being *rare and meaningful* literalizes the theme.
 - Accessibility. Blue/amber and purple/amber are the highest-contrast pairings for color blindness (deuteranopia, protanopia, tritanopia all preserve at least one of these axes). Glare-resistant on real screens.
 - It's already implied by the Aesthetic Rules above (single warm light per scene, Pip cool-luminous, black-as-color). The palette names what those rules require.
 
@@ -421,7 +421,7 @@ Animation is **reserved for highest-impact beats only.** Most of the game's life
 
 ## Pip Sprite Specification
 
-**Register: A (gameplay sprite).** Pip's gameplay sprite is the spare register — true pixel art, drawn procedurally to canvas. The simplicity is thematic, not technical: Pip has lost the human details he had in life. See the story bible's Pip Visual section for the why.
+**Register: A (gameplay sprite).** Pip's gameplay sprite is the spare register — true pixel art, drawn procedurally to canvas. The simplicity is thematic, not technical: Pip has lost the human details he had in life. See the Guide's Pip Visual section for the why.
 
 ### Present-day Pip (in-game sprite and cinematics)
 
@@ -481,7 +481,7 @@ These are the static graphics needed for Cabin 646. Format: 480×270 pixel art.
 
 **Composition:** Centered. Eyes at vertical midpoint. Strong vignette. No environmental detail visible — just the face emerging.
 
-**Mood:** Hushed. Uncertain. The first breath of a ghost. The accompanying narration is the game's tone-setter — quiet companion voice, kinetic verbs, gentle parenthetical wink at the ship's name. (See narrative voice section in 01-story-bible.md.)
+**Mood:** Hushed. Uncertain. The first breath of a ghost. The accompanying narration is the game's tone-setter — quiet companion voice, kinetic verbs, gentle parenthetical wink at the ship's name. (See narrative voice section in 01-guide.md.)
 
 ### Cinematic 2: MIRROR (the big horror beat)
 **Description:** Close-up of Pip's face in the mirror. The face is melting on one side — skin sagging like wax, dripping from the chin. Single warm lamplight from upper-left illuminating half the face; the other half in deep shadow. Sunken eye sockets with tiny pinprick highlights. Pallid skin tone — jaundiced amber. Behind the face: hint of ornate carved wood mirror frame, then darkness.
@@ -588,7 +588,7 @@ Specs to keep in mind even though her chapter is far off — choices made for Ch
 
 ## Forward Reference: Pätu the Cat
 
-Pätu is a recurring NPC, not an echo-creature. She's real, alive, and on the ship across many chapters. (See `01-story-bible.md` for full character canon — backstory with Leida, gameplay function, the promise pact with Pip.)
+Pätu is a recurring NPC, not an echo-creature. She's real, alive, and on the ship across many chapters. (See `01-guide.md` for full character canon — backstory with Leida, gameplay function, the promise pact with Pip.)
 
 **Registers needed: A and B. Locked as gray tabby.** Pätu is canonically a gray tabby (not tortoiseshell — locked as of Sprint 00). Her standing gameplay presence is Register A — small procedural pixel-art sprite, ~28-36 pixels. Her introductory cinematic in Chapter 2 (when the Haldjas first reveals her) is Register B. The hissing pose specifically must read clearly in Register A, at room scale, when the player is mid-traversal and may only glance at her.
 

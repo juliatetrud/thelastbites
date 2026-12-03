@@ -11,8 +11,8 @@ R-series runs on an accurate record.
 - **#39 Henrik's exit choreography** — implemented per Julia's decision; issue closed.
 - **#40 Recipe-HUD copy** — locked copy implemented in the HUD; issue closed.
 - **#41 Erik's age** — one age locked everywhere. Note the current conflict: the story
-  bible says "~12," GOAL-1 built Ch6/Ch7 with 11 (blond, blue eyes, gap tooth). Whichever
-  Julia locks, update `01-story-bible.md`, Ch6 photograph dialogue, Ch7 Erik content, and
+  Guide says "~12," GOAL-1 built Ch6/Ch7 with 11 (blond, blue eyes, gap tooth). Whichever
+  Julia locks, update `01-guide.md`, Ch6 photograph dialogue, Ch7 Erik content, and
   `08-character-reference-sheets.md` to agree. Issue closed.
 - **#24 Save schema v1→v2 drop behavior** — decided and implemented: what happens when a
   `tlb-save-v1` (or absent/corrupt) save is found. Issue closed.
@@ -35,7 +35,7 @@ R-series runs on an accurate record.
 
 1. Henrik's exit choreography (#39) — what does she want?
 2. Recipe-HUD copy (#40) — final wording.
-3. Erik's age (#41) — 11 (as built) or ~12 (as bibled)?
+3. Erik's age (#41) — 11 (as built) or ~12 (as in the Guide)?
 4. v1-save handling (#24) — silently start fresh, or show a one-line "save updated, starting
    fresh" notice?
 
@@ -63,7 +63,7 @@ a note — do not guess.
 ## Files to create or modify
 
 - `game/index.html` (Henrik exit, recipe HUD, Erik age strings, audio clamp, save-load path)
-- `design-docs/01-story-bible.md`, `08-character-reference-sheets.md` (Erik age)
+- `design-docs/01-guide.md`, `08-character-reference-sheets.md` (Erik age)
 - `design-docs/05-tech-architecture.md` (save drop behavior)
 - `design-docs/06-roadmap-and-open-questions.md` (queue, resolutions, Sprint History,
   Decisions Log)

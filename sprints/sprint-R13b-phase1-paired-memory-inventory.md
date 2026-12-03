@@ -24,9 +24,9 @@ spend."
 
 ## Source-of-truth canon
 
-- `01-story-bible.md:246` — every chapter from Ch2 onward produces a monster moment + a meal
+- `01-guide.md:246` — every chapter from Ch2 onward produces a monster moment + a meal
   moment; both enter the collected inventory. "The pattern is locked."
-- `01-story-bible.md:285`, `02-game-design.md:389` — the override runs in **reverse
+- `01-guide.md:285`, `02-game-design.md:389` — the override runs in **reverse
   chronological order**, each chapter's meal moment answering that chapter's monster moment.
   "The notebook is no longer just a record. It is the inventory of what he has to spend."
 - `02-game-design.md:366` — the meal moment is the **chef encounter**.

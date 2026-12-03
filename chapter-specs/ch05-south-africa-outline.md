@@ -12,11 +12,11 @@ This document is the **narrative outline** for the chapter. Implementation-grade
 
 ## Position in the arc
 
-Chapter 5 is the **midpoint** of the seven-beat arc. Per the bible (`01-story-bible.md`):
+Chapter 5 is the **midpoint** of the seven-beat arc. Per the Guide (`01-guide.md`):
 
 > *The Mnemosyne stalls above the wreck of The Lethe. Iris squeezes through the floorboards. Pip helps her finish her unfinished meal by manifesting her family — earning memory-gifting. The lesson — moving on is reconnecting — pivots Pip's mission. From here, the puzzles get more emotional. He's not just tasting; he's understanding.*
 
-- **Memory-gifting earned** — Pip's most important ability per the bible, learned in two beats: *receiving* a memory from Iris's switchblade (object-memory extending naturally), then *giving* it back to her in full clarity.
+- **Memory-gifting earned** — Pip's most important ability per the Guide, learned in two beats: *receiving* a memory from Iris's switchblade (object-memory extending naturally), then *giving* it back to her in full clarity.
 - **First deliberate use of memory-gifting against a monster.** The Mamlambo's brain-suck pulls Pip's memories involuntarily; Pip *reaches back* and weaponizes the warm Iris-family memory deliberately. Memory-gifting is introduced, then immediately escalated.
 - **The midpoint pivot — moving on is reconnecting.** Iris's resolution rehearses Pip's own. The player feels the shape of the climax for the first time.
 - **Cross-chapter inventory pattern continues.** The candle (Ch1) and matches (Ch3) were used in Ch4. Now Iris gives Pip her father's switchblade, which becomes load-bearing for Ch6's monster fight.
@@ -127,7 +127,7 @@ Pip asks gently — *why didn't you finish your meal?*
 
 Iris is quiet for a moment. She says: *because if I finish, I'll forget them.* She does not look at Pip when she says this. She is petting Pätu, who is now in her lap.
 
-Pip notices something. Iris is *fading at the edges* — the wallpaper of the storage room is visible through her shoulder. **He understands now.** She is not opaque. She was; she's gone translucent because she's *sad*. (Mirrors Pip's own form blurring when frightened — bible canon. The player who has been paying attention catches it.)
+Pip notices something. Iris is *fading at the edges* — the wallpaper of the storage room is visible through her shoulder. **He understands now.** She is not opaque. She was; she's gone translucent because she's *sad*. (Mirrors Pip's own form blurring when frightened — Guide canon. The player who has been paying attention catches it.)
 
 > PIP: *...I forget things too sometimes. About the people I miss.*
 > IRIS: *Then you understand why I won't.*
@@ -225,7 +225,7 @@ Pip floats beside her. *(Visual: Pip is clearly off the ground in this image. Th
 > IRIS: *They're cold.*
 > PIP: *They're not bad. They're really not.*
 
-*(Bible-locked line, slightly relocated — Pip says it about the shared meal, not as the act of eating-them-for-her. The line lands the same warmth.)*
+*(Guide-locked line, slightly relocated — Pip says it about the shared meal, not as the act of eating-them-for-her. The line lands the same warmth.)*
 
 They finish the sprouts together. A few each. The plate empties. The dining room around them is still there — her family is still gathered, still warm, still waiting.
 
@@ -450,7 +450,7 @@ Recipe unlocked: Johannes Delport's parents' potjiekos.
 - **Walk-through-walls** — Beat 9, exiting the storage room to the dock. *(Pip phases through the hull rather than backtracking through the corridor.)*
 - **Object-memory** — Beat 4, the switchblade. The chapter's deepest extension of the ability — *touching another ghost's loved object reveals their memory of being loved.* Worth noting: object-memory has now been used on Leida's pan (Ch2), Sam's recipe card (Ch3, optional), Muhittin's kitchen objects (Ch4, optional), and now Iris's switchblade (Ch5). The progression has been *object → object → object → person's object*.
 - **Taste-memory** — Beat 11, the potjiekos. The chef's child-self watching his parents tend the fire.
-- **Memory-gifting** — Beat 5 (Iris) and Beat 8 (the Mamlambo). **Earned in Beat 5; weaponized in Beat 8.** The chapter's central ability and the bible's locked midpoint mechanic.
+- **Memory-gifting** — Beat 5 (Iris) and Beat 8 (the Mamlambo). **Earned in Beat 5; weaponized in Beat 8.** The chapter's central ability and the Guide's locked midpoint mechanic.
 
 **New objects in inventory:** **The switchblade** (received from Iris, Beat 5; used in Ch6). The candle and matches remain in Pip's pocket as well.
 
@@ -484,8 +484,8 @@ Recipe unlocked: Johannes Delport's parents' potjiekos.
 ## What this chapter is NOT
 
 - **Not a sad chapter, even though it has Iris.** Iris's resolution is *joyful* — she gets to go home to her family. The chapter's grief is held briefly (her translucent moment, the *I'd forgotten what his voice sounded like* line) and then released. The dominant register is *warmth recovered*.
-- **Not the chapter where Pip realizes he is also stuck.** Iris is his foreshadow, not his mirror — yet. Pip will recognize his own version of her arc at the climax, but in Ch5 he is *helping*, not *seeing himself*. The bible-locked midpoint pivot — *moving on is reconnecting* — is planted as a lesson Pip carries forward. He does not yet know he will need it for himself.
-- **Not where Iris recurs.** Iris moves on. She does not return as a recurring character (per bible canon). The switchblade is what she leaves behind. The ability is what she gave. That is enough.
+- **Not the chapter where Pip realizes he is also stuck.** Iris is his foreshadow, not his mirror — yet. Pip will recognize his own version of her arc at the climax, but in Ch5 he is *helping*, not *seeing himself*. The Guide-locked midpoint pivot — *moving on is reconnecting* — is planted as a lesson Pip carries forward. He does not yet know he will need it for himself.
+- **Not where Iris recurs.** Iris moves on. She does not return as a recurring character (per Guide canon). The switchblade is what she leaves behind. The ability is what she gave. That is enough.
 - **Not the Henrik reveal chapter.** Henrik's recognition at the end (the quiet *did she now*) is a planted seed, not a reveal. The photograph chapter is still ahead (Ch6, Ch7, or Ch8 — TBD per `06-roadmap-and-open-questions.md`).
 - **Not a folkloric-purist Mamlambo.** The Mamlambo in legend is a brain-sucker / hoarder / luck-stealer with various regional forms. This chapter uses the brain-sucker variant and gives the creature a *gentle horror* arc — recoiling from warmth rather than being defeated by force. *(Decision: folkloric figures are interpreted in service of the game's tone, not literally. To be logged in `06-roadmap-and-open-questions.md`.)*
 - **Not where Pätu becomes a hero.** She has already had her hero moment (Ch4, routing the Karakoncolos). In Ch5 she is the *envoy* — the small bridge between Pip and the chef. Different register.

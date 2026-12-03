@@ -37,7 +37,7 @@ which Phase 1 reuses).**
 
 - `ch08-greenpoint-outline.md` — phase-by-phase design intent.
 - `ch8-build-audit.md` — what was stubbed and why (autonomous calls 1–3).
-- `01-story-bible.md` — the seven-beat arc's climactic memory-override mechanic; the locked
+- `01-guide.md` — the seven-beat arc's climactic memory-override mechanic; the locked
   final line.
 - `02-game-design.md` — two-stat journal; paired memories exist precisely to be spent here.
 - Tone rule: gentle horror, never cruel. The shadow is Pip's own grief; the mechanics must

@@ -21,7 +21,7 @@ Make Chapter 1 walkable start-to-finish on foot (fixing the still-present dark-c
 
 **Connection requirement (Julia):** Pip must get from each scene to the next. Connect scenes edge-to-edge OR via a short connective transition space — Claude Code's choice per seam. The requirement is *connected and walkable on foot*, not a specific method.
 
-**Tone** (`01-story-bible.md`): gentle horror, never cruel. The interior-thought line stays tender/curious, not shocking.
+**Tone** (`01-guide.md`): gentle horror, never cruel. The interior-thought line stays tender/curious, not shocking.
 
 ## Implementation notes
 

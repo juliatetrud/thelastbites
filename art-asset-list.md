@@ -347,7 +347,7 @@ The climax is heavily cinematic. Many of the "memories" the shadow plays are spe
 
 ## Inter-chapter porthole transitions
 
-Per the bible: between every two consecutive chapters, a brief 2–3 second cinematic of the view through a porthole as *The Mnemosyne* travels to the next port. Each transition is unique — a different sea, a different sky, a different time of day. **Seven transitions** (one between each pair of consecutive chapters).
+Per the Guide: between every two consecutive chapters, a brief 2–3 second cinematic of the view through a porthole as *The Mnemosyne* travels to the next port. Each transition is unique — a different sea, a different sky, a different time of day. **Seven transitions** (one between each pair of consecutive chapters).
 
 | Filename | Type | Description | AI prompt |
 |---|---|---|---|

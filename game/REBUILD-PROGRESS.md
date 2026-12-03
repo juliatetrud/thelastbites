@@ -403,7 +403,7 @@ Found on the way and listed in RULINGS, not changed:
 
 ## Stage 0: what was done
 - Spec and addendum saved to `design-docs/sprint-54-full-rebuild.md`. `research-redesign-references.md` was already in `design-docs/` (Julia put it there) and is now committed.
-- `01-story-bible.md`, `02-game-design.md`, `06-roadmap-and-open-questions.md` (Decisions Log, 15 rows dated 2026-11-28) and `08-character-reference-sheets.md` updated. Each has a dated redesign section; overridden lines are struck through in place.
+- `01-guide.md`, `02-game-design.md`, `06-roadmap-and-open-questions.md` (Decisions Log, 15 rows dated 2026-11-28) and `08-character-reference-sheets.md` updated. Each has a dated redesign section; overridden lines are struck through in place.
 - `design-docs/RULINGS.md` created.
 - Old game moved to `archive/game-v1/index.html` (byte-identical, SHA-256 `064c4697…`). Its audio paths do not resolve from there; it is kept as source, not as a playable page.
 - `game/index.html` is a short "being rebuilt" placeholder until stage 1 lands.
@@ -426,7 +426,7 @@ Found on the way and listed in RULINGS, not changed:
 
 ## How to check a stage
 ```
-python3 tools/check.py        # static checks, then the headless walk; must end "WALK OK"
+python3 tools/check.py        # static checks and the locks, then the headless walk; must print "LOCKS OK" and end "WALK OK" and "DEV OK"
 ```
 `tools/walk.js` + `tools/walk-driver.js` play the game in the Mac's JavaScript shell (`jsc`). The bot looks at
 everything, takes every treat, possesses every prop, crosses every edge, times one retry per fight, leaves and

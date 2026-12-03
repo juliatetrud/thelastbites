@@ -23,9 +23,9 @@ The mirror is the first listed Register-B cinematic moment — painterly, full-c
 ### The locked melt (Sprint 11 / `04-chapter-01-cabin-646.md` Beat 3 / `beats.md` Beat 5)
 > His human face melts downward over ~2s — the liquid-drip effect — resolving into his ghost-face in the mirror's surface. […] The mirror's reflective surface now permanently shows the ghost-face.
 Close-up direction: a close-up of Pip's face in the mirror, melting on one side, single warm lamplight from upper-left, half in deep shadow.
-Tone (`01-story-bible.md`): **gentle horror, never cruel.** Unsettling that earns sympathy, never gory.
+Tone (`01-guide.md`): **gentle horror, never cruel.** Unsettling that earns sympathy, never gory.
 
-### Pip's two faces — the thematic spine (`01-story-bible.md`, `08-character-reference-sheets.md`, doc 12)
+### Pip's two faces — the thematic spine (`01-guide.md`, `08-character-reference-sheets.md`, doc 12)
 - **Human-Pip (pre-melt, memory register):** brown hair (kid-cut, small stray fringe), warm skin + one shadow step, soft contour (no black line), warm-brown/hazel eyes, soft low brows, 1px shadow nose, small neutral mouth, 2 blush pixels, single pink ear accent each side, a hint of beige chef's-apron collar (`#e8d8b0`) at the bottom edge.
 - **Ghost-Pip (post-melt, present-day):** bald, no apron, no ear detail, cool-white translucent (`#f0f8ff`), soft cool halo contour, edges may blur slightly. The SAME eyes (now dark dots against cool-white), the SAME 2 blush pixels (now faint — the last warm thing), the SAME small mouth.
 - **CANON, do not break:** eyes + blush + mouth are identical cells across both grids. The melt dissolves only the surround. What runs off is "the soft particulars of being a person."

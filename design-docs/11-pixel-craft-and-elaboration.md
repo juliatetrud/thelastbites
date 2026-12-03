@@ -14,13 +14,13 @@ The other art docs answer *what* (`03-art-and-aesthetic.md` — look, palette, r
 
 > **How do we make procedural (`ctx.fillRect`-drawn) pixel art more elaborate and beautiful — without adding dependencies, abandoning hard pixel edges, or over-detailing the sprites in violation of the register system?**
 
-This is reference material for **build sprints**. Read it before any sprint that touches scenery, room backgrounds, the ship, large objects, or cinematic environments. It does **not** override `03-art-and-aesthetic.md`; where they conflict, doc 03 (and the bible above it) wins, and the conflict gets flagged here and to Julia.
+This is reference material for **build sprints**. Read it before any sprint that touches scenery, room backgrounds, the ship, large objects, or cinematic environments. It does **not** override `03-art-and-aesthetic.md`; where they conflict, doc 03 (and the Guide above it) wins, and the conflict gets flagged here and to Julia.
 
 ---
 
 ## The one principle that fixes most of it
 
-`03-art-and-aesthetic.md` already says it: **the sprite stays sparse; the atmosphere comes from the room.** The "art feels lacking" problem is almost never a sprite problem — it is a *room* problem. The fixes below are overwhelmingly Register-A *environment* craft and Register-B *cinematic* craft. They deliberately do **not** add ornament to the sparse gameplay sprites, because the sparseness of Pip (no hair, no apron, two eye-dots) is thematically load-bearing — see the bible on Pip's visual form.
+`03-art-and-aesthetic.md` already says it: **the sprite stays sparse; the atmosphere comes from the room.** The "art feels lacking" problem is almost never a sprite problem — it is a *room* problem. The fixes below are overwhelmingly Register-A *environment* craft and Register-B *cinematic* craft. They deliberately do **not** add ornament to the sparse gameplay sprites, because the sparseness of Pip (no hair, no apron, two eye-dots) is thematically load-bearing — see the Guide on Pip's visual form.
 
 So: when something looks unfinished, the question is almost always *"what is the room around it doing?"* — not *"how do I add detail to this figure?"*
 

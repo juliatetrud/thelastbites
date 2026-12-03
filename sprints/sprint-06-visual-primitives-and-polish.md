@@ -81,11 +81,11 @@ The grandparents' cinematic scene drawing function gets the contrast lift and us
 
 The gameplay art register is **sparse procedural pixel art** — silhouettes-with-detail, painterly *suggestions* of detail rather than full rendering. The current rooms over-index on "sparse" and under-index on "with-detail." This sprint corrects that. We're not making the art *busy*; we're making it *legible*.
 
-### From `01-story-bible.md` — the ship
+### From `01-guide.md` — the ship
 
 > The Mnemosyne is an old ocean liner, somewhere between a 1930s steamship and a modern cruise. Brass fittings. Wood paneling. Red carpet. It looks like a hotel that floats. It does not look like a haunted house. The dread is gentle; the comfort is real.
 
-The current hallway leans haunted-house (silhouette-on-black). This sprint pulls it back toward the bible's "hotel that floats" direction — visible textures, brass that catches light, things you can actually see.
+The current hallway leans haunted-house (silhouette-on-black). This sprint pulls it back toward the Guide's "hotel that floats" direction — visible textures, brass that catches light, things you can actually see.
 
 ### From `03-art-and-aesthetic.md` — Aesthetic Rule 8
 

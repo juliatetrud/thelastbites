@@ -1,10 +1,22 @@
-# Story Bible
+# Guide
 
-The narrative foundation for The Last Bites. Mechanics serve this. Art serves this. When in doubt, this is the source of truth — with one important exception, noted below.
+## Order of authority (Julia, 2 Dec 2026)
+
+When sources disagree, the higher one wins:
+
+1. Julia's current instruction.
+2. Julia's rulings: the Ruled table in `design-docs/RULINGS.md` and the Decisions Log in `design-docs/06-roadmap-and-open-questions.md`. The newest wins.
+3. Behaviour Julia has fixed or approved in the game (see the locks, in `CLAUDE.md` and `tools/locks.json`).
+4. Julia's Chapter 1 playscript.
+5. The Guide and every other design doc. These are background. When they disagree with anything above, the Guide is out of date: fix the Guide, never the game.
+
+Before any change that touches something Julia has ruled on, check the rulings first. Never undo a ruled behaviour without her saying so in that request.
+
+**This document is level 5: background.** It was called the Story Bible until 2 Dec 2026. It describes the story, the characters and the world as they were last written down here, and it decides nothing. Where it disagrees with Julia's instruction, her rulings, behaviour she has approved in the game, or her Chapter 1 playscript, this Guide is the one that is out of date.
 
 ## Redesign of 28 November 2026 (overrides what follows where they disagree)
 
-Julia's decisions of 2026-11-28, built in Sprint 54 (`sprint-54-full-rebuild.md`). Every line below that contradicts an older passage in this bible wins. Open wording is tagged DRAFT in `RULINGS.md`.
+Julia's decisions of 2026-11-28, built in Sprint 54 (`sprint-54-full-rebuild.md`). Every line below that contradicts an older passage in this Guide wins. Open wording is tagged DRAFT in `RULINGS.md`.
 
 **The game in one paragraph.** Pip is an 11-year-old from Greenpoint who dies in his sleep on the first night of a world cruise and wakes as a ghost on the ship. Henrik, the ship's chef and the only one who sees him, gives him the rule. At each port a creature stands between Pip and a cook. Pip fights it, the cook feeds him, and the meal leaves him a memory. In the last chapter he spends those memories to answer his own grief, teaches Henrik his grandmother's pierogi, takes the last bite himself, and crosses over.
 
@@ -53,11 +65,11 @@ Pip never punches, shoots or hurts anything directly. All damage comes from obje
 
 ## How to use this document
 
-**The bible is the constitution.** It holds what is true *across* all chapters: premise, world rules, core cast identities, the locked arc and its endings, recurring mechanics. It does not hold per-chapter plot, puzzle, or implementation detail.
+**What the Guide holds.** *(2 Dec 2026: it is background, under the order of authority at the top. This section is only about how the Guide and the chapter outlines divide their subjects.)* It holds what is true *across* all chapters: premise, world rules, core cast identities, the locked arc and its endings, recurring mechanics. It does not hold per-chapter plot, puzzle, or implementation detail.
 
-**Chapter outlines are the per-chapter authority.** Each chapter's beats, settings, puzzle mechanics, dialogue, and open questions live in the corresponding outline doc (`chapter-specs/chXX-*.md`). The bible defers to them with pointer rows in the § Chapter outline index below.
+**Chapter outlines are the per-chapter authority.** Each chapter's beats, settings, puzzle mechanics, dialogue, and open questions live in the corresponding outline doc (`chapter-specs/chXX-*.md`). The Guide defers to them with pointer rows in the § Chapter outline index below.
 
-**Outlines beat the bible.** Where this document and a chapter outline conflict on chapter-level detail, the outline wins. Record any genuine constitution-level disagreement as a Decisions Log entry in `06-roadmap-and-open-questions.md` before changing either document.
+**Outlines beat the Guide.** Where this document and a chapter outline conflict on chapter-level detail, the outline wins. Record any genuine whole-story disagreement as a Decisions Log entry in `06-roadmap-and-open-questions.md` before changing either document.
 
 *(Model 1 architecture, locked 2026-06-01. See Decisions Log entry dated 2026-06-01 in doc 06.)*
 
@@ -120,7 +132,7 @@ In Chapter 1 he tells Pip the Nøkken story as a folktale, in a "you should know
 
 **Why he can see Pip:** Implied in Chapter 1. Confirmed through the Ch7 reunion with Erik. The connection — Henrik's grief for his drowned son — is the invisible thread from his first sight of Pip to the falling-action pierogi scene in Chapter 8.
 
-**Erik's annual visit:** Erik moved on long ago. He returns once a year, on his birthday, because love reaches across. His birthday falls in Chapter 7. Henrik becomes withdrawn and sad. Pip notices something is wrong, investigates, and witnesses the reunion. This tells Pip something the bible needs him to know: *moving on is not forgetting. The dead can still come home.* It is the lesson Pip himself will eventually need. *(See `ch07-brazil-outline.md`.)*
+**Erik's annual visit:** Erik moved on long ago. He returns once a year, on his birthday, because love reaches across. His birthday falls in Chapter 7. Henrik becomes withdrawn and sad. Pip notices something is wrong, investigates, and witnesses the reunion. This tells Pip something the Guide needs him to know: *moving on is not forgetting. The dead can still come home.* It is the lesson Pip himself will eventually need. *(See `ch07-brazil-outline.md`.)*
 
 **Visual:** Older Norwegian man, thick gray beard, weathered face. Always has flour on his apron. Smokes a pipe out on the deck at night. Pixel sprite is taller than Pip but still small in the world.
 
@@ -266,7 +278,7 @@ A massive world-cruising ocean liner named **The Mnemosyne** *(Nem-OSS-uh-nee)*.
 - **The Ballroom:** Used at night. Possible dance/music puzzles.
 - **Crew Quarters:** Henrik's room is here. Other crew with stories.
 - **The Lower Decks:** Spooky. Storage. Things forgotten.
-- **The Lower Deck Storage Room (Chapter 5):** An ordinary lower-deck storage room with old floorboards. When *The Mnemosyne* stalls directly above the wreck of *The Lethe*, Iris squeezes up through the floorboards into this room. There is no flooding — the room is just a room. The chapter's Mamlambo encounter is staged here too: the porthole window is the chapter's interface with the creature in the water below. *(Earlier bible drafts called this "the Drowned Room"; that framing is retired.)*
+- **The Lower Deck Storage Room (Chapter 5):** An ordinary lower-deck storage room with old floorboards. When *The Mnemosyne* stalls directly above the wreck of *The Lethe*, Iris squeezes up through the floorboards into this room. There is no flooding — the room is just a room. The chapter's Mamlambo encounter is staged here too: the porthole window is the chapter's interface with the creature in the water below. *(Earlier Guide drafts called this "the Drowned Room"; that framing is retired.)*
 - **The Snail Hallway:** A passage on a lower deck where the great snail breakout took place. Now permanently inhabited by candle-shelled echo-snails. Pip traverses this in the Brittany chapter (see ports below).
 - **The Top Deck:** Open sea, weather, the sense of motion.
 
@@ -332,7 +344,7 @@ The whole game is structured around classic story shape. Each chapter mirrors th
 
 **5. Climax (Greenpoint).** Pip returns to his own childhood kitchen. The "monster" is a shadow version of himself — his grief, his fear, his anger for dying — all tangled into one shape that should not exist. Visually: shifting, knotted black wires that won't stay knotted. Inside the static-darkness of the shape, memories play like a TV skipping channels. The recurring channel is the melting face from the Chapter 1 mirror. Pip must confront it.
 
-*Foreshadowing the shadow:* the world has bad ghosts in it, and the bible plants the warning early. The Haldjas tells Pip in Chapter 2 — *not all ghosts are good*. The Karakoncolos in Chapter 4 plants *I don't remember* (the shape of the shadow's voice). The Mamlambo in Chapter 5 introduces the bad-ghost color signature (blood-iron) and shows Pip that warmth is a thing the bad creature cannot hold. Pätu hisses at things that are wrong throughout — she's a steady judge of character, not a single reserved beat. By the time Pip reaches Greenpoint, the player understands that the spirit-world is not uniformly kind, which makes the shadow's existence feel inevitable rather than imposed.
+*Foreshadowing the shadow:* the world has bad ghosts in it, and the Guide plants the warning early. The Haldjas tells Pip in Chapter 2 — *not all ghosts are good*. The Karakoncolos in Chapter 4 plants *I don't remember* (the shape of the shadow's voice). The Mamlambo in Chapter 5 introduces the bad-ghost color signature (blood-iron) and shows Pip that warmth is a thing the bad creature cannot hold. Pätu hisses at things that are wrong throughout — she's a steady judge of character, not a single reserved beat. By the time Pip reaches Greenpoint, the player understands that the spirit-world is not uniformly kind, which makes the shadow's existence feel inevitable rather than imposed.
 
 The mechanic: Pip overrides the shadow's painful channels with joyful ones, **in reverse chronological order** — newest first, working backward. Each chapter's "meal moment" answers a "monster moment." The sequence digs down through his life. The final override — the one he reaches last, the one that finishes the shadow — is the pierogi dinner with all five chairs filled: his parents, his grandparents, himself, before any loss had happened. His earliest memory. The one at the bottom of the well.
 
@@ -354,7 +366,7 @@ He steps through. End.
 
 ## Chapter outline index
 
-The chapter outlines are the per-chapter authority. For plot, beats, puzzles, dialogue, and open questions, go to the outline. Where this bible and an outline conflict on chapter-level detail, the outline wins (see § How to use this document).
+The chapter outlines are the per-chapter authority. For plot, beats, puzzles, dialogue, and open questions, go to the outline. Where this Guide and an outline conflict on chapter-level detail, the outline wins (see § How to use this document).
 
 | Ch | Working title | Port | Status | Outline doc |
 |---|---|---|---|---|
@@ -456,7 +468,7 @@ When a line's emotional weight requires it, the original language is used. When 
 
 ## Visual Canon
 
-The game's palette is **a cool world with rare warm pools.** This is bible-level canon and shapes every scene and every character.
+The game's palette is **a cool world with rare warm pools.** This is Guide-level canon and shapes every scene and every character.
 
 - The world (rooms, corridors, ship interiors, ports, the sea, the night sky) is *cool* — deep moonlit blue, soft purple, occasionally cool-green for forested regions. Never gray; always chromatic.
 - *Warmth is rare and meaningful.* It appears at the hearth, at the lit window, at the doorway, on the plate of food, in a spirit's signature glow, in Pip's parents at the climax. *Anything that means home, life, or care is warm.* Anything else is cool.

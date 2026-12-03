@@ -190,7 +190,7 @@ The altar offering scene (Leida placing the Haldjas's meatball at the altar outs
 
 ## How this generalizes
 
-The three-doors design is *one* expression of the bible's chapter-rhythm rule. Other chapters' closing puzzles will look different — themed to their monsters, in their idioms. The shape that generalizes is:
+The three-doors design is *one* expression of the Guide's chapter-rhythm rule. Other chapters' closing puzzles will look different — themed to their monsters, in their idioms. The shape that generalizes is:
 
 - A puzzle whose *form* is drawn from the monster's domain.
 - 2-4 choices.

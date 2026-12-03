@@ -33,7 +33,7 @@ At 1.6x, each 1px logical row becomes a 1.6px physical band landing on fractiona
 
 **Pipeline rule (from Sprint G-S1, Decisions Log 2026-06-17).** `drawPip` is now canonical in `art/galleries/art-source.js`. `build.js` (zero-dep Node, project root) reads `art-source.js` and inlines it into `game/index.html` between `/* @@ART-SOURCE-START@@ */` and `/* @@ART-SOURCE-END@@ */`. The gallery loads `drawPip` from `art-source.js`; the game uses a thin `renderPip()` wrapper. **Editing the game's copy of `drawPip` directly is wrong — it will be clobbered by the next build.** Edit `art-source.js`, then run `node build.js`.
 
-**Tone (Story Bible).** Gentle horror, never cruel. Pip is a small, sweet ghost-boy. The redraw should make him read as *soft and a little sad*, not spooky or aggressive. The translucency and halo serve that — keep him approachable.
+**Tone (Guide).** Gentle horror, never cruel. Pip is a small, sweet ghost-boy. The redraw should make him read as *soft and a little sad*, not spooky or aggressive. The translucency and halo serve that — keep him approachable.
 
 ## Current sprite reference (the code to replace)
 

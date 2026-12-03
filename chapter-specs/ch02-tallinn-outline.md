@@ -146,7 +146,7 @@ The light in the cottage dims. The Haldjas's sparkles thicken. Three doors mater
 
 This is the chapter's **cleverness puzzle and sincerity test in one**. Three doors, three offers, one right choice. The right choice is the one where Pip gives without getting. The wrong choices reveal as bad ghosts wearing tempting faces.
 
-The puzzle's central lesson — *give without getting* — is the bible's core verb in three clicks. It teaches the player the rule Pip will need at Greenpoint, where the shadow will offer him a version of the same bargain. Door 3 in particular seeds the climax directly: it offers Pip a glimpse of his grandparents in exchange for a betrayal. He refuses it here. He will refuse it there.
+The puzzle's central lesson — *give without getting* — is the Guide's core verb in three clicks. It teaches the player the rule Pip will need at Greenpoint, where the shadow will offer him a version of the same bargain. Door 3 in particular seeds the climax directly: it offers Pip a glimpse of his grandparents in exchange for a betrayal. He refuses it here. He will refuse it there.
 
 The full design — door content, dialogue, reveals, resolution sequence — lives in `chapter-specs/ch02-sincerity-puzzle-spec.md`. It is the canonical spec; this outline section is a summary.
 

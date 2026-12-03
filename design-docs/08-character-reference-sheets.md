@@ -492,7 +492,7 @@ An Indonesian folkloric entity — a corpse-shroud. The Indonesian cultural cont
 **Silhouette tell:** Drifting warm-amber sparks in the corner of a room.
 **Movement register:** See Table C. Sparkle cluster, procedural. Faint mouth-line when speaking.
 
-The Haldjas is a family spirit — she guards a bloodline and the home it keeps. She challenges Pip's right to be near Pätu (*not all ghosts are good*). The encounter resolves cooperatively. She is the bible's first explicit acknowledgement that the spirit-world isn't uniformly kind.
+The Haldjas is a family spirit — she guards a bloodline and the home it keeps. She challenges Pip's right to be near Pätu (*not all ghosts are good*). The encounter resolves cooperatively. She is the Guide's first explicit acknowledgement that the spirit-world isn't uniformly kind.
 
 After Ch2 she does not recur; she stays near Leida's cottage.
 

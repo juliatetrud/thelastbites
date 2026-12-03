@@ -388,7 +388,7 @@
 ### CH5 Characters
 
 - **CH5-CHAR-01 — Iris.** Edwardian child ghost; ~10 years old; near-white pale hair (faint cool shadow), sea-green-blue eyes (#88b8b0); squeeze-and-pop entrance through floorboards; wet then shakes dry; from The Lethe (wreck c. 1905–1912).
-  source: ch05-south-africa-outline.md; 01-story-bible.md (Iris lore); 08-character-reference-sheets.md §Iris; 12-character-pixel-anatomy.md §Iris forward note.
+  source: ch05-south-africa-outline.md; 01-guide.md (Iris lore); 08-character-reference-sheets.md §Iris; 12-character-pixel-anatomy.md §Iris forward note.
   gallery: existing (designed: true — ported R04, 2026-07-10).
 
 - **CH5-CHAR-02 — Iris's family (dining room cinematic).** Edwardian father, mother, siblings at formal dining table; taste-memory; multiple unnamed figures.
@@ -416,7 +416,7 @@
 ### CH5 Rooms
 
 - **CH5-ROOM-01 — Lower-deck storage room (Ch5 — "the Drowned Room").** Old floorboards, wood crates, single porthole; Iris's squeeze-and-pop entrance; Mamlambo's eye at porthole; ship at-sea, no port yet.
-  source: ch05-south-africa-outline.md; 01-story-bible.md (Ch5 structural twist note).
+  source: ch05-south-africa-outline.md; 01-guide.md (Ch5 structural twist note).
 
 - **CH5-ROOM-02 — Johannes's courtyard + kitchen.** Saldanha Bay; open-air potjie fire, cast-iron pot on three legs, courtyard table set for friends; warm dusk light.
   source: ch05-south-africa-outline.md (Chef encounter).
@@ -440,7 +440,7 @@
   also-appears: Ch6 (used in Pocong puzzle), Ch7 (carried — not used), Ch8 (carried through finale).
 
 - **CH5-PROP-02 — Plate of brussels sprouts (Iris's unfinished meal).** Half-eaten, held-in-time, slightly waterlogged; Pip eats them for Iris so she can move on.
-  source: ch05-south-africa-outline.md; 01-story-bible.md (Iris lore).
+  source: ch05-south-africa-outline.md; 01-guide.md (Iris lore).
 
 - **CH5-PROP-03 — Cast-iron potjie (three-legged pot).** Johannes's outdoor kitchen; large blackened pot on three splayed legs over open fire; central cooking prop.
   source: ch05-south-africa-outline.md.
@@ -567,15 +567,15 @@
 ### CH8 Characters
 
 - **CH8-CHAR-01 — The Shadow.** Pip's grief made physical; blood-iron coloring, knotted black wire silhouette, TV-channel memory-flickers embedded in its body; three-phase encounter (Pong → Riddle of Chefs → Completing the Infection).
-  source: ch08-greenpoint-outline.md; 01-story-bible.md §Ch8; 08-character-reference-sheets.md §Shadow.
+  source: ch08-greenpoint-outline.md; 01-guide.md §Ch8; 08-character-reference-sheets.md §Shadow.
   gallery: existing (designed: true — ported R04, 2026-07-10).
 
 - **CH8-CHAR-02 — Pip's mother.** Ch8 veil-crossing; young Polish-American woman; warm knit sweater; appears briefly as Pip confronts the Shadow.
-  source: ch08-greenpoint-outline.md; 01-story-bible.md (Pip's parents lore).
+  source: ch08-greenpoint-outline.md; 01-guide.md (Pip's parents lore).
   gallery: existing (designed: true — ported R04, 2026-07-10).
 
 - **CH8-CHAR-03 — Pip's father.** Ch8 veil-crossing; brown hair, wool sweater; brief appearance alongside Pip's mother.
-  source: ch08-greenpoint-outline.md; 01-story-bible.md.
+  source: ch08-greenpoint-outline.md; 01-guide.md.
   gallery: existing (designed: true — ported R04, 2026-07-10).
 
 - **CH8-CHAR-04 — Urban vermin.** Ch8 Greenpoint street echo-creature; cockroaches, bedbugs, rats, and comedy turkey; warm-amber translucent.
@@ -593,7 +593,7 @@
   source: ch08-greenpoint-outline.md.
 
 - **CH8-ROOM-02 — Pip's apartment kitchen ("the bottom of the well").** Childhood kitchen; long table with all five chairs; site of Phase 3 (Completing the Infection) and the final pierogi-table memory; emotional climax space.
-  source: ch08-greenpoint-outline.md; 01-story-bible.md (Pip's parents / bottom-of-well).
+  source: ch08-greenpoint-outline.md; 01-guide.md (Pip's parents / bottom-of-well).
 
 - **CH8-ROOM-03 — Babcia and Dziadek's Greenpoint apartment.** The grandparents' home; familiar domestic space; final gift of memory-gifting to both grandparents; pierogi kitchen.
   source: ch08-greenpoint-outline.md.
@@ -613,7 +613,7 @@
   source: ch08-greenpoint-outline.md (Phase 1: Pong).
 
 - **CH8-PROP-02 — Kitchen table with all five chairs.** The bottom-of-the-well memory; long table, pierogi plate at center; five chairs, all filled: Pip in the high chair, his parents, Babcia and Dziadek; narrative climax prop.
-  source: ch08-greenpoint-outline.md; 01-story-bible.md (Pip's parents — all five chairs).
+  source: ch08-greenpoint-outline.md; 01-guide.md (Pip's parents — all five chairs).
 
 ---
 
@@ -645,8 +645,8 @@ All assets with `also-appears` notes, sorted by ID. Full chapter list in each ro
 
 ---
 
-**OQ-A-01 — Echo-creature roster: Ch1 discrepancy in story bible.**
-`01-story-bible.md` lists "echo-mice" under Chapter 1. All room-level docs (`dark-corridor.md`, `ch01-cabin-646-outline.md`) and Sprint 41's explicit roster patch confirm **echo-spiders** for Ch1 and echo-mice for Ch2. Per the bible's own stated rule (outlines beat the bible when they conflict), echo-spiders for Ch1 is canonical. The bible entry appears stale. Flagging for Julia: should the bible be corrected?
+**OQ-A-01 — Echo-creature roster: Ch1 discrepancy in Guide.**
+`01-guide.md` lists "echo-mice" under Chapter 1. All room-level docs (`dark-corridor.md`, `ch01-cabin-646-outline.md`) and Sprint 41's explicit roster patch confirm **echo-spiders** for Ch1 and echo-mice for Ch2. Per the Guide's own stated rule (outlines beat the Guide when they conflict), echo-spiders for Ch1 is canonical. The Guide entry appears stale. Flagging for Julia: should the Guide be corrected?
 
 **OQ-A-02 — Erik gallery `colorSig` does not match Decision B.**
 Gallery CHARACTERS array has Erik with `colorSig: 'warm-amber glow / dark hair'`. Decision B (2026-06-02, locked in 06-roadmap-and-open-questions.md) locks his hair as **blond (#d8b860)** with blue eyes (#2a4878). Sprint 34 corrected `game/index.html` and the gallery draw function, but the data-object `colorSig` field in `character-gallery.html` was not updated. Needs a one-line data fix in the gallery.

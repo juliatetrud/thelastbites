@@ -1,16 +1,44 @@
 # Standing rules for Claude Code on this project
 
+## Order of authority (Julia, 2 Dec 2026)
+
+When sources disagree, the higher one wins:
+
+1. Julia's current instruction.
+2. Julia's rulings: the Ruled table in `design-docs/RULINGS.md` and the Decisions Log in `design-docs/06-roadmap-and-open-questions.md`. The newest wins.
+3. Behaviour Julia has fixed or approved in the game (see the locks below).
+4. Julia's Chapter 1 playscript.
+5. The Guide and every other design doc. These are background. When they disagree with anything above, the Guide is out of date: fix the Guide, never the game.
+
+Before any change that touches something Julia has ruled on, check the rulings first. Never undo a ruled behaviour without her saying so in that request.
+
+### The locks
+
+`python3 tools/check.py` fails if a ruled behaviour changes. The locks are written down in one file, `tools/locks.json`, and each names the ruling it protects. **A lock may change only when Julia's request says to change that ruling.** Then the game and `tools/locks.json` change in the same commit, and the commit names the ruling. A new line tagged `RULED` gets a lock in the same commit.
+
+- **Music:** every room, scene, fight and memory asks for the slot in the approved table (D16, D25; issues #151, #152). A new room needs a row before the check will pass.
+- **The drone** plays in five places only: the dark corridor, the landing under it, the hold, its storage room, and Pip's kitchen before the Shadow (R18).
+- **`title.mp3` on the title; the polka from the hallway wake** (D25).
+- **The radio** is in Pip's pocket before he can leave his grandparents' cabin, is used from the pocket at the cart, and has its line in the notebook (R19; Sprint 55, issue #150).
+- **The final line** is exact, is said once, and is the last thing Pip says.
+- **The epilogue** comes after it, in 2B, and ends on Babcia's "Filipek." (C8.16, R8, R13).
+- **Every line tagged `RULED`** is word for word (R7, R16, R17, R22, C8.7), and the ruled facts hold (R4, R5, R12).
+- **The fights' numbers** (D20), and **the grandparents' walk stays off** until Julia approves it (issue #164).
+- **Names:** the Chapter 3 names guard, and the grandparents' retired first names (C3.1, C8.7).
+
+A check the walk bot passes is not proof that a player gets the same thing: the bot looks at everything in every room. The radio lock plays by keys and walks straight past the coat for that reason.
+
 ## The game as it is now (read this first; written 29 Nov 2026)
 
 - **The game is `game/index.html`**, one hand-edited file: the Sprint 54 rebuild of 28 Nov 2026 (issue #148), title → eight chapters → credits. The game before the rebuild is `archive/game-v1/index.html`. Never edit the archive and never link to it. (One exception, at Julia's word on 29 Nov 2026: the Chapter 3 family was renamed there too.)
-- **Source of truth, in this order:** `design-docs/sprint-54-full-rebuild.md` with its two addenda (how Pip fights; Julia's rulings of 29 Nov 2026) → `design-docs/RULINGS.md` (what is still open, what Julia has ruled) → `game/REBUILD-PROGRESS.md` (what was built, engine notes, how to check). `README.md` at the repo root is the short version.
-- **Docs that open with a SUPERSEDED or PARTLY SUPERSEDED banner describe the old no-combat game.** Do not build from them. If one of them contradicts the spec, the spec wins.
+- **Where things are written down, under the order of authority above:** `design-docs/RULINGS.md` (what Julia has ruled, and what is still open) and the Decisions Log in `design-docs/06-roadmap-and-open-questions.md` → `design-docs/sprint-54-full-rebuild.md` with its two addenda (the rebuild's spec; where a later ruling differs, the ruling wins) → `game/REBUILD-PROGRESS.md` (what was built, engine notes, how to check). `design-docs/01-guide.md` is the Guide: background only. `README.md` at the repo root is the short version.
+- **Docs that open with a SUPERSEDED or PARTLY SUPERSEDED banner describe the old no-combat game.** Do not build from them. If one of them contradicts a ruling or the spec, it is the doc that is out of date.
 - **What the game is:** every chapter has one real-time creature fight, with a retry in under two seconds and a Gentle mode. Pip's one power is possession: objects in Chapters 1–4, then creatures, sealed with the chant, in Chapters 5–7. He never hurts anything directly. Chapter 8 is the Shadow: Pip answers it with the meals' memories and it comes back into him. Pip takes the last bite. The last line is locked: "Mmmm. That was a perfect last bite." An epilogue follows it (Julia's ruling).
 - **The creatures and how each fight ends** are in the table in `README.md` (spider, Haldjas, Black Shuck, Karakoncolos, Mamlambo, Pocong, Boitatá, the Shadow). Keep that table, the spec and the game in step.
 - **Names:** the Chapter 3 family is based on real people and must not be identifiable: the cook is **Sam**, the other adult is **Kate**, there is no surname and no dedication, and the children's names are in `RULINGS.md`. The names they had before must not be written anywhere, in files, commits or issues; `tools/check.py` fails if one comes back. The grandparents are **Babcia** and **Dziadek** only; their first names (Marta, Jan) are retired and must not appear in the game or the docs. Pip is 11. The Chapter 2 port is Käsmu.
 - **All game text goes through the skill `last-bites-voice`** (`.claude/skills/last-bites-voice/SKILL.md`): load it before writing or editing any line a player reads.
 - **New text in the game** goes in `DRAFT_TEXT`, tagged `DRAFT`, and gets a row in `RULINGS.md`. Chapter 1's dialogue followed `design-docs/ch01-playscript.docx` word for word until 29 Nov 2026, when Julia unlocked it for one full rewrite; the rewritten lines are DRAFT until she reviews them, the playscript itself is unchanged, and `tools/check.py` lets a playscript line differ only where `design-docs/script-rewrite.json` lists it.
-- **Before any commit that touches the game:** `python3 tools/check.py` from the repo root. It must end with `WALK OK`. It needs nothing installed.
+- **Before any commit that touches the game:** `python3 tools/check.py` from the repo root. It must print `LOCKS OK` and end with `WALK OK` and `DEV OK`. It needs nothing installed.
 
 ## Do not install packages
 

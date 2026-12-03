@@ -460,7 +460,7 @@ isn't in this file or in the tracking issues, it didn't happen.
 > **Begin R02 (open-questions closeout + doc reconciliation).** Read
 > `sprints/sprint-R02-open-questions-closeout.md`. Pre-answered handoff defaults apply:
 > #39 Henrik exit = simplest playscript-consistent staging; #40 recipe-HUD copy = draft in
-> voice, mark REVIEW; #41 Erik age = **11** (bible supersession note); #24 save v1→v2 =
+> voice, mark REVIEW; #41 Erik age = **11** (Guide supersession note); #24 save v1→v2 =
 > fresh start + one-line notice. Also: fix the audio `IndexSizeError` (clamp fade volume to
 > [0,1] — see doc 06 Audio section / Decisions Log 2026-06-29); reconcile `goal-run-state.md`
 > (remove the stale "Ch7–Ch8 NOT STARTED" half); update doc 06 Sprint Queue + mark resolved
@@ -521,7 +521,7 @@ Mirror of issue #92. Updated as calls are logged.
 - **#39 Henrik exit** — pre-answered default (simplest playscript-consistent staging); R02.
 - **#40 recipe-HUD copy** — pre-answered default (draft in voice, mark REVIEW); R02.
 - **#41 Erik age** — pre-answered default (11); R02. NOTE: issue #41 title reads
-  "'five or six' vs '5–7'", but roadmap/R02 frame it as bible-~12 vs built-11 — reconcile
+  "'five or six' vs '5–7'", but roadmap/R02 frame it as Guide-~12 vs built-11 — reconcile
   the two framings in R02.
 - **Audio `IndexSizeError`** (flagged G-S4, doc 06 Audio section) — fix in R02.
 - **Dangling GOAL-1 issues #81–#89** — first-draft chapter builds, never closed. Carried

@@ -95,7 +95,7 @@ canonical reference; never design final art in the demo).
 - Eyes, blush, and small dark mouth are the SAME across human and ghost forms —
   the human face should share those constant features so the melt reads as
   continuous (only hair, skin, apron, green iris dissolve).
-- Human Pip per the bible: Polish-American boy, the warm human particulars that
+- Human Pip per the Guide: Polish-American boy, the warm human particulars that
   the ghost lacks (hair, skin tone, apron).
 - No black outlines; `fillRect` pixel art; locked palette; the face anatomy rules
   in `12-character-pixel-anatomy.md`.

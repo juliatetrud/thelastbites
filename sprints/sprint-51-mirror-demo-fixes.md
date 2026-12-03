@@ -18,7 +18,7 @@ Two demo-only corrections to `demos/mirror-craft-demo.html`: give human-Pip gree
 ### Ghost-Pip is a silhouette, not a face (`03-art-and-aesthetic.md`, `08-character-reference-sheets.md`, doc 12 — corrected)
 Ghost-Pip has **no face**. Canon form: round bald ghost shape, three soft waves at the base, cool-white translucent (`#f0f8ff` ~0.85 alpha), two dark eye-dots (`#1a1428`), two pink blush pixels (`#ff9888`), one small dark mouth, soft cool halo. No hair, no apron, no skin, no human-face structure. "More pixels of the same ghost, not a redesign" means more pixels of *this silhouette* — not a white version of the human face. The existing demo drew a white face where the human face was; that's the bug.
 
-### Eyes/blush/mouth are constant across both forms (`01-story-bible.md`, doc 12)
+### Eyes/blush/mouth are constant across both forms (`01-guide.md`, doc 12)
 The constant features persist through the melt — "the face is the constant." Eye *position* stays fixed; only the iris color is a warm particular that melts away. Blush and mouth carry through to the ghost.
 
 ### Green is now locked (doc 12, this sprint)

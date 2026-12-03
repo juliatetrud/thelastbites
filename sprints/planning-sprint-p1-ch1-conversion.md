@@ -14,7 +14,7 @@ Right now Ch1's source-of-truth documentation lives in two places: `ch01-cabin-6
 
 For Ch2 through Ch8, none of this implementation-grade content exists at all. We have outlines (story); we don't have buildable plans (mechanics, room composition, dialogue scripts, puzzle flows, art needs).
 
-This sprint produces the **per-chapter folder template** by working through Ch1. Once the template is shaped on a known chapter, future chapters get the same five docs, and each Claude Code build sprint references the relevant doc rather than the whole bible.
+This sprint produces the **per-chapter folder template** by working through Ch1. Once the template is shaped on a known chapter, future chapters get the same five docs, and each Claude Code build sprint references the relevant doc rather than the whole Guide.
 
 ---
 
@@ -235,7 +235,7 @@ Each sprint is small. Each spec is short. Each references the chapter folder rat
 
 2. **The Nøkken story dialogue.** The outline says Henrik tells Pip the Nøkken story after Cinematic 6b. The story itself doesn't exist in written form yet. We'll need to draft it during the `dialogue.md` session.
 
-3. **Lefse-vs-gravlaks split for the climax.** The bible has a provisional answer (gravlaks deepest, lefse reserved for Ch4 reveal). Confirm this is still the working assumption, since it affects which cinematic Pip will revisit at the climax.
+3. **Lefse-vs-gravlaks split for the climax.** The Guide has a provisional answer (gravlaks deepest, lefse reserved for Ch4 reveal). Confirm this is still the working assumption, since it affects which cinematic Pip will revisit at the climax.
 
 4. **Anything else from the chapter that you know is uncertain.** Sometimes the outline reads as settled but you know in your head that there's wobble somewhere. Flag those before we start so we don't get surprised.
 

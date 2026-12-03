@@ -50,20 +50,20 @@ If an asset appears in multiple chapters:
   - `design-docs/08-character-reference-sheets.md`
   - `character-gallery.html` — the existing CHARACTERS array is the authoritative list of already-known characters and their color signatures. Reconcile audited characters against it; reuse exact names and color signatures where they already exist.
 - **Story/world context (for chefs, monsters, ports, recurring cast):**
-  - `design-docs/01-story-bible.md`
+  - `design-docs/01-guide.md`
 - **Aesthetic guardrails (so descriptions stay on-tone):**
   - `design-docs/03-art-and-aesthetic.md`
 
 ### What the chapter structure tells you to look for
-From `design-docs/01-story-bible.md`, every chapter follows: **wordless traversal → monster cleverness puzzle → chef encounter/recipe.** That gives you a reliable checklist per chapter:
+From `design-docs/01-guide.md`, every chapter follows: **wordless traversal → monster cleverness puzzle → chef encounter/recipe.** That gives you a reliable checklist per chapter:
 - The **traversal** implies BG(s) and possibly ROOM(s) — the port approach, the path to the chef.
 - The **monster** is a CHAR (echo-creatures per chapter are also CHAR).
 - The **chef encounter** implies a ROOM (the kitchen) plus the chef CHAR and kitchen PROPs.
 
-Per-chapter echo-creature roster (from story bible — each is a CHAR):
+Per-chapter echo-creature roster (from Guide — each is a CHAR):
 Ch1 spiders, Ch2 mice, Ch3 fish & deer, Ch4 cats, Ch5 rats, Ch6 tarsiers, Ch7 mosquitoes, Ch8 urban vermin.
 
-Locked chefs/monsters already named (from story bible — reconcile, don't invent):
+Locked chefs/monsters already named (from Guide — reconcile, don't invent):
 - Chefs: Henrik (Ch1, recurring), Leida (Ch2), Muhittin (Ch4), Johannes Delport (Ch5), Tirta (Ch6), Joana & Beatriz (Ch7). Ch3 centers on Sam + family (Kate, Hugh, Owen, Finn, Will, Nell) and Edie. Ch8 is the Greenpoint climax (grandparents, Pip's parents).
 - Monsters: Karakoncolos (Ch4), Mamlambo (Ch5), Pocong (Ch6), Boitatá (Ch7). Ch1–3 monsters: confirm from outlines; if a chapter's "monster" is unnamed in the outline, record it by description and flag in Open Questions.
 

@@ -13,17 +13,17 @@ Remove all stale references to "Helga" (the cat was renamed to Pätu; the rename
 
 Two cleanups, both already decided in `06-roadmap-and-open-questions.md` but not yet propagated:
 
-**Helga = Pätu.** The cat had two working names early in the project. Pätu was locked. Helga is stale and was already partially removed from `01-story-bible.md` and the "Forward Reference" section of `03-art-and-aesthetic.md`. Several other locations were missed.
+**Helga = Pätu.** The cat had two working names early in the project. Pätu was locked. Helga is stale and was already partially removed from `01-guide.md` and the "Forward Reference" section of `03-art-and-aesthetic.md`. Several other locations were missed.
 
 From `06-roadmap-and-open-questions.md` line 253 (2026-05-08 Decisions Log):
-> Doc 03 stale-canon fix. "Forward Reference: Helga the Cat" section updated to "Forward Reference: Pätu the Cat" with corrected canon (Estonian, not Norwegian; not hostile to Pip; the wariness in Ch2 is the Haldjas's). Cross-references the bible for full character details.
+> Doc 03 stale-canon fix. "Forward Reference: Helga the Cat" section updated to "Forward Reference: Pätu the Cat" with corrected canon (Estonian, not Norwegian; not hostile to Pip; the wariness in Ch2 is the Haldjas's). Cross-references the Guide for full character details.
 
 That fix propagation is what this sprint completes.
 
 **Bad-ghost-detector beat.** Pätu was originally supposed to have a canonical mid-game beat where her hiss formally registers a bad ghost for the first time. That framing was retired.
 
 From `06-roadmap-and-open-questions.md` line 277 (2026-05-09 Decisions Log):
-> Pätu's "bad-ghost-detector" beat retired. Earlier bible language reserved a canonical mid-game beat where Pätu's hiss formally registers a bad ghost. That framing is dropped. Pätu is simply a good judge of character — she hisses at things that are wrong, doesn't hiss at things that are fine. No reserved beat. Supersedes the 2026-05-09 entry above (Pätu's bad-ghost-detector beat is not in Ch4) — there is no such canonical beat to assign anywhere. Bible language to be patched accordingly.
+> Pätu's "bad-ghost-detector" beat retired. Earlier Guide language reserved a canonical mid-game beat where Pätu's hiss formally registers a bad ghost. That framing is dropped. Pätu is simply a good judge of character — she hisses at things that are wrong, doesn't hiss at things that are fine. No reserved beat. Supersedes the 2026-05-09 entry above (Pätu's bad-ghost-detector beat is not in Ch4) — there is no such canonical beat to assign anywhere. Guide language to be patched accordingly.
 
 The phrase to patch out in each location is the *"canonical bad-ghost-detector beat"* framing — wherever an outline says *her hiss here doesn't count, the canonical beat is later, unassigned*, that whole framing comes out. She just hisses when she senses something wrong. The hissing sprite-pose itself remains canon and should not be removed from sprite-need lists; only its label as "the detector beat" changes.
 
@@ -35,7 +35,7 @@ The phrase to patch out in each location is the *"canonical bad-ghost-detector b
 
 Has the most substantive Helga content in the project — an entire section.
 
-- **Lines 368 and 378–386:** delete the entire "Helga the Cat" section and the line on line 368 that mentions her in passing. Pätu's full canon already lives in `01-story-bible.md`'s "Pätu the Cat" section; that's the authoritative source. Doc 02 doesn't need a duplicate.
+- **Lines 368 and 378–386:** delete the entire "Helga the Cat" section and the line on line 368 that mentions her in passing. Pätu's full canon already lives in `01-guide.md`'s "Pätu the Cat" section; that's the authoritative source. Doc 02 doesn't need a duplicate.
 - If the doc references "Helga" elsewhere outside that section (one-off mentions in puzzle examples, etc.), replace each instance with "Pätu."
 - Read the surrounding paragraphs after each deletion to ensure flow still works. If the deleted section was referenced by a "see below" or "as described above," fix or remove those pointers.
 
@@ -50,7 +50,7 @@ This file has the most touches but they're surgical.
 
 - **Line 24** (the architecture-pivot summary): *"recurring cat NPC (Helga)"* — change "Helga" to "Pätu."
 - **Line 85** (roadmap checkbox): *"Introduce Helga the cat in this chapter's traversal (first appearance)"* — change "Helga" to "Pätu." Verify the chapter assignment (Ch2 traversal) is still correct per current canon. It is.
-- **Line 240** (Decisions Log entry establishing Helga as Norwegian/Henrik's cat): this entire entry is now stale and contradicts later Pätu canon (Estonian, Leida's adoption story). **Delete the entry entirely.** The replacement canon for Pätu lives in `01-story-bible.md`; this Decisions Log entry was the working-version that got superseded.
+- **Line 240** (Decisions Log entry establishing Helga as Norwegian/Henrik's cat): this entire entry is now stale and contradicts later Pätu canon (Estonian, Leida's adoption story). **Delete the entry entirely.** The replacement canon for Pätu lives in `01-guide.md`; this Decisions Log entry was the working-version that got superseded.
 - **Line 253** (the 2026-05-08 entry noting the doc 03 forward-reference was fixed): **keep this entry**. It's a useful breadcrumb showing the rename happened. Just verify it still reads correctly after the surrounding edits.
 - **Line 262** (the 2026-05-09 entry saying the bad-ghost-detector beat is "not in Ch4" and "unassigned"): **delete this entry entirely.** It's superseded by line 277. Optionally replace with a one-liner noting it was superseded, but cleaner to just delete since line 277 is now the authoritative entry.
 - **Line 277** (the 2026-05-09 retirement entry): keep, but trim the "supersedes the entry above" phrase if the superseded entry has been deleted. The decision itself stays.
@@ -114,6 +114,6 @@ After all edits:
    - No broken sentence flow at edit boundaries
    - No accidentally-deleted adjacent content
 
-4. Verify `01-story-bible.md` was **not** modified by this sprint. The bible's Pätu section is the authoritative canon and was already correct — it should be untouched.
+4. Verify `01-guide.md` was **not** modified by this sprint. The Guide's Pätu section is the authoritative canon and was already correct — it should be untouched.
 
 5. Report any references found that weren't in the edit list above — they're new findings worth noting.

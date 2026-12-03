@@ -64,7 +64,7 @@ Next, in this order:
 3. `design-docs/RULINGS.md`: every question still open for Julia, and every ruling she has made.
 4. `game/REBUILD-PROGRESS.md`: what was built stage by stage, engine notes, how to check, what has not been checked.
 5. `design-docs/PLAYTEST.md`: the playtest sheet.
-6. `design-docs/01-story-bible.md` and `02-game-design.md`: each opens with a "Redesign of 28 November 2026" section that overrides the older text below it.
+6. `design-docs/01-guide.md` and `02-game-design.md`: each opens with a "Redesign of 28 November 2026" section that overrides the older text below it.
 
 Docs that open with a **SUPERSEDED** or **PARTLY SUPERSEDED** banner describe the game before the rebuild (no combat, no fail states). They are kept for history. Do not build from them.
 
@@ -76,13 +76,13 @@ From the repo root, with nothing installed:
 python3 tools/check.py
 ```
 
-It runs the static checks and a test of the music engine, plays the whole game headlessly, title to credits, in both modes, and then jumps to every beat of the test mode. It must end with `WALK OK` and `DEV OK`. It cannot judge how anything looks, sounds or feels: that is the playtest.
+It runs the static checks, a test of the music engine and the locks (Julia's ruled behaviours, written down in `tools/locks.json`: the build fails if one changes), plays the whole game headlessly, title to credits, in both modes, and then jumps to every beat of the test mode. It must print `LOCKS OK` and end with `WALK OK` and `DEV OK`. It cannot judge how anything looks, sounds or feels: that is the playtest.
 
 ## Folders
 
 - `game/`: the game (`index.html`), its audio and images (`assets/`), the test mode (`dev.js`, `dev-beats.js`: loaded only with `?dev`), and `REBUILD-PROGRESS.md`.
 - `tools/`: the checker, the headless walk, the picture renderer, and the helpers that carry code in from the archive and the galleries. `tools/README.md` says what each is.
-- `design-docs/`: the spec, the rulings, the playtest sheet, the story bible, and the older design package.
+- `design-docs/`: the spec, the rulings, the playtest sheet, the Guide, and the older design package.
 - `chapter-specs/`: the chapter outlines from before the rebuild (story still useful, gameplay superseded).
 - `art/galleries/`: the art galleries. Their draw functions are the source of truth for character art.
 - `archive/game-v1/`: the game before the rebuild. Never edited.

@@ -80,7 +80,7 @@ and the game keeps moving — without losing the emotional core (food, memory, g
 - **Julia approves each cut.** No blind mass rewrite. Julia decides what's precious vs.
   filler — she's the writer and creative director; the craft guidance informs, it does not
   decide.
-- Cuts that touch the story bible / canon get logged as canon changes.
+- Cuts that touch the Guide / canon get logged as canon changes.
 
 ### Definition of done
 - Ch1 dialogue is meaningfully trimmed; the chapter plays faster and leans on visuals.

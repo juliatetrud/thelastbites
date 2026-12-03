@@ -2,7 +2,7 @@
 
 A handoff guide for building character sprites, poses, and animations in *The Last Bites*. Read this before starting any sprite or animation work. Companion to `05-tech-architecture.md` (which covers the broader prototype architecture) and `03-art-and-aesthetic.md` (which covers what the art should look like).
 
-This doc covers *how to build it in code*. The aesthetic doc covers *what it should look like*. The story bible covers *why it matters*.
+This doc covers *how to build it in code*. The aesthetic doc covers *what it should look like*. The Guide covers *why it matters*.
 
 ---
 
@@ -314,7 +314,7 @@ Three components:
 
 1. **Falling food** — a small piece of the food drawn at decreasing y values, traveling from mouth-height to belly-height over ~1.2 seconds. With a 2-3 pixel trailing shimmer at decreasing alpha behind it.
 2. **Belly glow** — a radial gradient centered roughly at body-center, slightly below midline. Warm color matching the food. Ramps up over the swallow phase, holds during tasting, fades during the smile/reset phase.
-3. **Halo shift** — Pip's outer halo gradient warms from cool blue-white to amber when the taste-memory triggers, then cools back. The bible describes this as "his outline glows a little warmer when emotionally moved."
+3. **Halo shift** — Pip's outer halo gradient warms from cool blue-white to amber when the taste-memory triggers, then cools back. The Guide describes this as "his outline glows a little warmer when emotionally moved."
 
 This pattern repeats across every meal in the game. The food color changes per meal (lefse = cream/amber, gravlaks = pink-warm, muhammara = red-warm, pierogi = warm-cream), but the structure is the same.
 
@@ -424,7 +424,7 @@ When the user asks for a new sprite or animation, follow this order:
 
 1. **Confirm the register.** If it's Register B (commissioned art), stop and redirect. This guide is for Register A.
 
-2. **Read the canon.** Story bible for who the character is. `03-art-and-aesthetic.md` for what they look like. Any chapter outline that mentions them.
+2. **Read the canon.** Guide for who the character is. `03-art-and-aesthetic.md` for what they look like. Any chapter outline that mentions them.
 
 3. **Check for existing primitives.** Don't reinvent z's, sparkles, ghost arms, shadow gradients, the canvas-mirror pattern. Use what's already there.
 

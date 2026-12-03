@@ -17,7 +17,7 @@ Write the whole redesigned game, from title screen to credits, as a new single-f
 - Losing any fight re-forms Pip at the fight's start in under 2 s. Quitting mid-scene or mid-fight resumes cleanly.
 - The headless walk (`tools/walk.js`, run in the Mac's built-in JavaScript shell) crosses every room edge, plays every scene, simulates every fight to a win, and reaches the credits with zero errors.
 - Pip is the unchanged smooth bezier ghost everywhere.
-- Doc 06, the story bible, `02-game-design.md` and `08-character-reference-sheets.md` describe the new game. `design-docs/RULINGS.md` lists every DRAFT for Julia.
+- Doc 06, the Guide, `02-game-design.md` and `08-character-reference-sheets.md` describe the new game. `design-docs/RULINGS.md` lists every DRAFT for Julia.
 - The old game is preserved at `archive/game-v1/index.html` and nothing links to it.
 
 ## Context from design docs
@@ -41,7 +41,7 @@ Write the whole redesigned game, from title screen to credits, as a new single-f
 | 2 | Haldjas | Misguided | She guards Leida's family line and thinks Pip is a threat (to Pätu and the family). The fight ends when she sees he isn't; she softens to gold and stays with Leida. |
 | 3 | Black Shuck | Mischievous | A huge frightening dog who is mostly playing. The fight ends with him bounding off, pleased with himself. |
 | 4 | Karakoncolos | Misguided | Keep the candle mechanic inside the fight (keep a candle lit while he blows) and Pätu charging to rout him. His line "I don't remember" must stay; it returns in the Shadow's voice. Then the midpoint: Henrik teaches the chant. |
-| 5 | Mamlambo | Evil | The first seal. Keep the bible beat: its pull fails because Pip is already dead, and Pip sends the warm Iris-family memory into it ("warmth is a thing the bad creature cannot hold"). Sealed for good; its jar stays dark. Iris subplot on ship. |
+| 5 | Mamlambo | Evil | The first seal. Keep the Guide beat: its pull fails because Pip is already dead, and Pip sends the warm Iris-family memory into it ("warmth is a thing the bad creature cannot hold"). Sealed for good; its jar stays dark. Iris subplot on ship. |
 | 6 | Pocong | Misguided | Seen through his eyes during possession, the seal reads as rest. Released at peace in Ch8. |
 | 7 | Boitatá | Evil | Sealed for good. Keep "burns in home's own amber, which is why Chapter 7 unsettles." Erik's birthday subplot on ship. |
 | 8 | The Shadow | Pip himself | Tangled black wires, never settles, memories flicker inside like TV channels. Each joyful memory Pip lands overrides a painful one; the final dissolve is into Pip. Not stabbed, not sealed. After it, Pip releases the Pocong, cooks pierogi with Henrik, and takes the last bite. |
@@ -66,11 +66,11 @@ Creature visuals and colours: `08-character-reference-sheets.md` and `character-
 ### Story spine and fixes to build in (from the 27 Nov plan, "Story" section)
 - Pip is an 11-year-old from Greenpoint who dies in his sleep on the first night of a world cruise and wakes as a ghost. Henrik, the ship's chef and the only one who sees him, gives the rule. **Update the rule** to include the creatures (DRAFT): taste the world properly, and stand up to what stands between you and each cook, and the door will open.
 - State the goal clearly in Ch1 (Henrik).
-- Cause of death: use the bible's undiagnosed heart condition, say it once in Ch1, and change the Shadow's "murdered" line (game line ~23318). DRAFT; listed in RULINGS.
+- Cause of death: use the Guide's undiagnosed heart condition, say it once in Ch1, and change the Shadow's "murdered" line (game line ~23318). DRAFT; listed in RULINGS.
 - Seed Pip's parents twice before Ch8: a photograph to inspect in the grandparents' cabin, and one mid-game mention.
 - Answer "how can you see me?": Henrik answers it in Ch7 after Erik; each cook gets half a line when first noticing Pip.
 - Henrik's loss: settle the dates once, and let him say plainly in Ch7 that they drowned. DRAFT; list the chosen dates in RULINGS.
-- In the finale, Pip takes the last bite (the bible).
+- In the finale, Pip takes the last bite (the Guide).
 - Remove design labels leaking into narration ("the matches from Ch3", "the boy from Ch6", "the Ch1 mirror").
 - Fix the small slips: Pip is 11 everywhere; Sam everywhere *[as pasted this said "Sam everywhere"; corrected by Julia's ruling of 29 Nov 2026, see the end of this file]*; the port is Käsmu (the chapter is Estonia); "six chairs" matches the people listed; the Ch8 riddle answers describe the real earlier chapters.
 - Names: Babcia and Dziadek are canonical. Marta and Jan are retired and must not appear.
@@ -129,7 +129,7 @@ Rooms storing one entry point while the code reads a left/right pair; Ch2 and Ch
 ## Stages
 0. **Canon and setup.**
    - Copy `research-redesign-references.md` and this spec into `design-docs/`.
-   - Update `01-story-bible.md`, `02-game-design.md`, `06-roadmap-and-open-questions.md` (Decisions Log: every decision above, dated 2026-11-28) and `08-character-reference-sheets.md` (creature types and resolutions).
+   - Update `01-guide.md`, `02-game-design.md`, `06-roadmap-and-open-questions.md` (Decisions Log: every decision above, dated 2026-11-28) and `08-character-reference-sheets.md` (creature types and resolutions).
    - Create `design-docs/RULINGS.md`.
    - Move the old game to `archive/game-v1/` and commit the 107 untracked files so nothing can be lost.
 1. **Engine.** Everything under "Engine" above, plus the title screen and credits shell. Push.
@@ -154,7 +154,7 @@ Rooms storing one entry point while the code reads a left/right pair; Ch2 and Ch
 - `tools/walk.js` and any stubs it needs
 - `game/REBUILD-PROGRESS.md`
 - `design-docs/RULINGS.md`, `design-docs/research-redesign-references.md`, `design-docs/sprint-54-full-rebuild.md`
-- `design-docs/01-story-bible.md`, `02-game-design.md`, `06-roadmap-and-open-questions.md`, `08-character-reference-sheets.md`
+- `design-docs/01-guide.md`, `02-game-design.md`, `06-roadmap-and-open-questions.md`, `08-character-reference-sheets.md`
 - Audio and asset paths as needed. No new dependencies.
 
 ## Out of scope

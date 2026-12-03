@@ -101,7 +101,7 @@ close until Julia has walked the whole chapter herself.
   `git log origin/main..HEAD --oneline` and confirm `9dc855a` is in it.
 - Single-file vanilla JS; art via `art-source.js` → `node build.js`;
   `node --check` PARSE OK after edits.
-- **Tone is canon** (`01-story-bible.md`): gentle horror, warmth cutting grief,
+- **Tone is canon** (`01-guide.md`): gentle horror, warmth cutting grief,
   never cruel. The interior-thought lines (B1, C3b) and the bed-reveal must land
   as tender recognition, not shock or narration.
 

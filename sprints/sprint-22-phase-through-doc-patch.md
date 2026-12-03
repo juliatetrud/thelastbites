@@ -6,7 +6,7 @@ Update the canonical design docs to reflect three connected decisions before any
 
 ## Definition of done
 
-- `design-docs/01-story-bible.md` updated to frame Ch1 as the teaching chapter where Pip's five abilities are each *discovered through use*, not granted
+- `design-docs/01-guide.md` updated to frame Ch1 as the teaching chapter where Pip's five abilities are each *discovered through use*, not granted
 - `design-docs/04-chapter-01-cabin-646.md` rewritten across Beats 4, 5, and 6 to lock the new flow: hallway → grandparents (via door phase-through) → shared-wall phase-through → Cabin 646 (mirror → bed → panic) → hallway via door
 - `design-docs/grandparents-cabin.md` updated to add the shared-wall phase-through as a Beat 6 continuation, including the right-wall position and the visual cue
 - `design-docs/cabin-646.md` updated to note that first entry can be via shared-wall phase-through (from grandparents') in addition to the door
@@ -64,7 +64,7 @@ This is stale. Per Sprint 04 and the current `grandparents-cabin.md`, the abilit
 
 The cabin door at x=1180 is no longer a phase-through teaching moment. Pre-grandparents', Pip can't enter Cabin 646 (the door is closed, narratively). Post-grandparents', he's already inside (he phased through the wall). Returning to the cabin via the door is a normal interaction; the door is closed but he opens it (mechanically, walks through).
 
-### From `01-story-bible.md` — what Ch1 teaches
+### From `01-guide.md` — what Ch1 teaches
 
 From the existing doc:
 
@@ -85,11 +85,11 @@ This is a docs-only sprint. No `game/index.html` edits. The implementation sprin
 4. Fix the treat auto-stop behavior
 5. Apply cabin renumbering if Sprint 21 hasn't shipped
 
-Sprint 23 cannot be written until Sprint 22's doc patch lands, because Sprint 23 must reference the new canonical flow in `04-chapter-01-cabin-646.md` and the new ability-teaching framing in `01-story-bible.md`.
+Sprint 23 cannot be written until Sprint 22's doc patch lands, because Sprint 23 must reference the new canonical flow in `04-chapter-01-cabin-646.md` and the new ability-teaching framing in `01-guide.md`.
 
 ### Doc-by-doc changes
 
-**`01-story-bible.md`**
+**`01-guide.md`**
 
 - "What This Chapter Teaches the Player" section: add an explicit line that Ch1 is the teaching chapter for Pip's five ghost abilities, and that each ability has a discovery moment within Ch1.
 - Seven-Beat Arc Beat 1: already updated in the 2026-05-18 beat-order correction. Verify it still reads correctly under the new flow (hallway → grandparents → phase-through-wall → Cabin 646).
@@ -138,7 +138,7 @@ Sprint 23 cannot be written until Sprint 22's doc patch lands, because Sprint 23
 
 Modify only — no new files:
 
-- `design-docs/01-story-bible.md`
+- `design-docs/01-guide.md`
 - `design-docs/04-chapter-01-cabin-646.md`
 - `design-docs/grandparents-cabin.md`
 - `design-docs/cabin-646.md`
@@ -159,7 +159,7 @@ Modify only — no new files:
 
 This is a docs-only sprint. Verification is reading the updated docs end-to-end and confirming:
 
-- [ ] `01-story-bible.md` Ch1 teaching framing reads naturally and locks the five-ability discovery rule
+- [ ] `01-guide.md` Ch1 teaching framing reads naturally and locks the five-ability discovery rule
 - [ ] `04-chapter-01-cabin-646.md` Beat 4, 5, 6 flow is internally consistent — no contradictions, no leftover references to door-based first entry to Cabin 646
 - [ ] `grandparents-cabin.md` describes the shared wall on the right side and the phase-through traversal
 - [ ] `cabin-646.md` notes the two entry methods (shared wall first-visit; door return-visit)

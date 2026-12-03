@@ -2,7 +2,7 @@
 
 ## Goal
 
-Reconcile every narration line, choice label, and cinematic line currently in Chapter 1 to the new voice rules locked in `01-story-bible.md` (third-person, active, present-tense, full sentences, attributed dialogue). Text only — no mechanics, art, scale, or system changes.
+Reconcile every narration line, choice label, and cinematic line currently in Chapter 1 to the new voice rules locked in `01-guide.md` (third-person, active, present-tense, full sentences, attributed dialogue). Text only — no mechanics, art, scale, or system changes.
 
 ## Definition of done
 
@@ -30,7 +30,7 @@ Reconcile every narration line, choice label, and cinematic line currently in Ch
 
 ## Context from design docs
 
-### Voice rules (from `01-story-bible.md` § Voice rules, locked 2026-05-13)
+### Voice rules (from `01-guide.md` § Voice rules, locked 2026-05-13)
 
 1. **Third person.** Narration always refers to Pip by name or as "he" — never as "you."
 2. **Active voice, present tense.** "Babcia is on the bed," not "Babcia was on the bed."
@@ -232,7 +232,7 @@ One commit for the whole patch. Suggested message:
 Sprint 07: Chapter 1 content patch — voice rules reconciliation
 
 All Chapter 1 narration, choice labels, and the grandparents' cinematic
-reconciled to the new voice rules locked in 01-story-bible.md (third-
+reconciled to the new voice rules locked in 01-guide.md (third-
 person, active, present-tense, full sentences, attributed dialogue,
 first-person inside italics). New lines added to porthole, oil lamp,
 and grandparents' cinematic. Italic flags flipped on photo + suitcase

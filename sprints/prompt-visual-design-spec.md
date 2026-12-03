@@ -6,14 +6,14 @@ Create **one** new design document — `design-docs/10-visual-design-spec.md` �
 defines the visual look of every character, monster, echo creature, port, and ship
 location across all eight chapters of *The Last Bites*. This is a **specification
 document only**. Do not write or modify any game code. The purpose is to give future
-build sprints a single authoritative visual bible to draw procedural pixel art from.
+build sprints a single authoritative visual guide to draw procedural pixel art from.
 
 ## Before you write anything: read the sources
 
 Read all of these first. The chapter outlines are the primary source of truth for
 what exists; the other docs supply style rules and any designs already locked.
 
-- `design-docs/01-story-bible.md` — characters, world, themes
+- `design-docs/01-guide.md` — characters, world, themes
 - `design-docs/03-art-and-aesthetic.md` — visual registers (A/B/C), single-light-source
   rule, "7th Guest darkness," Pip's two registers, palette discipline
 - `design-docs/08-character-reference-sheets.md` — character designs already locked
@@ -37,7 +37,7 @@ across chapters and you'll want one place to look up each ship location.
 
 ## How to use this doc
 (One paragraph: this is the visual source of truth for procedural pixel-art build
-sprints. Specs serve the story. Conflicts with 01-story-bible.md resolve in the bible's
+sprints. Specs serve the story. Conflicts with 01-guide.md resolve in the Guide's
 favor — flag them.)
 
 ## Style anchors (summary)
@@ -84,7 +84,7 @@ Within **each chapter section**, cover:
    the doc as well, so they're easy to scan.
 
 Do not invent characters, monsters, recipes, or places that aren't in the outlines or
-bible. Chapters 6 and 7 in particular have open elements (port, recipe, folkloric
+Guide. Chapters 6 and 7 in particular have open elements (port, recipe, folkloric
 figure may be TBD) — where that's the case, say so and spec only what's defined.
 
 ## Cross-references and the decisions log

@@ -13,7 +13,7 @@ You're working on **The Last Bites**, a narrative side-scrolling browser game fo
 Read every file in `design-docs/` before doing anything. Read them in this order:
 
 1. `README.md` — orientation
-2. `01-story-bible.md` — the story, characters, world (most important; mechanics serve the story)
+2. `01-guide.md` — the story, characters, world (most important; mechanics serve the story)
 3. `02-game-design.md` — gameplay loops, interaction model, controls
 4. `03-art-and-aesthetic.md` — visual direction
 5. `03b-ui-spec.md` — interface layout and behavior (authoritative for any UI work)
@@ -22,7 +22,7 @@ Read every file in `design-docs/` before doing anything. Read them in this order
 
 Then read `04-chapter-01-cabin-646.md` and the relevant `chapter-specs/` for whatever chapter you're working on.
 
-The story bible is the single most important document. If anything else contradicts it, the bible wins.
+~~The Guide is the single most important document. If anything else contradicts it, the Guide wins.~~ *(Withdrawn 2 Dec 2026. The Guide is background. The order of authority is at the top of `CLAUDE.md`.)*
 
 ## Hard constraints (do not violate)
 
@@ -31,7 +31,7 @@ The story bible is the single most important document. If anything else contradi
 - **Browser-native APIs only.** Canvas, DOM, localStorage, requestAnimationFrame. No WebGL libraries, no game engines.
 - **Tone: gentle horror, never cruel.** This is a game about food, memory, and grief. Wrong puzzle answers never punish — the chef hints, the monster grumbles, the player tries again.
 - **The final line is locked**: *"Mmmm. That was a perfect last bite."* Don't change it.
-- **Pip's arc is locked.** He starts the game not knowing he's dead. He realizes it through the first chapter. He spends the game collecting recipes and memories. He moves on at the end. The seven-beat arc in the bible is the spine.
+- **Pip's arc is locked.** He starts the game not knowing he's dead. He realizes it through the first chapter. He spends the game collecting recipes and memories. He moves on at the end. The seven-beat arc in the Guide is the spine.
 
 ## Workflow
 

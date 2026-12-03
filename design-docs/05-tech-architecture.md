@@ -84,7 +84,7 @@ last-bites/
 │       └── ... NPCs
 └── design-docs/
     ├── README.md
-    ├── 01-story-bible.md
+    ├── 01-guide.md
     ├── 02-game-design.md
     ├── 03-art-and-aesthetic.md
     ├── 04-chapter-01-cabin-646.md

@@ -24,7 +24,7 @@ This folder is the canonical design package. Read in roughly this order:
 | Document | What it covers |
 |---|---|
 | `README.md` | (this file) Project overview and pointers |
-| `01-story-bible.md` | Premise, characters, world, lore, the seven-beat arc |
+| `01-guide.md` | Premise, characters, world, lore, the seven-beat arc |
 | `02-game-design.md` | Mechanics, gameplay loops, puzzle types, level structure |
 | `03-art-and-aesthetic.md` | Visual direction, references, art commission specs |
 | `03b-ui-spec.md` | Interface chrome: dialogue box, HUD, menus, screens, animations |
@@ -51,4 +51,4 @@ This folder is the canonical design package. Read in roughly this order:
 
 The game is being designed in conversation between Julia (creator, recipe-site owner) and Claude. The first prototype (Cabin 646) was built in claude.ai. From here forward, development continues in Claude Code, with this document set as the source of truth.
 
-When extending the project: **read the story bible first.** Mechanics serve the story. Pip's emotional arc is the spine.
+When extending the project: **read the Guide first.** Mechanics serve the story. Pip's emotional arc is the spine.

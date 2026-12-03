@@ -6,7 +6,7 @@
 
 **Every sprint in this project maintains the design docs as a first-class deliverable, not an afterthought.** When a sprint creates, modifies, or supersedes anything that touches the canonical docs, those updates ship in the same commit as the sprint's primary work.
 
-This sprint is partly a story change. The bible (`01-story-bible.md`) and chapter outline (`04-chapter-01-cabin-646.md`) are updated *first*, then the code follows. The order matters — story is the source of truth, code serves it.
+This sprint is partly a story change. The Guide (`01-guide.md`) and chapter outline (`04-chapter-01-cabin-646.md`) are updated *first*, then the code follows. The order matters — story is the source of truth, code serves it.
 
 ---
 
@@ -16,8 +16,8 @@ Move Chapter 1's opening from "Pip wakes in the cabin" to "Pip materializes in t
 
 ## Definition of done
 
-### Story / bible updates (do these first)
-- `design-docs/01-story-bible.md` gains a short subsection in its Worldbuilding / Setting area explaining the **neutral plane** framing: the ghost-world is "funny" — newly-dead spirits don't wake where their body sleeps; they wake in the most-traveled space (a hallway, a sidewalk, a kitchen) so the transition is less jarring. This is canonical lore that the chapter openings rely on. Pip's hallway start is the first instance.
+### Story / Guide updates (do these first)
+- `design-docs/01-guide.md` gains a short subsection in its Worldbuilding / Setting area explaining the **neutral plane** framing: the ghost-world is "funny" — newly-dead spirits don't wake where their body sleeps; they wake in the most-traveled space (a hallway, a sidewalk, a kitchen) so the transition is less jarring. This is canonical lore that the chapter openings rely on. Pip's hallway start is the first instance.
 - `design-docs/04-chapter-01-cabin-646.md` Beat 1 is rewritten to reflect the new opening: Pip materializes pixel-by-pixel into the hallway, mid-yawn, leftmost position. He does not perceive the materialization as unusual. He yawns, narration plays, gameplay begins.
 - `design-docs/04-chapter-01-cabin-646.md` is updated throughout to reflect the new flow: hallway is the home base; the cabin is a destination Pip enters from the hallway, not the chapter's starting room. The grandparents' room is also entered from the hallway. The mirror beat (Sprint 11) is contextualized as a *return* to the cabin Pip has already entered earlier in the chapter.
 - The bed-with-lump is added to Beat 1 (or wherever Pip first enters the cabin in the chapter) as a pre-existing dread that Pip carries through the chapter until Sprint 11's reveal moment.
@@ -78,7 +78,7 @@ Move Chapter 1's opening from "Pip wakes in the cabin" to "Pip materializes in t
 
 ## Context from design docs
 
-### From `01-story-bible.md` (current — to be expanded)
+### From `01-guide.md` (current — to be expanded)
 
 Pip is a young ghost-boy on a haunted cruise ship. He starts the chapter not knowing he's dead. The chapter's arc carries him to that realization via the mirror.
 
@@ -96,7 +96,7 @@ The bed-with-lump is new content not in the prior outline. It's introduced from 
 
 The aura system is unchanged. The lump uses the **standard** aura (baseline 0.15, ramp to 1.0 at 30px). It is not breadcrumb-elevated. This is deliberate — the lump is *not* asking Pip to investigate; it's quietly *being there*. The mirror beat in Sprint 11 will use breadcrumb auras to draw Pip to the mirror and then the bed. Until then, the bed is one inspectable among many.
 
-### From `01-story-bible.md` Narrative Voice (Sprint 09.5 locked)
+### From `01-guide.md` Narrative Voice (Sprint 09.5 locked)
 
 > Roman = third-person narration. Italics = Pip's first-person interior thought. Quoted = spoken dialogue with attribution.
 
@@ -110,7 +110,7 @@ The hallway is implemented in `game/index.html`. It already contains: the first 
 
 ### 1. Story doc updates — do these before any code
 
-**`design-docs/01-story-bible.md`:**
+**`design-docs/01-guide.md`:**
 
 Add a new short subsection under whatever the existing Worldbuilding / Setting / The Ghost World section is called. Title: **Neutral planes**. Body:
 
@@ -202,7 +202,7 @@ Add the bed to the cabin's `objects` array (if it isn't already) as an inspectab
 
 Append to `06-roadmap-and-open-questions.md` Decisions Log:
 
-> | YYYY-MM-DD | **Chapter 1 opening restructured.** Pip now starts in the hallway, not the cabin. The cabin becomes a destination Pip enters mid-chapter. Pip materializes pixel-by-pixel into the hallway over ~1.5s, mid-yawn, with no awareness of the materialization. Standard for ghost-world openings: every chapter opens in a "neutral plane." Documented in `01-story-bible.md` (new Neutral planes subsection) and `04-chapter-01-cabin-646.md` (Beat 1 rewrite). |
+> | YYYY-MM-DD | **Chapter 1 opening restructured.** Pip now starts in the hallway, not the cabin. The cabin becomes a destination Pip enters mid-chapter. Pip materializes pixel-by-pixel into the hallway over ~1.5s, mid-yawn, with no awareness of the materialization. Standard for ghost-world openings: every chapter opens in a "neutral plane." Documented in `01-guide.md` (new Neutral planes subsection) and `04-chapter-01-cabin-646.md` (Beat 1 rewrite). |
 >
 > | YYYY-MM-DD | **Neutral planes — ghost-world lore.** Newly-dead spirits don't wake where their body sleeps; they wake in neutral planes (hallways, sidewalks, shared spaces) so the transition is gentle. Pip's Chapter 1 opening establishes this; every chapter's opening uses an appropriate neutral plane. |
 >
@@ -217,7 +217,7 @@ Per Sprint 09.5's convention, add a row to the Sprint History table:
 ## Files to create or modify
 
 Modify (story / docs — do these first):
-- `design-docs/01-story-bible.md` — add Neutral planes subsection
+- `design-docs/01-guide.md` — add Neutral planes subsection
 - `design-docs/04-chapter-01-cabin-646.md` — Beat 1 rewrite, bed-with-lump introduction, Beat 5 reframing as "return"
 - `design-docs/06-roadmap-and-open-questions.md` — three new Decisions Log entries, Sprint History row
 
@@ -295,7 +295,7 @@ Do not modify:
     - No console errors.
 
 14. **Doc updates landed.**
-    - `01-story-bible.md` has the new Neutral planes subsection.
+    - `01-guide.md` has the new Neutral planes subsection.
     - `04-chapter-01-cabin-646.md` Beat 1 is rewritten. Beat 5 mirror moment is reframed as a return. Bed-with-lump is introduced in Beat 1's cabin visit.
     - `06-roadmap-and-open-questions.md` has three new Decisions Log entries and a Sprint History row.
 

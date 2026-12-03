@@ -17,7 +17,7 @@ Resolve three outstanding documentation items: lock the echo-creature size excep
 - The three "PROPOSAL PENDING USER CONFIRMATION" entries in `design-docs/09-component-scale-reference.md` Discrepancies section (#9 echo-fish, #10 echo-deer, #11 echo-cats) are marked RESOLVED with the locked dimensions.
 - A new row is added to the canonical Scale Anchor table in `design-docs/03-art-and-aesthetic.md`: **"Visible echo-creature"** — a named exception tier between standard echo-creature vermin and standard NPCs.
 - `art-asset-list.md` echo-fish, echo-deer, and echo-cat entries are updated to specify the locked dimensions in their prompts.
-- The italics-vs-roman convention is added to `design-docs/01-story-bible.md` Narrative Voice section (or wherever narrative voice is canonically documented).
+- The italics-vs-roman convention is added to `design-docs/01-guide.md` Narrative Voice section (or wherever narrative voice is canonically documented).
 - The earlier open question in the Decisions Log entry from 2026-05-13 about first-person vs. third-person interior thought is resolved.
 - A new **Sprint History** section is added to `design-docs/06-roadmap-and-open-questions.md`, populated with every sprint that has shipped so far. Each entry is one line: sprint number, name, ship date, and the one-line summary of what it produced.
 - A new entry is added to the Open Questions list flagging **"Left-arrow as 'back' in dialogue choice screens"** as a small future sprint item.
@@ -93,9 +93,9 @@ If the prompts currently specify other sizes, replace those values. Leave all ot
 
 ### 4. Italics rule in doc 01
 
-In `design-docs/01-story-bible.md`, find the Narrative Voice section. Add a new subsection (or extend the existing one) with the convention as quoted in Context above. Include a worked example showing all three modes (roman narration / italicized interior thought / quoted dialogue) in a single short passage. Use the existing grandparents' cabin narration (visible in `game/index.html` `grandparentsObjects` array) as the example source — it already uses the right conventions.
+In `design-docs/01-guide.md`, find the Narrative Voice section. Add a new subsection (or extend the existing one) with the convention as quoted in Context above. Include a worked example showing all three modes (roman narration / italicized interior thought / quoted dialogue) in a single short passage. Use the existing grandparents' cabin narration (visible in `game/index.html` `grandparentsObjects` array) as the example source — it already uses the right conventions.
 
-After adding the convention, scan `01-story-bible.md` for any place that previously said the italics question was open or under review. Remove those notices. The question is now settled.
+After adding the convention, scan `01-guide.md` for any place that previously said the italics question was open or under review. Remove those notices. The question is now settled.
 
 ### 5. Sprint History section
 
@@ -128,7 +128,7 @@ Append to the bottom of the Decisions Log table in `06-roadmap-and-open-question
 
 > | 2026-05-14 | **Visible echo-creature exception tier locked.** Echo-fish (0.25–0.30 H), echo-deer (0.35–0.40 H), and echo-cats (0.20–0.22 H) are formalized as a "visible echo-creature" exception to the standard echo-creature vermin band (0.06–0.14 H). Documented in `03-art-and-aesthetic.md` Scale Anchor and `art-asset-list.md` echo-creature prompts. Closes Sprint 08 Discrepancies #9, #10, #11. |
 >
-> | 2026-05-14 | **Italics convention locked.** Roman = third-person narration. Italics = Pip's first-person interior thought. Quoted = spoken dialogue with attribution. The earlier open question (whether italics should shift to third-person) is resolved: italics stay in Pip's first-person voice; the third-person/first-person split tracks the narrator/character split. Documented in `01-story-bible.md` Narrative Voice section. |
+> | 2026-05-14 | **Italics convention locked.** Roman = third-person narration. Italics = Pip's first-person interior thought. Quoted = spoken dialogue with attribution. The earlier open question (whether italics should shift to third-person) is resolved: italics stay in Pip's first-person voice; the third-person/first-person split tracks the narrator/character split. Documented in `01-guide.md` Narrative Voice section. |
 >
 > | 2026-05-14 | **Sprint History section established in doc 06.** Going forward, every sprint adds a row to the Sprint History table as part of its doc-hygiene work. This is the canonical record of what has shipped — the Decisions Log records *what was decided*, the Sprint History records *what was built*. |
 
@@ -137,7 +137,7 @@ Append to the bottom of the Decisions Log table in `06-roadmap-and-open-question
 Modify (substantive):
 - `design-docs/03-art-and-aesthetic.md` — add Visible echo-creature row to Scale Anchor table; add clarifying paragraph
 - `design-docs/09-component-scale-reference.md` — resolve discrepancies #9, #10, #11; update section header
-- `design-docs/01-story-bible.md` — add italics convention to Narrative Voice section
+- `design-docs/01-guide.md` — add italics convention to Narrative Voice section
 - `art-asset-list.md` — update echo-fish, echo-deer, echo-cat prompts
 - `design-docs/06-roadmap-and-open-questions.md` — add Sprint History section, add open question, append three Decisions Log entries
 
@@ -161,8 +161,8 @@ Do not modify:
 2. **Doc 03 Scale Anchor table has the new row.**
    - Open `design-docs/03-art-and-aesthetic.md`. Find Scale Anchor table. Visible echo-creature row exists between Echo-creatures and Pätu rows. Clarifying paragraph below the table mentions the distinction between ambient vermin and visible echo-creatures.
 
-3. **Italics convention in story bible.**
-   - Open `design-docs/01-story-bible.md`. Find Narrative Voice section. The convention is documented with a worked example. No "open question" language about italics remains.
+3. **Italics convention in Guide.**
+   - Open `design-docs/01-guide.md`. Find Narrative Voice section. The convention is documented with a worked example. No "open question" language about italics remains.
 
 4. **Sprint History section present and populated.**
    - Open `design-docs/06-roadmap-and-open-questions.md`. Find Sprint History section before the Decisions Log. Verify every sprint spec file in `sprints/` is represented (each row matches one file). The list reads in sprint-number order.

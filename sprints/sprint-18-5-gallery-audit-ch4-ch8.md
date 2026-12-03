@@ -15,7 +15,7 @@ This sprint closes those gaps. Designed sprites for these new entries land in la
 Before making any changes, Claude Code reads:
 
 - `design-docs/08-character-reference-sheets.md` — canonical character roster
-- `design-docs/01-story-bible.md` — for the Shadow's canonical climax description
+- `design-docs/01-guide.md` — for the Shadow's canonical climax description
 - `design-docs/03-art-and-aesthetic.md` — the "Forward Reference: The Shadow" section
 - `design-docs/ch04-turkiye-outline.md`
 - `design-docs/ch05-south-africa-outline.md`
@@ -24,7 +24,7 @@ Before making any changes, Claude Code reads:
 - `design-docs/ch08-greenpoint-outline.md`
 - `game/character-gallery.html` — the current state
 
-The goal of the re-read is to derive every new entry from primary source material, not guess. **In particular, the Shadow's description must be taken verbatim from the bible and the art-aesthetic doc — do not invent visual details.** Same rule for Pip's parents' ghost-register appearance — read `08-character-reference-sheets.md` and `ch08-greenpoint-outline.md` and use what's there.
+The goal of the re-read is to derive every new entry from primary source material, not guess. **In particular, the Shadow's description must be taken verbatim from the Guide and the art-aesthetic doc — do not invent visual details.** Same rule for Pip's parents' ghost-register appearance — read `08-character-reference-sheets.md` and `ch08-greenpoint-outline.md` and use what's there.
 
 ### What to add
 
@@ -32,7 +32,7 @@ The placeholders below are the floor — add them all. If the re-read surfaces a
 
 **Section: monsters**
 
-- **The Shadow** (Ch 8). The climactic antagonist. Per bible and art-aesthetic doc: knotted black wires constantly shape-shifting, static-darkness silhouette with TV-channel memories playing inside, slightly faster than Pip, blood-iron color family (`#7a1418`) shared with Mamlambo. Defeat condition is reintegration, not destruction. Use the bible's language. `colorSig`: 'blood-iron / shifting black wires'. `fracLabel`: 'shape-shifting' (no fixed door-fraction — he is Pip-sized but never settles). `tells`: 'tangled black wires, never settles, TV-channel memories inside the silhouette'.
+- **The Shadow** (Ch 8). The climactic antagonist. Per Guide and art-aesthetic doc: knotted black wires constantly shape-shifting, static-darkness silhouette with TV-channel memories playing inside, slightly faster than Pip, blood-iron color family (`#7a1418`) shared with Mamlambo. Defeat condition is reintegration, not destruction. Use the Guide's language. `colorSig`: 'blood-iron / shifting black wires'. `fracLabel`: 'shape-shifting' (no fixed door-fraction — he is Pip-sized but never settles). `tells`: 'tangled black wires, never settles, TV-channel memories inside the silhouette'.
 
 **Section: echoes**
 
@@ -46,7 +46,7 @@ The existing "Ambient vermin" entry currently covers Ch 2, 5, 7–8 as a single 
 
 ### What NOT to add
 
-- **Do not add separate "ghost-register" entries for Pip's mother and Pip's father.** The current Greenpoint section entries already cover them. The bible/reference sheet treats them as cinematic-only (Register B) appearances with no separate sprite — same character, same gallery cell. Adding "Pip's Mother (Ch 8 ghost)" alongside "Pip's Mother (Ch 1–8)" would split a single character.
+- **Do not add separate "ghost-register" entries for Pip's mother and Pip's father.** The current Greenpoint section entries already cover them. The Guide/reference sheet treats them as cinematic-only (Register B) appearances with no separate sprite — same character, same gallery cell. Adding "Pip's Mother (Ch 8 ghost)" alongside "Pip's Mother (Ch 1–8)" would split a single character.
 
   However: their existing `chapterTag` may be wrong. Their current tags should be `'Ch 8'` (they appear only in Ch8's veil-crossing and bottom-of-the-well memory — both cinematic). The Greenpoint section currently shows them at the top of the section as if they were recurring. Verify their chapter tags against `08-character-reference-sheets.md` ("**Chapter:** Final chapter (veil-crossing). Possible memory flashes.") and `ch08-greenpoint-outline.md`. If their tags are wrong, correct them. Flag the correction in the report-back.
 
@@ -80,7 +80,7 @@ Calculate insertion points so the array order stays sorted. Specifically:
   - Decisions Log: add a 2026-05-17 entry recording the additions and any chapter-tag corrections made to existing entries.
 
 - `design-docs/08-character-reference-sheets.md`:
-  - **The Shadow** is canonically described in `01-story-bible.md` and `03-art-and-aesthetic.md`. The character reference sheet doc may or may not already have an entry — re-check. If not, add one, drawing directly from those source descriptions. Format matches other monster entries (Role / Chapter / Door-fraction / Color signature / Silhouette tell / Movement register / "What NOT to draw"). Do not invent details beyond what is in the source docs.
+  - **The Shadow** is canonically described in `01-guide.md` and `03-art-and-aesthetic.md`. The character reference sheet doc may or may not already have an entry — re-check. If not, add one, drawing directly from those source descriptions. Format matches other monster entries (Role / Chapter / Door-fraction / Color signature / Silhouette tell / Movement register / "What NOT to draw"). Do not invent details beyond what is in the source docs.
   - **Echo-tarsiers** and **echo-mosquitoes** do not need full reference-sheet entries; they are listed in the doc's "Echo-creatures (non-character creatures)" section's per-chapter bullet list and that coverage is sufficient.
 
 ## Implementation notes
@@ -117,11 +117,11 @@ From `03-art-and-aesthetic.md` "Forward Reference: The Shadow":
 >
 > Defeat condition: Not defeated. Answered. It dissolves channel by channel as Pip overrides each painful memory with a joyful one. The final dissolve is into Pip himself — reintegration, not destruction.
 
-From `01-story-bible.md` climax section:
+From `01-guide.md` climax section:
 
 > The 'monster' is a shadow version of himself — his grief, his fear, his anger for dying — all tangled into one shape that should not exist. Visually: shifting, knotted black wires that won't stay knotted. Inside the static-darkness of the shape, memories play like a TV skipping channels. The recurring channel is the melting face from the Chapter 1 mirror.
 
-Color signature for the gallery cell: blood-iron family (`#7a1418`), shared with Mamlambo. Bible explicitly states: "The Mamlambo in Chapter 5 introduces the bad-ghost color signature (blood-iron) and shows Pip that warmth is a thing the bad creature cannot hold."
+Color signature for the gallery cell: blood-iron family (`#7a1418`), shared with Mamlambo. Guide explicitly states: "The Mamlambo in Chapter 5 introduces the bad-ghost color signature (blood-iron) and shows Pip that warmth is a thing the bad creature cannot hold."
 
 For the reference-sheet entry, use these sources directly. The `What NOT to draw` section can include: shadow as a separate creature (it is Pip), shadow as "defeated" or stabbed or attacked (it is answered, not killed), shadow as a stable shape (it never settles).
 
@@ -164,7 +164,7 @@ After implementation:
 - [ ] Pip's Father chapter tag verified similarly. Corrected if wrong.
 
 ### Reference sheet
-- [ ] If the Shadow entry was missing from `08-character-reference-sheets.md`, it has been added using canonical language from `01-story-bible.md` and `03-art-and-aesthetic.md`
+- [ ] If the Shadow entry was missing from `08-character-reference-sheets.md`, it has been added using canonical language from `01-guide.md` and `03-art-and-aesthetic.md`
 - [ ] No existing reference-sheet entries are modified
 
 ### Doc 06 updates

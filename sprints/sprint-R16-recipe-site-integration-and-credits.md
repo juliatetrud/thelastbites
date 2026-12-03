@@ -37,7 +37,7 @@ touches.
 
 ## Context from design docs
 
-- `README.md` / `01-story-bible.md` — the game is a companion to the recipe website; each
+- `README.md` / `01-guide.md` — the game is a companion to the recipe website; each
   chapter unlocks a real recipe. This is scope-locked monetization: the recipe-site link
   and nothing else.
 - `03b-ui-spec.md` — journal, chapter cards, game-over/end screens.

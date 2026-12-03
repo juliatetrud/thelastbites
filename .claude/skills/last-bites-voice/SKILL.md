@@ -12,7 +12,7 @@ The standard is her own writing: the Chapter 1 playscript, `design-docs/ch01-pla
 ## What exists and what does not
 
 - **Julia has written lines for three voices only:** the narrator, Pip and Henrik (and one line for a janitor). Those are the lines to match.
-- **She has written none for the cooks, the Shadow or the creatures.** There is nothing of hers to quote for them. Until she writes or approves lines for one of them, write that character from the story bible's note on them (`design-docs/01-story-bible.md`), in the narrator's and Henrik's rhythm, and tell her the line had no model.
+- **She has written none for the cooks, the Shadow or the creatures.** There is nothing of hers to quote for them. Until she writes or approves lines for one of them, write that character from the Guide's note on them (`design-docs/01-guide.md`), in the narrator's and Henrik's rhythm, and tell her the line had no model.
 - **Two lists are missing.** Julia meant to paste "lines I love" and "lines that sound wrong". She has not yet. (On 1 Dec 2026 she named three lines from the rewrite that she loves: they are in `examples.md` under "Lines Julia loves". Read them before writing a look-at line.) When she does, they go in `examples.md` under those two headings, and section 3 below is rebuilt from the second list. Until then section 3 is built from what her playscript never does.
 
 ## 1. The voice, shown
@@ -62,7 +62,7 @@ Norwegian, sixties, a cook. English is his second language: his sentences are sh
 
 ### Everyone else
 
-One line of Julia's exists, for the snail behind the wardrobe: “Shh. don’t tell the chef.” (locked; see `examples.md`). For everyone else there are none. From the story bible:
+One line of Julia's exists, for the snail behind the wardrobe: “Shh. don’t tell the chef.” (locked; see `examples.md`). For everyone else there are none. From the Guide:
 
 - **Pätu** never speaks. She is alive and does what cats do. The narrator reports it flatly, and does not translate her.
 - **The cooks** each feed a stranger without making a speech of it. Each has a first language, and uses it when the moment is heavy. Give each one thing they keep doing with their hands.
@@ -95,7 +95,7 @@ Built from what her playscript does not do. (When Julia's rejected lines arrive,
 | **Stock whimsy: objects with cute opinions.** | "The stockpot is still muttering. It has been at it since Bergen." | Her objects do one physical thing slightly wrong. They do not have personalities. |
 | **Describing what the picture shows.** | "The bed is made." | If the art shows it, the words are about something the art cannot show. |
 | **Greeting-card warmth.** Saying how anyone feels, or that a thing is "warm", "gentle", "quiet", "soft". | "It is frightening sometimes and never cruel." | She gives the suitcase, the shirt, the boat on it. |
-| **Fragments for mood.** "Dark. Still. Waiting." | "Stone and plaster and lit windows." | The bible's rule 3: full sentences. (Henrik may speak in nouns. The narrator may list sounds in order.) |
+| **Fragments for mood.** "Dark. Still. Waiting." | "Stone and plaster and lit windows." | The Guide's rule 3: full sentences. (Henrik may speak in nouns. The narrator may list sounds in order.) |
 | **"Somehow", "seems to", "almost as if", "something like".** | "Somehow these and Henrik’s candle feel like a pair." | She commits. A thing is, or it is not. |
 | **A narrator's rhetorical question.** | — | Only Pip asks questions. |
 | **Exclamation marks in narration.** Dashes used for drama. Ellipses outside Pip's mouth. | — | The only scream is Henrik's. |
@@ -121,7 +121,7 @@ Also never: "you" for Pip (he is "Pip" or "he"); past tense; a semicolon; the wo
 - **No new story facts.** A line may notice something. It may not establish something.
 - **Frightening, never cruel.** No gore, no jump scares. Fear comes from waiting.
 - **Roman is narration: third person, present tense, active.** *Italic is Pip thinking, in the first person.* Speech is in quotes with the speaker named.
-- **Ghosts do not sit, hold, wear or carry** the way people do (bible, "Ghost Physics"). Pip is across from someone, not sitting across from them. **Living creatures can pass through Pip** (Julia, 29 Nov 2026): a mouse may run through his foot.
+- **Ghosts do not sit, hold, wear or carry** the way people do (Guide, "Ghost Physics"). Pip is across from someone, not sitting across from them. **Living creatures can pass through Pip** (Julia, 29 Nov 2026): a mouse may run through his foot.
 - **The last picture is an exception** (Julia, 1 Dec 2026): at the very end Babcia and Dziadek *see* Pip. Everywhere else they only feel him. Do not write a second sighting, and do not explain this one.
 - **The laundromat is Sunshine Laundromat.**
 - **Facts Julia has ruled** (29 Nov 2026): five chairs at the pierogi table. Babcia is Pip's mother's mother. Erik says "Pappa". The *Lethe* sank off the coast near Saldanha Bay. Babcia and Dziadek never moved: 2B is their home, and narration never says so, the pictures do.

@@ -17,7 +17,7 @@ This goal runs as five sprints. Each ends with a stop for Julia's in-browser ver
 - **Sprint 1 — Connectivity Audit (Ch1, then all chapters).** Read-only. Map every scene→scene transition that *should* exist vs. what's wired. Produce a punch-list of every gap. No fixes. (Full spec below — this is the one runnable now.)
 - **Sprint 2 — Ch1 Wiring.** Using the audit punch-list, connect Chapter 1's scenes into one continuous walkable path. Verify the full Ch1 walk start→finish on foot.
 - **Sprint 3 — Chapter Hand-offs.** Wire the chapter-boundary transitions (Ch1→Ch2, Ch2→Ch3, …) so the whole game is one continuous path, per the connected-map design.
-- **Sprint 4 — Ch1 Pacing Pass.** Cut dialogue down to what earns its place; let art and motion carry the story. Claude Code proposes cuts beat by beat; **Julia approves each — no blind mass rewrite.** This touches canon (story bible), so it is editorial, not mechanical.
+- **Sprint 4 — Ch1 Pacing Pass.** Cut dialogue down to what earns its place; let art and motion carry the story. Claude Code proposes cuts beat by beat; **Julia approves each — no blind mass rewrite.** This touches canon (Guide), so it is editorial, not mechanical.
 - **Sprint 5 — Pacing Template + Roll-Forward.** Lock the Ch1 pacing approach into a repeatable per-chapter method and apply it to Ch2–8, one chapter at a time, Julia approving each.
 
 ## Standing constraints (all sprints)
@@ -30,7 +30,7 @@ This goal runs as five sprints. Each ends with a stop for Julia's in-browser ver
 - **Pacing cuts are editorial, approved by Julia.** Claude Code proposes; Julia decides what's precious vs. filler. Art-over-text is the principle, but the *which lines* calls are the writer's.
 
 ## Out of scope for the whole goal
-- No new story or characters. Beats come from canon (`01-story-bible.md`, chapter outlines).
+- No new story or characters. Beats come from canon (`01-guide.md`, chapter outlines).
 - No new mechanics beyond what canon specifies.
 - No art redraws (Pip is settled as the arc ghost; other art is a separate track).
 - No framework/dependencies. Single-file vanilla JS + the established art-source/build pipeline.

@@ -8,7 +8,7 @@ Implement the Ch1 kitchen sequence end-to-end: Pip's arrival (Cinematic 4), Henr
 
 Five stages with stop-and-report gates between each. One commit per stage.
 
-- **Stage 0 — Doc reconciliation + cabin entry door glow.** Retire the single-cinematic version in `beats.md` and `dialogue.md`; reconcile with the doubled-cinematic 6a/6b structure in `01-story-bible.md` and `04-chapter-01-cabin-646.md`. Add Nøkken closing line "I think I saw it once" to `dialogue.md`. Patch `kitchen.md` open questions. Add the Cabin 646 entry door (x=120) warm-amber glow per Sprint 25 issue #28. Doc patches + the one-line door fix. Commit and stop.
+- **Stage 0 — Doc reconciliation + cabin entry door glow.** Retire the single-cinematic version in `beats.md` and `dialogue.md`; reconcile with the doubled-cinematic 6a/6b structure in `01-guide.md` and `04-chapter-01-cabin-646.md`. Add Nøkken closing line "I think I saw it once" to `dialogue.md`. Patch `kitchen.md` open questions. Add the Cabin 646 entry door (x=120) warm-amber glow per Sprint 25 issue #28. Doc patches + the one-line door fix. Commit and stop.
 - **Stage 1 — Kitchen room + Cinematic 4 (the arrival).** Build the kitchen room as a playable side-scrolling space. Pip drifts in via the descending stairs from the dark corridor. Plate of lefse-and-gravlaks visible on the counter with warm collect aura. Approach triggers Cinematic 4 (Pip hovers, takes bite, Henrik appears in doorway, freezes mid-scream). Commit and stop.
 - **Stage 2 — Cinematic 5 (Henrik sits) + Cinematics 6a/6b (doubled first taste).** Henrik's sit-down sequence with Henrik's introductory Norwegian + inline translation. Pip's question "you can see me?" Henrik's "some questions wait." Then Cinematic 6a — kitchen shimmer, gravlaks bite, Henrik-with-grandfather memory. Internal crossfade. Then Cinematic 6b — lefse bite, Henrik-teaching-Erik memory (face partially hidden). Recipe added to notebook. Commit and stop.
 - **Stage 3 — Bamsemums beat + Nøkken story.** Bamsemums collect (already shipped per Sprint 13 — verify still functional in new kitchen room). Henrik becomes inspectable on the stool post-collect. Inspect → Nøkken story dialogue (13 lines, drafted in `dialogue.md`, closing with "I think I saw it once"). Next-port handoff naming Tallinn and Leida. Commit and stop.
@@ -22,7 +22,7 @@ Per Julia 2026-05-23:
 
 > Multiple cinematic moments in Ch1, sticking to the existing outline. Cinematic 6a — gravlaks taste → Henrik-with-grandfather memory. Cinematic 6b — lefse taste → Henrik-teaching-Erik memory (face partially hidden, load-bearing for Ch4).
 
-This matches `01-story-bible.md` ("Doubled first-taste cinematic — gravlaks (6a, Henrik as boy with his grandfather) and lefse (6b, Henrik teaching young Erik, face partially hidden)") and `04-chapter-01-cabin-646.md` Beat 11 ("Cinematic 6a — Gravlaks taste" / "Cinematic 6b — Lefse taste"). The doubled structure is canonical.
+This matches `01-guide.md` ("Doubled first-taste cinematic — gravlaks (6a, Henrik as boy with his grandfather) and lefse (6b, Henrik teaching young Erik, face partially hidden)") and `04-chapter-01-cabin-646.md` Beat 11 ("Cinematic 6a — Gravlaks taste" / "Cinematic 6b — Lefse taste"). The doubled structure is canonical.
 
 The single-cinematic version that appeared in `beats.md` and `dialogue.md` (cited as "P1 Session 1 decision: single memory") is the version that drifted. Stage 0 retires that drift.
 
@@ -147,7 +147,7 @@ This is the canonical Henrik-voice pattern. Apply the same pattern to any other 
 
 Decisions Log entry:
 
-> 2026-05-23 — **Ch1 kitchen canon locked + cabin entry door glow added (Sprint 26 Stage 0).** Doubled first-taste cinematic (6a gravlaks → grandfather memory; 6b lefse → Erik memory) confirmed canonical, matching `01-story-bible.md` and `04-chapter-01-cabin-646.md`. The "single memory" version that drifted into `beats.md` and `dialogue.md` is retired. Henrik's voice register: English with Norwegian words inline-translated via em-dash within the line. Nøkken story closes with "I think I saw it once" — single line carrying autobiographical weight without explicit reveal. Cabin 646 entry door (x=120) gains warm-amber glow per the universal "glow means permeable" rule established in Sprint 25 (resolves issue #28).
+> 2026-05-23 — **Ch1 kitchen canon locked + cabin entry door glow added (Sprint 26 Stage 0).** Doubled first-taste cinematic (6a gravlaks → grandfather memory; 6b lefse → Erik memory) confirmed canonical, matching `01-guide.md` and `04-chapter-01-cabin-646.md`. The "single memory" version that drifted into `beats.md` and `dialogue.md` is retired. Henrik's voice register: English with Norwegian words inline-translated via em-dash within the line. Nøkken story closes with "I think I saw it once" — single line carrying autobiographical weight without explicit reveal. Cabin 646 entry door (x=120) gains warm-amber glow per the universal "glow means permeable" rule established in Sprint 25 (resolves issue #28).
 
 Sprint History row for Sprint 26 (completed at end of Stage 4 with all commit SHAs).
 

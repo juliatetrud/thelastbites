@@ -19,7 +19,7 @@ Per the project history, many Ch1 characters already have approved gallery draw 
 ### The gallery is ground truth (hard rule)
 Character appearance derives from the `character-gallery.html` draw functions and the canon docs (`08-character-reference-sheets.md`, `12-character-pixel-anatomy.md`), **never from prose descriptions alone**. Prose causes drift. Any new character cell must be built from the canonical draw conventions, not invented from the outline's text.
 
-### Locked Ch1 canon (from story bible / 08 / 12)
+### Locked Ch1 canon (from Guide / 08 / 12)
 - **Pip:** bald ghost-boy, no hair/apron in ghost form; muted sea-green human iris (melts away to dark eye-dots in ghost form); eyes/blush/mouth constant across forms. Ghost-Pip is a silhouette (round bald head + three-wave tail, cool-white `#f0f8ff`, cool halo `#a8c0ff`), not a white face.
 - **Pätu:** gray tabby, yellow eyes.
 - **Color signatures (locked):** Henrik amber-cream; Babcia kerchief-red; Dziadek wool deep-blue with quilted patches; Erik warm-amber translucent + blond (Decision B); echo-spider warm-amber translucent.

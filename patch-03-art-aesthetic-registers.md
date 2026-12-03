@@ -11,7 +11,7 @@ The current doc says:
 
 These are all individually correct, but together they imply a single register that doesn't actually exist in the prototype. The canvas-rendered Pip in the existing prototype is *much sparser* than the painterly references suggest — and that's correct, not a bug. The painterly references are for **cinematic** art. Pip's gameplay sprite is in a different register.
 
-The bible currently treats these as one thing. They are three things, and conflating them produces work in the wrong register (the way the Sprint 00 CSS Pätu came out higher-detail than the in-game Pip).
+The Guide currently treats these as one thing. They are three things, and conflating them produces work in the wrong register (the way the Sprint 00 CSS Pätu came out higher-detail than the in-game Pip).
 
 ## Where to apply
 
@@ -85,7 +85,7 @@ When commissioning art, specify the register:
 
 - **"Gameplay sprite for Pätu, Register A, ~32 pixels, procedurally-drawable simplicity"** — gets you a small clean pixel-art cat
 - **"Cinematic, Register B, the moment Henrik first sees Pip"** — gets you a painterly 480×270 image
-- Without the register tag, an artist looking at the bible's "Owlboy / Hob's Barrow" references will produce Register B work even when Register A was wanted. This was an undocumented hazard in the original brief.
+- Without the register tag, an artist looking at the Guide's "Owlboy / Hob's Barrow" references will produce Register B work even when Register A was wanted. This was an undocumented hazard in the original brief.
 ```
 
 ---

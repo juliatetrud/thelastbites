@@ -44,7 +44,7 @@ Each cue is a short, soft, warm-but-cool-palette UI sound. None should be sharp,
 
 ### Ghost physics honored for movement
 
-- Pip is a ghost: he glides and bobs, he does not have footfalls (confirmed by the panic-glide and passenger-bob code, and the bible's ghost-physics rule). The movement cue is therefore a **soft airy whisper that fades with motion**, not a rhythmic step sound. A literal footstep would contradict canon — flag if implementation pushes back toward steps.
+- Pip is a ghost: he glides and bobs, he does not have footfalls (confirmed by the panic-glide and passenger-bob code, and the Guide's ghost-physics rule). The movement cue is therefore a **soft airy whisper that fades with motion**, not a rhythmic step sound. A literal footstep would contradict canon — flag if implementation pushes back toward steps.
 
 ### Music and SFX coexist cleanly
 
@@ -71,7 +71,7 @@ The SFX toggle should visually and behaviorally match the existing `♪` toggle:
 - For treats, a chained tween fills the stomach (the eating animation).
 - `pulseNotebookIcon()` is a real, callable function — it also fires on save (Sprint 17). Wiring `playNotebookSfx()` inside it covers both cases for free.
 
-**Ghost physics (`01-story-bible.md` / memory canon):** ghosts stand, walk, and glide; they do not have footfalls in the percussive sense. Pip's locomotion is a bob, not a step. The movement cue must respect this.
+**Ghost physics (`01-guide.md` / memory canon):** ghosts stand, walk, and glide; they do not have footfalls in the percussive sense. Pip's locomotion is a bob, not a step. The movement cue must respect this.
 
 **Phase-through (`puzzles.md` Puzzle 3.5, `sprint-22-phase-through-doc-patch.md`):** the phase-through ability has a "shimmer" visual already specified in pseudocode (`showShimmer()` — a brief cool-blue pulse). Its two Ch1 moments (grandparents'-door discovery and shared-wall first use) are **not yet implemented** — they land in Sprint 23. See caveat below.
 

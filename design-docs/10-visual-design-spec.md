@@ -6,7 +6,7 @@
 
 ## How to use this doc
 
-This is the visual source of truth for procedural pixel-art build sprints. Every spec entry is sourced from the chapter outlines, the story bible, the character reference sheets, or the visual research tracker — the primary documents that hold the narrative and design canon. Where a build sprint's spec conflicts with this document, resolve it by checking `01-story-bible.md` (the top-level authority); note the discrepancy here and flag it to Julia. This doc does not supersede the bible; it distills it. Specified detail is cited with the source filename. Inferred detail is marked `ASSUMPTION:`. Undefined detail is marked `OPEN QUESTION:`. All open questions are also collected in the Open Questions list at the end.
+This is the visual source of truth for procedural pixel-art build sprints. Every spec entry is sourced from the chapter outlines, the Guide, the character reference sheets, or the visual research tracker — the primary documents that hold the narrative and design canon. Where a build sprint's spec conflicts with this document, resolve it by checking `01-guide.md` (the top-level authority); note the discrepancy here and flag it to Julia. This doc does not supersede the Guide; it distills it. Specified detail is cited with the source filename. Inferred detail is marked `ASSUMPTION:`. Undefined detail is marked `OPEN QUESTION:`. All open questions are also collected in the Open Questions list at the end.
 
 ---
 
@@ -139,7 +139,7 @@ ASSUMPTION: The storage room is narrow enough that the Mamlambo's eye fills the 
 
 ### Crew Quarters (Henrik's room)
 
-Henrik's room is within crew quarters. It is a background location — not a playable beat or a plot-reveal location. The photograph of Erik appears/stays in the kitchen across the chapter outlines. *Henrik's Quarters as a locked-door-Pip-earns-access beat is **retired** (Decision 1, 2026-06-01). See `01-story-bible.md` § The Mentor: Henrik.*
+Henrik's room is within crew quarters. It is a background location — not a playable beat or a plot-reveal location. The photograph of Erik appears/stays in the kitchen across the chapter outlines. *Henrik's Quarters as a locked-door-Pip-earns-access beat is **retired** (Decision 1, 2026-06-01). See `01-guide.md` § The Mentor: Henrik.*
 
 ---
 
@@ -165,7 +165,7 @@ The ship's interior locations (listed above under The Mnemosyne) are all relevan
 
 **Pip (present-day ghost).** Register A: round bald ghost, three waves at base, two dark eye-dots, two pink blush pixels, small dark mouth. ~38–44 px. Cool-white translucent (`#f0f8ff` at ~0.85 alpha). Soft cool drop-shadow glow on floor beneath him. No hair, no apron. Form blurs at edges when sad or frightened; outline glows warmer when happy. *(`03-art-and-aesthetic.md` § Pip Sprite Specification; `08-character-reference-sheets.md`)*
 
-**Memory-Pip (flashback cinematic only).** Short dark brown hair, oversized beige/sand chef's apron with flour smudges, visible arms/legs/human body. Same eye-dot proportions, same blush, same gentle expression. Register B only. *(`03-art-and-aesthetic.md`; `01-story-bible.md`)*
+**Memory-Pip (flashback cinematic only).** Short dark brown hair, oversized beige/sand chef's apron with flour smudges, visible arms/legs/human body. Same eye-dot proportions, same blush, same gentle expression. Register B only. *(`03-art-and-aesthetic.md`; `01-guide.md`)*
 
 **Henrik (present-day).** Tall white chef's toque (~14 px) + amber-cream apron (`#e8d8b0`) over near-black shirt and slacks (`#1a1a24`). Gray beard and hair. Pipe in right hand, smoke drifting. Sleek, fit, straight-backed — authoritative via hat. Total figure ~86 px (body ~72 px + 14 px toque). High-contrast silhouette against the moonlit-blue kitchen. *(`08-character-reference-sheets.md`)*
 
@@ -185,13 +185,13 @@ The ship's interior locations (listed above under The Mnemosyne) are all relevan
 
 No monster encounter in Ch1. Henrik occupies the structural slot in the brief moment before he sits down (mouth-open silent scream at the floating food). The horror lasts one beat and resolves into tenderness. *(`ch01-cabin-646-outline.md`)*
 
-**Foreshadowing planted:** Nøkken story (Beat 11c). Henrik tells it as a folktale — a Norse water-spirit who plays violin to lure people to drown. He doesn't say it's about Henrietta. The player should feel it anyway. *(`ch01-cabin-646-outline.md`, `01-story-bible.md`)*
+**Foreshadowing planted:** Nøkken story (Beat 11c). Henrik tells it as a folktale — a Norse water-spirit who plays violin to lure people to drown. He doesn't say it's about Henrietta. The player should feel it anyway. *(`ch01-cabin-646-outline.md`, `01-guide.md`)*
 
 ---
 
 ### Echo-creature (Ch1)
 
-**Echo-mice.** 10–14 px wide. Drained warm-amber translucent. Scuttle along baseboards in the dark corridor. Sparse — one or two visible, never a swarm. A single mouse may appear near the kitchen freezer doorway. *(`01-story-bible.md` § Echo-creatures; `art-checklist.md`)*
+**Echo-mice.** 10–14 px wide. Drained warm-amber translucent. Scuttle along baseboards in the dark corridor. Sparse — one or two visible, never a swarm. A single mouse may appear near the kitchen freezer doorway. *(`01-guide.md` § Echo-creatures; `art-checklist.md`)*
 
 Echo-spiders and echo-bats are retired from Ch1 — reserved for future chapters per the one-pest-per-chapter rule. *(`art-checklist.md`)*
 
@@ -211,7 +211,7 @@ Echo-spiders and echo-bats are retired from Ch1 — reserved for future chapters
 
 **Cinematic 5 — Henrik sits down.** Close-ish two-shot. Henrik foregrounded on stool, weathered-kind-weary face. Pip floating in soft focus to the side. The game's heart turns from horror to tenderness. Still. *(`03-art-and-aesthetic.md` § Cinematic 5)*
 
-**Cinematic 6a — First Taste (gravlaks / grandfather memory).** Pip takes a bite of gravlaks. Kitchen shimmers. Young Henrik (~8 years old) in a warm Norwegian cottage kitchen, watching his grandfather's hands cure salmon. Sun through a window. The smell of dill. Past is brighter; present darker. Shimmer-dissolve transition, hand-animated. Memory mist treatment (`cinematic.isMemory = true`). *(`ch01-cabin-646-outline.md`; `01-story-bible.md` Ch1 status)*
+**Cinematic 6a — First Taste (gravlaks / grandfather memory).** Pip takes a bite of gravlaks. Kitchen shimmers. Young Henrik (~8 years old) in a warm Norwegian cottage kitchen, watching his grandfather's hands cure salmon. Sun through a window. The smell of dill. Past is brighter; present darker. Shimmer-dissolve transition, hand-animated. Memory mist treatment (`cinematic.isMemory = true`). *(`ch01-cabin-646-outline.md`; `01-guide.md` Ch1 status)*
 
 **Cinematic 6b — First Taste (lefse / Erik memory).** After internal crossfade. Pip takes a bite of lefse. Older Henrik (recognizably grown) teaching a young boy to make lefse. **Erik is ~11 years old — the same age Pip is. This parallel is deliberate (Decision 8, 2026-06-01).** Erik's face is shown **clearly** (Decision C, 2026-06-02 — partial-obscurity requirement retired). **Erik: blond hair `#d8b860`, blue eyes, fair skin, gap tooth, Norwegian (Decision B, 2026-06-02).** Recognition lives in the Ch6 photo → Ch7 ghost chain: Pip sees the photo clearly in Ch6 but doesn't recognize him (no reason to yet), meets Erik's ghost in Ch7 (recognition fires because photo and ghost face match). Same shimmer-dissolve, same memory mist. *(`03-art-and-aesthetic.md` § Cinematic 6b; `ch01-cabin-646-outline.md`)*
 
@@ -276,7 +276,7 @@ Echo-spiders and echo-bats are retired from Ch1 — reserved for future chapters
 
 ### Echo-creature (Ch2)
 
-**Echo-mice.** Same as Ch1 — scuttle along lower-deck baseboards during the wordless traversal. *(`ch02-tallinn-outline.md`; `01-story-bible.md`)*
+**Echo-mice.** Same as Ch1 — scuttle along lower-deck baseboards during the wordless traversal. *(`ch02-tallinn-outline.md`; `01-guide.md`)*
 
 ---
 
@@ -464,7 +464,7 @@ The taste-memory through the muhammara: walnut orchard, two boys, grandmother ga
 
 **Kolonodale, Central Sulawesi.** Small port town on Tomori Bay. Wooden stilt-houses near the water. Coconut palms. The smell of charcoal and clove cigarettes, jackfruit and chili in the air. *(`visual-research-tracker.md` Ch6; `ch06-indonesia-outline.md`)*
 
-**Resolved (Decision 5, 2026-06-01):** Kolonodale, Central Sulawesi is canonical. `01-story-bible.md` has been updated.
+**Resolved (Decision 5, 2026-06-01):** Kolonodale, Central Sulawesi is canonical. `01-guide.md` has been updated.
 
 **Banana grove at edge of town.** Broad-leaved, cool light filtered through canopy. Old graves nearby (Indonesian grave markers, small, weathered). This is the Pocong encounter location. *(`visual-research-tracker.md` Ch6)*
 
@@ -594,7 +594,7 @@ The taste-memory through the muhammara: walnut orchard, two boys, grandmother ga
 
 ### Monster (Climax)
 
-**The Shadow.** Not a separate creature — a manifested version of Pip himself. His grief, fear, and anger for dying, tangled into one shape. Knotted black wires that won't stay knotted, constantly shifting. Static-darkness inside the silhouette — channels of memory playing like a TV skipping channels. The most recurring channel: the melting-face mirror image from Cinematic 2, played sped up. Pip-sized (~0.40 H) but never a fixed shape. Blood-iron color family (`#7a1418`) shared with the Mamlambo. Slightly faster than Pip. Always one configuration ahead. *(`08-character-reference-sheets.md`; `01-story-bible.md`)*
+**The Shadow.** Not a separate creature — a manifested version of Pip himself. His grief, fear, and anger for dying, tangled into one shape. Knotted black wires that won't stay knotted, constantly shifting. Static-darkness inside the silhouette — channels of memory playing like a TV skipping channels. The most recurring channel: the melting-face mirror image from Cinematic 2, played sped up. Pip-sized (~0.40 H) but never a fixed shape. Blood-iron color family (`#7a1418`) shared with the Mamlambo. Slightly faster than Pip. Always one configuration ahead. *(`08-character-reference-sheets.md`; `01-guide.md`)*
 
 **Defeat condition.** Not defeated. Answered. Dissolves channel by channel as Pip overrides each painful memory. The final dissolve is **re-integration** into Pip — the wires curl back in and soften. He is whole.
 
@@ -626,7 +626,7 @@ All 14 original open questions from this document were resolved by Julia on 2026
 | 2 | art-checklist single vs. doubled Cinematic 6 | **RESOLVED.** Doubled 6a + 6b both Ch1 canonical. art-checklist patched. |
 | 3 | Ch1 observation-deck treat | **Kvikk Lunsj** (Norwegian chocolate biscuit). |
 | 4 | Sam's taste-memory POV visual treatment | **Color-temperature wash** in chef's warm-amber spirit-signature. House pattern for all taste-memory POV shifts across chapters. |
-| 5 | Ch6 port — Kolonodale canonical? | **Yes. Kolonodale, Central Sulawesi.** Bible updated. |
+| 5 | Ch6 port — Kolonodale canonical? | **Yes. Kolonodale, Central Sulawesi.** Guide updated. |
 | 6 | Capuchin chapter | **Ch7.** Character sheet updated. |
 | 7 | Karakoncolos eye-glow | **Cold-blue `#88a8c8`.** Character sheet updated. |
 | 8 | Erik's birthday + photo-reveal chapter | **Erik's birthday: Ch7.** Henrik's-quarters-reveal retired. Erik recognized when Pip meets him in person (Ch7). |

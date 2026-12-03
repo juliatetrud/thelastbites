@@ -46,7 +46,7 @@ before touching those lines; implement everything else.
 - `ch01-canonical-beat-order.md` — beat order canon (grandparents' cabin before Cabin 646;
   doctor cinematic at shared-wall arrival). The playscript conforms to this; if a conflict
   surfaces, STOP and flag — do not pick a side silently.
-- `01-story-bible.md` — grandparents' canonical names are Babcia and Dziadek. The doc-06
+- `01-guide.md` — grandparents' canonical names are Babcia and Dziadek. The doc-06
   line "Grandparents' names locked: Marta (Babcia) and Jan (Dziadek)" is superseded; add a
   supersession note to that line as part of this sprint's doc work.
 - Dialogue principle (locked): **if the art shows it, the words should not say it.**

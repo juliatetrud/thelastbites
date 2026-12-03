@@ -73,7 +73,7 @@ Single-file vanilla JS, 2900+ lines. Internal canvas 480×270, scaled to viewpor
 
 | Doc | Last meaningful commit | Notes |
 |---|---|---|
-| `01-story-bible.md` | `378e095` (2026-05-13) — narrative voice locked | Core canon. 8-chapter arc, character backstories, tone. |
+| `01-guide.md` | `378e095` (2026-05-13) — narrative voice locked | Core canon. 8-chapter arc, character backstories, tone. |
 | `02-game-design.md` | `5f99758` (2026-05-14) — batch spec upload | SCUMM-style interaction model, two-stat journal, chapter rhythm. |
 | `03-art-and-aesthetic.md` | `40209af` (2026-05-14) — Sprint 08.5 | Scale Anchor table (updated), three registers, Pip spec, color tokens, new §Interactable object affordances. Cinematic scale spec replaced with camera-zoom convention. |
 | `03b-ui-spec.md` | `5f99758` (2026-05-14) — batch upload | Full UI chrome spec: dialogue, strength, lives, journal, pause, title, chapter card, death sequence, game-over, mobile. None of this is built yet beyond the dialogue box and controls strip. |

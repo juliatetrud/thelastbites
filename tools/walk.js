@@ -144,14 +144,17 @@ function AudioContext() {
 }
 
 /* ---- run the game, then the driver, in one scope so the driver can see the game's own names ---- */
-var DRIVER_SRC = readFile('tools/walk-driver.js');
+/* `jsc tools/walk.js -- locks` runs the locks (tools/locks-driver.js, held to tools/locks.json) on this same stand-in page, in place of the walk. */
+var LOCKS_MODE = typeof arguments !== 'undefined' && Array.prototype.indexOf.call(arguments, 'locks') >= 0;
+var DRIVER_FILE = LOCKS_MODE ? 'tools/locks-driver.js' : 'tools/walk-driver.js';
+var DRIVER_SRC = readFile(DRIVER_FILE);
 /* Sprint 58: the test mode. game/dev.js is loaded here as the page loads it with ?dev, so the walk can record the beats
    through its hooks and then jump to every one. `jsc tools/walk.js -- record` prints the beats for tools/dev-beats.py
    instead of checking the ones on disk. */
 var RECORD = typeof arguments !== 'undefined' && Array.prototype.indexOf.call(arguments, 'record') >= 0;
 var DEV_SRC = readFile('game/dev.js'), BEATS_SRC = 'var DEV_BEATS = [];';
 try { BEATS_SRC = readFile('game/dev-beats.js'); } catch (e) { /* not made yet: tools/dev-beats.py makes it */ }
-var PARTS = [['game/index.html', GAME_SRC, SCRIPT_LINE - 1], ['game/dev.js', DEV_SRC, 0], ['game/dev-beats.js', BEATS_SRC, 0], ['tools/walk-driver.js', DRIVER_SRC, 0]];
+var PARTS = [['game/index.html', GAME_SRC, SCRIPT_LINE - 1], ['game/dev.js', DEV_SRC, 0], ['game/dev-beats.js', BEATS_SRC, 0], [DRIVER_FILE, DRIVER_SRC, 0]];
 function whereIs(line) {                                 // a line in the combined source → a place a person can open
   for (var i = 0; i < PARTS.length; i++) {
     var n = PARTS[i][1].split('\n').length;
@@ -163,7 +166,7 @@ function whereIs(line) {                                 // a line in the combin
 try {
   (0, eval)(PARTS.map(function (p) { return p[1]; }).join('\n'));
 } catch (e) {
-  print('WALK FAILED: ' + e);
+  print((LOCKS_MODE ? 'LOCKS FAILED: ' : 'WALK FAILED: ') + (e && e.message ? e.message : e));
   if (e && e.line) print('  at ' + whereIs(e.line));
   if (e && e.stack) print(String(e.stack).split('\n').slice(0, 8).map(function (l) {
     return '  ' + l.replace(/:(\d+):(\d+)$/, function (m, ln) { return ' → ' + whereIs(Number(ln)); });

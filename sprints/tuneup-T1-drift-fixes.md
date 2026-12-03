@@ -1,4 +1,4 @@
-# Tune-up T1 — Gallery / Bible Drift Fixes
+# Tune-up T1 — Gallery / Guide Drift Fixes
 
 *This is a tune-up, not a sprint — direct Claude Code message, single commit, no sprint structure. It clears the reconciliation debt the Sprint A audit surfaced (OQ-A-01, -02, -07, -08, -13, -12) so the Gallery Scaffold sprint reads correct source data.*
 
@@ -18,15 +18,15 @@ Small reconciliation tune-up — fixing stale data the Sprint A audit caught. No
 
 4. **Finn and Will.** Both Ch3 entries read "shorter, brown hair" — identical. Per OQ-A-12, give each one distinguishing detail in its `tells` field, drawn only from `design-docs/ch03-southampton-outline.md`. If the outline genuinely doesn't distinguish them, leave them and note it back to me — do not invent a difference.
 
-**In `design-docs/01-story-bible.md`:**
+**In `design-docs/01-guide.md`:**
 
-5. **Ch1 echo-creature.** The bible's Ch1 reference still says "echo-mice." Sprint 41 locked Ch1 as echo-**spiders** (Decisions Log, 2026-06-03). Correct the bible's Ch1 echo-creature reference to spiders, matching the per-chapter roster already confirmed in `08-character-reference-sheets.md`.
+5. **Ch1 echo-creature.** The Guide's Ch1 reference still says "echo-mice." Sprint 41 locked Ch1 as echo-**spiders** (Decisions Log, 2026-06-03). Correct the Guide's Ch1 echo-creature reference to spiders, matching the per-chapter roster already confirmed in `08-character-reference-sheets.md`.
 
 **Standing-rule housekeeping:**
 
 6. Add a one-line Decisions Log entry (or a Sprint History note — your call which fits the convention better) recording that tune-up T1 reconciled these six drift items, so the change is traceable.
 
-**Before you push:** show me a written report — the diff for each of the two files and confirmation of which fixes you made vs. flagged. I'll review, then you commit with a message referencing "Tune-up T1 — gallery/bible drift fixes" and **push to origin** (confirm the push explicitly).
+**Before you push:** show me a written report — the diff for each of the two files and confirmation of which fixes you made vs. flagged. I'll review, then you commit with a message referencing "Tune-up T1 — gallery/Guide drift fixes" and **push to origin** (confirm the push explicitly).
 
 ## Out of scope
 - No drawing, no draw-function changes, no new sprites.

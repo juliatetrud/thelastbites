@@ -45,11 +45,11 @@ literally for Pip, with our overrides):**
   what turns "spooky" into "cozy."
 - **Default mood:** content and a little sleepy.
 
-**Overrides to the bible (LAW — from this session's decisions):**
-- **Arms: always on, minimal.** The bible says no arms by default; we override.
+**Overrides to the Guide (LAW — from this session's decisions):**
+- **Arms: always on, minimal.** The Guide says no arms by default; we override.
   Pip always has simple, minimal arms used to pick things up and resting/swinging
   gently at his sides. Keep them soft and in-style, but always present.
-- **No lantern.** The bible's ghost holds a lantern; ours does not. The lantern is
+- **No lantern.** The Guide's ghost holds a lantern; ours does not. The lantern is
   not part of our story. Do not add it.
 - **Drift, not walk.** Pip floats with a gentle vertical bob and a touch of
   independent drift. He does not walk. (He also does not sit/kneel/lie/perch.)
@@ -60,7 +60,7 @@ literally for Pip, with our overrides):**
 ## Implementation notes
 - **Inline SVG**, hand-authored in the HTML. Single self-contained file — all
   markup, CSS, and any JS inline. No external assets, no libraries, no installs.
-- Build Pip back-to-front per the bible's layer logic: cast shadow → body gradient
+- Build Pip back-to-front per the Guide's layer logic: cast shadow → body gradient
   → crown highlight → eyes + catch-lights → cheeks → mouth → arms.
 - **Gradients:** `radialGradient` for the body (white center → periwinkle edge) and
   the crown highlight; soft, no hard edges anywhere.

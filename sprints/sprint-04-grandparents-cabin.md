@@ -105,7 +105,7 @@ All four lines are atmospheric — italic narration with one or two Pip lines fo
 >
 > The cinematic holds for a beat longer than feels comfortable. Then fades.
 
-### From `01-story-bible.md` — character details
+### From `01-guide.md` — character details
 
 - **Marta (Babcia)** — Pip's grandmother. The cook of the family. Her apron was passed to Pip; her recipes are the journal he hasn't yet been given
 - **Jan (Dziadek)** — Pip's grandfather. Quieter. Watches the water

@@ -45,8 +45,8 @@ second. Never conflate them.**
 ## Source of truth
 - `chapter-specs/` — the eight chapter outline files. These are the spec each
   chapter is built and audited against.
-- `design-docs/01-story-bible.md` — characters, plot, world, themes (supreme
-  authority; if anything conflicts with the bible, the bible wins and the
+- `design-docs/01-guide.md` — characters, plot, world, themes (supreme
+  authority; if anything conflicts with the Guide, the Guide wins and the
   conflict is flagged).
 - `design-docs/02-game-design.md` — mechanics, puzzle types, gameplay loops.
 - `design-docs/03-art-and-aesthetic.md` — palette, pixel-art rules (no black
@@ -130,8 +130,8 @@ Two layers:
    - A change would require downloading anything (never do it; halt and log).
    - The build would require rewriting existing game logic / save format to
      proceed (halt; this is a design decision for Julia).
-   - An outline conflicts with the story bible in a way that can't be resolved by
-     the bible-wins rule (halt; log to open-questions issue).
+   - An outline conflicts with the Guide in a way that can't be resolved by
+     the Guide-wins rule (halt; log to open-questions issue).
    - A syntax error or broken render path can't be resolved after a reasonable
      attempt (halt at the last good checkpoint; do not pile broken commits).
    - Context is running low (compact-imminent): write a state-handoff note to

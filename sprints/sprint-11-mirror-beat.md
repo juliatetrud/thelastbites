@@ -105,7 +105,7 @@ Implement Beat 5 of Chapter 1 — the moment Pip understands he is dead. Rework 
 
 ## Context from design docs
 
-### From `01-story-bible.md` (Beat 5 — the realization)
+### From `01-guide.md` (Beat 5 — the realization)
 
 The mirror moment is the chapter's emotional pivot. Pip starts the chapter not knowing he's dead. By the end of Beat 5 he knows. Everything else in the chapter — finding Henrik, the first taste, the dock farewell — depends on Pip having understood his condition. The mirror must do its work; the bed must do its work; the panic must read as genuine.
 
@@ -123,7 +123,7 @@ The mirror itself becomes a warm-amber light source post-cinematic — a small p
 
 The breadcrumb logic in this sprint *extends* this system with a "story-prompted" mode: elevated baseline + slow pulse. The standard aura behavior is unchanged for non-story-prompted objects.
 
-### From `01-story-bible.md` Narrative Voice (per Sprint 09.5)
+### From `01-guide.md` Narrative Voice (per Sprint 09.5)
 
 > Roman = third-person narration. Italics = Pip's first-person interior thought. Quoted = spoken dialogue with attribution.
 

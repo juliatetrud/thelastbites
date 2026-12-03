@@ -344,11 +344,11 @@ Recipe unlocked: Muhittin's grandmother's muhammara.
 
 ## What this chapter teaches the player (mechanical literacy)
 
-- **Monster puzzles can have stakes.** Pätu being frozen is the first time the chapter's puzzle has *something to lose.* Pip didn't fail in Ch3 (the Black Shuck) and the cost was time. Here, Pätu is the cost. The bible's no-fail rule still holds — *Pip can try the candle puzzle as many times as he needs* — but the *narrative* stakes have escalated.
+- **Monster puzzles can have stakes.** Pätu being frozen is the first time the chapter's puzzle has *something to lose.* Pip didn't fail in Ch3 (the Black Shuck) and the cost was time. Here, Pätu is the cost. The Guide's no-fail rule still holds — *Pip can try the candle puzzle as many times as he needs* — but the *narrative* stakes have escalated.
 - **Pätu can be the active agent in the puzzle's resolution.** The player learns Pätu isn't just along for the ride — once thawed, she's the one who routs the monster. *(Confirms what Ch3 hinted at: Pätu chooses.)*
 - **Inventory carries forward.** The candle from Ch1 and the matches from Ch3 *come back* and matter. The player learns to trust that small objects pocketed in earlier chapters will re-appear when they're needed.
 - **Taste-memory can hold warmth and grief at once.** Ch3's taste-memory landed wonder (Pip seeing through Sam's eyes). Ch4's lands a warm orchard memory whose grief is *inferred* — the player understands the grandmother is gone without being shown her death. The verb's emotional range widens.
-- **Other chefs aren't grieving even if their recipes are.** Muhittin is happy. He's making dinner. His grandmother died and he's keeping her alive in the bread and the dip. *This is the bible's central rule shown calmly and forwardly.* The cure for grief is to cook for the next person. Muhittin is doing it.
+- **Other chefs aren't grieving even if their recipes are.** Muhittin is happy. He's making dinner. His grandmother died and he's keeping her alive in the bread and the dip. *This is the Guide's central rule shown calmly and forwardly.* The cure for grief is to cook for the next person. Muhittin is doing it.
 - **The Henrik subplot is a slow build.** Ch4 plants seeds and lets Henrietta become a person. Ch5 doesn't pick them up (Iris). Future chapters will. The player learns to *carry information that won't resolve immediately.*
 
 ---

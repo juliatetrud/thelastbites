@@ -30,7 +30,7 @@ from the approved galleries, and get Ch5 its first in-browser verification.
 
 - `ch5-build-audit.md` (autonomous calls to leave alone this sprint: memory-gifting as
   choice not journal-traversal UI; Johannes cooking at 2 steps; Brussels-bag float-grab
-  resolved narratively), `ch05-south-africa-outline.md`, `01-story-bible.md` Iris midpoint
+  resolved narratively), `ch05-south-africa-outline.md`, `01-guide.md` Iris midpoint
   section, galleries, doctrine docs.
 
 ## Implementation notes

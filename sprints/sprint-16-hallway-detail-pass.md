@@ -22,7 +22,7 @@ Make the hallway feel like a specific place on the *Mnemosyne* — not a generic
 
 ## Context from design docs
 
-### From `01-story-bible.md` (tone reference)
+### From `01-guide.md` (tone reference)
 
 The *Mnemosyne* is "a hotel that floats" with "gentle dread." Edwardian luxury liner — brass fittings, wood paneling, red carpet, warm lights. Not a haunted house. Comfortable. The dread is gentle; the comfort is real.
 

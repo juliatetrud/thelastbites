@@ -21,7 +21,7 @@ Julia's music map of 29 Nov 2026, as it is wired. The whole map is one table in 
 | `seal` | The chant and the seal in Chapters 5 to 7. A sting of 5 to 8 seconds | no file: silence | **STAND-IN.** Waiting for its own track |
 | `resolved` | Just after each creature leaves. About 3 seconds, then the room's own music | no file: silence | **STAND-IN.** Waiting for its own track |
 | `ashore` | Port exploration: every room ashore | `stowaway-polka.mp3` | **STAND-IN.** Waiting for its own track |
-| `dark` | The dark corridor, the hold, other unlit rooms | no file: a quiet low drone made in the browser | No. Nothing is waiting |
+| `dark` | Five places only (Julia, 2 Dec 2026): the dark corridor, the landing under it, the hold, its storage room, and Pip’s kitchen before the Shadow | no file: a quiet low drone made in the browser | No. Nothing is waiting |
 | `intro` | The departure cold open: no music, only the horn, the water and the engines | no file: silence | No. Nothing is waiting |
 
 Silence (`none`) is not a slot. It is still asked for in a few places on purpose; they are listed in section 3.
@@ -588,7 +588,7 @@ Brought up to date for Sprint 56. Struck-through rows were closed by the music m
 
 | # | Where | What is missing |
 |---|---|---|
-| G1 | Everywhere | **Almost no ambience.** The unlit rooms now have the `dark` drone and the cold open has engines and water. There is still no ship hum in the lit rooms, no sea, no rain in Southampton, no wind in Istanbul, no frogs or insects, no street noise in Greenpoint |
+| G1 | Everywhere | **Almost no ambience.** The five dark places now have the `dark` drone and the cold open has engines and water. There is still no ship hum in the lit rooms, no sea, no rain in Southampton, no wind in Istanbul, no frogs or insects, no street noise in Greenpoint |
 | G2 | Every line of text | **Text is silent.** No tick as it types, no voice sound for any speaker |
 | G3 | Chapter 1 | The cinematics have no sound of their own: the mirror (`ch1_mirror`), the bed reveal (`ch1_bed`), the wire shock (`ch1_wire_shock`, apart from the trick's own blip), the dock farewell and the Nøkken glimpse (`ch1_farewell`), Henrik's offer (`ch1_offer`). They now play under their room's music |
 | ~~G4~~ | Every meal | ~~The memory has no cue of its own.~~ It now plays the `memory` slot (a stand-in: `chefs.mp3` at half volume, so today it is heard as the cooks' piece dropping back) |

@@ -6,7 +6,7 @@ Patch the canonical design docs with decisions settled during P1 Session 1 (the 
 
 ## Definition of done
 
-- `01-story-bible.md` gains two new short subsections: one establishing the **one-pest-per-chapter** rule (with Ch1 = echo-mice locked) and one establishing **multilingual dialogue** as a canonical pattern (with Polish for Babcia/Dziadek in Ch1, foreshadowing Estonian/Turkish/Indonesian/etc. in later chapters)
+- `01-guide.md` gains two new short subsections: one establishing the **one-pest-per-chapter** rule (with Ch1 = echo-mice locked) and one establishing **multilingual dialogue** as a canonical pattern (with Polish for Babcia/Dziadek in Ch1, foreshadowing Estonian/Turkish/Indonesian/etc. in later chapters)
 - `03-art-and-aesthetic.md` gains a short subsection noting that the **aurora is visible chapter-wide in Ch1** — through the cabin porthole, the grandparents' cabin window, the hallway portholes, and the observation deck's wide viewport. The deck is the most-visible instance, not the exclusive one
 - `04-chapter-01-cabin-646.md` is updated with the following room-specific decisions:
   - **Cabin 646** gains a small writing desk and a washstand (period-appropriate furniture)
@@ -40,11 +40,11 @@ The game-wide rules are:
 2. **Aurora is chapter-wide in Ch1.** The northern lights are visible through every window/porthole on the ship side facing the right direction. The observation deck is the most-visible instance, but the cabin porthole, the grandparents' cabin window, and the hallway portholes also show faint aurora ribbons. The aurora is part of Ch1's atmospheric register, not a single-room-exclusive feature.
 3. **Multilingual dialogue is canonical.** Characters speak their first language for emotionally-loaded moments. Babcia and Dziadek speak Polish to Pip. Future chapters will use Estonian (Leida, Ch2), Turkish (Muhittin, Ch4), Indonesian (Ch6 chef), Portuguese (Ch7 chef), etc. The player understands intent from context; no in-game translation UI is provided.
 
-### From `01-story-bible.md` (current)
+### From `01-guide.md` (current)
 
 > Pip is a young ghost-boy on a haunted cruise ship... [worldbuilding section]
 
-The story bible needs two new subsections added: one for the pest rule, one for the multilingual rule. Place them in the existing worldbuilding section or wherever ambient-life and dialogue conventions live.
+The Guide needs two new subsections added: one for the pest rule, one for the multilingual rule. Place them in the existing worldbuilding section or wherever ambient-life and dialogue conventions live.
 
 ### From `03-art-and-aesthetic.md` (current)
 
@@ -72,7 +72,7 @@ Existing Decisions Log entries follow this format. Add new entries dated 2026-05
 
 Recommended order — story first, then art register, then chapter content, then logs:
 
-1. `01-story-bible.md` (pest rule + multilingual rule)
+1. `01-guide.md` (pest rule + multilingual rule)
 2. `03-art-and-aesthetic.md` (chapter-wide aurora)
 3. `04-chapter-01-cabin-646.md` (room-specific updates)
 4. `art-asset-list.md` (retire stale radio-room row)
@@ -80,7 +80,7 @@ Recommended order — story first, then art register, then chapter content, then
 
 ### Phrasing guidance for new subsections
 
-**One-pest-per-chapter (story bible):**
+**One-pest-per-chapter (Guide):**
 
 Suggested phrasing:
 
@@ -94,7 +94,7 @@ Suggested phrasing:
 >
 > *(Future chapters TBD — the visual research tracker enumerates candidates: echo-spiders, echo-bats, echo-rats, echo-tarsiers, mosquitoes, urban vermin like cockroaches. Each will be assigned to a chapter as that chapter is designed.)*
 
-**Multilingual dialogue (story bible):**
+**Multilingual dialogue (Guide):**
 
 Suggested phrasing:
 
@@ -188,9 +188,9 @@ Claude Code's call which — preference for removing the row entirely if the tab
 
 Add the following rows to `06-roadmap-and-open-questions.md`, dated 2026-05-17:
 
-> | 2026-05-17 | **One pest per chapter, each unique.** Each chapter features a single distinct echo-creature species as its ambient ghost-vermin. Species changes by chapter, never repeated. Ch1 locked as echo-mice. Documented in `01-story-bible.md` (new Echo-creatures subsection). |
+> | 2026-05-17 | **One pest per chapter, each unique.** Each chapter features a single distinct echo-creature species as its ambient ghost-vermin. Species changes by chapter, never repeated. Ch1 locked as echo-mice. Documented in `01-guide.md` (new Echo-creatures subsection). |
 >
-> | 2026-05-17 | **Multilingual dialogue is canonical.** Characters speak their first language for emotionally-loaded moments; player understands intent from context, no in-game translation UI. Babcia/Dziadek = Polish in Ch1. Future chapters use the chef's native language. Documented in `01-story-bible.md` (new Multilingual dialogue subsection). |
+> | 2026-05-17 | **Multilingual dialogue is canonical.** Characters speak their first language for emotionally-loaded moments; player understands intent from context, no in-game translation UI. Babcia/Dziadek = Polish in Ch1. Future chapters use the chef's native language. Documented in `01-guide.md` (new Multilingual dialogue subsection). |
 >
 > | 2026-05-17 | **Aurora visible chapter-wide in Ch1.** Northern lights visible through every window/porthole on the appropriate ship side, not just the observation deck. Subtle in transit/domestic rooms; full in the observation deck. Documented in `03-art-and-aesthetic.md`. |
 >
@@ -208,7 +208,7 @@ Per the convention, add a row to the Sprint History table:
 
 **Modify:**
 
-- `design-docs/01-story-bible.md` — two new subsections (echo-creatures, multilingual dialogue)
+- `design-docs/01-guide.md` — two new subsections (echo-creatures, multilingual dialogue)
 - `design-docs/03-art-and-aesthetic.md` — chapter-wide aurora subsection
 - `design-docs/04-chapter-01-cabin-646.md` — room updates for cabin, hallway, grandparents' cabin
 - `design-docs/06-roadmap-and-open-questions.md` — five new Decisions Log rows + one Sprint History row
@@ -234,7 +234,7 @@ If implementation reveals one of these is unavoidable, **stop and ask**.
 
 After Claude Code applies the patches:
 
-1. **`01-story-bible.md`** — search for "echo-creatures": new subsection present with Ch1 mice locked. Search for "multilingual" or "Polish": new subsection present with Babcia's line referenced.
+1. **`01-guide.md`** — search for "echo-creatures": new subsection present with Ch1 mice locked. Search for "multilingual" or "Polish": new subsection present with Babcia's line referenced.
 2. **`03-art-and-aesthetic.md`** — search for "aurora": new chapter-wide subsection present. The deck's exclusive treatment is updated to "most-visible instance, not exclusive."
 3. **`04-chapter-01-cabin-646.md`** — search for "desk" / "washstand" / "drawer": cabin updates present. Search for "bulletin": hallway updates present, board confirmed as visual asset. Search for "staircase" / "descending": hallway's far-right treatment present. Search for "armchair" / "coat": grandparents' cabin update present. Search for "Babciu, jestem tutaj": Polish line is canonical (no English alongside). Search for "pierogi": foreshadow line added to suitcase.
 4. **`06-roadmap-and-open-questions.md`** — five new Decisions Log rows dated 2026-05-17 present. Sprint History row for Sprint 19 present.

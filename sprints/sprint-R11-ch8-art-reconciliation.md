@@ -33,7 +33,7 @@ from the approved galleries, and get the finale its first in-browser verificatio
 ## Context from design docs
 
 - `ch8-build-audit.md` (incl. foreshadowing-payoff table — treat it as a regression
-  checklist), `ch08-greenpoint-outline.md`, `01-story-bible.md` final-chapter and
+  checklist), `ch08-greenpoint-outline.md`, `01-guide.md` final-chapter and
   final-line sections, galleries, doctrine docs.
 - The final line is locked verbatim: *"Mmmm. That was a perfect last bite."* If any art or
   staging change would touch its delivery, STOP and flag.

@@ -3375,7 +3375,7 @@ function drawEchoFishPlaice(ctx, cx, floor, t, speaking) {
   ctx.restore();
 }
 
-/* ── The echo-snail (1 Dec 2026, DRAFT). The story bible's "great snail breakout": candle-shelled snail-echoes, larger
+/* ── The echo-snail (1 Dec 2026, DRAFT). The Guide's "great snail breakout": candle-shelled snail-echoes, larger
    than life, slow and friendly. One of them is still escaping. Warm-amber and see-through, like every echo-creature;
    the only solid light is the candle on the shell. Faces right. About 30 px long. ── */
 function drawEchoSnail(ctx, cx, floor, t, speaking, pose) {
@@ -4176,7 +4176,7 @@ const CHARACTERS = [
   // Ch1=spiders, Ch2=mice, Ch3=fish+deer, Ch4=cats, Ch5=rats, Ch6=tarsiers, Ch7=mosquitoes, Ch8=urban vermin
   {
     id: 'echo-snail', name: 'Echo-snail', chapterTag: 'Ship', section: 'echoes', designed: true,
-    assetId: 'SHIP-ECHO-SNAIL (DRAFT, 1 Dec 2026)',   // the story bible's great snail breakout; in the game behind the wardrobe in Cabin 646
+    assetId: 'SHIP-ECHO-SNAIL (DRAFT, 1 Dec 2026)',   // the Guide's great snail breakout; in the game behind the wardrobe in Cabin 646
     colorSig: 'warm-amber translucent / a lit candle on the shell', fracLabel: '0.20',
     drawFn: (ctx, t, speaking) => {
       drawCellBackground(ctx);

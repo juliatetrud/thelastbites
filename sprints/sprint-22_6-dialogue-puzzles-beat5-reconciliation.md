@@ -32,7 +32,7 @@ Close out the three remaining design docs that still encode the pre-Sprint-22 Ch
 
 ### Why these three files
 
-Sprint 22 (`sprint-22-phase-through-doc-patch.md`) updated `01-story-bible.md`, `04-chapter-01-cabin-646.md`, `grandparents-cabin.md`, `cabin-646.md`, `hallway.md`, `02-game-design.md`, and `06-roadmap-and-open-questions.md`. Sprint 22.5 (`sprint-22_5-beats-and-dark-corridor-reconciliation.md`) covered `beats.md` and `dark-corridor.md`. Sprint 22.6 closes the last three docs Claude Code flagged in the Sprint 22.5 report-back.
+Sprint 22 (`sprint-22-phase-through-doc-patch.md`) updated `01-guide.md`, `04-chapter-01-cabin-646.md`, `grandparents-cabin.md`, `cabin-646.md`, `hallway.md`, `02-game-design.md`, and `06-roadmap-and-open-questions.md`. Sprint 22.5 (`sprint-22_5-beats-and-dark-corridor-reconciliation.md`) covered `beats.md` and `dark-corridor.md`. Sprint 22.6 closes the last three docs Claude Code flagged in the Sprint 22.5 report-back.
 
 ### The locked canon (from Sprint 22 Decisions Log, 2026-05-18)
 
@@ -203,7 +203,7 @@ No new Decisions Log entry. The shared-wall-walk-through-without-pause confirmat
 - Code changes. Implementation is Sprint 23.
 - Editing Sprint 14 or Sprint 11 shipped specs. Supersession is via the existing Decisions Log entries.
 - New design decisions. This sprint locks no new canon. It reconciles three docs with Sprint 22's already-locked decisions.
-- Touching `cabin-646.md`, `grandparents-cabin.md`, `hallway.md`, `01-story-bible.md`, `02-game-design.md`, `beats.md`, or `dark-corridor.md`. These were updated in Sprint 22 and Sprint 22.5 and are correct.
+- Touching `cabin-646.md`, `grandparents-cabin.md`, `hallway.md`, `01-guide.md`, `02-game-design.md`, `beats.md`, or `dark-corridor.md`. These were updated in Sprint 22 and Sprint 22.5 and are correct.
 - The decision on whether the shared wall stays drawn after first use or fades to a normal wall. That's a Sprint 23 implementation question (or a separate design call before Sprint 23 begins). Flagged in the new puzzle's notes.
 
 ## Test checklist

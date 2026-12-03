@@ -211,7 +211,7 @@ Strength is Pip's stomach. He is a hungry ghost-boy. His hunger — his appetite
 
 ### Empathy (memory inventory)
 
-Empathy is what Pip *carries inside*. It grows as he collects memories — both the meal memories he earns from chefs and the monster memories he earns from each encounter. The bible's line *empathy strengthens his powers* is canon: empathy is the stat that makes memory-gifting (Chapter 5+) work.
+Empathy is what Pip *carries inside*. It grows as he collects memories — both the meal memories he earns from chefs and the monster memories he earns from each encounter. The Guide's line *empathy strengthens his powers* is canon: empathy is the stat that makes memory-gifting (Chapter 5+) work.
 
 **Visual:** a notebook page count, or a small filled-jars-on-a-shelf indicator. Less visible than strength during normal gameplay — surfaced when the notebook is opened, when memory-gifting is performed, and at the climax.
 

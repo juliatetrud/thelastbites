@@ -10,7 +10,7 @@ This doc supersedes the dialogue captured in `ch01-content-audit.docx` where the
 
 ---
 
-## Voice conventions (locked, story bible)
+## Voice conventions (locked, Guide)
 
 - **Third person.** Narration refers to Pip by name or "he," never "you."
 - **Active voice, present tense.** *"Babcia is on the bed,"* not *"was."*
@@ -18,7 +18,7 @@ This doc supersedes the dialogue captured in `ch01-content-audit.docx` where the
 - **Spoken dialogue:** quoted with attribution. *"Babcia, what's wrong?" Pip asks.*
 - **Italics = interior thought.** *Pip wonders.* Full sentences inside italics.
 - **Spoken Pip lines:** `speaker: 'PIP'`, render with `PIP:` prefix, quoted speech only. Roman regardless of `italic` flag.
-- **Multilingual dialogue:** characters speak their first language for emotionally-loaded moments. Polish for Babcia/Dziadek (no English fallback). Norwegian for Henrik's emotional moments (English translation provided as a separate line). See `01-story-bible.md` § Multilingual dialogue.
+- **Multilingual dialogue:** characters speak their first language for emotionally-loaded moments. Polish for Babcia/Dziadek (no English fallback). Norwegian for Henrik's emotional moments (English translation provided as a separate line). See `01-guide.md` § Multilingual dialogue.
 
 ---
 
@@ -353,17 +353,17 @@ The janitor takes the cart and exits. No further dialogue from him.
 
 ### Post-janitor reflection (auto-plays after janitor exits)
 
-> *No one can see me.* (italic) — **NEW** (matches the line from bible Beat 8)
+> *No one can see me.* (italic) — **NEW** (matches the line from Guide Beat 8)
 >
 > *(can they?)* (italic, parenthetical) — **NEW**
 
-**Status:** Two italic lines. Matches the bible's locked language for this beat. The parenthetical reads as a small uncertainty Pip is trying not to fully voice.
+**Status:** Two italic lines. Matches the Guide's locked language for this beat. The parenthetical reads as a small uncertainty Pip is trying not to fully voice.
 
 ---
 
 ## Beat 9: The kitchen (Cinematic 4 — Pip arrives, sees food)
 
-**Status:** **NEW — not yet shipped.** Cinematic dialogue locked in bible; transcribed here for the build sprint.
+**Status:** **NEW — not yet shipped.** Cinematic dialogue locked in Guide; transcribed here for the build sprint.
 
 ### Pre-cinematic ambient (Pip descending the stairwell, no dialogue)
 
@@ -379,13 +379,13 @@ The janitor takes the cart and exits. No further dialogue from him.
 >
 > HENRIK: *"AAAAAAAAA—"* (roman, spoken, cut off mid-scream)
 
-**Status:** Five lines. The first three are auto-advancing roman narration. The fourth bridges to Henrik's appearance. The fifth is Henrik's scream, cut off in mid-A as the cinematic transitions directly to Beat 10. All five lines are canonical per bible.
+**Status:** Five lines. The first three are auto-advancing roman narration. The fourth bridges to Henrik's appearance. The fifth is Henrik's scream, cut off in mid-A as the cinematic transitions directly to Beat 10. All five lines are canonical per Guide.
 
 ---
 
 ## Beat 10: Henrik sits down (Cinematic 5 — the mentor reveal)
 
-**Status:** **NEW — not yet shipped.** Cinematic dialogue mostly locked in bible; transcribed here.
+**Status:** **NEW — not yet shipped.** Cinematic dialogue mostly locked in Guide; transcribed here.
 
 ### Cinematic 5 (`CINEMATIC_SCRIPTS.henrik-sits-down`)
 
@@ -419,7 +419,7 @@ Henrik freezes, stares, slowly crosses himself, whispers in Norwegian (silent �
 
 ## Beat 11: The first taste (Cinematics 6a + 6b — doubled, canonical)
 
-**Status:** **NEW — not yet shipped.** The doubled first-taste structure is canonical per `01-story-bible.md` and `04-chapter-01-cabin-646.md`. *(The "single memory, single cinematic" note that appeared in an earlier version of this section was drift from canon — retired Sprint 26 Stage 0.)*
+**Status:** **NEW — not yet shipped.** The doubled first-taste structure is canonical per `01-guide.md` and `04-chapter-01-cabin-646.md`. *(The "single memory, single cinematic" note that appeared in an earlier version of this section was drift from canon — retired Sprint 26 Stage 0.)*
 
 ### Cinematic 6a (`CINEMATIC_SCRIPTS['first-taste-6a']`) — Gravlaks: Henrik with his grandfather
 
@@ -443,15 +443,15 @@ Internal crossfade to 6b. No player input required between them — the crossfad
 >
 > *The boy's face is turned away. In profile, or half-shadow. He laughs at something off-screen.* (roman)
 >
-> *Pip understands, for the first time, that food carries the story of the person who made it.* (italic) — bible
+> *Pip understands, for the first time, that food carries the story of the person who made it.* (italic) — Guide
 >
-> *That every meal is a love letter from someone, to someone.* (italic) — bible
+> *That every meal is a love letter from someone, to someone.* (italic) — Guide
 >
-> *That if he can taste enough of them — really taste — he might learn the world.* (italic) — bible
+> *That if he can taste enough of them — really taste — he might learn the world.* (italic) — Guide
 >
 > *Both memories fade. Pip is back in the kitchen.* (roman)
 
-**Status:** Six lines. The italic realization block (three lines) is per bible, unchanged. The art note for the build sprint: the boy's face must be partially hidden — recognizable in retrospect, not on first pass. When the player reaches Ch4 and sees Erik, they should *feel* they have seen him before without being able to say where.
+**Status:** Six lines. The italic realization block (three lines) is per Guide, unchanged. The art note for the build sprint: the boy's face must be partially hidden — recognizable in retrospect, not on first pass. When the player reaches Ch4 and sees Erik, they should *feel* they have seen him before without being able to say where.
 
 ### Post-cinematic kitchen conversation (room-mode style within the cinematic frame)
 
@@ -477,7 +477,7 @@ After both memories fade, the camera returns to the kitchen. Henrik is on the st
 >
 > HENRIK: *"I think, perhaps, yes. I think that is what you are now."* (roman, spoken)
 
-**Status:** Ten lines. Pip's opening post-memory line updated to reflect the doubled cinematic — he saw *two things*, not one. The rest is per bible.
+**Status:** Ten lines. Pip's opening post-memory line updated to reflect the doubled cinematic — he saw *two things*, not one. The rest is per Guide.
 
 ### Recipe entry (auto, notebook update)
 
@@ -487,7 +487,7 @@ After Henrik's final line dismisses, a HUD notification:
 >
 > *Check your notebook.* — **NEW** (HUD subtext)
 
-**Status:** Two HUD lines. The recipe website unlocks the lefse-and-gravlaks page (per bible).
+**Status:** Two HUD lines. The recipe website unlocks the lefse-and-gravlaks page (per Guide).
 
 ---
 
@@ -585,9 +585,9 @@ After the line dismisses, a second line auto-plays:
 
 The cinematic plays as Pip arrives on the observation deck (or the dock-viewing position — TBD in `puzzles.md`). Wide shot, grandparents walking away with the wooden box.
 
-> *Babcia stops. She turns. She looks up toward the ship.* (roman) — bible
+> *Babcia stops. She turns. She looks up toward the ship.* (roman) — Guide
 >
-> *Babcia is going to leave him. Pip knows this.* (italic) — **NEW** (slight modification from bible's "Babcia is going to leave him. He knows this." — adjusted for present-tense flow)
+> *Babcia is going to leave him. Pip knows this.* (italic) — **NEW** (slight modification from Guide's "Babcia is going to leave him. He knows this." — adjusted for present-tense flow)
 >
 > *He waves. He does not know if it is for her or for himself.* (roman) — **NEW**
 
@@ -631,7 +631,7 @@ Henrik and Pip on the deck at sunset. The next port is implied — distant light
 
 > *And so the mission begins.* (italic) — **NEW**
 
-**Status:** One closing italic line. Per bible's general framing.
+**Status:** One closing italic line. Per Guide's general framing.
 
 **Open question:** Is *"And so the mission begins"* too on-the-nose? My read: yes, slightly — but the chapter has earned a moment of plainspokenness. The voice has been gentle and oblique for most of the chapter; one explicit framing line at the end can land. **Alternative drafts for Julia:**
 

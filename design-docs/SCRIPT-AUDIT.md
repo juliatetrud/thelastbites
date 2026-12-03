@@ -4,7 +4,7 @@ Part 1 of the whole-script pass. Nothing in the game was changed to write this.
 
 **What was read:** every line a player can read in `game/index.html`: 1,486 lines, 19,881 words. `tools/script-dump.py` pulls them out. The text as it stood before any rewriting is saved in `design-docs/script-archive-2026-11-29.md` (it also holds the 17 Chapter 2 lines as they were before the voice sample).
 
-**What it was read against:** `design-docs/01-story-bible.md` (the people, Ghost Physics, the voice rules locked 13 May 2026), Julia's Chapter 1 playscript, and the game's own other lines.
+**What it was read against:** `design-docs/01-guide.md` (the people, Ghost Physics, the voice rules locked 13 May 2026), Julia's Chapter 1 playscript, and the game's own other lines.
 
 **How to read the line references:** a number like `12534` is the line in `game/index.html`. A name like `babciaTable` is the key in `DRAFT_TEXT`.
 
@@ -12,7 +12,7 @@ Part 1 of the whole-script pass. Nothing in the game was changed to write this.
 
 | Type of problem | How many | Section |
 |---|---|---|
-| Facts that contradict the bible or another line | 19 (2 of the 5 known ones are real, 3 are clean) | 1 |
+| Facts that contradict the Guide or another line | 19 (2 of the 5 known ones are real, 3 are clean) | 1 |
 | Voice drift | all of Chapters 2 to 8 in three distinct ways | 2 |
 | Speech not in curly double quotes | 279 of 366 spoken lines | 3 |
 | Italic lines that are not Pip thinking | 41 | 3 |
@@ -30,7 +30,7 @@ Part 1 of the whole-script pass. Nothing in the game was changed to write this.
 
 "About" means counted by reading or by a rough rule, not exactly.
 
-## 1. Facts that contradict the bible, or each other
+## 1. Facts that contradict the Guide, or each other
 
 ### The five known ones
 
@@ -49,7 +49,7 @@ Part 1 of the whole-script pass. Nothing in the game was changed to write this.
 | 1.6 | 15735, `gateBabciaEarly`, 15894 | **Where the grandparents lived.** "His grandparents moved out months ago" and "Babcia and Dziadek live there now" say they lived in 2B with Pip and moved after he died. But at the new flat: "He knows this apartment as well as his own. Better, even." He has never been inside it. | Cut the "as well as his own" line. Needs Julia's yes on the reading. |
 | 1.7 | 15735, `walkBack`, 16417 | The walk is "Two blocks. Three." one way, "the two blocks back", and "Two blocks away". | Two everywhere. |
 | 1.8 | `lastOne` (1366) | "Pip has not been able to hold a fork since Bergen." He has carried a pan, a wine bottle, walnuts, a jar, a pot, a bag, an armful of leaves and a knife. In Bergen he never held a fork either: "The food hovers in the air." | Reword without the claim. |
-| 1.9 | 11892, 13483, 12534 | **Ghost Physics: ghosts do not sit or kneel.** "Pip kneels beside her." "Iris … kneels." (the bible uses Iris kneeling as its own example of what not to write) "Sam at the head … He just sits there with them." | Reword each. |
+| 1.9 | 11892, 13483, 12534 | **Ghost Physics: ghosts do not sit or kneel.** "Pip kneels beside her." "Iris … kneels." (the Guide uses Iris kneeling as its own example of what not to write) "Sam at the head … He just sits there with them." | Reword each. |
 | 1.10 | 16297 | Henrik and Erik: "Neither one quite solid." Henrik is alive. | Reword. |
 | 1.11 | 13320 against the Chapter 5 hand-off | The *Lethe* "sank off the Horn of Africa", and the Mnemosyne "stalled above the wreck" while stopped off Saldanha Bay. Those are about 6,000 km apart. | "Sank off this coast." Needs Julia's yes. |
 | 1.12 | Chapter 5 hand-off, `s5Door`, 13641 | The ship is "stopped off Saldanha Bay" with dead engines, yet there is "a dock" outside the hull door and Pip walks onto it. | Henrik: stopped *at* Saldanha Bay. |
@@ -58,8 +58,8 @@ Part 1 of the whole-script pass. Nothing in the game was changed to write this.
 | 1.15 | `riddle3` (1353) against 12534, 12579 | "An empty seat at the table." In Chapter 3 there are "Nine seats. All filled" and "The chair is always occupied." | Reword the answer. |
 | 1.16 | 15786 to 15791, `mem7`, 15808 | **Five quotations nobody said.** The Shadow fight's memory cards put words in quotes and name a speaker: "Food carries the story…" is given to Henrik (it is narration); "A kitchen that remembers you." to Leida; "The unbroken chain of it." to Joana and Beatriz. | Quote only what was said, or drop the quotes. |
 | 1.17 | 15619 against 16297 | Erik says "Papa," in Chapter 7 and "Hi, dad." in Chapter 8. | One word for both. Julia to choose. |
-| 1.18 | `ship.henrik` (910), 12690 | Henrik: "Leida's cat. So she has sent someone to keep an eye on me." The bible: Pätu "belongs to no one" and the ship is her base, so Henrik knows her. (My line, Sprint 59.) Also "Pätu's family, if she'd stayed" about the cats of Istanbul: she is from Estonia. | Rewrite both. |
-| 1.19 | 16309, `babciaTable` | "The name **they** used to call him": the bible says Filipek is "the diminutive only she ever used". And the pierogi are "her own grandmother's" in the game, "her own mother's" in the bible. | Follow the bible. |
+| 1.18 | `ship.henrik` (910), 12690 | Henrik: "Leida's cat. So she has sent someone to keep an eye on me." The Guide: Pätu "belongs to no one" and the ship is her base, so Henrik knows her. (My line, Sprint 59.) Also "Pätu's family, if she'd stayed" about the cats of Istanbul: she is from Estonia. | Rewrite both. |
+| 1.19 | 16309, `babciaTable` | "The name **they** used to call him": the Guide says Filipek is "the diminutive only she ever used". And the pierogi are "her own grandmother's" in the game, "her own mother's" in the Guide. | Follow the Guide. |
 
 Also one word for one thing: the game calls Pip's book a **notebook** on the page and on the ship (5 times) and a **journal** in the scenes (5 times, and the hint "reach into the journal"). Leida's memory is a "tin pail" and a "thin boy" in Chapter 2, and a "lunchbox" and a "starving boy" in Chapter 6. The Mamlambo is "it" six times and "he" twice in one scene.
 
@@ -103,14 +103,14 @@ The rest of the game drifts from that in three different ways, depending on who 
 
 ## 3. Convention breaks
 
-The bible's rules: roman is narration, third person, present tense, active, in full sentences. Italic is Pip thinking, in the first person. Speech is in quotes.
+The Guide's rules: roman is narration, third person, present tense, active, in full sentences. Italic is Pip thinking, in the first person. Speech is in quotes.
 
 1. **Speech marks, four ways.** Of 366 spoken lines: 268 in straight quotes ("), 87 in curly (“ ”), 5 in single quotes (12066, 12693, 12806, 12910, 13030), 5 in none (four of Julia's in Chapter 1; the grandmother at 14734), 1 with the marks reversed (10900). Julia's playscript uses curly. Speaker labels: `PIP'S MOTHER` has a straight apostrophe.
 2. **Italic used for things that are not Pip's thoughts: 41 lines.**
    - 37 are the meal memories and visions of Chapters 2 to 8, set in italics. In Julia's Chapter 1 the memories are roman.
    - 3 narrate Pip from outside, in italics: "*Pip knows, suddenly, where this pan belongs.*" (11329) "*For a held second, Pip sees the kitchen through Sam's eyes.*" (12565) "*Then Pip is back at the doorway.*" (12570)
    - 1 narrates Henrik's feelings in italics (15619).
-3. **Fragments.** About 215 narration lines have at least one verbless fragment of one to three words. 14 lines are three or more fragments in a row. (The bible allows none. Julia's own script does list sounds in order: "A pan drops. A man yelps.")
+3. **Fragments.** About 215 narration lines have at least one verbless fragment of one to three words. 14 lines are three or more fragments in a row. (The Guide allows none. Julia's own script does list sounds in order: "A pan drops. A man yelps.")
 4. **Past tense in narration: 6.** "Kate set a small bowl aside for Pip" (12534). "He hadn't mentioned Henrik. Muhittin guessed." (13179) "The hand was a mother's. The moment was interrupted." (16091) "The person who was supposed to sit there did not come." (16093) "Under the cloth there was only ever a tired man." (`releaseFree`) "The Shuck stands … as if none of that had been his idea." (`shuckAfter`)
 5. **Stage directions shown to the player, about 40 lines.** Camera words: "visible", "off-screen", "Seen through his eyes — looking up", "The last thing visible is…". Notes on staging: "not sitting, just close" (15631), "Not touching. Just close." (15356). The meter described: "His strength rises — a visible, real jump." (14080)
 6. **The answers the player picks are in four different forms.** Spoken, in quotes ("Almost burnt. That's where the sweetness comes from."). Instructions (Mix the egg and breadcrumbs into the meat.). Stage directions (Say nothing. Pip is crying now.). Labels (Summon the potjie-child-fire memory — …).
@@ -136,7 +136,7 @@ Outside Julia's own lines (hers are in section 9):
 | 15489 | ERIK: "I'll see all of us." | does not parse |
 | `pipIdea` (1277) | "spent the day at Joana and Beatriz's kitchen" | "in" |
 | 16307 | "Not surprised, exactly. Recognized." | means "recognizing" |
-| 13453 | "a small folding switchblade" for sharpening pencils | a switchblade is not a folding pencil knife. The bible says switchblade, so the word stays; "folding" can go. |
+| 13453 | "a small folding switchblade" for sharpening pencils | a switchblade is not a folding pencil knife. The Guide says switchblade, so the word stays; "folding" can go. |
 | 12517 | SAM: "He's been coming up to visit more before..." | trails off without meaning |
 | 14652 | TIRTA: "Smell that. Bayi. The baby." | unclear what is the baby |
 | 13555, 13614 | "He's trying to suck Pip's brain." "He cannot hold it." | the Mamlambo is "it" in the lines around them |
@@ -277,7 +277,7 @@ She has unlocked these for this pass. They are listed apart because they are her
 | Contradictions | As the tables in section 1 say. Six need Julia's word first (below). |
 | Stage-direction narration | Rewritten through the voice skill: short, present tense, one image. |
 | Look-at lines | Rewritten so no two are built the same way. |
-| Cooks and creatures | A way of speaking each, from the bible's note on them. |
+| Cooks and creatures | A way of speaking each, from the Guide's note on them. |
 | Speech marks | Curly double quotes everywhere. |
 | Italic memories | Roman, as in Julia's Chapter 1. |
 | Fragments, past tense, semicolons, three dots | Fixed line by line. |

@@ -17,7 +17,7 @@ This sprint is the project's first art experiment. The outcome is not a final P�
 
 ## Context from design docs
 
-From `01-story-bible.md` — *Pätu the Cat*:
+From `01-guide.md` — *Pätu the Cat*:
 
 > A small living anchor in a haunted setting. The ship is full of ghosts and echoes; Pätu is a reminder that life still happens here. She is also a participant — she investigates with Pip, senses things, and has an in-game function as a soft hint-giver and as a good judge of character.
 >

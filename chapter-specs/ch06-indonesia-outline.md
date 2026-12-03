@@ -12,7 +12,7 @@ This document is the **narrative outline** for the chapter. Implementation-grade
 
 ## Position in the arc
 
-Chapter 6 is the **first chapter of the post-midpoint half**. Per the bible (`01-story-bible.md`), Ch5 pivoted Pip from *tasting* to *understanding why food matters to the living*. Ch6 is where that pivot starts costing him.
+Chapter 6 is the **first chapter of the post-midpoint half**. Per the Guide (`01-guide.md`), Ch5 pivoted Pip from *tasting* to *understanding why food matters to the living*. Ch6 is where that pivot starts costing him.
 
 - **The chapter rhythm holds, with stakes rising.** Wordless traversal → monster cleverness puzzle → chef encounter, plus a ship-side subplot beat at the end (Henrik). The structure is familiar; the emotional weight has escalated.
 - **First deliberate use of memory-gifting *as a chosen tool* in a monster encounter.** Ch5 introduced memory-gifting (received from Iris, weaponized against the Mamlambo). Ch6 makes it the verb of the puzzle itself: Pip selects journal memories from a menu to soothe the Pocong before he can cut each knot. The same verb the climax will run on, taught one chapter at a time.
@@ -397,7 +397,7 @@ The pair is unusual — for the first time, the *frightening* memory is one Pip 
 
 - **Memory-gifting is the verb of the back half of the game.** The player learned it from Iris in Ch5. They use it as a soothing tool in Ch6's monster puzzle — *outward*. They use it on Pip himself when flashbacks hit — *inward*. They will use it at the climax to override the shadow. The same verb, three escalating contexts.
 - **The journal is now a tool, not just a record.** For the first time, the player is asked to *select* from journal memories under pressure. This makes every recipe Pip has earned matter individually. Future chapters will calibrate against this.
-- **There is a cost to mercy.** Pip frees the Pocong by choice. The Pocong did not mean to harm him. The infection happens anyway, because gratitude has weight. The bible's no-fail rule still holds — *Pip cannot lose the puzzle* — but the chapter's narrative cost is real and persistent.
+- **There is a cost to mercy.** Pip frees the Pocong by choice. The Pocong did not mean to harm him. The infection happens anyway, because gratitude has weight. The Guide's no-fail rule still holds — *Pip cannot lose the puzzle* — but the chapter's narrative cost is real and persistent.
 - **A third memory-category exists.** Until now Pip's journal held his own memories and gifted-or-received-with-consent ones. Now it holds *involuntary, transferred* memories. They are visible, distinct, and persistent. The journal UI must show them as their own section.
 - **Warm memories push back painful ones.** Demonstrated mechanically across Beats 3, 4, 8, and 10. The same verb the climax will run on, taught at smaller scale.
 - **A chef's "real-time" memory can be the warm memory.** Tirta's lemper memory is from her own young adulthood, not from her childhood as a watcher. The first chef whose memory is *recently lived adult life* rather than a child-watching-an-elder. The verb's emotional range widens again.
@@ -426,7 +426,7 @@ The pair is unusual — for the first time, the *frightening* memory is one Pip 
 - **Whether leftover banana leaves persist as inventory.** Pull: Pip gives a bundle to Henrik (used in some future chapter, possibly Ch7's Erik's-birthday meal — banana threading through). A small quantity stays in Pip's pocket for emergency use as wrapping or tinder. To be confirmed when Ch7 is outlined.
 - **The exact amount of Henrietta-banana texture in Beat 9.** Henrik's lines as drafted include *banana in pancakes, fish stews.* Could be longer or shorter. To be developed alongside the Ch4 Henrietta drafting.
 - **Whether Pip uses object-memory on the photograph.** Pull: no. He hands it back. The photograph is not for him to read yet. Confirms when chapter is built.
-- **The Erik-recognition chapter.** This chapter (Ch6) plants the photograph image. The recognition lands when Pip meets Erik's ghost. *Which chapter is that?* Open per Ch4's open questions and the bible's chapter-status section. Pull: Ch7 (Brazil) or Ch8 (Greenpoint, climax). Tracked in the bible.
+- **The Erik-recognition chapter.** This chapter (Ch6) plants the photograph image. The recognition lands when Pip meets Erik's ghost. *Which chapter is that?* Open per Ch4's open questions and the Guide's chapter-status section. Pull: Ch7 (Brazil) or Ch8 (Greenpoint, climax). Tracked in the Guide.
 - **Tirta's full cooking-scene voice across Beat 6.** Texture-rich, fast-talking, generous, deeply funny. Drafted above as samples. To be developed.
 - **Johannes (Ch5) and the lemper memory's small girl-cousin's lines.** Texture only — to be developed.
 - **The strength-meter behavior during the infection.** Does it drain (suggesting damage) or gain a new "shadow" gauge alongside it (suggesting accumulation)? Pull: a small visible shadow-mark appears beside or under the strength meter, persistent across the rest of the game. Strength itself does not drain from the infection — strength is *environmental* per the locked rules. This is an interior wound, tracked separately. Open: exact UI treatment of the shadow-mark.

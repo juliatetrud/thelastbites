@@ -62,7 +62,7 @@ she is the writer and creative director; craft guidance informs, it does not dec
 the proposed cuts and STOP for her approval before applying.
 **Done when:** Ch1 plays faster and leans on visuals, every cut was Julia-approved, and the
 grief/food/memory beats are preserved (Julia confirms none were flattened).
-**Canon:** cuts that touch the story bible are canon changes — log them.
+**Canon:** cuts that touch the Guide are canon changes — log them.
 **Out of scope:** wiring, art, chapters past Ch1, inventing new lines beyond light connective
 tissue.
 
@@ -100,6 +100,6 @@ approval; remaining chapters queued as follow-on cycles.
   before CP-2 and CP-3.
 
 ## Out of scope (whole goal)
-No new story/characters (beats come from `01-story-bible.md` and the chapter outlines), no new
+No new story/characters (beats come from `01-guide.md` and the chapter outlines), no new
 mechanics beyond canon, no art redraws (Pip is settled as the arc ghost), no frameworks, no
 tone shift.

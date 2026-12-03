@@ -83,6 +83,14 @@ When all eight of a chapter's finds are found, the ship visit after it has one m
 
 Behind the wardrobe in Cabin 646, on every ship visit: a passage, and in it the last snail of the Guide's great snail breakout, with a candle on its shell. It is a little nearer the door at the far end each time. After the first meeting it says one thing, Julia's own line, “Shh. don’t tell the chef.”, and winks. It is not one of the finds. The other two candidates, and why this one was built first, are in `RULINGS.md`, section K.
 
+## 5b. Two more surprises (2 Dec 2026, issue #163)
+
+Julia's word of 1 Dec 2026: build the other two candidates. Each is one hidden room, met in one place only. Neither is one of any chapter's eight finds, the notebook lists neither, and nothing waits on either. All of it is DRAFT. Pictures: `tools/shots/review-surprises/contact-sheet.png`.
+
+**The captain's ghost, on the bridge.** On the sixth ship visit (leaving Kolonodale, a night with no moon), by the stairs in the passage, there is a brass plate: CREW ONLY. Pip slips into it and swings it, and a stair one person wide is behind it. The bridge has three windows on the sea, the wheel, a chart table and a speaking tube to the galley. The captain is at the wheel. He says three things and none of them is about who he was, who steers, or where the ship is going: the Guide gives him one sentence, and that is all that is used.
+
+**The Nøkken, close up.** In Chapter 2, on the lower deck, the night after Henrik's story: a hatch marked BILGE, and a violin playing under it. Looking at the hatch opens it. Below is a small iron room with an inch of water on the floor and a round glass, bolted shut, under the waterline. The Nøkken is on the other side of the glass: the same rooted shape with two amber eyes that is in the harbour for three seconds in Chapter 1, now a few feet away, with a driftwood violin and a root for a bow. While Pip looks at it the bow is still and the eyes are up. Nothing is said about Henrietta, there or anywhere new. The room has no music.
+
 ## 6. What could not be done
 
 - **Chapter 8 has no moment with Henrik**, because no ship visit comes after it.

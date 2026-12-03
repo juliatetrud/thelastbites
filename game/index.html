@@ -983,6 +983,13 @@ const DRAFT_TEXT = {
       ['The cupboard under the stairs. It holds a mop, a sled, and the building’s whole supply of dark.'],
     ],
     /* RULED */ submarine:  ['Low down on the inside of the door, in crayon: THIS IS A SUBMARINE.', '*It was, too.'],   // Julia, 1 Dec 2026: keep
+    /* DRAFT */ bridgeWay:  'Behind the sign a stair goes up, one person wide. The sign now says CREW ONLY to the wall.',
+    /* DRAFT */ bridge:     ['The course is ruled on the chart in pencil. It runs off the paper and on along the table.', 'A brass speaking tube, labelled GALLEY. The smell of onions comes up it.'],
+    /* DRAFT */ captain:    ['THE CAPTAIN| “Passengers are not seen on the bridge. It is a rule. I have not seen you.”', 'THE CAPTAIN| “Touch nothing. Look out of the window if you must. It is only sea.”', 'THE CAPTAIN| “Carry on.”'],
+    /* DRAFT */ crewSign:   ['A brass plate on a hook: CREW ONLY. It has been polished around the letters and never across them.'],
+    /* DRAFT */ belowClue:  ['A hatch, marked BILGE. Under it somebody is playing the violin, and playing it well.', '*Henrik said walk the other way. He didn’t say which way that was.'],
+    /* DRAFT */ below:      ['A round window, bolted shut. The sea is on the other side of it, all the way up.', 'The tune comes straight through the hull. Every rivet in the plate is humming it.'],
+    /* DRAFT */ nokken:     ['The playing stops. Two amber eyes come up to the glass, and stay there.', '*Oh. It’s real.', 'Then the bow moves, and it plays for him. Pip stays on his side of the glass.'],
     /* DRAFT */ snailWay:   'The back of the wardrobe is not the back of the wardrobe. Behind the coats there is a passage, and a small light a long way down it.',
     /* DRAFT */ snailHall:  ['An old stretch of passage, papered when the ship was new and never since. A silver trail runs along the skirting board, all the way round, twice.', 'A door at the far end, with daylight under it. At the speed things move in here, it is about forty years away.'],
     /* DRAFT */ snail:      ['A SNAIL| “Shh. I am escaping.”', 'A SNAIL| “We all went at once. It was very exciting. That was some time ago, and I am nearly at the door.”'],
@@ -17939,12 +17946,13 @@ function nook(o) {
   if (o.resident) props.push({ id: o.id + '-res', x: o.resident.x, y: o.resident.y || 140, find: o.resident.find, onEnd: o.resident.onEnd, text: () => (typeof o.resident.says === 'function' ? o.resident.says() : o.resident.says).concat(o.resident.find ? findTail(o.ch) : []) });
   room({
     id: o.id, ch: o.ch, w: 480, minX: 24, maxX: 456, entry: { left: 50, right: 430 }, secret: true, noPatu: true,
-    music: ROOMS[o.from].music === 'dark' ? 'main' : ROOMS[o.from].music,   // a hidden room plays what the room it opens off plays, except the drone: that is only where Julia put it (RULINGS D16, R18)   // AUDIO: M-room-nook
+    music: o.music || (ROOMS[o.from].music === 'dark' ? 'main' : ROOMS[o.from].music),   // a hidden room plays what the room it opens off plays (or a slot of its own), except the drone: that is only where Julia put it (RULINGS D16, R18)   // AUDIO: M-room-nook
     exits: { left: { to: o.from, entry: o.way } },
     paint(L) {
       const g = L.wall, r = mulberry(900 + o.n);
       rect(L.far, 0, 0, L.far.canvas.width, H, P.w0);
-      kitInterior(g, 0, 480, P, { seed: 300 + o.n, cover: 'paper', floor: o.floor || 'boards', wear: 0.9 });
+      if (o.far) o.far(L.far);                             // what its windows look out on, if it has any
+      kitInterior(g, 0, 480, P, { seed: 300 + o.n, cover: o.cover || 'paper', floor: o.floor || 'boards', wear: 0.9 });
       o.dress(g, r);
       kitWeb(g, 0, 20, 34, 1, 0.5); kitWeb(g, 480, 20, 40, -1, 0.45); kitWeb(g, 250, 20, 18, 1, 0.3);              // cobwebs, in every corner there is
       for (let i = 0; i < 60; i++) px(g, Math.floor(r() * 480), FLOOR_Y - 1 - Math.floor(r() * 3), ca(C.dcSilk, 0.25));   // dust, along the floor
@@ -18047,6 +18055,57 @@ function snailHall(n) {
   opener(cabin.possess.find(p => p.id === 'ship-wardrobe'), 'way-snail', D9.snailWay);   // once found, the way is there on every visit
 }
 for (let n = 1; n <= 7; n++) snailHall(n);
+/* ---- Two more surprises (2 Dec 2026, DRAFT; RULINGS.md section K). Each is one hidden room, met in one place only.
+   Neither is one of any chapter's eight finds, the notebook lists neither, and nothing waits on either.
+   THE BRIDGE: on the sixth ship visit, behind a CREW ONLY plate by the stairs in the passage. The captain's ghost
+   is at the wheel. The Guide gives him one line ("The Bridge: The captain. There may be a captain ghost storyline."),
+   so he says nothing about who he was, who steers, or where the ship is going.
+   BELOW: in Chapter 2, under a hatch on the lower deck, the night after Henrik's story. A round glass below the
+   waterline, and the Nøkken on the other side of it, with its violin. Nobody says a word about Henrietta. The room
+   is silent: no music slot (and never the drone: R18). ---- */
+function bridgeRoom() {
+  const id = 's6_bridge', way = 's6-bridge', hall = ROOMS.s6_hall;
+  nook({ id, ch: 6, n: 60, from: hall.id, way, pal: 'ship', cover: 'plate', lx: 236, ly: 100, glow: 'dcWarm', lines: D9.bridge, looks: [[140, 150], [404, 100]],
+    resident: { name: 'THE CAPTAIN', draw: drawCaptainGhost, x: 304, says: D9.captain },
+    far(g) { shipFar(g, g.canvas.width, 6); },
+    dress(g, r) {
+      for (let k = 0; k < 3; k++) kitWindow(g, 84 + k * 108, 34, 92, 52, PAL.ship);                                   // three windows on a night with no moon
+      kitRing(g, 236, 128, 19, C.shelfHi, C.shelfWood, C.shelfDark);                                                 // the wheel
+      rect(g, 235, 106, 2, 44, C.shelfWood); rect(g, 214, 127, 44, 2, C.shelfWood);
+      for (const [dx, dy] of [[-15, -15], [15, -15], [-15, 15], [15, 15]]) { rect(g, 236 + dx - 1, 128 + dy - 1, 3, 3, C.shelfWood); px(g, 236 + Math.round(dx * 0.5), 128 + Math.round(dy * 0.5), C.shelfWood); }
+      kitDisc(g, 236, 128, 3, C.brassBell); rect(g, 233, 148, 6, FLOOR_Y - 148, C.shelfDark); rect(g, 228, FLOOR_Y - 3, 16, 3, C.shelfDark);
+      kitTable(g, 140, FLOOR_Y, 58);                                                                                 // the chart table: the course goes on past the paper
+      rect(g, 116, FLOOR_Y - 32, 34, 2, C.paper); rect(g, 116, FLOOR_Y - 32, 34, 1, C.ringWhite);
+      rect(g, 120, FLOOR_Y - 32, 30, 1, C.paperInk); rect(g, 150, FLOOR_Y - 31, 14, 1, C.paperInk);
+      rect(g, 402, 104, 4, FLOOR_Y - 104, C.brassBell); rect(g, 402, 104, 1, FLOOR_Y - 104, C.paper);               // the speaking tube, and its plate
+      rect(g, 398, 96, 12, 8, C.brassBell); rect(g, 400, 98, 8, 4, C.dcDark); rect(g, 412, 112, 16, 7, C.brassBell); rect(g, 414, 115, 12, 1, C.paperInk);
+      kitStool(g, 60, FLOOR_Y);
+    } });
+  const flag = secretWay({ id: way, ch: 6, from: hall.id, x: 1280, y: 120, way: 'prop', to: id, doorH: 50 });
+  hall.possess.push(opener(toy('sign', 's6-crew', 1264, 78, { reach: 30, body: C.brassBell }), flag, D9.bridgeWay));
+  hall.props.push({ id: 's6-crewsign', x: 1252, y: 74, text: D9.crewSign });
+}
+bridgeRoom();
+function belowRoom() {
+  const id = 'x2_below', way = 'x2-below', deck = ROOMS.ch2_lower, HX = 214;
+  nook({ id, ch: 2, n: 61, from: deck.id, way, music: 'none', pal: 'ship', cover: 'plate', floor: 'plates', lx: 120, ly: 120, glow: 'dcGlass', lines: D9.below, looks: [[196, 140], [404, 150]],
+    resident: { name: 'THE NØKKEN', draw: drawNokken, x: 290, ay: 150, y: 110, face: 1, says: D9.nokken },
+    dress(g, r) {
+      kitRing(g, 290, 104, 49, C.brassBell, C.kRail, C.dcIron0);                                                     // the frame of the glass. The water, and what is in it, is the gallery's own drawing, drawn live
+      for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; px(g, 290 + Math.round(Math.cos(a) * 52), 104 + Math.round(Math.sin(a) * 52), C.brassBell); }   // its bolts
+      kitPipe(g, 0, 480, 30, 6, r); kitPipe(g, 0, 200, 46, 4, r);
+      rect(g, 398, FLOOR_Y - 34, 12, 34, C.dcIron0); rect(g, 394, FLOOR_Y - 40, 20, 6, C.kRail); rect(g, 410, FLOOR_Y - 52, 2, 14, C.kRail); rect(g, 408, FLOOR_Y - 54, 12, 3, C.kRail);   // a hand pump
+      rect(g, 40, FLOOR_Y - 1, 400, 1, ca(C.dcGlass, 0.22)); rect(g, 150, FLOOR_Y - 2, 90, 1, ca(C.dcGlass, 0.14));   // an inch of water on the plates
+    } });
+  const paint = deck.paint;
+  deck.paint = function (L) {                                // the hatch itself, in the lower deck's own floor
+    paint.call(this, L);
+    rect(L.wall, HX - 13, FLOOR_Y - 3, 26, 3, C.dcIron0); rect(L.wall, HX - 12, FLOOR_Y - 3, 24, 1, C.kRail); rect(L.wall, HX - 2, FLOOR_Y - 5, 5, 2, C.brassBell);
+  };
+  deck.props.push({ id: way + '-clue', x: HX - 22, y: 166, text: D9.belowClue, onEnd: () => { G.flags['way-' + way] = true; saveGame(); } });   // the clue stands before the hatch it opens
+  secretWay({ id: way, ch: 2, from: deck.id, x: HX + 6, y: 166, way: 'clue', to: id, hole: [HX - 11, FLOOR_Y - 2, 22, 2] });
+}
+belowRoom();
 function findsPages() {                                    // the notebook: a page for each port so far
   const sil = '<span class="nb-sil"></span>';
   let h = '';
@@ -18126,7 +18185,98 @@ function drawEchoSnail(ctx, cx, floor, t, speaking, pose) {
   ctx.fillRect(-3, -34 - (fl > 0.85 ? 1 : 0), 1, 3);
   ctx.restore();
 }
-/* ── art/galleries/character-gallery.html:3447-3500 ── */
+
+/* The captain's ghost and the Nøkken, close up (2 Dec 2026, DRAFT; RULINGS.md section K): drawn in the gallery first,
+   and carried here unchanged. */
+/* ── art/galleries/character-gallery.html:3446-3487 ── */
+function drawCaptainGhost(ctx, cx, floor, t, speaking) {
+  const sway = Math.round(Math.sin(t * 0.8) * 1), bob = speaking ? Math.round(Math.sin(t * 2.5) * 0.5) : 0, A = 0.72;
+  ctx.save();
+  ctx.translate(Math.round(cx) + sway, Math.round(floor));
+  // the coat thins out toward the deck: he has no feet
+  for (let i = 0; i < 7; i++) { ctx.globalAlpha = A * (0.10 + i * 0.13); ctx.fillStyle = '#1c2a44'; ctx.fillRect(-7 + (i < 2 ? 1 : 0), -6 - i * 3, 14 - (i < 2 ? 2 : 0), 3); }
+  ctx.globalAlpha = A;
+  // the far arm, behind his back
+  ctx.fillStyle = '#141e32'; ctx.fillRect(-10, -46, 3, 15);
+  // the coat: long, double-breasted
+  ctx.fillStyle = '#1c2a44'; ctx.fillRect(-8, -48, 16, 24);
+  ctx.fillStyle = '#263858'; ctx.fillRect(-8, -48, 2, 24);
+  ctx.fillStyle = '#141e32'; ctx.fillRect(6, -48, 2, 24); ctx.fillRect(1, -45, 1, 21);
+  ctx.fillStyle = '#c8a850'; for (let b = 0; b < 4; b++) { ctx.fillRect(-3, -43 + b * 5, 2, 2); ctx.fillRect(3, -43 + b * 5, 2, 2); }
+  // the telescope, under the near arm; then the arm over it, with its four gold rings
+  ctx.fillStyle = '#b89848'; ctx.fillRect(3, -38, 15, 2);
+  ctx.fillStyle = '#8a7030'; ctx.fillRect(3, -38, 2, 2); ctx.fillRect(11, -38, 1, 2); ctx.fillRect(16, -39, 2, 4);
+  ctx.fillStyle = '#f0e8c0'; ctx.fillRect(18, -38, 1, 2);
+  ctx.fillStyle = '#1c2a44'; ctx.fillRect(7, -47, 4, 17);
+  ctx.fillStyle = '#263858'; ctx.fillRect(7, -47, 1, 17);
+  ctx.fillStyle = '#c8a850'; for (let r = 0; r < 4; r++) ctx.fillRect(7, -38 + r * 2, 4, 1);
+  ctx.fillStyle = '#cfd8dc'; ctx.fillRect(7, -30, 4, 3);
+  // collar, and a strip of white shirt
+  ctx.fillStyle = '#e8ecf0'; ctx.fillRect(-2, -50, 5, 2);
+  ctx.fillStyle = '#263858'; ctx.fillRect(-6, -50, 4, 3); ctx.fillRect(3, -50, 4, 3);
+  // the head: pale, with a white beard that has seen weather
+  const ht = -63 + bob;
+  ctx.fillStyle = '#cfd8dc'; ctx.fillRect(-2, ht + 10, 4, 3); ctx.fillRect(-5, ht, 10, 10);
+  ctx.fillStyle = '#eef2f4'; ctx.fillRect(-5, ht + 6, 10, 5); ctx.fillRect(-4, ht + 11, 8, 2); ctx.fillRect(-2, ht + 13, 5, 1);
+  ctx.fillStyle = '#b8c4ca'; ctx.fillRect(-5, ht + 6, 1, 5); ctx.fillRect(-1, ht + 9, 1, 3); ctx.fillRect(2, ht + 10, 1, 2);
+  ctx.fillStyle = '#eef2f4'; ctx.fillRect(-4, ht + 2, 3, 1); ctx.fillRect(1, ht + 2, 4, 1);          // the brows
+  ctx.fillStyle = '#1a2230'; ctx.fillRect(-3, ht + 3, 1, 2); ctx.fillRect(2, ht + 3, 1, 2);
+  ctx.fillStyle = '#b8c4ca'; ctx.fillRect(4, ht + 4, 2, 2);                                          // the nose, toward the bow
+  ctx.fillStyle = '#1a2230'; if (speaking && Math.floor(t * 6) % 2) ctx.fillRect(0, ht + 8, 3, 1);
+  // the cap: white top, black band, a peak, a gold badge
+  ctx.fillStyle = '#10141c'; ctx.fillRect(-6, ht - 2, 12, 2); ctx.fillRect(3, ht, 7, 1);
+  ctx.fillStyle = '#e8ecf0'; ctx.fillRect(-7, ht - 6, 14, 4); ctx.fillRect(-6, ht - 7, 12, 1);
+  ctx.fillStyle = '#b8c4ca'; ctx.fillRect(-7, ht - 3, 14, 1);
+  ctx.fillStyle = '#c8a850'; ctx.fillRect(2, ht - 2, 2, 2);
+  ctx.globalAlpha = 1;
+  ctx.restore();
+}
+
+/* ── art/galleries/character-gallery.html:3495-3537 ── */
+function drawNokken(ctx, cx, floor, t, speaking) {
+  const R = 46;
+  ctx.save();
+  ctx.translate(Math.round(cx), Math.round(floor) - R);
+  // the water behind the glass: black-green, a shade lighter toward the surface
+  for (let r = -R; r <= R; r++) {
+    const hw = Math.round(Math.sqrt(R * R - r * r)), k = (r + R) / (2 * R);
+    ctx.fillStyle = 'rgb(' + Math.round(14 - 7 * k) + ',' + Math.round(34 - 20 * k) + ',' + Math.round(36 - 20 * k) + ')';
+    ctx.fillRect(-hw, r, hw * 2, 1);
+  }
+  // things adrift in it
+  for (let i = 0; i < 9; i++) {
+    const u = (t * 0.03 + i * 0.113) % 1, mx = Math.round(-30 + (i * 37) % 60 + Math.sin(t * 0.5 + i) * 2), my = Math.round(34 - u * 68);
+    if (mx * mx + my * my < (R - 4) * (R - 4)) { ctx.fillStyle = 'rgba(150,200,185,' + (0.30 * Math.sin(u * Math.PI)).toFixed(3) + ')'; ctx.fillRect(mx, my, 1, 1); }
+  }
+  // the roots, hanging from above the glass. Each is black with one lit edge, or it would be dark on dark
+  const sw = (i) => Math.round(Math.sin(t * 0.6 + i * 1.7) * 1.5);
+  const roots = [[-4, -44, 8, 40], [-15, -36, 6, 34], [9, -40, 7, 38], [-25, -22, 5, 24], [19, -26, 5, 28]];
+  roots.forEach(([rx, ry, rw, rh], i) => {
+    const dx = i ? sw(i) : 0;
+    ctx.fillStyle = '#040607'; ctx.fillRect(rx + dx, ry, rw, rh);
+    ctx.fillStyle = '#1e3432'; ctx.fillRect(rx + dx, ry, 1, rh);
+    ctx.fillStyle = '#040607'; ctx.fillRect(rx + dx + Math.floor(rw / 2), ry + rh, 1, 7 + (i % 3) * 3);       // a thread trailing from its end
+  });
+  // the mass they meet in, and the two eyes
+  ctx.fillStyle = '#040607'; ctx.fillRect(-14, -8, 28, 15); ctx.fillRect(-10, 7, 20, 4); ctx.fillRect(-17, -3, 3, 8); ctx.fillRect(14, -4, 3, 8);
+  ctx.fillStyle = '#1e3432'; ctx.fillRect(-14, -8, 28, 1); ctx.fillRect(-17, -3, 1, 8);
+  const blink = (t % 7) > 6.8 && !speaking, eh = blink ? 1 : speaking ? 4 : 3, ey = -3 - (speaking ? 1 : 0) + (blink ? 2 : 0);
+  ctx.fillStyle = 'rgba(232,160,48,0.20)'; ctx.fillRect(-10, ey - 2, 8, eh + 4); ctx.fillRect(3, ey - 2, 8, eh + 4);
+  ctx.fillStyle = '#e8a030'; ctx.fillRect(-8, ey, 4, eh); ctx.fillRect(5, ey, 4, eh);
+  if (!blink) { ctx.fillStyle = '#ffd070'; ctx.fillRect(-7, ey + 1, 2, 1); ctx.fillRect(6, ey + 1, 2, 1); }
+  // the violin: driftwood, with a waist, a neck and four pale strings. Two thin roots hold it
+  ctx.fillStyle = '#040607'; ctx.fillRect(-12, 9, 1, 8); ctx.fillRect(-20, 16, 9, 1); ctx.fillRect(11, 9, 1, 12);
+  ctx.fillStyle = '#6e5e44'; ctx.fillRect(-27, 15, 11, 6); ctx.fillRect(-26, 21, 9, 2); ctx.fillRect(-28, 23, 13, 8); ctx.fillRect(-27, 31, 11, 1);
+  ctx.fillStyle = '#8e7e5c'; ctx.fillRect(-27, 15, 11, 1); ctx.fillRect(-28, 23, 1, 8);
+  ctx.fillStyle = '#4a3e2c'; ctx.fillRect(-23, 5, 3, 10); ctx.fillRect(-24, 2, 5, 3); ctx.fillRect(-24, 25, 1, 3); ctx.fillRect(-20, 25, 1, 3);
+  ctx.fillStyle = 'rgba(214,224,206,0.70)'; ctx.fillRect(-22, 6, 1, 24);
+  // the bow: one long root, drawn across the strings and back. It stops while it is looked at
+  const bow = speaking ? 0 : Math.round(Math.sin(t * 1.3) * 6);
+  ctx.fillStyle = '#040607'; ctx.fillRect(4 + bow, 19, 8, 1); ctx.fillRect(11, 19, 1, 2);
+  ctx.fillStyle = '#b8b09a'; for (let i = 0; i < 15; i++) ctx.fillRect(-34 + bow + i * 2, 13 + Math.floor(i * 0.45), 2, 1);
+  ctx.restore();
+}
+/* ── art/galleries/character-gallery.html:3544-3597 ── */
 function drawBabciaWalk(ctx, cx, floor, t, speaking, pose) {
   const P = pose || {}, walking = P.walk !== false, reach = P.reach || 0, rd = P.reachDir || -1;
   const ph = walking ? (t / 0.56) % 1 : 0;                       // one stride is two short steps: she is quick on her feet
@@ -18182,7 +18332,7 @@ function drawBabciaWalk(ctx, cx, floor, t, speaking, pose) {
   ctx.restore();
 }
 
-/* ── art/galleries/character-gallery.html:3502-3544 ── */
+/* ── art/galleries/character-gallery.html:3599-3641 ── */
 function drawDziadekWalk(ctx, cx, floor, t, speaking, pose) {
   const P = pose || {}, walking = P.walk !== false, held = P.held || 0;
   const ph = walking ? (t / 0.74) % 1 : 0;                       // a longer, slower stride than hers

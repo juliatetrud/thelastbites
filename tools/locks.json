@@ -100,7 +100,7 @@
    "ch8_babcia": "Sunshine Laundromat (R12). Silent, as the grandparents' kitchen was until the epilogue."
   },
   "roomsSince": {
-   "ruling": "Rooms built after the map was approved: the ship between ports (Sprint 59, issue #156), the hidden rooms (issue #161), the snail's passage (issue #163). Julia has not ruled on their slots, only that none is the drone (R18). Held so they cannot drift; hers to change.",
+   "ruling": "Rooms built after the map was approved: the ship between ports (Sprint 59, issue #156), the hidden rooms (issue #161), the snail's passage, the bridge and the room under the hatch (issue #163). Julia has not ruled on their slots, only that none is the drone (R18). Held so they cannot drift; hers to change.",
    "rooms": {
     "s1_cabin": "main",
     "s1_hall": "main",
@@ -140,7 +140,9 @@
     "x5_nook": "main",
     "x6_nook": "main",
     "x7_nook": "main",
-    "x8_nook": "ashore"
+    "x8_nook": "ashore",
+    "s6_bridge": "main",
+    "x2_below": "none"
    }
   },
   "cues": {

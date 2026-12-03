@@ -14,7 +14,7 @@ Before any change that touches something Julia has ruled on, check the rulings f
 
 **In this file,** the Ruled table is level 2. Everything else here (the open questions, the DRAFT rows in sections A to L) is what I chose so the build could keep moving, and decides nothing.
 
-Last updated 2 Dec 2026 (Pip's eye states, rows R23 and R24 and section M, issue #167; the order of authority, the Guide, the locks, and rows R18 to R22, issue #166; before that: Julia's eleven rulings of 29 Nov on the script audit, rows R1 to R11; the script rewrite, section H; secret passages and hidden finds, section I; sealing made understandable, section J). Sprint 54 (issues #148, #149), Sprint 55 (issue #150), Sprint 56 (issue #151), Sprint 57 (issue #152), Sprint 58 (issue #153), the Chapter 3 family renamed (issue #155), the ship between ports (issue #156), and snacks and special moves (issue #157).
+Last updated 2 Dec 2026 (the captain's ghost and the Nøkken, rows K9 to K15, issue #163; Pip's eye states, rows R23 and R24 and section M, issue #167; the order of authority, the Guide, the locks, and rows R18 to R22, issue #166; before that: Julia's eleven rulings of 29 Nov on the script audit, rows R1 to R11; the script rewrite, section H; secret passages and hidden finds, section I; sealing made understandable, section J). Sprint 54 (issues #148, #149), Sprint 55 (issue #150), Sprint 56 (issue #151), Sprint 57 (issue #152), Sprint 58 (issue #153), the Chapter 3 family renamed (issue #155), the ship between ports (issue #156), and snacks and special moves (issue #157).
 
 **What this file is.** Everything in the rebuilt game that the spec and the older docs did not settle. I wrote each one so the build could keep moving. None of them is decided. They are yours.
 
@@ -22,11 +22,18 @@ Last updated 2 Dec 2026 (Pip's eye states, rows R23 and R24 and section M, issue
 
 **Where the detail is.** Each question names its rows (A1, C7.2 and so on) in the tables further down, which quote the exact words. Every new line of text sits in one table in the game, `DRAFT_TEXT`, near the top of `game/index.html`, so most answers are a one-line edit.
 
-## Still open: 36 questions, most important first
+## Still open: 37 questions, most important first
 
 **Two lists are still to come.** Julia's "lines I love" and "lines that sound wrong" were not ready on 29 Nov 2026, and she said to go ahead without them. **When they arrive, the voice skill must be updated first** (`.claude/skills/last-bites-voice/examples.md` has a heading waiting for each, and section 3 of `SKILL.md` is rebuilt from the second), and the rewritten lines are then read against them.
 
 ### Newest of all: where the rulings of 29 Nov left me a choice
+
+**43. The captain's ghost and the Nøkken: what I was not sure of** (issue #163; rows K9 to K15)
+- **Now:** both are built, each in one hidden room. The captain is on the bridge on the sixth ship visit, behind a CREW ONLY plate in the passage. The Nøkken is behind a round glass under a hatch on the Chapter 2 lower deck.
+- **Where I chose:** the two places; all of the words (twelve lines, none with a model of yours); that the captain says nothing of who steers; that the Nøkken sees Pip and plays for him; that its room is silent.
+- **Not sure the Guide allows:** the seven points in row K15.
+- **Suggested:** `tools/shots/review-surprises/contact-sheet.png`, then `?dev` and pick `s6_bridge` and `x2_below` from the list.
+- **If you choose differently:** each room is one block of code and seven entries in `DRAFT_TEXT.secrets`.
 
 **42. Pip's eye states: when each shows, and where else he might be suspicious** (issue #167; section M)
 - **Now:** five new states, drawn by the one eye drawing, so Pip and everything he slips into share them. Squint: the first bite of the curry, the muhammara and the moqueca, two sharp snacks, the chant, and a light struck in his face. Wink: every third trick or possession that lands. Wide: a creature seen, a fight beginning, a hit, being thrown out of a thing, a hidden way opening. Sleepy: twenty seconds with no key. Suspicious: beside Kate in Sam's kitchen, beside the first sleeping cat in the Istanbul alley, and beside the sleeping hedgehog in Käsmu's hidden room.
@@ -845,13 +852,13 @@ You played, and did not realise you could possess the creatures and seal them in
 
 ## K. A surprise character in a new secret passage (issue #163)
 
-Three candidates. Each is already in the Guide's world and none is a new main character. **The first is built. The other two are not started: you pick before they are considered.**
+Three candidates. Each is already in the Guide's world and none is a new main character. **All three are built** (the snail on 1 Dec 2026; the other two on 2 Dec 2026, at your word of 1 Dec). All of it is DRAFT except your own line for the snail.
 
 | # | Who | Why they fit | Where | State |
 |---|---|---|---|---|
 | K1 | **The last snail of the great snail breakout.** A candle-shelled snail-echo, as big as a cat, still escaping | The Guide names the breakout as "the first canonical incident" in the ship's haunted history, and a "Snail Hallway" of "candle-shelled echo-snails". Neither is in the game. It is slow, friendly and funny, and it adds no story | Behind the wardrobe in Cabin 646, on every ship visit. It is a little further along its passage each time | **Built** (below) |
-| K2 | **The captain's ghost, on the bridge.** | The Guide's list of the ship's rooms says: "The Bridge: The captain. There may be a captain ghost storyline." Henrik says in Chapter 8 that "the ship was never meant to come here". Somebody is steering | Up a hatch from the top deck | Not started. It would need a line or two about who steers the ship, and that is yours to decide |
-| K3 | **The Nøkken, close up.** | Henrik tells its story in Chapter 1, it is seen in the water for three seconds as the grandparents leave, and the credits thank it. It is never met | Below the waterline, with its violin | Not started, and **I would not build it without your word**: the Guide says Henrik's story is really about Henrietta, so meeting the Nøkken says something about how she died |
+| K2 | **The captain's ghost, on the bridge.** | The Guide's list of the ship's rooms says: "The Bridge: The captain. There may be a captain ghost storyline." Henrik says in Chapter 8 that "the ship was never meant to come here". Somebody is steering | On the sixth ship visit, up a stair behind a CREW ONLY plate in the passage | **Built** (K9 to K11). He says nothing about who steers the ship |
+| K3 | **The Nøkken, close up.** | Henrik tells its story in Chapter 1, it is seen in the water for three seconds as the grandparents leave, and the credits thank it. It is never met | In Chapter 2, under a hatch on the lower deck, behind a round glass below the waterline | **Built** (K12 to K15), at your word. Nothing is said about Henrietta |
 
 **What is built for K1. All DRAFT.**
 
@@ -862,6 +869,23 @@ Three candidates. Each is already in the Guide's world and none is a new main ch
 | K6 | The snail | Drawn in `art/galleries/character-gallery.html` (`drawEchoSnail`, the "Echo-snail" cell among the echoes) and carried into the game unchanged: warm and see-through like every echo-creature, with a lit candle on its shell, wax run down the side, and two eye stalks that come up when it speaks. On each visit it stands a little nearer the door | New art. The Guide gives only "candle-lit shells" and "20 to 30 pixels" |
 | K7 | Its lines | The first time: “Shh. I am escaping.” · “We all went at once. It was very exciting. That was some time ago, and I am nearly at the door.” (both DRAFT). Every time after: **“Shh. don’t tell the chef.”**, and then it winks (Julia's line, RULED, row R17) | The first two lines are still mine and still yours to rule on |
 | K8 | What it is not | It is not one of the eight finds of any chapter, the notebook does not list it, and nothing waits on it. The walk that finds everything goes in on all seven visits; the two plain walks never do | So that it stays a surprise |
+
+**What is built for K2, the captain's ghost. All DRAFT. No line of yours exists for him; I read these against Henrik's "Yes. Don’t ask why. Not today."**
+
+| # | What | Built as (DRAFT) | Why it needed a ruling |
+|---|---|---|---|
+| K9 | The way in | Sixth ship visit, the passage, by the stairs. A brass plate on a hook (`crewSign`: "A brass plate on a hook: CREW ONLY. It has been polished around the letters and never across them."). Pip slips into it and swings it. `bridgeWay`: "Behind the sign a stair goes up, one person wide. The sign now says CREW ONLY to the wall." | Which visit, and where. I chose the night the ship works her way out of a bay with no moon |
+| K10 | The bridge | Three windows on the sea, the wheel, a chart table, a speaking tube, a stool, and the cobwebs every hidden room has. `bridge`: "The course is ruled on the chart in pencil. It runs off the paper and on along the table." · "A brass speaking tube, labelled GALLEY. The smell of onions comes up it." | New room, from the kits |
+| K11 | The captain | Drawn in the character gallery first (`drawCaptainGhost`, among the ghosts) and carried into the game unchanged: tall, see-through, a long navy coat with two rows of brass buttons, four gold rings at the cuff, a white-topped cap, a white beard, a telescope under one arm, and no feet. `captain`: “Passengers are not seen on the bridge. It is a rule. I have not seen you.” · “Touch nothing. Look out of the window if you must. It is only sea.” · “Carry on.” | The Guide gives him one sentence: "The Bridge: The captain. There may be a captain ghost storyline." So he has no name, no past and no opinion about where the ship is going |
+
+**What is built for K3, the Nøkken. All DRAFT. It does not speak. I read the narration against "Dziadek and Babcia only hear the hum of the ship." and Pip's thought against "…that was weird."**
+
+| # | What | Built as (DRAFT) | Why it needed a ruling |
+|---|---|---|---|
+| K12 | The way in | Chapter 2, the lower deck: a hatch in the floor. `belowClue`: "A hatch, marked BILGE. Under it somebody is playing the violin, and playing it well." · *Henrik said walk the other way. He didn’t say which way that was.* Looking at it opens it | The spot is mine. It is the night after Henrik tells the story, and the ship is still in northern water |
+| K13 | The room | Iron plates, pipes, a hand pump, an inch of water on the floor, and a round glass with a brass frame. `below`: "A round window, bolted shut. The sea is on the other side of it, all the way up." · "The tune comes straight through the hull. Every rivet in the plate is humming it." | New room |
+| K14 | The Nøkken | Drawn in the character gallery first (`drawNokken`, among the monsters) and carried in unchanged. It is the Chapter 1 shape seen close: black roots with one lit edge, two amber eyes, a driftwood violin, a root for a bow. While it is looked at the bow is still and the eyes are wider. `nokken`: "The playing stops. Two amber eyes come up to the glass, and stay there." · *Oh. It’s real.* · "Then the bow moves, and it plays for him. Pip stays on his side of the glass." | New art: the game had only the three-second shape in the harbour |
+| K15 | **What I was not sure the Guide allows** | (1) **That it is met at all outside Bergen.** Henrik says only that it "lives in dark water". Nothing says it follows the ship, and no line here says so. (2) **That it notices Pip** and plays for him. The Guide says it lures people to drown; I took a ghost behind glass to be safe from that, and no line says why. (3) **That Pip never tells Henrik.** He cannot, without a new scene, so he does not. (4) **The violin itself**, as a thing you can see. Henrik's story has the sound only. (5) **A window below the waterline** on this ship. (6) **Silence.** The room has no music, and the game has no violin to play. That sound would be yours. (7) **Henrietta is not named**, there or in any new line. The player who has heard Henrik in Chapter 7 will make the link, and the player who has not will not | Each is a choice I made to keep to "nothing new about Henrietta" |
 
 ## L. Babcia and Dziadek walking (issue #164)
 

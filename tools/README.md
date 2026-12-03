@@ -30,6 +30,8 @@ Nothing is installed and nothing outside the repo is needed.
 | `shots/review-ch1/` … | The review folders themselves. Open `contact-sheet.png` |
 | `shots/review-possess-eyes.js`, `shots/review-possess-eyes-pip.js`, `shots/review-possess-eyes/` | Pip's eyes on every kind of thing he can slip into (1 Dec 2026): 35 things and 3 creatures, each as a pair (01 eyes open, 02 mid-blink), taken in the game with the camera pushed in. The second spec is Pip himself, photographed in the game before the change and after it: the BEFORE and AFTER rows must match |
 | `shots/review-walks.js`, `shots/review-walks/` | Babcia and Dziadek walking (1 Dec 2026): each stride frame by frame, Babcia taking his arm, and the game's last picture with the walk off and on |
+| `shots/review-eye-states.js`, `shots/review-eye-states/` | Pip's seven eye states (2 Dec 2026): each on Pip, a lamp, a ring, a pan and a barrel; his eyes on the three creatures, with their pale rim; and a strip of the tiptoe. One contact sheet |
+| `shots/review-surprises.js`, `shots/review-surprises/` | The bridge with the captain's ghost, and the room under the hatch with the Nøkken (2 Dec 2026). New rooms, so the sheet has no "before" |
 | `shots/review-secrets.js`, `shots/review-secrets/` | The fifteen hidden rooms (30 Nov 2026): one in each chapter, three of the seven ship cubbies, and four of the ways in. New rooms, so the sheet's BEFORE rows are empty |
 | `shots/review-ship.js`, `shots/review-ship/` | The seven ship visits between ports (Sprint 59): Cabin 646, the passage at the door and at the stairs, and Henrik's kitchen, for each. These rooms were not in the game before, so the sheet's BEFORE rows are empty |
 

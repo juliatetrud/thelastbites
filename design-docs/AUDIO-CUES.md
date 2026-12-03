@@ -118,6 +118,7 @@ A piece that plays once (`ending`, and `seal` and `resolved` when they have file
 | Every chapter card | `M-card` | A breath between chapters. Chapter 1's card leads into the horn |
 | Henrik's kitchen, from the end of his story until Pip leaves the room | `M-ch1_henrik` | The scene stops the music on his last line |
 | Henrik's galley in Chapter 7 (Erik's birthday) | `M-room-ch7_galley` | The one galley that was silent before. The birthday itself is a memory place and plays `memory` |
+| The hidden room under the hatch in Chapter 2 (the Nøkken behind glass, 2 Dec 2026) | `M-room-nook` | Mine, not Julia's: the narration says a violin is playing, and no slot fits it. It is never the drone (R18). A violin for it would be hers to add |
 | Pip's kitchen in Chapter 8, after the Shadow and before the pierogi are made | `M-room-ch8_kitchen` | The Pocong's release and Henrik's arrival. Before the Shadow the room plays `dark` |
 | The laundromat, where Babcia and Dziadek are | `M-room-ch8_babcia` | Pip gives his memory here. (The ending piece plays on in 2B when they come home: `M-room-ch8_kitchen`) |
 

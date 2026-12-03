@@ -36,6 +36,17 @@ inside(() => { place('ch2_yard', 'left', { flags: { float: 2, pan: true }, ticks
 inside(() => { place('ch3_gate', 'left', { flags: { patuAway: true, float: 2, patu: true }, ticks: 0 }); pip.x = 80; tick(70); runOn(6); tick(20); }, () => PROPS.find(p => p.id === 'barrel'));
 /* the pictures are taken state by state, so that each state's row reads Pip, lamp, ring, pan, barrel */
 for (const [name] of STATES) shots[name].forEach((fn, i) => fn('eyes-' + name + '-0' + (name === '7-suspicious' && i === 1 ? 6 : i > 1 && name === '7-suspicious' ? i : i + 1)));
+/* His eyes on the three creatures he is held in, in the chant ring, with the pale rim they were given on 2 Dec 2026
+   (on the Mamlambo they had been dark on dark). 01 the Mamlambo, 02 the Pocong, 03 the Boitatá. */
+const ringShot = (label, file) => {
+  FIGHTS[label].finish();
+  for (let i = 0; i < 900 && !(SEAL.on && SEAL.step === 'chant'); i++) { runOn(2); advanceTimers(SHOT_DT * 1000); update(SHOT_DT); }
+  eyes(null); steady(); viewTo({ z: 2, x: CAM.x + W / 2, y: 130 }, 0);
+  snap(file); viewReset();
+};
+place('ch5_storage', 'left', { done: { ch5_iris: true, ch5_thud: true }, flags: { iris: 8, irisGone: true, blade: true, float: 2, patu: true, meal: true }, x: 120, ticks: 2 }); runOn(6); tick(20); ringShot('mamlambo', 'his-eyes-on-a-creature-01');
+place('ch6_grove', 'left', { done: { ch6_grove_in: true }, flags: { float: 2, patu: true, meal: true, blade: true }, x: 60, ticks: 2 }); pip.x = 110; tick(4); runOn(8); tick(30); ringShot('pocong', 'his-eyes-on-a-creature-02');
+place('ch7_dock', 'left', { done: { ch7_dock_in: true }, flags: { match: true, float: 2, patu: true, meal: true, blade: true, matches: true }, x: 60, ticks: 2 }); pip.x = 100; tick(4); runOn(8); tick(40); ringShot('boitata', 'his-eyes-on-a-creature-03');
 /* the tiptoe: he walks in from the left, and goes on tiptoe as he comes to the first cat */
 place('ch4_alley', 'left', { flags: Object.assign({ patu: true }, FL), done: (() => { const d = {}; for (const id in SCENES) d[id] = true; return d; })(), x: 70 }); sceneStop(); eyes(null); UI.clock = 50; PIPEYE.inputAt = 50;
 PIPEYE.show = undefined;                                   // from here the game decides for itself

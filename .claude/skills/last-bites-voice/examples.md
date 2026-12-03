@@ -16,6 +16,10 @@ And one line that **is** her own writing, given on 1 Dec 2026 for the snail behi
 
 It is the only line of hers for a creature. Note what it does: five words, a secret shared with the player, and no explanation of what the chef would do.
 
+And a second line of her own, given the same day, for Pip under his breath when he tiptoes past somebody (ruling R23). It is locked, word for word: small letters, said twice, no full stop at the end. It is shown over his head, not in the text box:
+
+- PIP, to himself: don’t be suspicious. don’t be suspicious
+
 What the three share: one small, exact, slightly wrong-sized detail, placed last (a count of cabbages, a child's radio manners, five capital letters in crayon), and nobody explains it.
 
 ## Lines that sound wrong to her

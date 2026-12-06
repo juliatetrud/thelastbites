@@ -706,7 +706,8 @@ function fullRun(gentle, secrets) {
   if (built >= 8) lockEnd();
   if (built >= 8) {                                        // the eye states: each seen, and the tiptoe where it belongs
     for (const k of ['squint', 'wink', 'wide', 'sus']) if (!WALK.eyes[k]) throw new Error('Pip’s eyes were never ' + k + ' in a whole playthrough');
-    for (const id of ['ch3_kitchen', 'ch4_alley', 'ch2_lower', 'ch3_lower', 'ch5_lower', 'ch6_lower', 'ch7_lower', 'ch7_forest'].concat(secrets ? ['x2_nook'] : [])) if (!WALK.sus[id]) throw new Error('He never went on tiptoe in ' + id);   // Kate, the cats, the echo-creatures below decks, the capuchin (and, on the walk that finds everything, the hedgehog)
+    for (const id of LOCKS.tiptoe.rooms) if (!WALK.sus[id]) throw lockBroken(LOCKS.tiptoe.ruling, 'he never went on tiptoe in ' + id);
+    for (const id of ['ch3_kitchen', 'ch4_alley'].concat(secrets ? ['x2_nook'] : [])) if (!WALK.sus[id]) throw new Error('He never went on tiptoe in ' + id);   // Kate, the cats, the echo-creatures below decks, the capuchin (and, on the walk that finds everything, the hedgehog)
     if (!WALK.sleepyTried) throw new Error('The sleepy check never ran');
   }
   for (const id in MUSIC) if (!WALK.slots[id]) throw new Error('The music slot ' + id + ' was never asked for in a whole playthrough');

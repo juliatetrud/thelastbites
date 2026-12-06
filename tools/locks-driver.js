@@ -93,6 +93,31 @@ function musicOf(id, state) {                              // what a room asks f
   lock(HOME_WALK_OK === LOCKS.homeWalk.HOME_WALK_OK, LOCKS.homeWalk.ruling, 'HOME_WALK_OK should be ' + LOCKS.homeWalk.HOME_WALK_OK + ' and is ' + HOME_WALK_OK);
 }
 
+/* ---- 3a. his eyes on a thing he is inside (R28), and who he tiptoes past (R26, R29) ---- */
+{
+  const E = LOCKS.eyes, things = {}, own = pipEyeBox(1);
+  const take = (raw) => { const p = makeProp(raw); things[p.id] = p; };
+  for (const id in ROOMS) (ROOMS[id].possess || []).forEach(take);
+  for (const id in FIGHTS) if (FIGHTS[id].props) FIGHTS[id].props().forEach(take);
+  const box = (p) => pipEyeBox(possEyeSpot(p)[2]);
+  for (const id in things) {
+    const p = things[id], b = box(p), what = 'on ' + id + ' (' + p.w + ' by ' + p.h + ') his eyes are ' + b.w + ' by ' + b.h + ' each, ' + b.gap + ' apart, ' + b.span + ' across: ';
+    lock(b.w >= E.least.each && b.gap >= E.least.gap, E.ruling, what + 'smaller than ' + E.least.each + ' pixel each with a ' + E.least.gap + '-pixel gap');
+    lock(b.span <= p.w, E.ruling, what + 'wider than the thing');
+    lock(Math.min(p.w, p.h) >= EYE_HEAD ? b.span >= own.span : b.span < own.span, E.ruling, what + (Math.min(p.w, p.h) >= EYE_HEAD ? 'smaller than his own (' + own.span + ' across), on a thing as big as he is' : 'as big as his own (' + own.span + ' across), on a thing smaller than he is'));
+  }
+  for (const [small, big] of E.smallThenBig) {
+    lock(!!things[small] && !!things[big], E.ruling, 'the lock names a thing the game does not have: ' + (things[small] ? big : small));
+    if (things[small] && things[big]) { const a = box(things[small]), b = box(things[big]); lock(a.w * a.h < b.w * b.h && a.span < b.span, E.ruling, 'his eyes on ' + small + ' (' + a.w + ' by ' + a.h + ') should be smaller than on ' + big + ' (' + b.w + ' by ' + b.h + ')'); }
+  }
+  for (const k in E.creatures) { const e = typeof RING_EYES[k] === 'function' ? RING_EYES[k](0) : RING_EYES[k]; lock(!!e && e[2] === E.creatures[k], E.ruling, 'on the ' + k + ' his eyes should be size ' + E.creatures[k] + ' and are ' + (e ? e[2] : 'missing')); }
+  lock(Object.keys(RING_EYES).length === Object.keys(E.creatures).length, E.ruling, 'the creatures he is held in have changed: ' + Object.keys(RING_EYES).join(', '));
+  lock(/RING_EYES\[[^\n]*\n[^\n]*pipEyesRimmed\(/.test(GAME_SRC), E.ruling, 'on a creature his eyes are no longer drawn with the pale rim (pipEyesRimmed)');
+  const T = LOCKS.tiptoe;
+  for (const id of T.rooms) lock(!!ROOMS[id] && (ROOMS[id].actors || []).some(a => a.sneak), T.ruling, 'nobody in ' + id + ' is marked for the tiptoe and the whisper any more');
+  lock((ROOMS.ch6_lower.actors || []).filter(a => /^tars/.test(a.id)).length === 3 && ROOMS.ch6_lower.actors.filter(a => /^tars/.test(a.id)).every(a => a.sneak), T.ruling, 'the tarsiers are no longer all marked for the tiptoe');
+}
+
 /* ---- 4. played by keys, as a person plays: the title's own track, the polka from the hallway wake, and the radio ---- */
 {
   const DTL = 1 / 30, said = [], asked = [];

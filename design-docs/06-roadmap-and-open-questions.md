@@ -676,6 +676,8 @@ A running list of locked decisions so they don't re-litigate.
 | 2026-12-02 | **The radio is the player's choice again** (Julia; changes the ruling of earlier that day). Searching Dziadek's coat (↑) is how Pip gets it. If he reaches the door of the grandparents' cabin without it he stops and says one short line about the coat, and cannot leave until he has it. An old save standing at the cart without the radio gets it on load. The lock is changed to match. Issue #169. |
 | 2026-12-02 | **More suspicious moments** (Julia): the tiptoe and whisper when Pip sneaks past echo-creatures, and past the capuchin in Chapter 7. Once per room visit; the whisper unchanged. Declined: his grandparents, the janitor and the passenger, Kate's children. Issue #169. |
 | 2026-12-02 | **Bigger eyes on small things** (Julia, optional, done): on possessed objects the eyes are at least as big as Pip's own. Issue #169. |
+| 2026-12-03 | **Eyes on possessed objects are proportionate to the object** (Julia; changes the ruling of 2 Dec, "bigger eyes on small things"). Pip's eyes are scaled to each object's size, the way they sit on his own body: a small thing gets small eyes and a big thing big eyes; never wider than the object, never smaller than 1 pixel each with a 1-pixel gap. Creatures keep their sizes and the pale rim. Locked (`eyes` in `tools/locks.json`). Issue #170. |
+| 2026-12-03 | **The tarsiers' tiptoe is kept** (Julia). Pip tiptoeing while they watch him is intended. Locked (`tiptoe` in `tools/locks.json`). Issue #170. |
 
 ---
 

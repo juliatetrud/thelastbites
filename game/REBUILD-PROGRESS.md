@@ -520,6 +520,6 @@ All in `design-docs/RULINGS.md`: the 32 open questions are at its top, the detai
 ## 1 Dec 2026: Pip's eyes, on whatever he is inside (issue #165)
 
 - The eyes and their clock are one pair of functions beside the possession code: `pipEyesDraw()` and `pipBlinking()`. `drawPip` calls them (the one change inside that carried-over block), and so does `possEyes()` for a possessed thing, and `sealDraw()` for a creature in the ring.
-- `const POSS_EYES` is the table: for each kind of thing, where the eyes sit and how big, from the thing's own middle.
+- `const POSS_EYES` is the table: for each kind of thing, where the eyes sit, from the thing's own middle. How big they are is not in the table since 3 Dec 2026 (Julia's ruling R28, issue #170): `possEyeSpot(p)` works it out from the thing's own `w` and `h`, as the share of its narrower side that his eyes take of his own head (11 of 24), and never less than one pixel each with one between. A row's third number, where there is one, is the width of the part his face is on (a candle's wax). The creatures in the ring are in `RING_EYES`, with their own sizes and the pale rim. `pipEyeBox(s)` says what `pipEyesDraw` draws at a size, in pixels; the lock `eyes` in `tools/locks.json` uses it.
 - Pip's eyes have two states today: open, and the blink (0.12 s every 4 s, or when asked). A new state added to `pipEyesDraw` reaches Pip and every possessed thing at once.
 

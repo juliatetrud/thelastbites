@@ -4273,30 +4273,45 @@ function pipEyesRimmed(g, cx, cy, s, shut, alpha, look) {  // on a creature he i
   PIPEYE.ink = null;
   pipEyesDraw(g, cx, cy, s, shut, alpha, look);
 }
-/* Where the eyes sit on each kind of thing Pip can slip into: [dx, dy, size], measured from the thing's own middle.
-   Size 1 is Pip's own. A kind that is not listed gets them in its middle, sized to fit. The last three are creatures.
-   Since 2 Dec 2026 a thing's eyes are never drawn smaller than his own (possEyes does it), so on things the sizes
-   below are only the fit they had before. The creatures keep theirs. */
+/* Where the eyes sit on each kind of thing Pip can slip into: [dx, dy], measured from the thing's own middle. A kind
+   that is not listed gets them in its middle.
+   How big they are (Julia, 3 Dec 2026, changing her ruling of the day before): in proportion to the thing, the way
+   his eyes sit on him. His head is 24 across and the pair is 11 of it; on a thing the pair takes the same share of
+   the thing's narrower side (its w or its h). So a small thing gets small eyes and a big thing big eyes, they are
+   never wider than the thing, and they are never smaller than one pixel each with one pixel between, so they still
+   read. A third number in a row is the width of the part his face is on, where the thing's box does not say it:
+   a candle's wax is 3 across. A row may be a function of the thing, when the thing moves under him.
+   tools/locks.json holds this rule ("eyes"). */
 const POSS_EYES = {
-  clock: [0, -6, 0.6], bear: [0, -5, 0.5], globe: [0, 0, 0.5], book: [-2, 2, 0.4], door: [0, -18, 0.8], drawer: [0, 0, 0.6], wire: [0, 0, 0.5],
-  hoop: [0, -7, 0.7], valve: [0, 0, 0.6], lamp: [0, 1, 0.6], kettle: [0, 1, 0.6], pot: [0, 1, 0.6], bell: [0, 1, 0.6], lantern: [0, 1, 0.5],
-  hatch: [0, 0, 1], crate: [0, 0, 0.9], vane: [0, 0, 0.6], cloth: [0, 0, 0.7], keg: [0, 0, 0.7], rope: [0, 0, 0.5], sign: [0, 0, 0.8],
-  bottles: [0, 1, 0.5], chime: [0, 2, 0.6], picture: [0, 0, 0.9],
-  hearth: [0, -2, 1], pan: [0, 0, 0.6], barrel: [0, 0, 0.7], stick: [0, 0, 0.4], candle: [0, 3, 0.4], lid: [0, 0, 0.8], bucket: [0, 1, 0.7], buoy: [0, 0, 0.6],
-  mamlambo: [0, 0, 1.5],                                    // the creatures, as they are drawn in the ring: his eyes go where theirs are. The Mamlambo is one great eye: his sit either side of its pupil
+  clock: [0, -6], bear: [0, -5], globe: [0, 0], book: [-2, 2], door: [0, -18], drawer: [0, 0], wire: [0, 0],
+  hoop: [0, -7], valve: [0, 0], lamp: [0, 1], kettle: [0, 1], pot: [0, 1], bell: [0, 1], lantern: [0, 1],
+  hatch: [0, 0], crate: [0, 0], vane: [0, 0], cloth: [0, 0], keg: [0, 0], rope: [0, 0], sign: [0, 0],
+  bottles: [0, 1], chime: [0, 2], picture: [0, 0],
+  hearth: [0, -2], pan: [0, 2], barrel: [0, 0], stick: [0, 1], candle: [0, 3, 3], bucket: [0, 1], buoy: [0, 0],
+  lid: (p) => [0, p.shutT > 0 ? 22 : -10, 18],              // the deadlight: on the plate while it is hooked up, on the disc when it has come down, and either side of its handle
+};
+const RING_EYES = {                                        // the creatures he is held in, as they are drawn in the ring: [dx, dy, size], size 1 being his own. His eyes go where theirs are, with a pale rim (pipEyesRimmed). These keep their sizes (Julia, 3 Dec 2026)
+  mamlambo: [0, 0, 1.5],                                    // the Mamlambo is one great eye: his sit either side of its pupil
   pocong: [0, -38, 0.8],
   boitata: (t) => [Math.sin(t * 0.9) * 30, -52, 1.5],       // its head sways, and takes them with it
 };
-function possEyeSpot(p) { const k = p.kind || String(p.id).replace(/\d+$/, ''); return POSS_EYES[k] || POSS_EYES[String(p.id).replace(/\d+$/, '')] || [0, 0, clamp(Math.min(p.w, p.h) / 18, 0.4, 1)]; }
+const EYE_HEAD = 24, EYE_LEAST = 0.25;                     // his head is 24 across. At a quarter of his size each eye is one pixel wide, with one pixel between: the least they are ever drawn
+function pipEyeBox(s) { const r = (v) => Math.round(v * s), w = Math.max(1, r(3)); return { w, gap: r(3) - r(-5) - w, span: r(3) + w - r(-5), h: Math.max(2, r(5)) }; }   // what pipEyesDraw draws at size s, in pixels: each eye w by h, gap between, span across the pair
+function possEyeSpot(p) {                                  // [dx, dy, size, side]: where his eyes go on this thing, how big, and the side they were measured against
+  let e = POSS_EYES[p.kind || String(p.id).replace(/\d+$/, '')] || POSS_EYES[String(p.id).replace(/\d+$/, '')] || [0, 0];
+  if (typeof e === 'function') e = e(p);
+  const side = e[2] || Math.min(p.w, p.h);
+  return [e[0], e[1], Math.max(EYE_LEAST, side / EYE_HEAD), side];
+}
 function possLook() { return keysHeld.ArrowLeft || keysHeld.KeyA ? -1 : keysHeld.ArrowRight || keysHeld.KeyD ? 1 : pip.body.facing === 'left' ? -1 : 1; }   // the way he is trying to go, or the way he was facing
 function possEyes(p, sx, sy, t, shut) {                    // Pip's eyes, on the thing he is inside. A thing that swings takes them with it
-  const e = possEyeSpot(p);
+  const e = possEyeSpot(p), room = pipEyeBox(e[2]).span + 2 <= e[3];   // room: the thing is wide enough for the pair to slide a pixel the way he looks, and still be on it
   if (p.ang) { const hy = p.hookY === undefined ? 21 : p.hookY, len = p.y - hy; sx = Math.round(sx + Math.sin(p.ang) * len); sy = Math.round(hy + Math.cos(p.ang) * len); }
-  ctx.save(); pipEyesDraw(ctx, sx + e[0], sy + e[1], Math.max(1, e[2]), shut !== undefined ? shut : pipBlinking(t), 1, possLook()); ctx.restore();   // never smaller than his own, even on a small thing, so that it reads as his face (Julia, 2 Dec 2026). The sizes in POSS_EYES are kept for the day she wants them back
+  ctx.save(); pipEyesDraw(ctx, sx + e[0], sy + e[1], e[2], shut !== undefined ? shut : pipBlinking(t), 1, room ? possLook() : 0); ctx.restore();
 }
 /* ---- "don't be suspicious" (Julia, 1 Dec 2026, issue #167). Somebody in a room who is marked sneak: true is a living
    person who cannot see Pip, or a creature that is asleep or has not noticed him, or (Julia, 2 Dec 2026) any
-   echo-creature, or the capuchin. The first time in a visit that Pip
+   echo-creature, or the capuchin. The tarsiers watch him, and he tiptoes all the same (ruled, 3 Dec 2026). The first time in a visit that Pip
    walks past one, for as long as he is near: his eyes are slits that glance from side to side, he goes on tiptoe
    (short steps, his hem lifting, slower than his walk), and he says Julia's line under his breath. Once a visit to a
    room, so that it never nags. It is never in a fight, and it takes no key. ---- */
@@ -4875,7 +4890,7 @@ function sealDraw(t) {
     const jx = o.jarAt ? Math.round(o.jarAt[0] - CAM.x) : cx + 70, jy = o.jarAt ? o.jarAt[1] : FLOOR_Y - 6;
     const sx = Math.round(cx + (jx - cx) * k + Math.sin(k * 12) * 18 * (1 - k)), sy = Math.round(cy + 30 + (jy - 14 - cy - 30) * k);
     if (k < 1) o.drawCreature(sx, sy, 1 - 0.8 * k, 1 - 0.5 * k, t);
-    const ce0 = o.jar && POSS_EYES[o.jar.id], ce = typeof ce0 === 'function' ? ce0(t) : ce0;   // a creature he is inside has his eyes too, until the jar has it
+    const ce0 = o.jar && RING_EYES[o.jar.id], ce = typeof ce0 === 'function' ? ce0(t) : ce0;   // a creature he is inside has his eyes too, until the jar has it
     if (ce && k < 1) { const ks = 1 - 0.8 * k; ctx.save(); pipEyesRimmed(ctx, Math.round(sx + ce[0] * ks), Math.round(sy + ce[1] * ks), ce[2] * ks, pipBlinking(t), 1 - 0.5 * k, 0); ctx.restore(); }
     drawJar(ctx, jx, jy, o.jar, SEAL.step === 'seal' && SEAL.t > 1.7 ? 1 : 0, t);
     if (SEAL.step === 'seal') for (let i = 0; i < 10; i++) {
@@ -15430,7 +15445,7 @@ room({
   },
   glow(camX, t) { for (const x of [60, 250, 450, 650]) { const f = flick(t, x) * (0.6 + 0.4 * Math.sin(t * 0.7 + x)); softGlow(x - camX, 108, 20, C.dcWarm, 0.3 * f); drawFlame(x - camX, 110, f); } },
   tick() { if (!G.flags.fore6 && pip.x >= 500) { FORE6.t0 = UI.clock; G.flags.fore6 = true; pipEye('wide', 1.3); } },
-  actors: [{ id: 'tars1', draw: drawEchoTarsier, x: 200, y: 44, glow: true, sneak: true }, { id: 'tars2', draw: drawEchoTarsier, x: 420, y: 62, glow: true, face: -1, sneak: true }, { id: 'tars3', draw: drawEchoTarsier, x: 610, y: 44, glow: true, sneak: true }],
+  actors: [{ id: 'tars1', draw: drawEchoTarsier, x: 200, y: 44, glow: true, sneak: true }, { id: 'tars2', draw: drawEchoTarsier, x: 420, y: 62, glow: true, face: -1, sneak: true }, { id: 'tars3', draw: drawEchoTarsier, x: 610, y: 44, glow: true, sneak: true }],   // RULED (R29, Julia, 3 Dec 2026): he tiptoes past the tarsiers while they watch him. That is intended, and tools/locks.json holds it
   props: [
     { id: 'l6-tarsier', x: 200, y: 60, text: D6.l6Tarsier },
     { id: 'l6-porthole', x: 340, y: 64, text: D6.l6Porthole },

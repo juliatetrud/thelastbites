@@ -23,6 +23,8 @@ Before any change that touches something Julia has ruled on, check the rulings f
 - **The final line** is exact, is said once, and is the last thing Pip says.
 - **The epilogue** comes after it, in 2B, and ends on Babcia's "Filipek." (C8.16, R8, R13).
 - **Every line tagged `RULED`** is word for word (R7, R16, R17, R22, R23, C8.7), and the ruled facts hold (R4, R5, R12).
+- **His eyes on a thing he is inside** are in proportion to the thing: never wider than it, never smaller than one pixel each with a one-pixel gap. The creatures keep their sizes and the pale rim (R28, which changed R27).
+- **The tiptoe** past the echo-creatures below decks and the capuchin, the tarsiers included (R26, R29).
 - **The fights' numbers** (D20), and **the grandparents' walk stays off** until Julia approves it (issue #164).
 - **Names:** the Chapter 3 names guard, and the grandparents' retired first names (C3.1, C8.7).
 

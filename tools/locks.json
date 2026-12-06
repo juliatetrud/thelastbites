@@ -342,6 +342,16 @@
    }
   }
  },
+ "eyes": {
+  "ruling": "R28 (Julia, 3 Dec 2026, changing R27; issue #170): on a thing Pip is inside, his eyes are in proportion to the thing, the way they sit on him. A small thing gets small eyes and a big thing big eyes; they are never wider than the thing, and never smaller than one pixel each with a one-pixel gap. The creatures keep their sizes and the pale rim (R24, issue #168)",
+  "least": { "each": 1, "gap": 1 },
+  "smallThenBig": [["gp-book", "barrel"], ["gp-globe", "cabin-wardrobe"], ["stick", "jn-lamp0"], ["candle", "hearth"]],
+  "creatures": { "mamlambo": 1.5, "pocong": 0.8, "boitata": 1.5 }
+ },
+ "tiptoe": {
+  "ruling": "R26 (Julia, 2 Dec 2026, issue #169: the tiptoe and the whisper past the echo-creatures below decks, and past the capuchin) and R29 (Julia, 3 Dec 2026, issue #170: the tarsiers' tiptoe is kept. Pip tiptoeing while they watch him is intended)",
+  "rooms": ["ch2_lower", "ch3_lower", "ch5_lower", "ch6_lower", "ch7_lower", "ch7_forest"]
+ },
  "homeWalk": {
   "ruling": "RULINGS section L, issue #164: Babcia and Dziadek's walk stays off until Julia says it is approved",
   "HOME_WALK_OK": false

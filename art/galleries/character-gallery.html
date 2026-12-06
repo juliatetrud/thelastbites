@@ -3640,6 +3640,398 @@ function drawDziadekWalk(ctx, cx, floor, t, speaking, pose) {
   ctx.restore();
 }
 
+/* =============================================================
+   PIP'S PARENTS — Chapter 8, the veil. 3 Dec 2026. DRAFT: three options each, for Julia to pick.
+   GALLERY ONLY. None of this is in game/index.html: the game still shows the two placeholder
+   shapes (drawPipsParents, above) and goes on doing so until she picks. Do not port before then.
+
+   The brief: 08-character-reference-sheets.md (Table A; "Pip's Mother", "Pip's Father"),
+   10-visual-design-spec.md (Chapter 8), and Julia's request of 3 Dec 2026.
+     Mother: Babcia's daughter. Blonde #d8c890, pale skin, tall and slender, a warm knit #7a5848.
+             The likeness to Babcia is in the face (the same small cream eyes set the same way, the
+             same soft jaw, the same mouth), not in the colouring. Compare drawBabcia.
+     Father: married in. Brown hair #3a2818, olive skin, taller than her, broad-shouldered, wool #3a4438.
+     Both:   early thirties, early-2010s working-class Brooklyn. Gentle, at peace.
+             Nothing on either of them says how they died.
+   Scale (door = 110): her crown is 67 px above the floor, his 72, both inside the sheet's band of 60 to 72.
+   Babcia's face tops out at 58 under her kerchief, Dziadek's at 68 under his cap, Henrik's at 72 under his toque.
+
+   One construction each (doc 13, rule 11): _pipsMotherBuild and _pipsFatherBuild draw every option
+   and every pose. The named drawings under them are thin: one per option or pose, named by chapter
+   and variant. Local origin is the feet; the figure faces +x unless o.face is -1.
+
+   Tones. Line 1 is the brief's four. Lines 2 to 4 are tokens and tones this gallery already has: her
+   hair is shaded with Babcia's cream and the Pocong's knot, her face with Babcia's skin, her knit with
+   Erik's sweater; her eyes are human Pip's sea-green and her mouth is his. Line 5 is NEW: five tones,
+   only proposals until a design is picked and they are logged (doc 13, rule 4; doc 12).
+   ============================================================= */
+const PARENT_TONES = {
+  mHair: '#d8c890', mKnit: '#7a5848', fHair: '#3a2818', fWool: '#3a4438',
+  mHairHi: C.bCream, mHairSh: C.pKnot, mSkinSh: C.bSkin, mKnitSh: C.eSweater, cream: C.bCream, blush: C.pipBlush, tights: C.bCoat,
+  fHairHi: C.bBrown, eyeWhite: '#e8e0d0', mEyeWhite: '#f0e8d8', lip: '#7a3828', iris: '#4a8068', fPupil: '#2a1808',
+  jeans: '#203040', jeansHi: '#2a3848', boot: '#2a2018', bootF: '#201808', work: '#483828', workHi: C.bBrown, plaid: C.bKerchief, fWoolSh: '#283040', shirt: '#c0c0b8',
+  mSkin: '#e4cbb0', mKnitHi: '#96705c', fSkin: '#b89a6c', fSkinSh: '#8c7250', mBrow: '#8c7250', fWoolHi: '#4e5a4a',
+};
+
+/* Erik's at-peace treatment (drawErik), at a grown-up's size: a warm-amber halo, then the figure at alpha 0.7. */
+function _pipsParentVeil(ctx, cx, floor, h, draw, strength) {
+  const k = strength === undefined ? 1 : strength, alpha = 0.7 * k, R = Math.round(h / 2);
+  const n = parseInt(C.eHalo.slice(1), 16), hr = (n >> 16) & 255, hg2 = (n >> 8) & 255, hb = n & 255;
+  const hg = ctx.createRadialGradient(cx, floor - R, 0, cx, floor - R, R);
+  hg.addColorStop(0, `rgba(${hr},${hg2},${hb},${(alpha * 0.45).toFixed(3)})`);
+  hg.addColorStop(1, `rgba(${hr},${hg2},${hb},0)`);
+  ctx.fillStyle = hg;
+  ctx.fillRect(cx - R, floor - 2 * R, 2 * R, 2 * R);
+  const was = ctx.globalAlpha;
+  ctx.globalAlpha = was * alpha;
+  draw();
+  ctx.globalAlpha = was;
+}
+
+/* Her head. (hx, top): the middle of the head and the top row of her hair, in the figure's own coordinates.
+   v: 'A' hair down, side-parted | 'B' hair up in a bun, Babcia's face most closely | 'C' a braid over one shoulder.
+   look: 0, or 1 to turn the features a pixel the way she faces. back: true when she is turned, so her hair falls behind. */
+function _pipsMotherHead(ctx, hx, top, v, t, speaking, look, back) {
+  const P = PARENT_TONES, lk = look || 0;
+  const R = (x, y, w, h, c) => rect(ctx, x, y, w, h, c);
+  const D = (x, y, c) => px(ctx, x, y, c);
+  // hair that lies behind the neck goes in first
+  if (v === 'A') {
+    if (back) { R(hx - 7, top + 4, 3, 11, P.mHair); R(hx - 7, top + 9, 1, 6, P.mHairSh); }
+    else { R(hx - 5, top + 8, 2, 6, P.mHairSh); R(hx + 4, top + 8, 2, 6, P.mHairSh); }
+  }
+  // skin: a soft face, wide at the cheek and narrowing to a small chin (Babcia's shape)
+  R(hx - 4, top + 2, 9, 6, P.mSkin);
+  R(hx - (v === 'B' ? 4 : 3), top + 8, v === 'B' ? 9 : 7, 1, P.mSkin);
+  R(hx - (v === 'C' ? 2 : 3), top + 9, v === 'C' ? 5 : 7, 1, P.mSkin);
+  // the shadow side and under the jaw: a value step, never an outline
+  R(hx + 4, top + 5, 1, 3, P.mSkinSh);
+  D(hx + (v === 'C' ? 2 : 3), top + 9, P.mSkinSh);
+  // brows: fair, short, level
+  const eL = hx - 3 + lk, eR = hx + (v === 'B' ? 1 : 2) + lk;   // where each eye starts. B sets them as Babcia's are set
+  R(eL, top + 3, 2, 1, P.mBrow); R(eR, top + 3, 2, 1, P.mBrow);
+  // eyes: the canonical cream whites, two by two, as Babcia's are
+  if (v === 'C') {                                         // C: narrowed by her smile
+    D(eL, top + 5, P.mEyeWhite); D(eL + 1, top + 5, P.iris); D(eR, top + 5, P.iris); D(eR + 1, top + 5, P.mEyeWhite);
+    D(eL, top + 4, P.mSkinSh); D(eL + 1, top + 4, P.mSkinSh); D(eR, top + 4, P.mSkinSh); D(eR + 1, top + 4, P.mSkinSh);
+  } else {
+    drawHumanEye(ctx, eL, top + 4, 2, 2, P.mEyeWhite, P.iris);
+    drawHumanEye(ctx, eR, top + 4, 2, 2, P.mEyeWhite, P.iris);
+  }
+  // nose: one shadow pixel
+  D(hx + lk + (v === 'B' ? -1 : 0), top + 6, P.mSkinSh);
+  // cheeks
+  ctx.save(); ctx.globalAlpha *= 0.55;
+  D(hx - 3, top + 7, P.blush); D(hx + 3, top + 7, P.blush);
+  if (v === 'B') { D(hx - 4, top + 7, P.blush); D(hx + 4, top + 7, P.blush); }
+  ctx.restore();
+  // mouth: a small smile, its corners a pixel up
+  const mx = hx + lk + (v === 'B' ? -1 : 0);
+  if (speaking) drawMouth(ctx, mx, top + 8, t, true, true);
+  else {
+    ctx.save(); ctx.globalAlpha *= 0.6;                    // the lip colour is human Pip's, thinned: a closed mouth, not an open one
+    if (v === 'C') { D(mx - 2, top + 7, P.lip); R(mx - 1, top + 8, 3, 1, P.lip); D(mx + 2, top + 7, P.lip); }      // C: the widest smile
+    else if (v === 'B') { R(mx - 1, top + 8, 2, 1, P.lip); }                                                       // B: Babcia's small mouth
+    else R(mx - 1, top + 8, 3, 1, P.lip);
+    ctx.restore();
+    if (v !== 'C') { D(mx - 2, top + 7, P.mSkinSh); D(mx + (v === 'B' ? 1 : 2), top + 7, P.mSkinSh); }             // its corners, a pixel up
+  }
+  // hair
+  R(hx - 3, top, 7, 1, P.mHair); R(hx - 4, top + 1, 9, 1, P.mHair);
+  if (v === 'A') {                                         // down to the shoulders, parted on one side
+    R(hx - 5, top + 2, 8, 1, P.mHair); R(hx + 4, top + 2, 2, 1, P.mHair);
+    R(hx - 5, top + 3, 1, 9, P.mHair); R(hx + 5, top + 3, 1, 9, P.mHair);
+    if (!back) { R(hx - 6, top + 8, 1, 6, P.mHair); R(hx + 6, top + 8, 1, 6, P.mHair); R(hx + 6, top + 10, 1, 4, P.mHairSh); }
+    R(hx - 2, top + 1, 4, 1, P.mHairHi); D(hx - 5, top + 5, P.mHairHi); D(hx + 5, top + 6, P.mHairSh); D(hx + 5, top + 8, P.mHairSh);
+  } else if (v === 'B') {                                  // up, in a bun, with a soft fringe: the hair she has at the pierogi table
+    R(hx - 5, top + 2, 11, 1, P.mHair);
+    R(hx - 5, top + 3, 1, 3, P.mHair); R(hx + 5, top + 3, 1, 3, P.mHair);
+    R(hx - 2, top - 3, 5, 3, P.mHair); R(hx - 1, top - 4, 3, 1, P.mHair); R(hx - 1, top - 3, 2, 1, P.mHairHi); R(hx + 2, top - 2, 1, 2, P.mHairSh);
+    R(hx - 3, top + 1, 3, 1, P.mHairHi); D(hx + 5, top + 4, P.mHairSh);
+    D(hx - 5, top + 6, P.mSkinSh);                         // an ear
+  } else {                                                 // parted in the middle, and a braid forward over one shoulder
+    R(hx - 5, top + 2, 4, 1, P.mHair); R(hx + 2, top + 2, 4, 1, P.mHair);
+    R(hx - 5, top + 3, 1, 6, P.mHair); R(hx + 5, top + 3, 1, 5, P.mHair);
+    R(hx - 3, top + 1, 2, 1, P.mHairHi); R(hx + 2, top + 1, 2, 1, P.mHairHi); D(hx + 5, top + 6, P.mHairSh);
+    const bx = hx - 6;
+    R(bx, top + 8, 2, 3, P.mHair);
+    for (let i = 0; i < 4; i++) { R(bx, top + 11 + i * 2, 3, 2, i % 2 ? P.mHairSh : P.mHair); D(bx + (i % 2 ? 0 : 2), top + 11 + i * 2, P.mHairHi); }
+    D(bx + 1, top + 19, P.cream); R(bx, top + 20, 2, 2, P.mHair);
+  }
+}
+
+/* PIP'S MOTHER: one construction for every option and pose.
+   o: { v: 'A' | 'B' | 'C',
+        pose: 'stand' | 'step' | 'kneel',
+        st: -1..1, which foot leads in 'step' (left out, she walks by the clock),
+        arms: 'down' | 'clasp' | 'lift' | 'open' | 'none' (somebody else draws them, in front of whoever she is holding),
+        face: 1 | -1, look: 0 | 1, bow: pixels her head leans toward whoever she is holding } */
+function _pipsMotherBuild(ctx, cx, floor, t, speaking, o) {
+  o = o || {};
+  const P = PARENT_TONES, v = o.v || 'A', pose = o.pose || 'stand';
+  const arms = o.arms || (v === 'B' && pose === 'stand' ? 'clasp' : 'down');
+  const R = (x, y, w, h, c) => rect(ctx, x, y, w, h, c);
+  const D = (x, y, c) => px(ctx, x, y, c);
+  const breath = pose === 'step' ? 0 : (Math.sin(t * 1.1) > 0.75 ? 1 : 0);             // she breathes: a pixel, now and then
+  const st = pose !== 'step' ? 0 : o.st !== undefined ? o.st : Math.sin(((t / 0.62) % 1) * Math.PI * 2);
+  const dip = pose === 'step' && Math.abs(st) > 0.6 ? 1 : 0;
+  ctx.save();
+  ctx.translate(Math.round(cx), Math.round(floor));
+  if (o.face === -1) ctx.scale(-1, 1);
+
+  let hip = -27;                                           // where the knit ends and her legs begin
+  if (pose === 'kneel') {
+    // she is down on both knees, sitting back a little on her heels
+    hip = -11;
+    R(-17, -5, 15, 5, P.jeans); R(-17, -5, 15, 1, P.jeansHi);                           // shins along the floor behind her
+    R(-20, -6, 4, 6, P.boot);                                                          // boots, soles up
+    R(-8, -11, 13, 6, P.jeans); R(-8, -11, 13, 1, P.jeansHi); R(4, -10, 1, 10, P.jeans);   // thighs, and the knees on the floor
+  } else if (v === 'B') {
+    // the knit dress: dark tights, flat shoes
+    const a = Math.abs(Math.round(st * 3)), up = Math.abs(st) > 0.3 ? 2 : 0;          // a stride: the leading foot down, the trailing heel up
+    R(-4 - a, -22, 3, 20 - up, P.tights); R(1 + a, -22, 3, 20, P.tights);
+    R(-5 - a, -2 - up, 5, 2, P.boot); R(1 + a, -2, 5, 2, P.boot);
+  } else {
+    // slim dark jeans, ankle boots
+    const a = Math.abs(Math.round(st * 3)), up = Math.abs(st) > 0.3 ? 2 : 0;
+    R(-5 - a, -28, 4, 25 - up, P.jeans); R(-5 - a, -28, 1, 25 - up, P.jeansHi);
+    R(1 + a, -28, 4, 25, P.jeans); R(1 + a, -28, 1, 25, P.jeansHi);
+    R(-6 - a, -3 - up, 5, 3, P.boot); R(1 + a, -3, 5, 3, P.boot);
+  }
+
+  ctx.translate(pose === 'step' ? 1 : 0, dip - breath);     // a step leans her a pixel into it
+  const sh = hip - 28;                                     // her shoulders
+  // the knit
+  if (v === 'C') {
+    R(-4, sh, 9, 28, P.cream); R(-4, sh, 9, 1, P.mHairSh); R(-4, hip - 1, 9, 2, P.mHairSh);    // a cream top, Babcia's cream
+    R(-6, sh, 4, 36, P.mKnit); R(3, sh, 4, 36, P.mKnit); R(-5, sh - 1, 3, 1, P.mKnit); R(3, sh - 1, 3, 1, P.mKnit);   // a long open cardigan
+    R(-3, sh + 1, 1, 34, P.mKnitHi); R(3, sh + 1, 1, 34, P.mKnitSh); R(6, sh, 1, 36, P.mKnitSh);
+    R(-6, hip + 7, 4, 1, P.mKnitSh); R(3, hip + 7, 4, 1, P.mKnitSh);
+    D(-5, hip - 6, P.mKnitSh); D(-4, hip - 6, P.mKnitSh); D(4, hip - 6, P.mKnitSh); D(5, hip - 6, P.mKnitSh);    // pockets
+  } else {
+    R(-5, sh - 1, 11, 1, P.mKnit); R(-6, sh, 13, 11, P.mKnit); R(-5, sh + 11, 11, 9, P.mKnit); R(-6, sh + 20, 13, 8, P.mKnit);   // shoulders, a waist, hips
+    R(-6, sh, 1, 11, P.mKnitHi); R(-5, sh + 11, 1, 9, P.mKnitHi); R(-6, sh + 20, 1, 8, P.mKnitHi);
+    R(6, sh, 1, 11, P.mKnitSh); R(5, sh + 11, 1, 9, P.mKnitSh); R(6, sh + 20, 1, 8, P.mKnitSh);
+    ctx.save(); ctx.globalAlpha *= 0.4; for (const x of [-3, 0, 3]) R(x, sh + 2, 1, 24, P.mKnitSh); ctx.restore();   // the knit: three soft ribs
+    if (v === 'B' && pose !== 'kneel') {
+      R(-6, hip - 9, 13, 1, P.mKnitSh);                                                // the dress: a waist, and a skirt to the knee
+      R(-7, hip - 8, 15, 14, P.mKnit); R(-7, hip - 8, 1, 14, P.mKnitHi); R(7, hip - 8, 1, 14, P.mKnitSh); R(-7, hip + 5, 15, 1, P.mKnitSh);
+      ctx.save(); ctx.globalAlpha *= 0.4; for (const x of [-4, 0, 4]) R(x, hip - 7, 1, 12, P.mKnitSh); ctx.restore();
+    } else R(-6, hip - 2, 13, 2, P.mKnitSh);                                           // the sweater's hem
+  }
+  // neck, and the neckline
+  R(-2, sh - 2, 4, 3, P.mSkin); R(-2, sh - 2, 4, 1, P.mSkinSh);
+  if (v !== 'C') { R(-3, sh, 7, 1, P.mKnitHi); R(-1, sh, 3, 1, P.mSkin); }
+
+  // arms
+  const sleeve = (x, y, w, h) => { R(x, y, w, h, P.mKnit); };
+  if (arms === 'down' || arms === 'lift') {
+    const sw = Math.round(st * 2);
+    sleeve(-9, sh + 1 + sw, 3, 21); R(-9, sh + 1 + sw, 1, 21, P.mKnitHi); R(-9, sh + 21 + sw, 3, 1, P.mKnitSh); R(-9, sh + 22 + sw, 3, 3, P.mSkin);
+    if (arms === 'lift') {                                 // her leading hand comes up toward him
+      sleeve(7, sh + 1, 3, 8); sleeve(7, sh + 9, 7, 3); R(14, sh + 9, 3, 3, P.mSkin);
+    } else { sleeve(7, sh + 1 - sw, 3, 21); R(9, sh + 1 - sw, 1, 21, P.mKnitSh); R(7, sh + 21 - sw, 3, 1, P.mKnitSh); R(7, sh + 22 - sw, 3, 3, P.mSkin); }
+  } else if (arms === 'clasp') {                           // hands together in front of her, as Babcia holds hers
+    sleeve(-9, sh + 1, 3, 15); R(-9, sh + 1, 1, 15, P.mKnitHi); sleeve(7, sh + 1, 3, 15); R(9, sh + 1, 1, 15, P.mKnitSh);
+    sleeve(-8, sh + 14, 6, 3); sleeve(3, sh + 14, 6, 3); R(-2, sh + 14, 5, 3, P.mSkin); R(-2, sh + 16, 5, 1, P.mSkinSh);
+  } else if (arms === 'open') {                            // both arms out to him: one high, one low
+    sleeve(7, sh + 1, 3, 3); sleeve(10, sh, 3, 3); sleeve(13, sh - 1, 3, 3); R(16, sh - 2, 3, 3, P.mSkin);
+    sleeve(7, sh + 6, 3, 3); sleeve(10, sh + 7, 3, 3); sleeve(13, sh + 8, 3, 3); R(16, sh + 9, 3, 3, P.mSkin);
+  }
+
+  _pipsMotherHead(ctx, (pose === 'kneel' ? 1 : 0) + (o.bow || 0), sh - 12 + (o.bow || 0), v, t, speaking, o.look || 0, pose === 'kneel');
+  ctx.restore();
+}
+
+/* His head. v: 'A' short hair, side-parted, clean-shaven | 'B' cropped, with a short full beard | 'C' longer, swept back, unshaven. */
+function _pipsFatherHead(ctx, hx, top, v, t, speaking, look) {
+  const P = PARENT_TONES, lk = look || 0;
+  const R = (x, y, w, h, c) => rect(ctx, x, y, w, h, c);
+  const D = (x, y, c) => px(ctx, x, y, c);
+  if (v === 'C') { R(hx - 6, top + 2, 2, 9, P.fHair); R(hx + 5, top + 2, 2, 9, P.fHair); R(hx + 6, top + 4, 1, 7, P.fPupil); }   // hair to the collar, behind the jaw
+  // skin: a broader, squarer face than hers (Henrik's width)
+  R(hx - 4, top + 1, 9, 1, P.fSkin); R(hx - 5, top + 2, 11, 6, P.fSkin); R(hx - 4, top + 8, 9, 2, P.fSkin); R(hx - 3, top + 10, 7, 1, P.fSkin);
+  R(hx + 5, top + 4, 1, 4, P.fSkinSh); R(hx + 4, top + 8, 1, 2, P.fSkinSh); D(hx + 3, top + 10, P.fSkinSh);
+  if (v !== 'C') { R(hx - 6, top + 5, 1, 2, P.fSkinSh); R(hx + 6, top + 5, 1, 2, P.fSkinSh); }   // ears
+  // brows: level, unhurried
+  R(hx - 3 + lk, top + 4, 3, 1, P.fHair); R(hx + 1 + lk, top + 4, 3, 1, P.fHair);
+  // eyes: Henrik's size
+  drawHumanEye(ctx, hx - 3 + lk, top + 5, 3, 2, P.eyeWhite, P.fPupil);
+  drawHumanEye(ctx, hx + 1 + lk, top + 5, 3, 2, P.eyeWhite, P.fPupil);
+  D(hx + lk, top + 7, P.fSkinSh);                                                        // nose
+  // beard, or not
+  if (v === 'B') {
+    R(hx - 5, top + 7, 2, 2, P.fHair); R(hx + 4, top + 7, 2, 2, P.fHair); R(hx - 4, top + 9, 9, 1, P.fHair); R(hx - 3, top + 10, 7, 1, P.fHair);
+    R(hx - 3, top + 8, 7, 1, P.fHair); D(hx - 2 , top + 10, P.fHairHi); D(hx + 1, top + 10, P.fHairHi);
+  } else if (v === 'C') {
+    ctx.save(); ctx.globalAlpha *= 0.32;
+    R(hx - 4, top + 8, 9, 2, P.fHair); R(hx - 3, top + 10, 7, 1, P.fHair); R(hx - 5, top + 7, 1, 1, P.fHair); R(hx + 5, top + 7, 1, 1, P.fHair);
+    ctx.restore();
+  }
+  // mouth
+  const mx = hx + lk;
+  if (speaking) drawMouth(ctx, mx, top + 9, t, true, true);
+  else if (v === 'B') R(mx - 1, top + 9, 3, 1, P.fSkinSh);
+  else { ctx.save(); ctx.globalAlpha *= 0.7; R(mx - 1, top + 9, 3, 1, P.fHair); ctx.restore(); D(mx - 2, top + 8, P.fSkinSh); D(mx + 2, top + 8, P.fSkinSh); }
+  // hair
+  if (v === 'A') {
+    R(hx - 4, top, 9, 1, P.fHair); R(hx - 5, top + 1, 11, 2, P.fHair); R(hx - 5, top + 3, 5, 1, P.fHair);
+    R(hx - 5, top + 4, 1, 2, P.fHair); R(hx + 5, top + 3, 1, 3, P.fHair);
+    R(hx - 1, top + 1, 4, 1, P.fHairHi); D(hx + 3, top + 2, P.fPupil);
+  } else if (v === 'B') {
+    R(hx - 4, top, 9, 1, P.fHair); R(hx - 5, top + 1, 11, 2, P.fHair);
+    R(hx - 5, top + 3, 1, 4, P.fHair); R(hx + 5, top + 3, 1, 4, P.fHair);
+    R(hx - 2, top + 1, 3, 1, P.fHairHi);
+  } else {
+    R(hx - 5, top, 11, 3, P.fHair); R(hx - 5, top + 3, 2, 1, P.fHair); R(hx + 4, top + 3, 2, 1, P.fHair);
+    R(hx - 3, top, 3, 1, P.fHairHi); R(hx + 1, top + 1, 3, 1, P.fHairHi); D(hx - 6, top + 5, P.fHairHi);
+  }
+}
+
+/* PIP'S FATHER: one construction for every option and pose.
+   o: { v: 'A' | 'B' | 'C', pose: 'stand' | 'step' | 'kneel' (down on one knee), st, arms: 'down' | 'none', face, look, bow } */
+function _pipsFatherBuild(ctx, cx, floor, t, speaking, o) {
+  o = o || {};
+  const P = PARENT_TONES, v = o.v || 'A', pose = o.pose || 'stand', arms = o.arms || 'down';
+  const R = (x, y, w, h, c) => rect(ctx, x, y, w, h, c);
+  const D = (x, y, c) => px(ctx, x, y, c);
+  const breath = pose === 'step' ? 0 : (Math.sin(t * 0.9 + 1.7) > 0.75 ? 1 : 0);
+  const st = pose !== 'step' ? 0 : o.st !== undefined ? o.st : Math.sin(((t / 0.78) % 1) * Math.PI * 2);
+  const dip = pose === 'step' && Math.abs(st) > 0.6 ? 1 : 0;
+  const leg = v === 'B' ? P.work : P.jeans, legHi = v === 'B' ? P.workHi : P.jeansHi;
+  ctx.save();
+  ctx.translate(Math.round(cx), Math.round(floor));
+  if (o.face === -1) ctx.scale(-1, 1);
+
+  let hip = -27;
+  if (pose === 'kneel') {
+    // down on one knee: the far knee on the floor, the near foot planted in front
+    hip = -14;
+    R(-16, -5, 10, 5, leg); R(-16, -5, 10, 1, legHi); R(-20, -6, 5, 6, P.bootF);         // the back shin, along the floor
+    R(-6, -14, 7, 14, leg);                                                              // the back thigh, down to its knee
+    R(1, -16, 11, 6, leg); R(1, -16, 11, 1, legHi);                                      // the front thigh, level
+    R(7, -10, 6, 7, leg); R(7, -10, 1, 7, legHi); R(7, -3, 8, 3, P.bootF);               // the front shin, and the boot
+  } else {
+    const a = Math.abs(Math.round(st * 4)), up = Math.abs(st) > 0.3 ? 2 : 0;          // a stride: the leading foot down, the trailing heel up
+    R(-7 - a, -27, 6, 24 - up, leg); R(-7 - a, -27, 1, 24 - up, legHi);
+    R(1 + a, -27, 6, 24, leg); R(1 + a, -27, 1, 24, legHi);
+    if (v === 'C') { R(-7 - a, -5 - up, 6, 2, legHi); R(1 + a, -5, 6, 2, legHi); }      // turned-up cuffs
+    R(-8 - a, -3 - up, 7, 3, P.bootF); R(1 + a, -3, 7, 3, P.bootF);
+    D(-8 - a, -3 - up, P.work); D(1 + a, -3, P.work);
+  }
+
+  ctx.translate(pose === 'step' ? 1 : pose === 'kneel' ? 1 : 0, dip - breath);
+  const sh = hip - 31;                                     // his shoulders
+  if (v === 'C' && pose !== 'kneel') { R(-9, hip, 19, 2, P.plaid); for (let x = -8; x < 10; x += 3) D(x, hip, P.cream); }   // a flannel shirt-tail under the hem
+  // the wool: wide at the shoulder, straight to the hem
+  R(-10, sh - 1, 21, 1, P.fWool); R(-11, sh, 23, 9, P.fWool); R(-10, sh + 9, 21, 12, P.fWool); R(-9, sh + 21, 19, 10, P.fWool);
+  R(-11, sh, 1, 9, P.fWoolHi); R(-10, sh + 9, 1, 12, P.fWoolHi); R(-9, sh + 21, 1, 10, P.fWoolHi);
+  R(11, sh, 1, 9, P.fWoolSh); R(10, sh + 9, 1, 12, P.fWoolSh); R(9, sh + 21, 1, 10, P.fWoolSh);
+  R(-9, hip - 2, 19, 2, P.fWoolSh);
+  ctx.save(); ctx.globalAlpha *= 0.45; for (const x of [-6, -2, 2, 6]) R(x, sh + 2, 1, 26, P.fWoolSh); ctx.restore();          // the wool: four soft ribs
+  // neck and collar
+  R(-2, sh - 3, 5, 3, P.fSkin); R(-2, sh - 3, 5, 1, P.fSkinSh);
+  if (v === 'A') { R(-4, sh - 1, 3, 1, P.shirt); R(2, sh - 1, 3, 1, P.shirt); D(-2, sh, P.shirt); D(2, sh, P.shirt); R(-1, sh - 1, 3, 1, P.fSkin); }   // a shirt collar over a crew neck
+  else if (v === 'B') { R(-3, sh - 1, 7, 1, P.fWoolHi); R(-2, sh - 1, 5, 1, P.cream); }                                                              // a crew neck over a T-shirt
+  else { R(-4, sh - 2, 9, 2, P.fWoolHi); R(-1, sh - 2, 3, 2, P.fSkin); D(-1, sh, P.fWoolHi); D(1, sh, P.fWoolHi); }                                  // a rolled collar, open at the throat
+
+  // arms
+  if (arms !== 'none') {
+    const sw = Math.round(st * 3), up = v === 'B';         // B has pushed his sleeves up
+    const arm = (x, dy, shadeX, hi) => {
+      R(x, sh + 1 + dy, 4, up ? 13 : 24, P.fWool); R(shadeX, sh + 1 + dy, 1, up ? 13 : 24, hi ? P.fWoolHi : P.fWoolSh);
+      if (up) { R(x, sh + 13 + dy, 4, 2, P.fWoolSh); R(x, sh + 15 + dy, 4, 14, P.fSkin); R(x + 3, sh + 15 + dy, 1, 14, P.fSkinSh); }
+      else { R(x, sh + 24 + dy, 4, 1, P.fWoolSh); R(x, sh + 25 + dy, 4, 4, P.fSkin); }
+    };
+    arm(-15, sw, -15, true);
+    arm(12, -sw, 15, false);
+  }
+
+  _pipsFatherHead(ctx, (pose === 'kneel' ? 1 : 0) + (o.bow || 0), sh - 14 + (o.bow || 0), v, t, speaking, o.look || 0);
+  ctx.restore();
+}
+
+/* ---- the named drawings: (ctx, cx, floor, t, speaking), as everywhere in this gallery ---- */
+
+/* The three options, standing, solid and warm: the look of the pierogi-table memory. */
+function drawPipsMotherCh8OptionA(ctx, cx, floor, t, speaking) { floorGlow(ctx, cx, floor, 15, '#ffc868', 0.14); _pipsMotherBuild(ctx, cx, floor, t, speaking, { v: 'A' }); }
+function drawPipsMotherCh8OptionB(ctx, cx, floor, t, speaking) { floorGlow(ctx, cx, floor, 15, '#ffc868', 0.14); _pipsMotherBuild(ctx, cx, floor, t, speaking, { v: 'B' }); }
+function drawPipsMotherCh8OptionC(ctx, cx, floor, t, speaking) { floorGlow(ctx, cx, floor, 15, '#ffc868', 0.14); _pipsMotherBuild(ctx, cx, floor, t, speaking, { v: 'C' }); }
+function drawPipsFatherCh8OptionA(ctx, cx, floor, t, speaking) { floorGlow(ctx, cx, floor, 18, '#ffc868', 0.14); _pipsFatherBuild(ctx, cx, floor, t, speaking, { v: 'A' }); }
+function drawPipsFatherCh8OptionB(ctx, cx, floor, t, speaking) { floorGlow(ctx, cx, floor, 18, '#ffc868', 0.14); _pipsFatherBuild(ctx, cx, floor, t, speaking, { v: 'B' }); }
+function drawPipsFatherCh8OptionC(ctx, cx, floor, t, speaking) { floorGlow(ctx, cx, floor, 18, '#ffc868', 0.14); _pipsFatherBuild(ctx, cx, floor, t, speaking, { v: 'C' }); }
+
+/* Option A at the veil: faint, warm amber, see-through, exactly as Erik is drawn when he is at peace. */
+function drawPipsMotherVeilStand(ctx, cx, floor, t, speaking) {
+  _pipsParentVeil(ctx, cx, floor, 68, () => _pipsMotherBuild(ctx, cx, floor, t, speaking, { v: 'A' }));
+}
+function drawPipsFatherVeilStand(ctx, cx, floor, t, speaking) {
+  _pipsParentVeil(ctx, cx, floor, 72, () => _pipsFatherBuild(ctx, cx, floor, t, speaking, { v: 'A' }));
+}
+
+/* Stepping through. pose: { dir: -1 | 1, the way they come out (-1: to the left, toward Pip, as the kitchen is laid out);
+   thru: 0..1, how much of them is through the veil (left out, it plays over four seconds); st: which foot leads }.
+   The part of them still on the far side of the veil's edge is fainter. */
+function _pipsParentVeilStep(ctx, cx, floor, t, pose, half, h, build) {
+  const P = pose || {}, dir = P.dir || -1;
+  const thru = P.thru !== undefined ? P.thru : Math.min(1, (t % 4) / 2.6);
+  const edge = Math.round(cx + dir * (half - 2 * half * thru));   // the veil's edge: ahead of them at 0, behind them at 1
+  const part = (x0, w, k) => {
+    ctx.save(); ctx.beginPath(); ctx.rect(x0, floor - 100, w, 110); ctx.clip();
+    _pipsParentVeil(ctx, cx, floor, h, build, k);
+    ctx.restore();
+  };
+  if (dir < 0) { part(edge - 80, 80, 1); part(edge, 80, 0.3); }
+  else { part(edge, 80, 1); part(edge - 80, 80, 0.3); }
+}
+function drawPipsMotherVeilStep(ctx, cx, floor, t, speaking, pose) {
+  const P = pose || {}, dir = P.dir || -1;
+  _pipsParentVeilStep(ctx, cx, floor, t, pose, 14, 68, () => _pipsMotherBuild(ctx, cx, floor, t, speaking, { v: 'A', pose: 'step', st: P.st, arms: 'lift', face: dir, look: 1 }));
+}
+function drawPipsFatherVeilStep(ctx, cx, floor, t, speaking, pose) {
+  const P = pose || {}, dir = P.dir || -1;
+  _pipsParentVeilStep(ctx, cx, floor, t, pose, 18, 72, () => _pipsFatherBuild(ctx, cx, floor, t, speaking, { v: 'A', pose: 'step', st: P.st, face: dir, look: 1 }));
+}
+
+/* She kneels, and opens her arms. pose: { dir: -1 | 1, the side Pip is on } */
+function drawPipsMotherVeilKneel(ctx, cx, floor, t, speaking, pose) {
+  const dir = (pose && pose.dir) || -1;
+  _pipsParentVeil(ctx, cx, floor, 56, () => _pipsMotherBuild(ctx, cx, floor, t, speaking, { v: 'A', pose: 'kneel', arms: 'open', face: dir, look: 1 }));
+}
+
+/* The embrace. She has gathered him in, and his father has his arms round them both: Pip is between them.
+   Ghost Pip is drawPip, untouched: the smooth ghost, drawn by his own function. He floats a little, so that his face is at her shoulder.
+   (cx, floor) is where Pip is. pose: { dir: -1 | 1, the side his mother is on (-1: she is on his left) } */
+function drawPipsFatherVeilEmbrace(ctx, cx, floor, t, speaking, pose) {
+  const P = PARENT_TONES, dir = (pose && pose.dir) || -1, alt = 8;
+  const X = (dx) => cx - dir * dx;                         // dx is measured with his mother on the left: dir -1 keeps it, 1 mirrors it
+  // the two of them, behind him
+  _pipsParentVeil(ctx, cx, floor, 86, () => {
+    _pipsFatherBuild(ctx, X(21), floor, t, false, { v: 'A', pose: 'kneel', arms: 'none', face: dir, look: 1, bow: 2 });
+    _pipsMotherBuild(ctx, X(-18), floor, t, speaking, { v: 'A', pose: 'kneel', arms: 'none', face: -dir, look: 1, bow: 1 });
+  });
+  // Pip
+  ctx.save(); ctx.translate(cx, floor - alt); drawPip(ctx, t, false); ctx.restore();
+  // their arms, in front of him, under his face. No piece overlaps another: they are see-through, and an overlap would show
+  const was = ctx.globalAlpha;
+  ctx.globalAlpha = was * 0.7;
+  const bar = (dx, y, w, h, c) => rect(ctx, dir < 0 ? cx + dx : cx - dx - w, floor + y, w, h, c);
+  // his mother's: down from her shoulder, and across him, her hand on his far side
+  bar(-14, -38, 3, 13, P.mKnit); bar(-14, -25, 19, 3, P.mKnit); bar(-14, -23, 19, 1, P.mKnitSh); bar(5, -26, 3, 4, P.mSkin);
+  // his father's: down from his shoulder, and across them both under hers, his hand at her back
+  bar(10, -44, 4, 22, P.fWool); bar(-8, -22, 22, 4, P.fWool); bar(-8, -19, 22, 1, P.fWoolSh); bar(-12, -22, 4, 4, P.fSkin);
+  ctx.globalAlpha = was;
+}
+/* A, B, C under the options, in the gallery's own cells. */
+function _pipsParentLetters(ctx, xs) {
+  ctx.fillStyle = 'rgba(200,168,120,0.8)';
+  ctx.font = '8px monospace';
+  ctx.textAlign = 'center';
+  xs.forEach((x, i) => ctx.fillText('ABC'[i], x, FLOOR_Y + 14));
+  ctx.textAlign = 'left';
+}
+/* ── end of Pip's parents ── */
+
 const CHARACTERS = [
 
   // ── PIP ────────────────────────────────────────────────────
@@ -3758,31 +4150,73 @@ const CHARACTERS = [
     },
     canSpeak: true,
   },
+  /* Pip's parents (3 Dec 2026): DRAFT, three options each, for Julia to pick. Until she does, the game keeps the
+     two placeholder shapes (drawPipsParents). designed stays true: false would draw a grey box over the options. */
   {
-    id: 'pips-father', name: "Pip's Father", chapterTag: 'Ch 8', section: 'greenpoint', designed: true,
-    assetId: 'CH8-CHAR-03',
-    frac: 0.60, fracLabel: '0.55–0.65',
-    colorSig: 'wool sweater / olive skin',
-    tells: 'broad-shouldered, wool sweater, olive skin',
-
+    id: 'pips-father', name: "Pip's Father: options A, B, C", chapterTag: 'Ch 8', section: 'greenpoint', designed: true,
+    assetId: 'CH8-CHAR-03 (DRAFT, 3 Dec 2026: three options, for Julia to pick)',
+    frac: 0.65, fracLabel: '0.65 (72 px)',
+    colorSig: 'A crew neck over a shirt collar, clean-shaven · B sleeves pushed up, short beard · C rolled collar, flannel shirt-tail, longer hair',
+    tells: 'broad-shouldered, wool sweater #3a4438, brown hair #3a2818, olive skin',
     drawFn: (ctx, t, speaking) => {
       drawCellBackground(ctx);
-      drawDoorOutline(ctx);
-      drawPipsParents(ctx, CHAR_CX, FLOOR_Y, t, speaking);
+      drawPipsFatherCh8OptionA(ctx, 64, FLOOR_Y, t, speaking);
+      drawPipsFatherCh8OptionB(ctx, 97, FLOOR_Y, t + 0.7, speaking);
+      drawPipsFatherCh8OptionC(ctx, 130, FLOOR_Y, t + 1.4, speaking);
+      _pipsParentLetters(ctx, [64, 97, 130]);
+    },
+    canSpeak: true,
+  },
+  {
+    id: 'pips-mother', name: "Pip's Mother: options A, B, C", chapterTag: 'Ch 8', section: 'greenpoint', designed: true,
+    assetId: 'CH8-CHAR-02 (DRAFT, 3 Dec 2026: three options, for Julia to pick)',
+    frac: 0.61, fracLabel: '0.61 (67 px)',
+    colorSig: 'A sweater and jeans, hair down · B knit dress, hair up, hands clasped as Babcia holds hers · C long cardigan over cream, a braid',
+    tells: 'tall and slender, warm knit #7a5848, blonde #d8c890, pale skin',
+    drawFn: (ctx, t, speaking) => {
+      drawCellBackground(ctx);
+      drawPipsMotherCh8OptionA(ctx, 62, FLOOR_Y, t, speaking);
+      drawPipsMotherCh8OptionB(ctx, 94, FLOOR_Y, t + 0.7, speaking);
+      drawPipsMotherCh8OptionC(ctx, 126, FLOOR_Y, t + 1.4, speaking);
+      _pipsParentLetters(ctx, [62, 94, 126]);
+    },
+    canSpeak: true,
+  },
+  {
+    id: 'pips-mother-veil', name: "Pip's Mother at the veil (option A)", chapterTag: 'Ch 8', section: 'greenpoint', designed: true,
+    assetId: 'CH8-CHAR-02·veil (DRAFT, 3 Dec 2026)',
+    fracLabel: '0.61',
+    colorSig: 'warm-amber, see-through, as Erik is / steps through, then kneels with her arms open',
+    drawFn: (ctx, t, speaking) => {
+      drawCellBackground(ctx);
+      const u = t % 9;                                                             // through the veil, a moment standing, then down on her knees
+      if (u < 3) drawPipsMotherVeilStep(ctx, Math.round(120 - u * 7), FLOOR_Y, t, speaking, { thru: u / 3 });
+      else if (u < 4.5) drawPipsMotherVeilStand(ctx, 99, FLOOR_Y, t, speaking);
+      else drawPipsMotherVeilKneel(ctx, 99, FLOOR_Y, t, speaking);
+    },
+    canSpeak: true,
+  },
+  {
+    id: 'pips-father-veil', name: "Pip's Father at the veil (option A)", chapterTag: 'Ch 8', section: 'greenpoint', designed: true,
+    assetId: 'CH8-CHAR-03·veil (DRAFT, 3 Dec 2026)',
+    fracLabel: '0.65',
+    colorSig: 'warm-amber, see-through, as Erik is / steps through behind her',
+    drawFn: (ctx, t, speaking) => {
+      drawCellBackground(ctx);
+      const u = t % 6;
+      if (u < 3) drawPipsFatherVeilStep(ctx, Math.round(122 - u * 7), FLOOR_Y, t, speaking, { thru: u / 3 });
+      else drawPipsFatherVeilStand(ctx, 101, FLOOR_Y, t, speaking);
     },
     canSpeak: false,
   },
   {
-    id: 'pips-mother', name: "Pip's Mother", chapterTag: 'Ch 8', section: 'greenpoint', designed: true,
-    assetId: 'CH8-CHAR-02',
-    frac: 0.60, fracLabel: '0.55–0.65',
-    colorSig: 'warm knit / blonde',
-    tells: 'blonde hair, warm casual knit',
-
+    id: 'pips-parents-veil-embrace', name: 'The embrace at the veil (option A)', chapterTag: 'Ch 8', section: 'greenpoint', designed: true,
+    assetId: 'CH8-CHAR-02 + CH8-CHAR-03 + CH1-CHAR-01 (DRAFT, 3 Dec 2026)',
+    fracLabel: '0.61 / 0.65',
+    colorSig: 'she has gathered him in / his arms round them both / ghost Pip is drawPip, unchanged',
     drawFn: (ctx, t, speaking) => {
       drawCellBackground(ctx);
-      drawDoorOutline(ctx);
-      drawPipsParents(ctx, CHAR_CX, FLOOR_Y, t, speaking);
+      drawPipsFatherVeilEmbrace(ctx, 96, FLOOR_Y, t, speaking);
     },
     canSpeak: false,
   },
